@@ -2,6 +2,8 @@
 
 The library of every tag in the book: characters, places, objects, themes or whatever the writer wants to follow. Tags are the main way to describe a scene, and a scene can have any number of them, or none. It finds their names in the text of the scenes and helps to tag them. What a tag is, how names are found, and what references and decisions are is in [Story model](story-model.md#tags).
 
+The owner wants a [new design for tags](tag-design.md). This page describes how they work now.
+
 It is a view of its own, and also opens over any other view as "Tags library", with "Close" and `Escape`. It always covers the whole story, and says so when only some chapters are chosen.
 
 It has "Tag library", three tabs, "By tag", "By reference" and "Unassigned", which shows a number when there is something, and "Scan text…".

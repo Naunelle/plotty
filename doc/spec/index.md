@@ -42,12 +42,13 @@ It is a single web page that works without a server or an account. The story sta
 | [Ideas](ideas.md)                            | The board of quick notes and sketches                                     |
 | [Appearance](appearance.md)                  | The Paper and Neon looks, and every palette                               |
 | [Wanted changes](wanted-changes.md)          | What the owner wants to work differently from the original                |
+| [A new design for tags](tag-design.md)       | The largest wanted change: tags with a strength in each scene             |
 | [Sources and differences](open-questions.md) | Where this differs from the original, and what was inferred               |
 
 ## How to read it
 
 - **It comes from the original app,** which was read from start to finish. It describes the intended behaviour. Where the original has a known fault, this gives the right behaviour. [Sources and differences](open-questions.md) lists those, and what was inferred.
-- **It describes the app as it is, and why.** The few things that the owner wants to be different are only in [Wanted changes](wanted-changes.md). Where the two disagree, build the wanted change.
+- **It describes the app as it is, and why.** The few things that the owner wants to be different are in [Wanted changes](wanted-changes.md) and [A new design for tags](tag-design.md). Where the two disagree, build the wanted change.
 - **Words in quotation marks** are the exact words on the screen. The app is in British English.
 - **Numbers** such as sizes, limits and times are meant exactly, unless they say "about". Sizes are in CSS pixels.
 - **"Cmd"** means the Command key on a Mac and Ctrl elsewhere.

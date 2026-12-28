@@ -4,6 +4,8 @@ Every thread of the story. It always shows the whole story, also when only some 
 
 The window for one thread, described below, is shared with the wheel.
 
+The owner is thinking of making a thread [one kind of tag](tag-design.md#threads).
+
 ## The library
 
 On the left is the list of threads, in the order they were made. Each has a "Resolved" tick box, its colour and its name. A resolved thread is grey.

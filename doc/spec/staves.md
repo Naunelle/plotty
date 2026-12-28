@@ -6,6 +6,8 @@ Each thread is a stave of five lines, each of its scenes is a note, and the heig
 
 It is marked as an experiment in its help. With no threads that have scenes it says "No threads yet — add a thread to a scene to see it here."
 
+The owner wants it to plot [any tags](tag-design.md#staves), and not only threads.
+
 ## The score
 
 - Scenes of the chosen chapters run from left to right in story order, one column of 44 pixels each. Their numbers are at the bottom, with the title on hover. The score scrolls sideways when it is wide.

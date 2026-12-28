@@ -1,6 +1,14 @@
 # Wanted changes
 
-The other pages describe the app as it is. The owner wants these three things to work differently. How to do them isn't decided, except for what is said here.
+The other pages describe the app as it is. The owner wants these four things to work differently. How to do them isn't decided, except for what is said here.
+
+## A new design for tags
+
+**Now:** a tag has a name and a type, and is either on a scene or not. Only threads have a strength, which Staves shows.
+
+**Wanted:** a tag also has an icon and a description, and each link to a scene has a strength that can be zero or negative. Staves plots any tags, and the app warns about what is shown and never matters. The design and its open points are on a page of their own, [A new design for tags](tag-design.md).
+
+**Why:** tags are the main way to describe a scene.
 
 ## A beat stays where the author puts it
 

@@ -1,6 +1,6 @@
 # Sources and differences
 
-The other pages describe the original app. This page says where they differ from it, and what was inferred. No questions are waiting for the owner. What the owner wants to change is in [Wanted changes](wanted-changes.md).
+The other pages describe the original app. This page says where they differ from it, and what was inferred. What the owner wants to change is in [Wanted changes](wanted-changes.md). The only open questions are about the [new design for tags](tag-design.md#still-open).
 
 ## Faults that this specification corrects
 
@@ -45,10 +45,6 @@ Nobody has confirmed these:
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
 - That `Escape` closes one thing at a time.
 - How to show story colours in [Neon](appearance.md#story-colours-in-neon). The original has a rule for changing any colour, which isn't repeated here.
-
-## An idea that isn't decided
-
-The owner is thinking about giving tags something like a "kind of a kind": more than the plain word that a tag's type is today. Nothing about it is settled, so don't build it.
 
 ## Kept but without a use
 
