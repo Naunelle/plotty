@@ -32,14 +32,15 @@ Missing features come first. Improving or replacing parts that already work come
 Its editor waits for the choice of a free component. The parts that don't need the editor are built first. The view still says that it hasn't moved yet.
 
 - **Done, with unit tests but no screens:** adding, changing and deleting notes on the text, moving them between threads, taking a note's highlight out of a draft, comments on thread and tag links, the kinds of notes and their filters, finding a scene's new tags, and finding tags by part of a name.
-- **Left, and doesn't need the editor:** All notes, Find & replace, Scrivener import, Jotter, and the view's scene list and layout.
+- **Left, and doesn't need the editor:** Find & replace, Scrivener import, Jotter, and the view's scene list and layout.
+- **All notes** is live. Until the scene text panel is here, choosing a note opens the Edit scene window, without selecting the note.
 - **Left, and needs the editor:** the editor itself, highlighting a passage for a note, the notes column beside the text, several scenes' texts at once, and the scene text panel.
 
 These parts of Wheel need parts of Text: matching imported scenes on the wheel (Scrivener import), reading scene text beside the wheel and from a thread's window, and setting how that text opens (scene text panel). The Jotter button on chapter wheels needs the Jotter, which can be built without the editor.
 
 ## Not in the frame yet
 
-These buttons of the original arrive with the first view that needs them: Set up (including choosing which tabs show), All notes, Find & replace, Jotter, Scene text, and starting over from a Scrivener import.
+These buttons of the original arrive with the first view that needs them: Set up (including choosing which tabs show), Find & replace, Jotter, Scene text, and starting over from a Scrivener import.
 
 ## Not in the shared panels yet
 

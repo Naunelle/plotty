@@ -11,6 +11,10 @@
   line-height: 1.5;
 }
 
+.dialog:has([data-wide-dialog]) {
+  width: 640px;
+}
+
 .dialog::backdrop {
   background: var(--backdrop);
 }

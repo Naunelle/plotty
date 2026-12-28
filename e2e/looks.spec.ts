@@ -46,6 +46,7 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
       await page.locator("[data-scene]").first().click();
     },
   },
+  { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 
 for (const width of [1280, 390]) {

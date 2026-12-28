@@ -1,4 +1,5 @@
 import { Button } from "../../ui/Button.tsx";
+import { AllNotesButton } from "../all-notes/AllNotesButton.tsx";
 import { useWorkspace } from "../workspace/workspace.ts";
 
 export function WorkspaceButtons() {
@@ -20,6 +21,7 @@ export function WorkspaceButtons() {
       >
         Colours
       </Button>
+      <AllNotesButton />
     </>
   );
 }

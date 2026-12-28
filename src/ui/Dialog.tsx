@@ -4,7 +4,10 @@ import styles from "./Dialog.module.css";
 interface DialogProps {
   title: string;
   children: ReactNode;
-  /** The safe choice comes first, because the first button gets the focus. */
+  /**
+   * The safe choice comes first, because the first button gets the focus.
+   * Put data-first-focus on something in the dialog to give it the focus instead.
+   */
   actions: ReactNode;
   onClose: () => void;
 }
@@ -17,7 +20,8 @@ export function Dialog({ title, children, actions, onClose }: DialogProps) {
   useEffect(() => {
     const element = dialog.current;
     element?.showModal();
-    footer.current?.querySelector("button")?.focus();
+    const first = element?.querySelector<HTMLElement>("[data-first-focus]");
+    (first ?? footer.current?.querySelector("button"))?.focus();
     return () => element?.close();
   }, []);
 
