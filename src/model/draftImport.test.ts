@@ -3,6 +3,7 @@ import { card } from "../testing/stories.ts";
 import {
   autoMatchSections,
   editDistance,
+  matchByTitle,
   matchedScenes,
   mdToDraftHtml,
   normTitle,
@@ -127,6 +128,12 @@ describe("sections from files", () => {
       "10 End",
     ]);
   });
+});
+
+test("matchByTitle finds the same title, whatever its capitals and spaces", () => {
+  const scenes = [card({ id: "a", title: "The  Storm" }), card({ id: "b", title: "Calm" })];
+  const sections = [" the storm ", "THE STORM", "Storm", "calm"].map((title) => ({ title }));
+  expect(matchByTitle(sections, scenes).map((m) => m.target)).toEqual(["a", "skip", "skip", "b"]);
 });
 
 test("matchedScenes leaves out new and skipped sections", () => {

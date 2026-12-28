@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { VIEWS } from "../../storage/preferences.ts";
 import type { ChapterScope } from "../../model/types.ts";
 import { ScenesView } from "../scenes/ScenesView.tsx";
+import { TextView } from "../text/TextView.tsx";
 import { NotMovedYet } from "./NotMovedYet.tsx";
 
 export interface ViewProps {
@@ -19,6 +20,7 @@ export interface View {
 
 const moved: Record<string, View["component"]> = {
   Scenes: ScenesView,
+  Text: TextView,
 };
 
 /** Every view, by the name on its tab. A view replaces NotMovedYet when it moves over. */

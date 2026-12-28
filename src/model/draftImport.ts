@@ -136,6 +136,18 @@ export function sectionsFromFiles(files: { name: string; text: string }[]): Draf
   return underHeadings.length ? underHeadings : whole;
 }
 
+/** Each section goes to the scene with the same title. Capitals and extra spaces don't matter. */
+export function matchByTitle(sections: { title: string }[], scenes: Card[]): SectionMatch[] {
+  const plain = (title: string) => title.trim().toLowerCase().replace(/\s+/g, " ");
+  const used = new Set<string>();
+  return sections.map(({ title }) => {
+    const scene = scenes.find((c) => !used.has(c.id) && plain(c.title) === plain(title));
+    if (!scene) return { target: "skip", status: "skip" };
+    used.add(scene.id);
+    return { target: scene.id, status: "matched" };
+  });
+}
+
 /** The scenes that receive a section. */
 export const matchedScenes = (matches: SectionMatch[]): string[] =>
   matches.map((m) => m.target).filter((target) => target !== "new" && target !== "skip");

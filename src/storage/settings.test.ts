@@ -6,7 +6,9 @@ import {
   fullWidthSetting,
   lookSetting,
   sceneWindowSetting,
+  smartQuotesSetting,
   tabsSetting,
+  textListWidthSetting,
   tipsSeenSetting,
 } from "./settings.ts";
 
@@ -72,4 +74,19 @@ test("a window's place is kept, and one that isn't whole counts as none", () => 
     localStorage.setItem("storyshape:scenefloatgeom", damaged);
     expect(sceneWindowSetting.load()).toBeNull();
   }
+});
+
+test("smart quotes are on until they are turned off", () => {
+  expect(smartQuotesSetting.load()).toBe(true);
+  smartQuotesSetting.save(false);
+  expect(localStorage.getItem("storyshape:smartquotes")).toBe("off");
+  expect(smartQuotesSetting.load()).toBe(false);
+});
+
+test("a width outside its limits counts as none", () => {
+  const load = (saved: string) => {
+    localStorage.setItem("storyshape:textcolw", saved);
+    return textListWidthSetting.load();
+  };
+  expect(["180", "412", "801", "9", "wide"].map(load)).toEqual([180, 412, 300, 300, 300]);
 });

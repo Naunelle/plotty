@@ -3,11 +3,13 @@ import { STRIP_NAMES, TEXT_COLOURS } from "../model/palettes.ts";
 import { useSetting } from "../state/useSetting.ts";
 import { colourStripSetting } from "../storage/settings.ts";
 import { Button } from "../ui/Button.tsx";
-import { colourText } from "./commands.ts";
-import styles from "./RichField.module.css";
+import styles from "./TextToolbar.module.css";
+import type { TextTools } from "./textTools.ts";
 
 interface TextColourProps {
-  tool: (command: () => void) => Pick<ComponentProps<"button">, "onMouseDown" | "onClick">;
+  tool: (
+    use: (tools: TextTools) => void,
+  ) => Pick<ComponentProps<"button">, "onMouseDown" | "onClick">;
   onMore: () => void;
 }
 
@@ -50,9 +52,9 @@ export function TextColour({ tool, onMore }: TextColourProps) {
             aria-label={name}
             data-last={last === hex}
             style={{ background: hex }}
-            {...tool(() => {
+            {...tool((tools) => {
               setLast(hex);
-              colourText(hex);
+              tools.colour(hex);
             })}
           />
         ))}

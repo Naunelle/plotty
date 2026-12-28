@@ -17,7 +17,7 @@ Each layer uses only the ones below it.
 - **Styling:** CSS stylesheets (CSS Modules) sit beside their components. The paper and neon looks are two sets of CSS variables. Nothing patches React.
 - **State:** one store holds the open story, with undo and redo. Screens change the story only through it.
 - **Story files:** Markdown. New files carry a format version. Existing files must keep opening.
-- **Rich text editor:** it sits behind its own interface. The small note field relies on the deprecated `document.execCommand`. The editor for the Text view is on hold while free editors are compared.
+- **Rich text editor:** a scene's text is written in [Tiptap](https://tiptap.dev), without its paid extensions. The rest of the app knows only `TextTools`, which the toolbar and Colours use, so an editor can be replaced. The small note field still relies on the deprecated `document.execCommand`, and can move to Tiptap later.
 - **Tests:** model and storage are compared with the prototype. Each view gets a browser test before it goes live.
 - **Hosting:** static files on GitHub Pages, with no back end.
 

@@ -11,6 +11,10 @@ import {
   withoutVersion,
 } from "./helpers.ts";
 
+/** The prototype leaves the first paragraph of a scene's text without its tags. */
+const withParagraphs = (md: string) =>
+  md.replaceAll(/^- draft: (?!<)(.+)$/gm, (_line, text: string) => `- draft: <p>${text}</p>`);
+
 /** Does the steps in both apps and compares the files they export. */
 async function compare(page: Page, steps: (page: Page) => Promise<void>) {
   const results: { name: string; md: string }[] = [];
@@ -18,7 +22,7 @@ async function compare(page: Page, steps: (page: Page) => Promise<void>) {
     await page.goto(url);
     await steps(page);
     const { name, md } = await exported(page);
-    results.push({ name, md: withoutIds(withoutVersion(md)) });
+    results.push({ name, md: withParagraphs(withoutIds(withoutVersion(md))) });
   }
   expect(results[1]).toEqual(results[0]);
   expect(results[1].md.length).toBeGreaterThan(100);
@@ -131,5 +135,21 @@ test("the scene list: keys, dragging and the menu", async ({ page }) => {
     await p.getByText("Unplace", { exact: true }).click();
     await p.getByText("No such chapter", { exact: true }).click();
     await p.keyboard.press("Delete");
+  });
+});
+
+test("text: scenes added, renamed and written, and text imported by title", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Text", exact: true }).click();
+    await p.getByRole("button", { name: "+ Add scene" }).first().click();
+    await p.getByLabel("Scene title").last().fill("Written here");
+    const paper = p.locator('[contenteditable="true"]:visible').first();
+    await paper.click();
+    await p.keyboard.type(`"A line," she said -- and`);
+    await p.keyboard.type(" another...");
+    await p.getByRole("button", { name: "Import text" }).click();
+    await p.getByPlaceholder("# Scene title").fill("# zoë  ARRIVES\nNew words\n\n# Nobody\nx");
+    await p.getByRole("button", { name: "Import 1 scene" }).click();
   });
 });

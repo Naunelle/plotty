@@ -8,6 +8,12 @@ interface SettingFormat<T> {
   write: (value: T) => string | null;
 }
 
+interface Limits {
+  min: number;
+  max: number;
+  start: number;
+}
+
 export class Setting<T> {
   private readonly key: string;
   private readonly format: SettingFormat<T>;
@@ -53,6 +59,21 @@ const switchFormat: SettingFormat<boolean> = {
   write: (on) => (on ? "1" : "0"),
 };
 
+/** A switch that is on until it is turned off. */
+const onOffFormat: SettingFormat<boolean> = {
+  read: (saved) => saved !== "off",
+  write: (on) => (on ? "on" : "off"),
+};
+
+/** A whole number within limits. Anything else gives the number to start with. */
+const numberFormat = ({ min, max, start }: Limits): SettingFormat<number> => ({
+  read: (saved) => {
+    const kept = Number.parseInt(saved ?? "", 10);
+    return kept >= min && kept <= max ? kept : start;
+  },
+  write: String,
+});
+
 /** Numbers by name, or null when any is missing or none were kept. */
 function numbersFormat<K extends string>(
   names: readonly K[],
@@ -79,6 +100,17 @@ export const tipsSeenSetting = new Setting("storyshape:tips-seen", idsFormat);
 
 /** The chapters that are folded in the Detail of Scenes. */
 export const detailFoldsSetting = new Setting("storyshape:detailfold", idsFormat);
+
+/** The chapters that are folded in the list of Text, and how wide the list is. */
+export const textFoldsSetting = new Setting("storyshape:textfold", idsFormat);
+export const TEXT_LIST_WIDTH = { min: 180, max: 800, start: 300 };
+export const textListWidthSetting = new Setting(
+  "storyshape:textcolw",
+  numberFormat(TEXT_LIST_WIDTH),
+);
+
+/** Whether typed quotes and dashes become curly quotes and long dashes. */
+export const smartQuotesSetting = new Setting("storyshape:smartquotes", onOffFormat);
 
 export const lookSetting = new Setting("storyshape:look", {
   read: (saved) => saved ?? "",

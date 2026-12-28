@@ -92,7 +92,7 @@ Line numbers are for `prototype/story-shape.html`, which never changes. Some lin
 - **Opening things:** `sceneWindow.open(id)`, `colours.show("scene", id)`, and `scenesLayout.showInDetail(id, groupKey)`, which scrolls to a scene and rings it.
 - **Scene parts:** the fields in `src/features/scene-fields`, `SceneTags` and `TagFilterBar` in `tags`, `StampBadges` and `StampMenu` in `stamps`.
 - **Choosing and dragging scenes:** `useSceneSelection`, `useSceneDrag` and `InsertPoint` in `src/features/scenes`. Move them to a shared folder when a second view needs them.
-- **Rich text:** `RichField` in `src/editor` for notes. Everything that uses `execCommand` is in `commands.ts` there. A new field needs `richTextProps`, so that Colours can find it.
+- **Rich text:** in `src/editor`, `usePage`, `Page` and `PageToolbar` for a scene's text (Tiptap), and `RichField` for notes. Everything that uses `execCommand` is in `commands.ts` there. `toolsFor` gives the toolbar and Colours the same tools for both. A new field needs `richTextProps`, so that Colours can find it.
 - **Small windows:** `useCorner` for a window that only moves, `useDrag` and `windowBox.ts` for one that is resized too. Add the window to [Windows.tsx](../../src/features/workspace/Windows.tsx).
 - **A view with columns that scroll by themselves:** put `data-fill-window` on it, and the page stays as tall as the window. What sticks below the page's header uses `--header-height`.
 - **Looks:** the CSS variables in [theme.css](../../src/theme/theme.css). `useLook().shown(colour)` gives the version to show of a colour that the writer chose.
@@ -143,4 +143,8 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - The selected scenes stay selected in the next view. Keys, the menu and Colours act only on those that the chosen chapters show.
 - Deleting a note whose highlight has another inside it leaves the inner highlight whole. The prototype left a stray end tag.
 - Taking a scene out of a thread settles Start, Step and End again in the thread's other scenes.
+- In the list of Text, each chapter has one heading, with its unplaced scenes last. The prototype listed all unplaced scenes at the end, under headings of their own. Chapters without scenes have a heading too, so that one can be added.
+- "Import text" leaves a scene alone when its heading has nothing under it, where the prototype emptied the scene. Imported and typed text always keeps its paragraphs.
+- Undo from the keyboard while writing undoes what was written on the page. The Undo button undoes the story, as before.
+- The edge of the list in Text also moves with the arrow keys.
 - Kept as it was: deleting a scene doesn't change the Start and End roles of the other scenes.

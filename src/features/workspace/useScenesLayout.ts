@@ -1,20 +1,10 @@
 import { useCallback, useState } from "react";
 import { useSetting } from "../../state/useSetting.ts";
 import { detailFoldsSetting } from "../../storage/settings.ts";
+import { foldsOf } from "./folds.ts";
 
 export type ScenesMode = "overview" | "detail";
 export type DetailStyle = "cards" | "list";
-
-/** The ids that are folded. Anything new starts unfolded. */
-function foldsOf([folded, setFolded]: readonly [string[], (ids: string[]) => void]) {
-  const others = (id: string) => folded.filter((x) => x !== id);
-  return {
-    has: (id: string) => folded.includes(id),
-    toggle: (id: string) => setFolded(folded.includes(id) ? others(id) : [...folded, id]),
-    open: (id: string) => setFolded(others(id)),
-    set: setFolded,
-  };
-}
 
 /** How the Scenes view was left. */
 export function useScenesLayout() {

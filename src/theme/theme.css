@@ -173,6 +173,22 @@
   --paper-hint: #75756c;
   --paper-rule: #d9645a;
 
+  /* A scene's text, and the frame around it */
+  --page-bg: #ffffff;
+  --page-line: #d3e3f5;
+  --page-rule: #e9a0a0;
+  --page-edge: #cfe0f3;
+  --page-ink: #333333;
+  --page-hint: #757575;
+  --page-glow: none;
+  --mark: #fff1b8;
+  --frame-edge: #ef9f27;
+  --frame-glow: none;
+  --frame-head: #faeeda;
+  --frame-line: #f0d9a8;
+  --frame-ink: #412402;
+  --frame-soft: #8a5a14;
+
   /* Sheet of stamps */
   --stamps-ink: #b3292e;
   --stamps-paper: #f6ecd0;
@@ -323,6 +339,20 @@
   --paper-ink: #cfffff;
   --paper-hint: #4aa8b8;
   --paper-rule: #f2503f;
+  --page-bg: #03060e;
+  --page-line: #1a4163;
+  --page-rule: #ff2bd6;
+  --page-edge: #1f3a55;
+  --page-ink: #cfffff;
+  --page-hint: #4aa8b8;
+  --page-glow: 0 0 5px #00e5ff55;
+  --mark: #4a3c00;
+  --frame-edge: #00e5ff;
+  --frame-glow: 0 0 12px #00e5ff55, inset 0 0 14px #00e5ff22;
+  --frame-head: #02030a;
+  --frame-line: #1f3a55;
+  --frame-ink: #ff8a00;
+  --frame-soft: #ff8a00;
   --stamps-ink: #cfffff;
   --stamps-paper: #0b1822;
   --stamps-field: #050a14;

@@ -22,6 +22,7 @@ const { blankCard: _blankCard, isStarter: _isStarter, ...cardNames } = cards;
 const { hslToHex: _hslToHex, ...colourNames } = colours;
 const { hasMark: _hasMark, withoutMark: _withoutMark, ...draftNames } = drafts;
 const {
+  matchByTitle: _matchByTitle,
   matchedScenes: _matchedScenes,
   sectionsFromFiles: _sectionsFromFiles,
   ...importNames

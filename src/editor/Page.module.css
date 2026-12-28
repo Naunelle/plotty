@@ -1,0 +1,85 @@
+.page {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sheet {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.sheet > div,
+.placeholder {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.sheet > div {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 12px 12px 22px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--page-edge);
+  border-radius: 8px;
+  background:
+    linear-gradient(to right, transparent 14px, var(--page-rule) 14px 15px, transparent 15px) local
+      no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 23px, var(--page-line) 23px 24px) local 0
+      12px,
+    var(--page-bg);
+  color: var(--page-ink);
+  text-shadow: var(--page-glow);
+}
+
+.sheet > div:focus {
+  outline: none;
+  border-color: var(--select);
+}
+
+.sheet p {
+  margin: 0;
+}
+
+.sheet > div > p {
+  text-indent: 1.5em;
+}
+
+.sheet ul,
+.sheet ol {
+  margin: 0;
+  padding-left: 26px;
+}
+
+.sheet mark {
+  border-radius: 3px;
+  background: var(--mark);
+  color: inherit;
+}
+
+.placeholder {
+  position: absolute;
+  top: 13px;
+  left: 23px;
+  pointer-events: none;
+  color: var(--page-hint);
+}
+
+.selected {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  padding: 1px 8px;
+  pointer-events: none;
+  border: 1px solid var(--page-edge);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 11px;
+}

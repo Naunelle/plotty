@@ -1,6 +1,6 @@
 /*
- * What can be done to formatted text. Everything else in the app goes through
- * here, because browsers offer this only as the deprecated document.execCommand.
+ * What can be done to formatted text in small fields. Everything else in the app goes
+ * through here, because browsers offer this only as the deprecated document.execCommand.
  * Each command works on the selection, and the browser then tells the field that
  * holds it with an "input" event.
  */
@@ -32,12 +32,12 @@ const RICH_TEXT = "data-rich-text";
 /** Marks an element as a field that these commands may change. */
 export const richTextProps = { [RICH_TEXT]: "" };
 
-/** Whether the selection starts in formatted text. */
-export function isInRichText(): boolean {
+/** The field that the selection starts in, if it holds formatted text. */
+export function selectedRichText(): HTMLElement | null {
   const node = document.getSelection()?.anchorNode ?? null;
   const element = node instanceof Element ? node : node?.parentElement;
-  return !!element?.closest(`[${RICH_TEXT}]`);
+  return element?.closest<HTMLElement>(`[${RICH_TEXT}]`) ?? null;
 }
 
 export const hasSelectedText = () =>
-  isInRichText() && document.getSelection()?.isCollapsed === false;
+  !!selectedRichText() && document.getSelection()?.isCollapsed === false;

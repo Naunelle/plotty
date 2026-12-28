@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { colourText, hasSelectedText, highlightText, isInRichText } from "../../editor/commands.ts";
+import { hasSelectedText } from "../../editor/commands.ts";
+import { NO_HIGHLIGHT, toolsAtSelection } from "../../editor/textTools.ts";
 import { inScope, scopeIds } from "../../model/cards.ts";
 import {
   HILITE_PALETTE,
@@ -163,37 +164,30 @@ function ChapterColours({ scope }: ModeProps) {
   );
 }
 
-/** Text outside the fields for formatted text can't be coloured. */
-const onRichText = (change: (hex: string) => void) => (hex: string) => {
-  if (isInRichText()) change(hex);
-};
+/* Text outside the fields for formatted text can't be coloured. */
+const colour = (hex: string) => toolsAtSelection()?.colour(hex);
+const highlight = (hex: string) => toolsAtSelection()?.highlight(hex);
 
 function TextColours() {
   const names = new Map(TEXT_COLOURS.map(([name, hex]) => [hex, name]));
   return (
     <>
       <p className={styles.target}>Recolouring: selected text</p>
-      <Palette
-        rows={[[...names.keys()]]}
-        names={names}
-        current={null}
-        onChoose={onRichText(colourText)}
-      />
+      <Palette rows={[[...names.keys()]]} names={names} current={null} onChoose={colour} />
       <hr className={styles.rule} />
-      <Palette rows={WIDE_PALETTE} current={null} onChoose={onRichText(colourText)} />
+      <Palette rows={WIDE_PALETTE} current={null} onChoose={colour} />
     </>
   );
 }
 
 function HighlightColours() {
-  const highlight = onRichText(highlightText);
   return (
     <>
       <p className={styles.target}>Highlighting: selected text</p>
       <Palette rows={HILITE_PALETTE} current={null} onChoose={highlight} />
       <Button
         title="Take the highlight off the selected text"
-        onClick={() => highlight("transparent")}
+        onClick={() => highlight(NO_HIGHLIGHT)}
       >
         No highlight
       </Button>

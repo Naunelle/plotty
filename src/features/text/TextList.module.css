@@ -1,0 +1,126 @@
+.list {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.foldAll {
+  display: flex;
+  gap: 10px;
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding-right: 6px;
+  border-bottom: 1px solid var(--chapter-edge, var(--head-edge));
+  border-left: 4px solid var(--chapter-edge, var(--head-edge));
+  background: var(--chapter, var(--head-bg));
+  color: var(--chapter-text, var(--head-ink));
+  font-size: 11px;
+}
+
+.head > button:first-child {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px 4px 8px;
+  overflow: hidden;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  font-weight: 400;
+}
+
+.head > button + button {
+  flex-shrink: 0;
+  font-size: 10.5px;
+}
+
+.row {
+  position: relative;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  border-left: 4px solid var(--own);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.row[data-selected="true"] {
+  background: var(--select-bg);
+}
+
+.row[data-dimmed="true"] {
+  opacity: 0.3;
+}
+
+.row[data-drop="before"] {
+  box-shadow: inset 0 2px 0 var(--select);
+}
+
+.row[data-drop="after"] {
+  box-shadow: inset 0 -2px 0 var(--select);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  display: flex;
+  min-width: 0;
+}
+
+/* As wide as its words, so that the rest of the row can be dragged. */
+.title input {
+  field-sizing: content;
+  flex: 0 1 auto;
+  min-width: 4ch;
+  padding: 0;
+  font-size: 13px;
+  font-weight: inherit;
+}
+
+.words {
+  flex-shrink: 0;
+  color: var(--count-ink);
+  text-shadow: var(--count-glow);
+}
+
+.words[data-none="true"] {
+  color: var(--ink-disabled);
+  text-shadow: none;
+}
+
+.unplaced {
+  color: var(--ink-faint);
+  font-size: 10.5px;
+}

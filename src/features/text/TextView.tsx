@@ -1,0 +1,87 @@
+import { useState } from "react";
+import { blankCard, scopeFirst } from "../../model/cards.ts";
+import { draftWords } from "../../model/drafts.ts";
+import { fmtWords } from "../../model/words.ts";
+import { useProject, useStory } from "../../state/useProject.ts";
+import { Button } from "../../ui/Button.tsx";
+import { HelpNote } from "../../ui/HelpNote.tsx";
+import { ImportManuscript } from "../manuscript/ImportManuscript.tsx";
+import { TagFilterNote } from "../tags/TagFilterNote.tsx";
+import type { ViewProps } from "../views/views.ts";
+import { useWorkspace } from "../workspace/workspace.ts";
+import { ColumnEdge } from "./ColumnEdge.tsx";
+import { ImportText } from "./ImportText.tsx";
+import { SceneText } from "./SceneText.tsx";
+import { TextList } from "./TextList.tsx";
+import styles from "./TextView.module.css";
+import { useListWidth } from "./useListWidth.ts";
+import { useTextRows } from "./useTextRows.ts";
+
+/** Every scene listed beside a page for its text. */
+export function TextView({ name, scope }: ViewProps) {
+  const project = useProject();
+  const { cards, chapters } = useStory();
+  const { colours } = useWorkspace();
+  const rows = useTextRows(scope);
+  const listWidth = useListWidth();
+  const [isPasting, setPasting] = useState(false);
+  const [isImporting, setImporting] = useState(false);
+  const { scenes, current } = rows;
+
+  /** A new scene is placed if the last one of its chapter is. */
+  const add = (chapterId: string) => {
+    const last = cards.findLast((c) => c.chapterId === chapterId);
+    const card = blankCard({ title: "New Card", chapterId, act: last?.act ?? null });
+    project.update((s) => s.scenes.add(card));
+    rows.openOnly(card.id);
+  };
+  const firstChapter = scopeFirst(scope) ?? chapters.at(0)?.id;
+
+  return (
+    <section className={styles.view} aria-label={name} data-fill-window>
+      <TagFilterNote />
+      <HelpNote>
+        Write or paste each scene's text here. The list follows story order and uses the same titles
+        as the Wheel. The text is saved with your project and stays on this device. Click a scene's
+        title, in the list or above its text, to rename it. Drag the divider to change the width of
+        the list. A thin Stamps strip under the scene's title shows its stamps; + Stamp adds one.
+        Colours shows or hides the floating Colours window: drag it anywhere, and click a colour to
+        apply it to the selected text (or switch it to Scene to recolour scenes).
+      </HelpNote>
+      <div className={styles.bar}>
+        <span>
+          Total <b>{fmtWords(scenes.reduce((sum, c) => sum + draftWords(c.draft), 0))}</b> words
+        </span>
+        <Button aria-expanded={isPasting} onClick={() => setPasting(!isPasting)}>
+          {isPasting ? "Close import" : "Import text"}
+        </Button>
+        <Button
+          title="Bring in a compiled Scrivener file, or one file per scene"
+          onClick={() => setImporting(true)}
+        >
+          Import from Scrivener
+        </Button>
+        <Button
+          title="Show or hide the Colours window (text and scene colours)"
+          onClick={colours.toggle}
+        >
+          {colours.isOpen ? "Hide colours" : "Show colours"}
+        </Button>
+      </div>
+      {isPasting && <ImportText onClose={() => setPasting(false)} />}
+      {isImporting && <ImportManuscript onClose={() => setImporting(false)} />}
+      {current ? (
+        <div className={styles.columns}>
+          <TextList rows={rows} width={listWidth.width} onAdd={add} />
+          <ColumnEdge {...listWidth} />
+          <SceneText key={current.id} card={current} />
+        </div>
+      ) : (
+        <p className={styles.none}>
+          No scenes yet.{" "}
+          {firstChapter && <Button onClick={() => add(firstChapter)}>+ Add scene</Button>}
+        </p>
+      )}
+    </section>
+  );
+}

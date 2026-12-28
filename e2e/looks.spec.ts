@@ -46,6 +46,11 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
       await page.locator("[data-scene]").first().click();
     },
   },
+  {
+    name: "Text, with the import open,",
+    view: "Text",
+    steps: (page) => press(page, "Import text"),
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

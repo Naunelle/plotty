@@ -1,11 +1,10 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { draftToHtml, draftToText } from "../model/drafts.ts";
 import { cleanNote, cleanPasted } from "../storage/sanitize.ts";
-import { Button } from "../ui/Button.tsx";
-import { MOD_NAME } from "../ui/keys.ts";
 import * as commands from "./commands.ts";
 import styles from "./RichField.module.css";
-import { TextColour } from "./TextColour.tsx";
+import { TextToolbar } from "./TextToolbar.tsx";
+import { toolsFor } from "./textTools.ts";
 
 interface RichFieldProps {
   label: string;
@@ -64,46 +63,12 @@ export function RichField({
     format();
   };
 
-  /** Runs a command on the selection, which stays where it is. */
-  const tool = (command: () => void) => ({
-    onMouseDown: (e: { preventDefault: () => void }) => e.preventDefault(),
-    onClick: () => {
-      field.current?.focus();
-      command();
-    },
-  });
-
   return (
     <div className={styles.field} data-kind={kind}>
-      <div className={styles.tools}>
-        <Button title={`Bold (${MOD_NAME}+B)`} {...tool(commands.bold)}>
-          <b>B</b>
-        </Button>
-        <Button title={`Italic (${MOD_NAME}+I)`} {...tool(commands.italic)}>
-          <i>I</i>
-        </Button>
-        <Button title={`Underline (${MOD_NAME}+U)`} {...tool(commands.underline)}>
-          <u>U</u>
-        </Button>
-        <Button
-          title="Bulleted list (Tab indents, Shift+Tab outdents)"
-          aria-label="Bulleted list"
-          {...tool(commands.bulletList)}
-        >
-          •
-        </Button>
-        <Button
-          title="Numbered list (Tab indents, Shift+Tab outdents)"
-          aria-label="Numbered list"
-          {...tool(commands.numberedList)}
-        >
-          1.
-        </Button>
-        <TextColour tool={tool} onMore={onMoreColours} />
-        <Button title="Clear formatting on the selection" {...tool(commands.clearFormat)}>
-          Clear
-        </Button>
-      </div>
+      <TextToolbar
+        tools={() => field.current && toolsFor(field.current)}
+        onMoreColours={onMoreColours}
+      />
       <div className={styles.page}>
         <div
           ref={field}

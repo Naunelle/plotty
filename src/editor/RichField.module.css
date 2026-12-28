@@ -4,46 +4,6 @@
   min-height: 0;
 }
 
-.tools,
-.colours {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3px;
-}
-
-.tools {
-  margin-bottom: 3px;
-}
-
-.tools button {
-  flex-shrink: 0;
-  min-width: 22px;
-  white-space: nowrap;
-}
-
-.letter {
-  display: inline-block;
-  line-height: 13px;
-  border-bottom: 3px solid;
-}
-
-.tools .swatch {
-  width: 16px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 1px solid var(--swatch-edge);
-  border-radius: 3px;
-  cursor: pointer;
-}
-
-.swatch[data-last="true"] {
-  box-shadow:
-    0 0 0 2px var(--surface),
-    0 0 0 3px var(--ink-strong);
-}
-
 .page {
   position: relative;
   display: flex;
