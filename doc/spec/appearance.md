@@ -14,7 +14,7 @@ There are two skins now, Paper and Neon. More will follow. The owner's examples 
 
 What these look like in detail isn't described yet.
 
-**Adding a skin must be easy.** Everything that belongs to a skin is in one place: its name, its value for each part in the tables below, and its effects. Adding one changes no view, and no view asks which skin is on.
+**Adding a skin must be easy.** Everything that belongs to a skin is in one place: its name, its colours for each part in the tables below, its fonts, sizes and shapes, how it arranges things, and its effects. Adding one changes no view, and no view asks which skin is on.
 
 ### Paper and Neon
 
@@ -22,7 +22,11 @@ What these look like in detail isn't described yet.
 
 ### What a skin may change
 
-A skin changes only colours and effects, such as shadows and glows. Sizes, spacing, border widths and fonts are the same in all of them, so that nothing moves when the skin changes. The owner made this rule for Paper and Neon. Whether it also holds for the new skins is [open](open-questions.md#still-open), and until that is decided it does.
+Skins can be radically different. Besides colours and effects, a skin can have its own fonts, sizes, borders and shapes, and things may stand in other places.
+
+- **Every feature works in every skin.** Nothing is missing, out of reach or harder to read, and the words on the screen are the same.
+- **What the app does never depends on the skin.** Only the way it is drawn does.
+- **Paper and Neon** share their fonts, sizes and layout, and differ in colours and effects. The sizes and places in this specification are theirs.
 
 The choice is remembered on this device. It never changes the story: colours are saved as they were chosen, whichever skin is on.
 
@@ -55,7 +59,7 @@ The colours of scenes, chapters and ideas are pale and made for paper. In Neon, 
 
 ## Fonts
 
-The page uses the system's own sans-serif font. Titles and labels in Edit scene use a typewriter font, such as Courier New. The Stamps window uses a serif, such as Georgia. No font is loaded from elsewhere.
+These are the fonts of Paper and Neon. The page uses the system's own sans-serif font. Titles and labels in Edit scene use a typewriter font, such as Courier New. The Stamps window uses a serif, such as Georgia. No font is loaded from elsewhere.
 
 ## Palettes
 
@@ -130,7 +134,8 @@ The four inks for sketches, by number:
 
 ## Checks
 
-- Measure any control in every skin: its place and size are the same.
-- Adding a skin with made-up colours needs no change to any view.
+- Every check in this specification passes in every skin, apart from exact sizes and places.
+- Measure any control in Paper and in Neon: its place and size are the same.
+- Adding a skin with other colours, a larger font and thicker borders needs no change to any view.
 - A story saved in one skin is the same file as in any other.
 - A thread without a chosen colour has the same colour in Wheel, Threads and Staves.

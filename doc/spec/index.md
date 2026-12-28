@@ -54,7 +54,7 @@ It is a single web page that works without a server or an account. The story sta
 - **It says how the app works.** Features that the owner hasn't spoken about come from the prototype, which was read from start to finish, without its faults.
 - **What isn't decided is marked as open,** and listed in [Open questions](open-questions.md). Ask the owner before building those parts.
 - **Words in quotation marks** are the exact words on the screen. The app is in British English. Where a text says "chapter", the word follows from the [kind of story](story-model.md#kind-of-story).
-- **Numbers** such as sizes, limits and times are meant exactly, unless they say "about". Sizes are in CSS pixels.
+- **Numbers** such as sizes, limits and times are meant exactly, unless they say "about". Sizes are in CSS pixels, and are those of the skins Paper and Neon. Another [skin](appearance.md#what-a-skin-may-change) may have its own.
 - **A "skin"** is what the app looks like. **A "theme"** is what a story is about, and is a kind of [tag](story-model.md#tags).
 - **"Cmd"** means the Command key on a Mac and Ctrl elsewhere.
 - **"Saved in the story"** means it is in the story's file. **"Remembered on this device"** means that the browser keeps it, and that it never reaches the file.
@@ -66,4 +66,4 @@ The owner has set one priority so far: **saving and loading stories comes early,
 
 ## What is free to choose
 
-Programming language, libraries, structure, names in code, and how preferences are stored on the device are all open. So are details of layout that aren't described. The format of the [data structure](data-and-markdown.md) isn't chosen yet. These are fixed: what each action does, the words on the screen, and the rule that skins never differ in layout.
+Programming language, libraries, structure, names in code, and how preferences are stored on the device are all open. So are details of layout that aren't described. The format of the [data structure](data-and-markdown.md) isn't chosen yet. These are fixed: what each action does, the words on the screen, and the rule that every feature works in every skin.
