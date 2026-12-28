@@ -23,6 +23,7 @@ import { Button } from "./ui/Button.tsx";
 import { Dialog } from "./ui/Dialog.tsx";
 import { downloadText } from "./ui/download.ts";
 import { HelpContext } from "./ui/helpContext.ts";
+import { VersionLabel } from "./ui/VersionLabel.tsx";
 
 const WHOLE_BOOK = "all";
 
@@ -119,6 +120,7 @@ function StoryShape() {
                 <View key={id} name={id} />
               ))}
           </main>
+          <VersionLabel {...__BUILD__} />
           {isOldFile && (
             <Dialog
               title="This file is from an older version"

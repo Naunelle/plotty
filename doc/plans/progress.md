@@ -16,12 +16,12 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
   - **Tag:** names
 - The store for the open story: undo and redo, its file, and autosave
 - App frame: view tabs, title, import and export, start over, autosave settings and recovery, chapters and parts, word meter, help, and the paper and neon looks, with browser tests
+- A version number that goes up with every published build, shown in the bottom right corner of the page
 
 ## Next
 
-1. A version number that goes up with every successful build, shown in the bottom right corner of the page
-2. Views, in this order: Scenes, Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas
-3. Classes that come with the view that needs their behaviour: Thread with Threads, Idea with Ideas
+1. Views, in this order: Scenes, Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas
+2. Classes that come with the view that needs their behaviour: Thread with Threads, Idea with Ideas
 
 ## Not in the frame yet
 

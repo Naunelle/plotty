@@ -27,7 +27,11 @@ jobs:
       - run: npm test
       - run: npm run test:coverage
       - run: npm run unused
+      # The page shows this version. Every run has the next number.
       - run: npm run build
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          BUILD_COMMIT: ${{ github.sha }}
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npx playwright test --trace off
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

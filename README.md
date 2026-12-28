@@ -23,6 +23,8 @@ A pre-commit hook runs `vp check --fix` on staged files.
 
 Every push to `main` runs the checks, tests, build and browser tests, then publishes to GitHub Pages (`.github/workflows/ci.yml`). In the repository settings, Pages must have "GitHub Actions" as its source.
 
+The bottom right corner of the page shows the version, such as `0.1.57`. The last number is the number of the workflow run, so it goes up by itself. A run that fails, or that a newer commit overtakes, uses up its number, so published versions can skip some. To raise the first two numbers, change `version` in `package.json`. Local builds show `0.1.0-dev`.
+
 ## Folders
 
 The target design is described in [doc/plans/architecture.md](doc/plans/architecture.md).

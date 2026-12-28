@@ -1,10 +1,18 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, lazyPlugins } from "vite-plus";
+import packageJson from "./package.json" with { type: "json" };
+import { versionOf } from "./src/build/version.ts";
+
+/** The publish workflow sets both. A build made anywhere else is a development build. */
+const { BUILD_NUMBER = "0-dev", BUILD_COMMIT = "local" } = process.env;
 
 // https://vite.dev/config/
 export default defineConfig({
   // GitHub Pages serves this project from /plotty/.
   base: "/plotty/",
+  define: {
+    __BUILD__: { version: versionOf(packageJson.version, BUILD_NUMBER), commit: BUILD_COMMIT },
+  },
   staged: {
     "*": "vp check --fix",
   },

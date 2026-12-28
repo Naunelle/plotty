@@ -181,3 +181,15 @@ test("the look and the width are remembered", async ({ page }) => {
     "false",
   );
 });
+
+for (const width of [1280, 360]) {
+  test(`the version is in the bottom right corner, ${width} pixels wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 700 });
+    const label = page.getByText(/^\d+\.\d+\.\d+(-dev)?$/);
+    await expect(label).toBeVisible();
+    const box = await label.boundingBox();
+    expect(width - (box!.x + box!.width)).toBeLessThan(10);
+    expect(700 - (box!.y + box!.height)).toBeLessThan(10);
+    await expect(label).toHaveCSS("pointer-events", "none");
+  });
+}
