@@ -82,7 +82,7 @@ Makes the [readable outline](data-and-markdown.md#the-markdown) as a file with t
 
 "⚠ Start Over" warns that this clears everything in the story, and that Undo brings it back until the page is closed. Under "Then start with:" are:
 
-- The [templates](templates.md#the-templates), each with its sentence and its number of beats. "Completely blank" is first, and chosen at first.
+- The [templates](templates.md#the-templates) in their two groups, structures and genres, each with its sentence and its number of beats. "Completely blank" is first, and chosen at first.
 - "Scenes imported from Scrivener", which starts completely blank and opens the [manuscript import](import.md).
 
 "Cancel" and "Start Over" close it. A new story shows all its chapters. The first time the app is opened, a window offers the same list without the warning. Closing it gives a completely blank story.

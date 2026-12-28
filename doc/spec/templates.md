@@ -10,7 +10,11 @@ A new story starts from a template. A template fills in the first beats, and the
 
 ## The templates
 
-The owner chose these nine:
+There are two groups. The list shows them apart, structures first.
+
+### Structures
+
+A structure gives the shape of a story, whatever it is about. The owner chose these nine:
 
 | Template                  | Chapters | Beats | In one sentence                                                                        |
 | ------------------------- | -------- | ----- | -------------------------------------------------------------------------------------- |
@@ -24,7 +28,20 @@ The owner chose these nine:
 | **Seven-point structure** | 1        | 7     | Three turns and two moments of pressure, between a beginning and an end that mirror it |
 | **Kishōtenketsu**         | 1        | 4     | An East Asian form that turns on a twist instead of a conflict                         |
 
-Four more were suggested and aren't chosen: murder mystery, romance, tragedy and heist. They are kinds of story more than structures. See [Open questions](open-questions.md#still-open).
+### Genres
+
+A genre template goes into the **anatomy of a story:** what makes that kind of story work. The owner chose these six:
+
+| Template           | Chapters | Beats | In one sentence                                                           |
+| ------------------ | -------- | ----- | ------------------------------------------------------------------------- |
+| **Murder mystery** | 1        | 8     | A crime, clues and false leads, and an answer the reader could have found |
+| **Romance**        | 1        | 8     | Two people find each other, lose each other, and choose love              |
+| **Tragedy**        | 1        | 6     | Someone's own mistake brings them down                                    |
+| **Heist**          | 1        | 7     | A crew, a plan, and the plan going wrong                                  |
+| **Horror**         | 1        | 6     | Something that shouldn't exist is found, doubted, proved and faced        |
+| **Body horror**    | 1        | 7     | Someone's own body changes and is no longer theirs                        |
+
+Whether a structure and a genre can be combined in one story, such as a body horror story in five acts, is [open](open-questions.md#still-open). Until it is decided, a story starts from one template.
 
 ## What a template fills in
 
@@ -40,7 +57,7 @@ Nothing else follows from a template. The story doesn't remember which one it ca
 
 **A template is definitions, not code.** Its chapters and scenes are written in the form of a [story file](story-file.md), with nothing in it but titles, prompts and places. Beside them stand its name, its sentence and its source. Adding one means adding such a file. No other part of the app changes, and none asks which template was used.
 
-## The beats
+## The beats of the structures
 
 The titles are those of the sources. The prompts are this specification's own words.
 
@@ -168,10 +185,114 @@ A form in four parts that began in Chinese poetry and spread to Korea and Japan.
 | Twist (ten)        | What unexpected thing makes us see it in another way? |
 | Conclusion (ketsu) | How do the first parts and the twist come together?   |
 
+## The beats of the genres
+
+No genre has one agreed list of beats. Each list here is put together for this specification from what the sources describe, and the titles and prompts are its own. **"What it depends on"** is shown with the template when the author chooses it.
+
+### Murder mystery
+
+**What it depends on:** fair play. The reader gets every clue that the detective gets, and could work out the answer before it is given. Two stories run at once: the hidden one of the crime, and the open one of finding out. Suspects need secrets of their own, so that false leads have a reason.
+
+Sources: [Whodunit](https://en.wikipedia.org/wiki/Whodunit), [Writer's Digest](https://writersdigest.com/write-better-fiction/a-guide-to-writing-a-murder-mystery-readers-will-love) and [Parker Peevyhouse](https://parkerpeevyhouse.substack.com/p/7-rules-for-satisfying-murder-mysteries).
+
+| Beat               | Prompt                                                                 |
+| ------------------ | ---------------------------------------------------------------------- |
+| The Closed World   | Who is here, and what do they hide from each other?                    |
+| The Crime          | Who is killed, and what is strange about it?                           |
+| The Detective      | Who sets out to find the answer, and why do they care?                 |
+| Suspects and Clues | Who had a reason and a chance? Which true clue is in plain sight?      |
+| The False Lead     | What points to the wrong person, and what innocent secret explains it? |
+| The Setback        | What proves the first theory wrong, or raises the danger?              |
+| The Missing Piece  | Which detail, seen in a new way, makes everything fit?                 |
+| The Reveal         | Who did it, how and why, and which earlier clues prove it?             |
+
+### Romance
+
+**What it depends on:** the love story is the main story, and what keeps the two apart comes from inside them as much as from outside. The reader expects them to earn a hopeful ending.
+
+The shape follows Gwen Hayes's Romancing the Beat, in four phases: setup, falling in love, retreating from love and fighting for it. Source: [a summary by Megan Beth Davies](https://meganbethdavies.substack.com/p/writer-cliff-notes-romancing-the).
+
+| Beat            | Prompt                                                         |
+| --------------- | -------------------------------------------------------------- |
+| Two Lives       | Who are they, and what is each missing or afraid of?           |
+| They Meet       | What happens between them at once?                             |
+| Thrown Together | Why can't they simply walk away?                               |
+| Growing Closer  | What does each see in the other that nobody else does?         |
+| It Could Work   | When do they first believe in it, and what haven't they faced? |
+| Doubt           | Which old fear comes back?                                     |
+| They Part       | How does fear win?                                             |
+| Love Is Chosen  | What does it cost to come back, and what is their life now?    |
+
+### Tragedy
+
+**What it depends on:** the fall comes from a mistake or a flaw of the main character, who isn't simply bad. So it seems unavoidable afterwards, and moves the reader to pity and fear. Understanding comes too late.
+
+Sources: [Aristotle's Poetics](<https://en.wikipedia.org/wiki/Poetics_(Aristotle)>) and [The Seven Basic Plots](https://en.wikipedia.org/wiki/The_Seven_Basic_Plots) by Christopher Booker.
+
+| Beat         | Prompt                                                         |
+| ------------ | -------------------------------------------------------------- |
+| Standing     | What does the main character have to lose, and why do we care? |
+| Temptation   | What do they want too much, or fail to see?                    |
+| The Mistake  | What do they do that can't be undone?                          |
+| The Rise     | How does it seem to work at first?                             |
+| The Reversal | When does it turn against them?                                |
+| The Fall     | What do they understand too late, and what is destroyed?       |
+
+### Heist
+
+**What it depends on:** a crew worth rooting for, and a plan whose risks the reader understands. If the plan works exactly as it was explained, there is no story. Either it goes wrong, or part of it was kept from the reader.
+
+Sources: [No Film School](https://nofilmschool.com/heist-movie-beats-template) and [Writer's Digest](https://writersdigest.com/write-better-fiction/8-tips-for-plotting-a-great-heist-novel-or-how-to-be-a-thief).
+
+| Beat             | Prompt                                                          |
+| ---------------- | --------------------------------------------------------------- |
+| The Target       | What will they take, from whom, and why does it matter to them? |
+| The Crew         | Who is needed, what can each do, and who can't be trusted?      |
+| The Plan         | How should it work? What isn't the reader told?                 |
+| The Job Begins   | What goes just as planned?                                      |
+| It Goes Wrong    | What did nobody expect, and who has to improvise?               |
+| The Hidden Card  | What turns failure round, and was it there all along?           |
+| Escape and After | Who gets away, who doesn't, and what did it cost?               |
+
+### Horror
+
+**What it depends on:** the reader often knows before the characters do. Much of the fear lies in finding out, and in not being believed, more than in the threat itself.
+
+The middle follows the philosopher Noël Carroll's "complex discovery plot": onset, discovery, confirmation, confrontation. Sources: [Philosophy in Film](https://philosophyinfilm.com/?p=524) and [an essay on plot in horror films](https://monsterstmc.blogspot.com/2009/05/importance-of-plot-in-horror-films_21.html).
+
+| Beat          | Prompt                                               |
+| ------------- | ---------------------------------------------------- |
+| Normal Life   | What feels safe here, and what is slightly wrong?    |
+| Onset         | What first sign does the reader see?                 |
+| Discovery     | Who finds out, and how?                              |
+| Confirmation  | Who doesn't believe it, and what proves it too late? |
+| Confrontation | How do they face it, and what must they give up?     |
+| What Remains  | Is it really over?                                   |
+
+### Body horror
+
+**What it depends on:** the threat is one's own body, so there is nowhere to run. Control is lost a little at a time. The change is also about something else, such as illness, desire, ageing or who one is, and those who love the person have to watch.
+
+Sources: [the BFI on body horror](https://www.bfi.org.uk/lists/10-great-body-horror-films) and [Body horror](https://en.wikipedia.org/wiki/Body_horror). They describe the genre and not its beats, so this list is inferred more than the others. It is close to the course of The Fly from 1986.
+
+| Beat             | Prompt                                                                  |
+| ---------------- | ----------------------------------------------------------------------- |
+| A Body at Home   | How does this person live in their body, and what do they want from it? |
+| The Breach       | What gets in, or is done to them?                                       |
+| The First Change | What small sign appears, and might it even feel good?                   |
+| Hiding It        | What do they conceal, and from whom?                                    |
+| Losing Control   | What can the body do now, or no longer do?                              |
+| No Longer Me     | Who still sees the person in it?                                        |
+| The Last Form    | Is it an end, a release or a beginning?                                 |
+
+### Starter tags: a suggestion
+
+A genre template could also bring [tags](story-model.md#tags) to begin with, such as "Clue" and "Red herring" for a murder mystery. The author could then follow each through the story. This isn't decided, so the templates have no tags.
+
 ## Checks
 
 - Each template gives exactly the chapters and beats listed here, in that order, all placed and without gaps or overlaps on the wheel. Completely blank gives one empty chapter.
 - Starting from Three-act play gives three chapters with three scenes each, in Scenes, Text and Staves too.
 - Choosing a template and pressing Undo brings back the story from before.
-- Adding a tenth template in a test needs a file of definitions, and no change to any view.
+- Adding another template in a test needs a file of definitions, and no change to any view.
 - A story from Story Circle with the kind "play" has the same beats as one with the kind "novel".

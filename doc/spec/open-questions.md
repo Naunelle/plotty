@@ -22,8 +22,10 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 14. **Importing into an open story.** Reading Markdown back in is an [import](starting-a-story.md#importing-an-existing-story) that works out the structure, not an exact reverse. When a story is already open, does the import match its scenes, for example after someone filled in the outline, or does it always start a new story?
 15. **Writing with an AI.** Does it happen in the app, or outside it with the exported Markdown? Writing in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
 16. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
-17. **[Templates](templates.md).** The owner chose nine.
-    - Murder mystery, romance, tragedy and heist were suggested as well. Are they wanted?
+17. **[Templates](templates.md).** The owner chose nine structures and six genres.
+    - Can a structure and a genre be combined in one story, such as a body horror story in five acts?
+    - Does a genre also bring tags to begin with, such as "Clue" and "Red herring" for a murder mystery? This is a suggestion.
+    - Are the beats of the genres right? They are put together from several sources, and those of body horror are mostly inferred.
     - Save the Cat, Story Circle and others are methods with names that belong to other people. The names, and the use of their beats, need checking before the app has them.
     - Do the words in the [hub](wheel.md#hub) follow the template? Until this is decided, every story starts with those of the Story Circle.
     - Does a chapter that is added later still get [seven starter scenes](story-model.md#starter-scenes), or does it start empty?
@@ -105,7 +107,7 @@ These were added, because everything must work without a mouse:
 Nobody has confirmed these:
 
 - How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how dragging and splitting work, how places are saved, and that wheels [by chapter](wheel.md#by-chapter) are evenly spread. The owner decided that a story starts from a template, that beats can be split and inserted, that they needn't line up after one is deleted, that the author decides where each goes, and that one circle is the entire book.
-- How [templates](templates.md) work: the prompts, that beats share the circle equally at first, that only the two plays have several chapters, what shows when the app is first opened, and that the story doesn't remember its template. The owner chose the nine templates.
+- How [templates](templates.md) work: the prompts, that beats share the circle equally at first, that only the two plays have several chapters, what shows when the app is first opened, and that the story doesn't remember its template. The owner chose the nine structures and the six genres, and wants to lean into the anatomy of stories.
 - The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter.
 - The details of [promoting an idea](ideas.md#promoting-an-idea): what is copied, that the idea then goes to Used, where the link shows and how it is saved. The owner decided that an idea can be promoted into a scene or a tag from its right-click menu, that it keeps the link, and that other targets may follow.
 - How links between ideas are made, changed and shown, and what merging, parking and deleting do to them. The owner decided that ideas can be linked, that links can have labels, and that a label's meaning can be explained.
