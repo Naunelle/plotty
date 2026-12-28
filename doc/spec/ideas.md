@@ -59,7 +59,7 @@ Any two ideas can be linked. A link shows as a line between their cards on the b
 - When ideas are merged, the new card gets their links to other ideas. Deleting an idea deletes its links.
 - Making, changing or deleting a link is one step of Undo. Links, labels and explanations are saved in the story.
 
-What happens to these links when an idea is promoted is [open](open-questions.md#still-open).
+When both ideas are promoted, the link carries over with its label and explanation, and joins what they became. It is kept as data in the background. Whether it shows anywhere besides Ideas is [open](open-questions.md#still-open).
 
 ### Against the clock
 
@@ -154,6 +154,7 @@ Free or Grid, the number of columns, snapping, the open panel, the tool and the 
 
 ## Checks
 
+- After two linked ideas are promoted to tags, the story's data joins the two tags with the same label.
 - Linking two ideas with the label "creates", moving both, and saving and opening the file leaves them joined, with the label. Deleting one of them removes the link, and Undo brings back both.
 - Promoting the idea "Glass slippers" to a tag makes a tag with that name and no scenes. The tag shows "From idea: Glass slippers", and the used idea names the tag. After saving and opening the file, both still do.
 - Bringing that idea back and promoting it to a scene leaves it linked to both.

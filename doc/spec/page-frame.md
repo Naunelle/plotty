@@ -39,6 +39,8 @@ The second row has the title, the state of saving, "Autosave", "All notes", "Fin
 
 ### Export
 
+Export and import are described here for the [format of the stories saved so far](story-file.md). How they work with the [data structure and the outline](data-and-markdown.md) is [open](open-questions.md#still-open).
+
 Saves the story as a file that the browser downloads, in the [story file format](story-file.md). The name is the title with `.md`. The characters `\ / : * ? " < > |` and control characters are left out, and runs of spaces become one. Without a title it is `story-plot.md`.
 
 If nothing changed since the last export or import, it first asks. "No changes since your last export": "Nothing has changed since you last exported or imported, so a new file would be identical to name.md." with "Cancel" and "Export anyway".

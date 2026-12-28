@@ -1,6 +1,8 @@
 # Story file format
 
-A story is saved as one UTF-8 Markdown text file with the extension `.md`. This page is an exact contract: files made by earlier versions of the app must keep opening, and nothing in them may be lost.
+This is the format of the stories saved so far, by the prototype and the version built from it: one UTF-8 text file in the style of Markdown, with the extension `.md`. Fields for what is new, such as the strength of a tag, are added here so that nothing is forgotten.
+
+In the new app, the record of a story is a [formal data structure](data-and-markdown.md), and this format isn't that structure. Whether the app must open these files is [open](open-questions.md#still-open). If it must, this page is an exact contract: every one of them opens, and nothing in it is lost.
 
 What each value means is in [Story model](story-model.md). All examples are made up.
 

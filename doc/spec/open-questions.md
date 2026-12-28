@@ -15,8 +15,13 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 7. **Tagging from the text.** Tags found in the text get a strength of 1. Is that right for a name that is only mentioned?
 8. **Old labels.** Some older files have labels made of a kind, a character and a direction, up or down, such as an emotion of one character that goes down. They are [kept](story-file.md#old-data) but not shown. Should they become tags with a strength above or below zero?
 9. **Following a tag.** Does it work in every view, or is it a view of its own? Can several tags be followed at once?
-10. **Links between ideas.** Does the explanation of a label belong to one [link](ideas.md#linking-ideas), or to every link with that label? Has a link a direction, as in "A creates B"? When linked ideas are promoted, does their link carry over to the scenes and tags they become?
+10. **Links between ideas.** Does the explanation of a label belong to one [link](ideas.md#linking-ideas), or to every link with that label? Has a link a direction, as in "A creates B"? A link carries over when both ideas are promoted. Does it then show between the tags or scenes, or stay in the background?
 11. **Types of ideas and kinds of tags.** Ideas are Place, Person, Event, Object or Theme. Tags have [kinds](story-model.md#what-a-tag-has), such as Character, Object and Theme. Are they the same list, and does a promoted idea give its type to the tag? Until this is decided, the new tag has no kind.
+12. **The format of the data structure.** What is it written in, and how are its rules checked? What does the writer save and open: the data structure, the Markdown, or both?
+13. **The outline in Markdown.** Which parts of the plan does it show: summaries, tags and strengths, threads, notes, text that is written already? What are its headings: parts, chapters, scenes?
+14. **Reading the outline back.** When someone fills in or changes the Markdown, can the app read that back into the right scenes?
+15. **Drafting with an AI.** Does it happen in the app, or outside it with the exported Markdown? Drafting in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
+16. **Stories saved so far.** Must the new app open them? The version before it had to.
 
 ## Differences from the prototype
 
@@ -26,6 +31,7 @@ The owner asked for these:
 - **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
 - **Start and End of a thread** always follow the order of the story. In the prototype they could end up the wrong way round.
 - **Ideas** can become tags, and stay linked to what they became. In the prototype they could only become scenes, or be added to one, and nothing joined the two afterwards. Ideas can also be linked to each other, with labels.
+- **A formal data structure** is the record, and the Markdown is an outline made from it. In the prototype, one file in the style of Markdown was both.
 - **Unplaced scenes** have a column of their own in Overview. In the prototype they were in a part of each chapter's column.
 
 ### Faults that aren't repeated

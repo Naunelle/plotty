@@ -1,6 +1,6 @@
 # Story model
 
-What a story is made of, and the rules that hold whichever view changes it. How it is saved is in [Story file format](story-file.md).
+What a story is made of, and the rules that hold whichever view changes it. How it is represented is in [Data and Markdown](data-and-markdown.md). The format of the stories saved so far is in [Story file format](story-file.md).
 
 ## What a story holds
 
