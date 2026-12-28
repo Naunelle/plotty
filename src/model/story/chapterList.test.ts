@@ -47,3 +47,9 @@ test("delete copes with a story that never had parts", () => {
   const plain = new Story({ ...emptyStory, chapters: [{ id: "a", title: "A" }] });
   expect(plain.chapters.delete("a").data).toMatchObject({ chapters: [], parts: [] });
 });
+
+test("recolour gives chapters a colour, and null takes it off", () => {
+  const coloured = story.chapters.recolour(["a", "b"], "#ABCDEF");
+  expect(coloured.data.chapterColors).toEqual({ a: "#ABCDEF", b: "#ABCDEF" });
+  expect(coloured.chapters.recolour(["a"], null).data.chapterColors).toEqual({ b: "#ABCDEF" });
+});

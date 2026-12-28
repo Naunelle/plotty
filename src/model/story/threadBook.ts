@@ -86,6 +86,32 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
     });
   }
 
+  /** Links a scene to a thread, which is made if it is new. Its place in the story decides the role. */
+  link(cardId: string, name: string): Self {
+    const note = name.trim();
+    const { cards, threads } = this.data;
+    if (!note) return this.unchanged();
+    return this.host.with({
+      threads: threads.includes(note) ? threads : [...threads, note],
+      cards: changeScene(cards, cardId, ({ tags }) =>
+        tags.add({ type: "Thread", role: UNSETTLED, note }),
+      ),
+    });
+  }
+
+  /** Removes one link of a scene. Its other links to that thread get their role again. */
+  unlink(cardId: string, linkId: string): Self {
+    return this.host.with({
+      cards: changeScene(this.data.cards, cardId, (scene) => {
+        const gone = scene.data.tags.find((t) => t.id === linkId && t.type === "Thread");
+        if (!gone) return scene;
+        return scene.tags
+          .remove((t) => t === gone)
+          .tags.change(inThread(gone.note ?? ""), (t) => ({ ...t, role: UNSETTLED }));
+      }),
+    });
+  }
+
   /** Adds a new, unplaced scene that is linked to the thread. */
   addNewScene(name: string, title: string, role: string, chapterId: string | null): Self {
     const id = uid();

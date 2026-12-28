@@ -4,7 +4,10 @@ import { filterKept, mapKept, withoutKey } from "../lists.ts";
 import { Part } from "../part.ts";
 import type { Card, Chapter as ChapterData, StoryState } from "../types.ts";
 
-type HasChapters = Pick<StoryState, "chapters" | "cards" | "parts" | "chapterNotes">;
+type HasChapters = Pick<
+  StoryState,
+  "chapters" | "cards" | "parts" | "chapterNotes" | "chapterColors"
+>;
 
 interface ChapterListConfig {
   /** The scenes a new chapter starts with. */
@@ -33,6 +36,16 @@ export class ChapterList<Self> extends Trait<HasChapters, Self> {
         c.id === id ? new Chapter(c).title.rename(title).data : c,
       ),
     });
+  }
+
+  /** Gives chapters a colour, or takes it off them with null. */
+  recolour(ids: string[], colour: string | null): Self {
+    const others = ids.reduce(
+      (colours, id) => withoutKey(colours, id),
+      this.data.chapterColors ?? {},
+    );
+    const own = colour ? Object.fromEntries(ids.map((id) => [id, colour])) : {};
+    return this.host.with({ chapterColors: { ...others, ...own } });
   }
 
   /** Moves the chapter at one position to another. */

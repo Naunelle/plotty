@@ -6,6 +6,8 @@ import * as draftImport from "../model/draftImport.ts";
 import * as drafts from "../model/drafts.ts";
 import * as id from "../model/id.ts";
 import * as ideas from "../model/ideas.ts";
+import * as links from "../model/links.ts";
+import * as palettes from "../model/palettes.ts";
 import * as stickers from "../model/stickers.ts";
 import * as structure from "../model/structure.ts";
 import * as words from "../model/words.ts";
@@ -15,17 +17,21 @@ import * as preferences from "../storage/preferences.ts";
 import * as sanitize from "../storage/sanitize.ts";
 import { oldNames } from "./oldNames.ts";
 
-// These two are new.
+// These are new.
 const { blankCard: _blankCard, isStarter: _isStarter, ...cardNames } = cards;
+const { hslToHex: _hslToHex, ...colourNames } = colours;
+const { linkLabel: _linkLabel, ...linkNames } = links;
 
 /** Everything ported so far, by the name it has in the prototype. */
 export const port = {
   ...cardNames,
-  ...colours,
+  ...colourNames,
   ...draftImport,
   ...drafts,
   ...id,
   ...ideas,
+  ...linkNames,
+  ...palettes,
   ...stickers,
   ...structure,
   ...words,

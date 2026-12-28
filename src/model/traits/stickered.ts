@@ -18,6 +18,18 @@ export class Stickered<Self> extends Trait<HasStickers, Self> {
     this.config = config;
   }
 
+  has(kind: string): boolean {
+    return (this.data.stickers ?? []).some((s) => s.k === kind);
+  }
+
+  remove(kind: string): Self {
+    return this.has(kind) ? this.toggle(kind) : this.unchanged();
+  }
+
+  clear(): Self {
+    return this.data.stickers?.length ? this.host.with({ stickers: [] }) : this.unchanged();
+  }
+
   /** Adds a sticker, or takes it off if it is there. */
   toggle(kind: string, label = ""): Self {
     const list = this.data.stickers ?? [];

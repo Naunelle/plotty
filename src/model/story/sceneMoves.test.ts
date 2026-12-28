@@ -82,3 +82,29 @@ test("step moves the chosen scenes together, across chapters", () => {
   expect(ids(start.moves.step(["2", "3"], -1).data.cards)).toBe("2 3 1");
   expect(start.moves.step(["1", "2"], -1).data).toBe(story);
 });
+
+test("append goes after the last placed or unplaced scene of the chapter", () => {
+  const list = [
+    scene("1"),
+    scene("x", { act: null }),
+    scene("2", { chapterId: "ch2" }),
+    scene("y", { act: null, chapterId: "ch2" }),
+  ];
+  const append = (id: string, chapterId: string, act: number | null) =>
+    movesOf(list).append(id, chapterId, act).data.cards;
+  expect(ids(append("2", "ch1", 1))).toBe("1 2 x y");
+  expect(ids(append("2", "ch1", null))).toBe("1 x 2 y");
+  expect(append("2", "ch1", null)[2]).toMatchObject({ act: null, chapterId: "ch1" });
+  // No scene is the last one of its kind, so the last of the chapter counts.
+  expect(ids(movesOf([scene("1"), scene("2")]).append("1", "ch1", null).data.cards)).toBe("2 1");
+  // A scene can't go after itself. It goes to the end, as in the prototype.
+  expect(ids(append("1", "ch1", 1))).toBe("x 2 y 1");
+  expect(ids(append("1", "empty", 1))).toBe("x 2 y 1");
+});
+
+test("swap exchanges two scenes and changes nothing else about them", () => {
+  const list = [scene("1"), scene("x", { act: null }), scene("2")];
+  expect(movesOf(list).swap("1", "2").data.cards).toEqual([list[2], list[1], list[0]]);
+  expect(movesOf(list).swap("1", "?").data.cards).toBe(list);
+  expect(movesOf(list).swap("?", "1").data.cards).toBe(list);
+});

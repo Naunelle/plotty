@@ -438,6 +438,41 @@ describe("the port behaves like the prototype", () => {
     ]);
   });
 
+  test("scenes under their chapters", () => {
+    for (const s of stories)
+      same("detailGroups", (v) =>
+        v.detailGroups(
+          s.chapters,
+          s.cards.map((c, i) => ({ c, i })),
+        ),
+      );
+  });
+
+  test("choosing scenes", () => {
+    const r = seeded(5);
+    const order = ["a", "b", "c", "d", "e"];
+    const clicks = Array.from({ length: 300 }, () => ({
+      id: [...order, "x"][Math.floor(r() * 6)],
+      keys: { shiftKey: r() > 0.5, metaKey: r() > 0.8, ctrlKey: r() > 0.8 },
+    }));
+    same("nextSelection", (v) => {
+      const anchor = { current: null };
+      let ids: string[] = [];
+      return clicks.map(({ id, keys }) => (ids = v.nextSelection(ids, id, keys, order, anchor)));
+    });
+  });
+
+  test("links and palette colours", () => {
+    for (const text of [
+      null,
+      "none",
+      "See https://a.example/x, (http://b.example) and https://a.example/x.",
+      'HTTPS://C.example/?q="1" http:// https://[bad',
+    ])
+      same("extractLinks", (v) => v.extractLinks(text));
+    for (const h of [0, 40, 200, 359]) same("hslHex", (v) => v.hslHex(h, 63, 41));
+  });
+
   test("neon colours", () => {
     const r = seeded(9);
     for (let i = 0; i < 500; i++) {

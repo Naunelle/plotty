@@ -78,6 +78,16 @@ export function darkenHex(hex: string, amt: number): string {
   return "#" + [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
+/** Hue in degrees, the rest from 0 to 1. */
+export function hslToHex(h: number, s: number, l: number): string {
+  const a = s * Math.min(l, 1 - l);
+  const channel = (n: number) => {
+    const k = (n + h / 30) % 12;
+    return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1)))));
+  };
+  return "#" + [0, 8, 4].map((n) => channel(n).toString(16).padStart(2, "0")).join("");
+}
+
 export function normColour(value: string | null | undefined): string | null {
   const v = (value || "").trim().toLowerCase();
   let m = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);

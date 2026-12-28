@@ -20,3 +20,17 @@ test("toggle keeps a label only on a text sticker", () => {
 test("toggle works on a scene that never had stickers", () => {
   expect(toggle(undefined, "q")).toEqual([{ k: "q" }]);
 });
+
+test("has, remove and clear", () => {
+  const { stickers } = new Scene(card({ stickers: [{ k: "q" }, { k: "t", l: "hi" }] }));
+  expect([stickers.has("t"), stickers.has("f")]).toEqual([true, false]);
+  expect(stickers.remove("q").data.stickers).toEqual([{ k: "t", l: "hi" }]);
+  expect(stickers.clear().data.stickers).toEqual([]);
+});
+
+test("removing what isn't there changes nothing", () => {
+  const scene = new Scene(card());
+  expect(scene.stickers.has("q")).toBe(false);
+  expect(scene.stickers.remove("q")).toBe(scene);
+  expect(scene.stickers.clear()).toBe(scene);
+});

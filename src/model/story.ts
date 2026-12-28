@@ -1,9 +1,18 @@
 import { freshDefaultCards, freshDefaultChapters } from "./cards.ts";
-import { TAG_COLOURS, THREAD_COLORS } from "./colours.ts";
+import {
+  QUARTER_BORDERS,
+  QUARTER_COLORS,
+  TAG_COLOURS,
+  THREAD_COLORS,
+  UNASSIGNED_BORDER,
+  UNASSIGNED_COLOR,
+} from "./colours.ts";
 import { Entity } from "./entity.ts";
 import { ChapterList } from "./story/chapterList.ts";
 import { ManuscriptImport } from "./story/manuscriptImport.ts";
 import { PartList } from "./story/partList.ts";
+import { SceneColours } from "./story/sceneColours.ts";
+import { SceneList } from "./story/sceneList.ts";
 import { SceneMoves } from "./story/sceneMoves.ts";
 import { SceneOrder } from "./story/sceneOrder.ts";
 import { StarterScenes } from "./story/starterScenes.ts";
@@ -21,6 +30,13 @@ import type { Card, StoryState } from "./types.ts";
 export class Story extends Entity<StoryState> {
   readonly order = new SceneOrder<Story>(this);
   readonly moves = new SceneMoves<Story>(this, { order: this.order });
+  readonly scenes = new SceneList<Story>(this);
+  readonly colours = new SceneColours<Story>(this, {
+    order: this.order,
+    quarters: QUARTER_COLORS.map((fill, i) => ({ fill, edge: QUARTER_BORDERS[i] })),
+    unplaced: { fill: UNASSIGNED_COLOR, edge: UNASSIGNED_BORDER },
+    ownEdge: 0.3,
+  });
   readonly chapters = new ChapterList<Story>(this, { firstScenes: freshDefaultCards });
   readonly parts = new PartList<Story>(this);
   readonly starters = new StarterScenes<Story>(this);

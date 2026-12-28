@@ -1,6 +1,6 @@
 /* Moving scenes within the story. */
 import { Trait, type Host } from "../entity.ts";
-import type { Card, DropSpec } from "../types.ts";
+import type { Card, DropSpec, Spot } from "../types.ts";
 import type { SceneOrder } from "./sceneOrder.ts";
 
 type HasCards = { cards: Card[] };
@@ -11,7 +11,7 @@ interface MoveConfig {
 }
 
 /** Where a scene goes in the list, once it has been taken out. */
-function landing(rest: Card[], { beforeId, afterId }: DropSpec): number {
+export function landing(rest: Card[], { beforeId, afterId }: Spot): number {
   const at = rest.findIndex((c) => c.id === (beforeId || afterId));
   if (at < 0) return rest.length;
   return beforeId ? at : at + 1;
@@ -55,6 +55,25 @@ export class SceneMoves<Self> extends Trait<HasCards, Self> {
   /** Drops a scene next to another, whose chapter it joins. It is placed like that scene, unless told how. */
   drop(id: string, targetId: string, side: Side, act?: number | null): Self {
     return this.host.with({ cards: dropped(this.data.cards, id, targetId, side, act) });
+  }
+
+  /** Moves a scene to the end of a chapter's placed or unplaced scenes. */
+  append(id: string, chapterId: string, act: number | null): Self {
+    const chapter = this.data.cards.filter((c) => c.chapterId === chapterId);
+    const last = chapter.findLast((c) => !c.act === !act) ?? chapter.at(-1);
+    return this.relocate(id, {
+      act,
+      chapterId,
+      ...(last && last.id !== id ? { afterId: last.id } : {}),
+    });
+  }
+
+  /** Makes two scenes change places in the list. Nothing else about them changes. */
+  swap(id: string, otherId: string): Self {
+    const { cards } = this.data;
+    const [a, b] = [id, otherId].map((x) => cards.findIndex((c) => c.id === x));
+    if (a < 0 || b < 0) return this.unchanged();
+    return this.host.with({ cards: cards.with(a, cards[b]).with(b, cards[a]) });
   }
 
   /** Moves the chosen scenes one place through the story, keeping them together. */

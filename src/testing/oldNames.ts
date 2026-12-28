@@ -4,6 +4,8 @@
  */
 import { isStarter } from "../model/cards.ts";
 import { renameKey } from "../model/lists.ts";
+import { sceneGroups } from "../model/sceneGroups.ts";
+import { clickSelection, type ClickKeys } from "../model/selection.ts";
 import { Scene } from "../model/scene.ts";
 import { draftOf, readScene, refContext, summaryOf } from "../model/sceneText.ts";
 import { Story } from "../model/story.ts";
@@ -60,6 +62,32 @@ export const oldNames = {
   withDraft: (card: Card, draft: string) => new Scene(card).draft.write(draft).data,
   stickerApply: (list: Sticker[], kind: string, label?: string) =>
     new Scene(card({ stickers: list })).stickers.toggle(kind, label).data.stickers,
+  nextSelection: (
+    ids: string[],
+    id: string,
+    keys: ClickKeys,
+    order: string[],
+    anchor: { current: string | null },
+  ) => {
+    const next = clickSelection({ ids, anchor: anchor.current }, id, keys, order);
+    anchor.current = next.anchor;
+    return next.ids;
+  },
+  detailGroups: (chapters: Chapter[], visible: { c: Card; i: number }[]) => {
+    const shown = (cards: Card[]) => visible.filter((v) => cards.includes(v.c));
+    return sceneGroups(
+      visible.map((v) => v.c),
+      chapters,
+    )
+      .map(({ key, title, placed, unplaced }) => ({
+        id: key,
+        title,
+        items: shown([...placed, ...unplaced]),
+        placed: shown(placed),
+        unplaced: shown(unplaced),
+      }))
+      .filter((g) => g.items.length > 0);
+  },
   numberThreadSteps: <T extends { cardId: string }>(steps: T[], order: Record<string, number>) => {
     const ids = Object.keys(order).sort((a, b) => order[a] - order[b]);
     return storyOf(ids.map((id) => card({ id }))).order.number(steps);

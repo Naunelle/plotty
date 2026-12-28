@@ -159,11 +159,21 @@ export type ParsedStory = Required<StoryState>;
 /** "all" or nothing means the whole book. */
 export type ChapterScope = string | string[] | null | undefined;
 
-export interface DropSpec {
-  act: number | null;
-  chapterId?: string | null;
+/** A place in the list of scenes: next to another scene, or else at the end. */
+export interface Spot {
   beforeId?: string;
   afterId?: string;
+}
+
+export interface DropSpec extends Spot {
+  act: number | null;
+  chapterId?: string | null;
+}
+
+/** The colours of a scene's card. */
+export interface CardColours {
+  fill: string;
+  edge: string;
 }
 
 export interface ScanResult {

@@ -3,6 +3,8 @@
  * their neon version is worked out here. Hue is kept: pale colours turn dark, dark
  * ones turn light, and greys turn cyan.
  */
+import { hslToHex } from "../model/colours.ts";
+
 type Rgb = [number, number, number];
 type Hsl = [number, number, number];
 
@@ -18,26 +20,17 @@ function toHsl([r255, g255, b255]: Rgb): Hsl {
   return [(h * 60 + 360) % 360, s, l];
 }
 
-function toHex(h: number, s: number, l: number): string {
-  const a = s * Math.min(l, 1 - l);
-  const channel = (n: number) => {
-    const k = (n + h / 30) % 12;
-    return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1)))));
-  };
-  return "#" + [0, 8, 4].map((n) => channel(n).toString(16).padStart(2, "0")).join("");
-}
-
 /** The neon version of a "#rrggbb" colour. */
 export function neonColour(hex: string): string {
   const n = parseInt(hex.slice(1), 16);
   const [h, s, l] = toHsl([(n >> 16) & 255, (n >> 8) & 255, n & 255]);
   if (s < 0.12) {
-    if (l > 0.35 && l <= 0.78) return toHex(190, 0.5, 0.64 - (l - 0.35) * 0.4);
-    if (l >= 0.5) return toHex(225, 0.45, 0.04 + (1 - l) * 0.5 + (l < 0.9 ? 0.05 : 0));
-    return toHex(185, 0.9, 0.97 - l * 0.55);
+    if (l > 0.35 && l <= 0.78) return hslToHex(190, 0.5, 0.64 - (l - 0.35) * 0.4);
+    if (l >= 0.5) return hslToHex(225, 0.45, 0.04 + (1 - l) * 0.5 + (l < 0.9 ? 0.05 : 0));
+    return hslToHex(185, 0.9, 0.97 - l * 0.55);
   }
   const vivid = Math.min(1, s * 1.15 + 0.1);
-  if (l >= 0.65) return toHex(h, vivid, 0.05 + (1 - l) * 0.5);
-  if (l <= 0.35) return toHex(h, vivid, 0.97 - l * 0.55);
-  return toHex(h, vivid, Math.max(0.52, Math.min(0.62, l)));
+  if (l >= 0.65) return hslToHex(h, vivid, 0.05 + (1 - l) * 0.5);
+  if (l <= 0.35) return hslToHex(h, vivid, 0.97 - l * 0.55);
+  return hslToHex(h, vivid, Math.max(0.52, Math.min(0.62, l)));
 }

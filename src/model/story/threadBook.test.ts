@@ -161,3 +161,37 @@ describe("linking a thread through a note", () => {
     expect(new Story(used).threads.unlinkByNote("2", "Tide").data).toBe(used);
   });
 });
+
+describe("link and unlink", () => {
+  test("link adds a new thread to the story, and its role is worked out later", () => {
+    const next = new Story(story).threads.link("2", "  Storm ");
+    expect(next.data.threads).toEqual(["Tide", "Letter", "Storm"]);
+    expect(next.data.cards[1].tags).toEqual([
+      { id: anyText, type: "Thread", role: "auto", note: "Storm" },
+    ]);
+    expect(next.threads.settle().data.cards[1].tags[0].role).toBe("setup");
+  });
+
+  test("link uses a thread that exists, and ignores an empty name", () => {
+    const start = new Story(story);
+    expect(start.threads.link("2", "Tide").data.threads).toBe(story.threads);
+    expect(start.threads.link("2", "  ")).toBe(start);
+  });
+
+  test("unlink removes one link, and only links to threads", () => {
+    const tags = [
+      thread("Tide", "setup", { id: "a" }),
+      thread("Tide", "step", { id: "b" }),
+      thread("Letter", "step", { id: "c" }),
+      { id: "m", type: "Mood" },
+    ];
+    const start = new Story({ ...story, cards: [scene("1", { tags })] });
+    expect(start.threads.unlink("1", "a").data.cards[0].tags).toEqual([
+      { ...tags[1], role: "auto" },
+      tags[2],
+      tags[3],
+    ]);
+    expect(start.threads.unlink("1", "m")).toBe(start);
+    expect(start.threads.unlink("1", "?")).toBe(start);
+  });
+});
