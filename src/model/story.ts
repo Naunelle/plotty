@@ -11,6 +11,7 @@ import { Entity } from "./entity.ts";
 import { INTENSITY, toIntensity } from "./intensity.ts";
 import { BookOutline } from "./story/bookOutline.ts";
 import { ChapterList } from "./story/chapterList.ts";
+import { IdeaBoard } from "./story/ideaBoard.ts";
 import { Intensities } from "./story/intensities.ts";
 import { ManuscriptImport } from "./story/manuscriptImport.ts";
 import { PartList } from "./story/partList.ts";
@@ -57,6 +58,7 @@ export class Story extends Entity<StoryState> {
   });
   readonly intensities = new Intensities<Story>(this, { ...INTENSITY, nearest: toIntensity });
   readonly words = new WordBudget<Story>(this);
+  readonly ideas = new IdeaBoard<Story>(this);
   readonly manuscript = new ManuscriptImport<Story>(this);
 }
 

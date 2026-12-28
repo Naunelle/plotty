@@ -96,7 +96,7 @@ interface TagResolution {
   tagId: string;
 }
 
-interface Idea {
+export interface IdeaData {
   id: string;
   type: string;
   x: number;
@@ -150,7 +150,7 @@ export interface StoryState {
   title?: string;
   parts?: Part[];
   partNotes?: Record<string, string>;
-  ideas?: Idea[];
+  ideas?: IdeaData[];
 }
 
 /** A story read from a file has every field. */

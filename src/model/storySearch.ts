@@ -221,11 +221,7 @@ export const SEARCH_PLACES: SearchPlace[] = [
           value: idea[field],
           kind: plain,
           write: (story: Story, value: string) =>
-            story.with({
-              ideas: (story.data.ideas ?? []).map((i) =>
-                i.id === idea.id ? { ...i, [field]: value } : i,
-              ),
-            }),
+            story.ideas.change([idea.id], (i) => i.with({ [field]: value })),
         })),
       ),
   },
