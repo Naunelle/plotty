@@ -11,7 +11,7 @@ Story Shape helps a writer plan and write a book. The writer makes scenes, arran
 It is meant as a new take on the architecture of stories. Its owner gives these reasons:
 
 - **The wheel** stands for the arc of the story. One circle represents the entire book. An author can put a beat in any part of it, because the parts of a story may be added in any order. A scene stays where the author puts it. It is a wheel because many models of how stories work describe them as wheels or cycles. [Wheel](wheel.md#where-the-idea-comes-from) says which.
-- **The staves** are a horizontal graph of how strong the chosen tags are, scene by scene, from beginning to end. The musical look is only one way to draw it.
+- **The staves** are a horizontal graph of how strong the chosen tags are, scene by scene, from beginning to end.
 - **An unplaced scene has no place in the circle yet.** A scene can be made first and kept in the wheel's outer track for the time being, until the author places it.
 - **Tags are the main way to describe a scene.** A tag is one general idea. Characters and themes are kinds of tag, and not things of their own. Each link between a tag and a scene has a strength, and can have a verb that says what happens to the tag there. So tags can be followed through the story, and what is shown but never matters can be found.
 - **A thread is a view of a tag over time.** The author can see the timeline of any character or object, and judge it. It can show someone who helps the hero and then just disappears from the story.
