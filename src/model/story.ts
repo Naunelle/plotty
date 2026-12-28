@@ -1,6 +1,9 @@
+import { freshDefaultCards, freshDefaultChapters } from "./cards.ts";
 import { TAG_COLOURS, THREAD_COLORS } from "./colours.ts";
 import { Entity } from "./entity.ts";
+import { ChapterList } from "./story/chapterList.ts";
 import { ManuscriptImport } from "./story/manuscriptImport.ts";
+import { PartList } from "./story/partList.ts";
 import { SceneMoves } from "./story/sceneMoves.ts";
 import { SceneOrder } from "./story/sceneOrder.ts";
 import { StarterScenes } from "./story/starterScenes.ts";
@@ -11,12 +14,15 @@ import { TagReplacement } from "./story/tagReplacement.ts";
 import { TagSearch } from "./story/tagSearch.ts";
 import { ThreadBook } from "./story/threadBook.ts";
 import { WordBudget } from "./story/wordBudget.ts";
+import { CIRCLE_STAGES } from "./structure.ts";
 import { TAG_REF_MODES } from "./tag.ts";
-import type { StoryState } from "./types.ts";
+import type { Card, StoryState } from "./types.ts";
 
 export class Story extends Entity<StoryState> {
   readonly order = new SceneOrder<Story>(this);
   readonly moves = new SceneMoves<Story>(this, { order: this.order });
+  readonly chapters = new ChapterList<Story>(this, { firstScenes: freshDefaultCards });
+  readonly parts = new PartList<Story>(this);
   readonly starters = new StarterScenes<Story>(this);
   readonly tags = new TagLibrary<Story>(this, { colours: TAG_COLOURS });
   readonly tagLinks = new TagLinks<Story>(this);
@@ -30,4 +36,28 @@ export class Story extends Entity<StoryState> {
   });
   readonly words = new WordBudget<Story>(this);
   readonly manuscript = new ManuscriptImport<Story>(this);
+}
+
+/** A new story with one chapter. The caller chooses the scenes it starts with. */
+export function newStory(firstScenes: (chapterId: string) => Card[]): StoryState {
+  const chapters = freshDefaultChapters();
+  return {
+    title: "",
+    chapters,
+    cards: firstScenes(chapters[0].id),
+    characters: [],
+    themes: [],
+    threads: [],
+    tagTypes: [],
+    tagLib: [],
+    tagRefs: [],
+    tagRes: [],
+    threadNotes: {},
+    threadColors: {},
+    threadLanes: {},
+    circleStages: CIRCLE_STAGES,
+    circleStagesHidden: false,
+    parts: [],
+    partNotes: {},
+  };
 }
