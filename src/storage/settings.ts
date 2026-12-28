@@ -109,6 +109,16 @@ export const textListWidthSetting = new Setting(
   numberFormat(TEXT_LIST_WIDTH),
 );
 
+const sideFormat: SettingFormat<"right" | "bottom"> = {
+  read: (saved) => (/"find":\s*"bottom"/.test(saved ?? "") ? "bottom" : "right"),
+  write: (find) => JSON.stringify({ find }),
+};
+
+/** Where Find & replace is, and how tall it is at the bottom. */
+export const findSideSetting = new Setting("storyshape:panelsides", sideFormat);
+export const BOTTOM_HEIGHT = { min: 150, max: 1200, start: 320 };
+export const bottomHeightSetting = new Setting("storyshape:bottomh", numberFormat(BOTTOM_HEIGHT));
+
 /** Whether typed quotes and dashes become curly quotes and long dashes. */
 export const smartQuotesSetting = new Setting("storyshape:smartquotes", onOffFormat("on"));
 

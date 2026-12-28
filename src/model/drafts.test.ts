@@ -1,5 +1,6 @@
 import { expect, test } from "vite-plus/test";
 import {
+  draftPieces,
   draftToHtml,
   draftToText,
   draftWords,
@@ -65,4 +66,19 @@ test("withoutMark takes off one highlight, also around or inside another", () =>
   expect(hasMark(draft, "n2")).toBe(true);
   expect(hasMark(draft, "n3")).toBe(false);
   expect(hasMark(undefined, "n1")).toBe(false);
+});
+
+test("draftPieces gives the text between tags, with a space where a line ends", () => {
+  expect(draftPieces("a < b")).toEqual({ whole: "a < b", pieces: [{ text: "a < b", at: 0 }] });
+  expect(draftPieces("<p>a<b>b</b> &amp;</p><ul><li>c</li><li>d<br>e</li></ul>")).toEqual({
+    whole: "ab & c d e ",
+    pieces: [
+      { text: "a", at: 0 },
+      { text: "b", at: 1 },
+      { text: " &", at: 2 },
+      { text: "c", at: 5 },
+      { text: "d", at: 7 },
+      { text: "e", at: 9 },
+    ],
+  });
 });

@@ -5,18 +5,19 @@ import { fmtWords } from "../../model/words.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
 import { MOD_NAME } from "../../ui/keys.ts";
+import { ResizeEdge } from "../../ui/ResizeEdge.tsx";
+import { useSize } from "../../ui/useSize.ts";
+import { TEXT_LIST_WIDTH, textListWidthSetting } from "../../storage/settings.ts";
 import { HelpNote } from "../../ui/HelpNote.tsx";
 import { ImportManuscript } from "../manuscript/ImportManuscript.tsx";
 import { TagFilterNote } from "../tags/TagFilterNote.tsx";
 import type { ViewProps } from "../views/views.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
-import { ColumnEdge } from "./ColumnEdge.tsx";
 import { ImportText } from "./ImportText.tsx";
 import { SceneText } from "./SceneText.tsx";
 import { ScenesText } from "./ScenesText.tsx";
 import { TextList } from "./TextList.tsx";
 import styles from "./TextView.module.css";
-import { useListWidth } from "./useListWidth.ts";
 import { useTextRows } from "./useTextRows.ts";
 
 /** Every scene listed beside a page for its text. */
@@ -25,7 +26,7 @@ export function TextView({ name, scope }: ViewProps) {
   const { cards, chapters } = useStory();
   const { colours } = useWorkspace();
   const rows = useTextRows(scope);
-  const listWidth = useListWidth();
+  const listWidth = useSize(textListWidthSetting);
   const [isPasting, setPasting] = useState(false);
   const [isImporting, setImporting] = useState(false);
   const { scenes, current, opened } = rows;
@@ -77,8 +78,8 @@ export function TextView({ name, scope }: ViewProps) {
       {isImporting && <ImportManuscript onClose={() => setImporting(false)} />}
       {current ? (
         <div className={styles.columns}>
-          <TextList rows={rows} width={listWidth.width} onAdd={add} />
-          <ColumnEdge {...listWidth} />
+          <TextList rows={rows} width={listWidth.size} onAdd={add} />
+          <ResizeEdge label="Width of the list" grows="right" {...TEXT_LIST_WIDTH} {...listWidth} />
           {opened.length > 1 ? (
             <ScenesText cards={opened} />
           ) : (

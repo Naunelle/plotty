@@ -20,7 +20,12 @@ import { oldNames } from "./oldNames.ts";
 // These are new.
 const { blankCard: _blankCard, isStarter: _isStarter, ...cardNames } = cards;
 const { hslToHex: _hslToHex, ...colourNames } = colours;
-const { hasMark: _hasMark, withoutMark: _withoutMark, ...draftNames } = drafts;
+const {
+  draftPieces: _draftPieces,
+  hasMark: _hasMark,
+  withoutMark: _withoutMark,
+  ...draftNames
+} = drafts;
 const {
   matchByTitle: _matchByTitle,
   matchedScenes: _matchedScenes,

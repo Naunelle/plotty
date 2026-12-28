@@ -6,6 +6,7 @@ import { FileButtons } from "./features/frame/FileButtons.tsx";
 import header from "./features/frame/Header.module.css";
 import { HistoryButtons } from "./features/frame/HistoryButtons.tsx";
 import { LookSwitch } from "./features/frame/LookSwitch.tsx";
+import { FindDock } from "./features/find/FindDock.tsx";
 import { AutosaveNotice, RecoveryNotice } from "./features/frame/Notices.tsx";
 import { StartOver } from "./features/frame/StartOver.tsx";
 import { StoryRow } from "./features/frame/StoryRow.tsx";
@@ -124,15 +125,18 @@ function StoryShape() {
           <RecoveryNotice onRestore={(copy) => afterOpening(project.restore(copy))} />
           <AutosaveNotice />
           <ChapterBar scope={scope} setScope={setScope} onDownload={exportStory} />
-          <main>
-            <h1 className={styles.heading}>Story Shape</h1>
-            <ViewBar view={viewId} onOpenCount={() => setViewId("Count")} />
-            {views
-              .filter((view) => view.id === viewId)
-              .map(({ id, component: View }) => (
-                <View key={id} name={id} scope={scope} setScope={setScope} />
-              ))}
-          </main>
+          <div className={styles.work}>
+            <main>
+              <h1 className={styles.heading}>Story Shape</h1>
+              <ViewBar view={viewId} onOpenCount={() => setViewId("Count")} />
+              {views
+                .filter((view) => view.id === viewId)
+                .map(({ id, component: View }) => (
+                  <View key={id} name={id} scope={scope} setScope={setScope} />
+                ))}
+            </main>
+            <FindDock />
+          </div>
           <Windows scope={scope} />
           <VersionLabel {...__BUILD__} />
           {isOldFile && (

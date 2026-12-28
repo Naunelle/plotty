@@ -29,6 +29,14 @@ const start = new Story({
 });
 const change = { tagId: "tom", names: ["Tom"], by: "Big Tim" };
 
+test("count says how often the names would be replaced", () => {
+  const { tagReplacement } = start;
+  const texts = [inDraft, inSummary];
+  expect(tagReplacement.count(["Tom"], { scenes: anyScene, texts })).toBe(4);
+  expect(tagReplacement.count(["Tom"], { scenes: taggedWith("tom"), texts: [inDraft] })).toBe(1);
+  expect(tagReplacement.count([], { scenes: anyScene, texts })).toBe(0);
+});
+
 test("apply changes the chosen texts and the tag's anchors", () => {
   const { cards } = start.tagReplacement.apply({
     ...change,

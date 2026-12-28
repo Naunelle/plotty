@@ -1,0 +1,19 @@
+.edge {
+  flex: 0 0 10px;
+  touch-action: none;
+}
+
+.edge[aria-orientation="vertical"] {
+  cursor: col-resize;
+  background: linear-gradient(var(--border), var(--border)) center / 2px 100% no-repeat;
+}
+
+.edge[aria-orientation="horizontal"] {
+  cursor: ns-resize;
+  background: linear-gradient(var(--border), var(--border)) center / 40px 3px no-repeat;
+}
+
+.edge:focus-visible {
+  outline: 2px solid var(--select);
+  outline-offset: -2px;
+}

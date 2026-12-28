@@ -44,7 +44,8 @@ The list of scenes, the page for writing and both imports are live. The page use
 
 - **Notes on the text** are beside the page: on passages, threads and tags, with Detect tags and the filters. `useNoteTools` adds them, and `src/editor/passages.ts` shows their highlights.
 - **Several selected scenes** are shown one after another (`ScenesText`), in the same frame as one scene (`TextFrame`).
-- **Next, in this order:** Find & replace, Jotter, and the scene text panel.
+- **Find & replace** opens from every view. What it searches is a list in `src/model/storySearch.ts`. A new kind of text needs only an entry there.
+- **Next, in this order:** Jotter, and the scene text panel.
 - **Scrivener import** is live from Start Over and from Text. "Match on the wheel" comes with Wheel.
 - **All notes** is live. Until the scene text panel is here, choosing a note opens the Edit scene window, without selecting the note.
 - **Left, and needs the editor:** highlighting a passage for a note, the notes column beside the text, several scenes' texts at once, and the scene text panel.

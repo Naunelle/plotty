@@ -8,6 +8,7 @@ import {
   sceneWindowSetting,
   smartQuotesSetting,
   tabsSetting,
+  findSideSetting,
   textListWidthSetting,
   tipsSeenSetting,
 } from "./settings.ts";
@@ -81,6 +82,17 @@ test("smart quotes are on until they are turned off", () => {
   smartQuotesSetting.save(false);
   expect(localStorage.getItem("storyshape:smartquotes")).toBe("off");
   expect(smartQuotesSetting.load()).toBe(false);
+});
+
+test("Find & replace is at the right until it is moved", () => {
+  expect(findSideSetting.load()).toBe("right");
+  localStorage.setItem(
+    "storyshape:panelsides",
+    '{"scene":"float","notes":"right","find":"bottom"}',
+  );
+  expect(findSideSetting.load()).toBe("bottom");
+  findSideSetting.save("right");
+  expect(findSideSetting.load()).toBe("right");
 });
 
 test("a width outside its limits counts as none", () => {

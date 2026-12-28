@@ -69,6 +69,15 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
       await page.getByRole("button", { name: /^Notes/ }).dispatchEvent("click");
     },
   },
+  {
+    name: "Text, with Find & replace,",
+    view: "Text",
+    steps: async (page) => {
+      await press(page, "Find & replace");
+      await page.getByLabel("Find", { exact: true }).fill("the");
+      await press(page, "Find next");
+    },
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

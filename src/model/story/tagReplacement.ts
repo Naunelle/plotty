@@ -1,7 +1,7 @@
 /* Replacing a tag's names throughout the story. */
 import { mapDraftText } from "../drafts.ts";
 import { Trait, type Host } from "../entity.ts";
-import { changeScenes, type Scene } from "../scene.ts";
+import { Scene, changeScenes } from "../scene.ts";
 import { tagKey } from "../tag.ts";
 import { linkTo } from "../traits/taggable.ts";
 import type { Card } from "../types.ts";
@@ -26,14 +26,17 @@ export const taggedWith =
   (scene) =>
     scene.tags.has(linkTo(tagId));
 
-interface Replacement {
+/** Which scenes to look in, and which of their texts. */
+interface Where {
+  scenes: SceneTest;
+  texts: RewriteIn[];
+}
+
+interface Replacement extends Where {
   tagId: string;
   /** The names to replace. */
   names: string[];
   by: string;
-  /** Which scenes to change, and which of their texts. */
-  scenes: SceneTest;
-  texts: RewriteIn[];
 }
 
 export class TagReplacement<Self> extends Trait<HasCards, Self> {
@@ -51,6 +54,20 @@ export class TagReplacement<Self> extends Trait<HasCards, Self> {
     if (!known.length || !chosen.size) return (text) => text;
     const pattern = wholeWords(known);
     return (text) => text.replace(pattern, (m) => (chosen.has(tagKey(m)) ? replace(m) : m));
+  }
+
+  /** How often these names would be replaced. */
+  count(names: string[], { scenes, texts }: Where): number {
+    let count = 0;
+    const counting = this.rewriter(names, (match) => {
+      count += 1;
+      return match;
+    });
+    for (const card of this.data.cards) {
+      const scene = new Scene(card);
+      if (scenes(scene)) for (const text of texts) text(scene, counting);
+    }
+    return count;
   }
 
   apply({ tagId, names, by, scenes, texts }: Replacement): Self {

@@ -35,18 +35,39 @@ export function draftToHtml(v: string | null | undefined): string {
     .join("");
 }
 
+const decoded = (html: string): string =>
+  html
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+/** The text as the reader sees it, and the pieces between its tags with where each one starts. */
+export function draftPieces(draft: string): {
+  whole: string;
+  pieces: { text: string; at: number }[];
+} {
+  if (!isHtmlDraft(draft)) return { whole: draft, pieces: [{ text: draft, at: 0 }] };
+  const pieces: { text: string; at: number }[] = [];
+  let whole = "";
+  for (const part of draft.split(/(<[^>]*>)/)) {
+    if (part.startsWith("<")) {
+      const isBreak = /^<(br|\/p|\/li|ul|ol)\b/i.test(part);
+      if (isBreak && whole && !whole.endsWith(" ")) whole += " ";
+    } else if (part) {
+      pieces.push({ text: decoded(part), at: whole.length });
+      whole += decoded(part);
+    }
+  }
+  return { whole, pieces };
+}
+
 export function mapDraftText(draft: string, fn: (text: string) => string): string {
   if (!draft) return draft;
   if (!isHtmlDraft(draft)) return fn(draft);
-  const dec = (s: string) =>
-    s
-      .replace(/&nbsp;/g, " ")
-      .replace(/&lt;/g, "<")
-      .replace(/&gt;/g, ">")
-      .replace(/&amp;/g, "&");
   return draft
     .split(/(<[^>]*>)/)
-    .map((seg) => (!seg || seg[0] === "<" ? seg : escHtml(fn(dec(seg)))))
+    .map((seg) => (!seg || seg[0] === "<" ? seg : escHtml(fn(decoded(seg)))))
     .join("");
 }
 

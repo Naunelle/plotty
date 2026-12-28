@@ -65,6 +65,31 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
     });
   }
 
+  /**
+   * Renames a thread. If another has the name already, the two become one, and
+   * what the other had of its own stays. No scene is linked to it twice.
+   */
+  renameOrMerge(from: string, to: string): Self {
+    const name = to.trim();
+    const { cards, threads } = this.data;
+    if (!name || name === from || !threads.includes(name)) return this.rename(from, to);
+    return this.host.with({
+      ...this.records((record) => ({
+        ...(record && from in record && { [name]: record[from] }),
+        ...withoutKey(record, from),
+      })),
+      threadColors: { ...withoutKey(this.data.threadColors, from), [name]: this.colourOf(name) },
+      threads: filterKept(threads, (t) => t !== from),
+      cards: changeScenes(cards, (scene) => {
+        const moved = scene.passageNotes.moveThread(from, name);
+        const both = moved.tags.has(inThread(name))
+          ? moved.tags.remove(inThread(from))
+          : moved.tags.change(inThread(from), (t) => ({ ...t, note: name }));
+        return both.tags.change(inThread(name), (t) => ({ ...t, role: UNSETTLED }));
+      }),
+    });
+  }
+
   /** Deletes a thread and its links. Passage notes that belonged to it stay, without a thread. */
   delete(name: string): Self {
     return this.host.with({

@@ -64,6 +64,34 @@ describe("rename", () => {
   });
 });
 
+describe("renameOrMerge", () => {
+  test("renames when the name is free, and refuses an empty one", () => {
+    const { threads } = new Story(story);
+    expect(threads.renameOrMerge("Tide", "Sea").data).toEqual(threads.rename("Tide", "Sea").data);
+    expect(threads.renameOrMerge("Tide", " ").data).toBe(story);
+    expect(threads.renameOrMerge("Tide", "Tide").data).toBe(story);
+  });
+
+  test("makes two threads one, which keeps what it had", () => {
+    const both = { ...story, threadNotes: { Tide: "note", Letter: "own" } };
+    const { threads } = new Story(both);
+    const s = threads.renameOrMerge("Tide", "Letter").data;
+    expect(s).toMatchObject({ threads: ["Letter"], threadNotes: { Letter: "own" } });
+    expect(s.threadLanes).toEqual({ Letter: 2 });
+    expect(s.threadColors).toEqual({ Letter: threads.colourOf("Letter") });
+    expect(s.cards[0].tags.filter((t) => t.type === "Thread")).toEqual([thread("Letter", "auto")]);
+    expect(s.cards[0].critique?.map((n) => n.thread)).toEqual(["Letter", "Letter"]);
+  });
+
+  test("moves the links of scenes that only the first thread had", () => {
+    const { data } = new Story({
+      ...story,
+      cards: [scene("1", { tags: [thread("Tide", "setup")] })],
+    }).threads.renameOrMerge("Tide", "Letter");
+    expect(data.cards[0].tags).toEqual([thread("Letter", "auto")]);
+  });
+});
+
 const settle = (s: StoryState) => new Story(s).threads.settle().data;
 
 test("addScene links one scene", () => {

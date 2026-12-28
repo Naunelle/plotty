@@ -3,7 +3,7 @@ import { AllNotesButton } from "../all-notes/AllNotesButton.tsx";
 import { useWorkspace } from "../workspace/workspace.ts";
 
 export function WorkspaceButtons() {
-  const { colours, filters } = useWorkspace();
+  const { colours, filters, find } = useWorkspace();
   return (
     <>
       <Button
@@ -22,6 +22,14 @@ export function WorkspaceButtons() {
         Colours
       </Button>
       <AllNotesButton />
+      <Button
+        kind="bar"
+        aria-pressed={find.isOpen}
+        title="Find and replace across titles, text, notes, names and ideas"
+        onClick={find.toggle}
+      >
+        Find & replace
+      </Button>
     </>
   );
 }
