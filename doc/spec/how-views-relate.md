@@ -22,16 +22,16 @@ One story has nine views. This page says what they share, what each is for, and 
 
 ## Why each one is there
 
-The owner gave the reasons for the Wheel and Staves. The others are inferred from what the views do and from the original's own help.
+The owner gave the reasons for the Wheel, Staves, Scenes and Tags. The others are inferred from what the views do and from the original's own help.
 
 - **Wheel:** many models describe a story as a cycle, and one circle stands for the arc of the entire book.
 - **Staves:** a chart of intensity by scene. The music is only a way to draw it.
+- **Scenes:** to read the story as a table. Chapters run from left to right, and time runs from top to bottom. The reader goes down one chapter and then on to the next.
+- **Tags:** the main way to say what a scene is about. A tag is one general idea, and a scene can have none, one or many. Characters and themes are kinds of tag, and not things of their own.
 - **Ideas:** to catch something quickly, before knowing where it belongs.
-- **Scenes:** to plan. It is the only view with everything about a scene in one place, and where many can be rearranged at once.
 - **Book:** to see the outline without the scenes in the way, and to move whole chapters and parts.
 - **Text:** to write without leaving the plan. What is written also feeds Count and Tags.
 - **Threads:** to follow one plot line from start to end, across chapters.
-- **Tags:** to follow a person, place or object, and to find scenes where they are named but not tagged.
 - **Count:** to pace the writing against a goal. It also works for text that is written in another program, because counts can be typed.
 
 ## How a story moves through them
@@ -92,7 +92,7 @@ These never change the story.
 
 ## Two pairs that are easy to mix up
 
-- **Threads and tags** both link scenes. A thread is a plot line: it has an order, with a Start and an End, a strength in each scene, and can be resolved. A tag only says that someone or something is in the scene. It has no order, and its names can be found in the text.
+- **Threads and tags** both link scenes. A thread is a plot line: it has an order, with a Start and an End, a strength in each scene, and can be resolved. A tag says something about the scene, such as who is in it, where it is or what its theme is. It has no order, and its names can be found in the text.
 - **Chapters and the wheel's quarters** both divide the book. Chapters are the book's real divisions, and a scene always belongs to one. The quarters are only where a scene falls on the circle, and no chapter has to match them.
 
 ## Checks

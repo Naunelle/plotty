@@ -271,7 +271,7 @@ Some old files have a list field named `values` on scenes. Skip it and its items
 
 ## Old data
 
-`Characters`, `Themes`, `TagTypes` and the old labels on scenes come from an earlier way of tagging. The app offers no way to make them, but it reads them, writes them back unchanged, and Find & replace searches them.
+`Characters`, `Themes`, `TagTypes` and the old labels on scenes come from an earlier way of tagging. Characters and themes are now [tags](story-model.md#tags). The app offers no way to make entries in the old lists, but it reads them, writes them back unchanged, and Find & replace searches them.
 
 ## Checks
 

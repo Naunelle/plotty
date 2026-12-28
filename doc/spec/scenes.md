@@ -6,6 +6,8 @@ The [tag filter](shared-windows.md#tag-filter) is above Overview and Cards. The 
 
 ## Overview
 
+The board reads down one column and then on to the next at its right. Chapters run from left to right, and time runs from top to bottom in each.
+
 Each chapter is a column, 280 pixels wide, in the order of the story. When only one chapter shows, its column may be up to 640 wide. The heading has the chapter's title, colour and number of scenes.
 
 A column has two parts, "Scenes" for the placed ones and "Unplaced", each in story order. An empty one says "No cards". The owner wants a [column for unplaced scenes](wanted-changes.md#a-column-for-unplaced-scenes) instead. A long column scrolls by itself.

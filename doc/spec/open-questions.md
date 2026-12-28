@@ -41,11 +41,15 @@ These were added, because everything must work without a mouse:
 
 Nobody has confirmed these:
 
-- [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel and Staves.
+- [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes and Tags.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
 - That `Escape` closes one thing at a time.
 - How to show story colours in [Neon](appearance.md#story-colours-in-neon). The original has a rule for changing any colour, which isn't repeated here.
 
+## An idea that isn't decided
+
+The owner is thinking about giving tags something like a "kind of a kind": more than the plain word that a tag's type is today. Nothing about it is settled, so don't build it.
+
 ## Kept but without a use
 
-Files can hold characters, themes, kinds of tags and old labels that the app no longer shows. They are read and written back, so that nothing is lost. See [Story file format](story-file.md#old-data). The owner's rule is to keep a feature when in doubt, so they stay.
+Files can hold characters, themes, kinds of tags and old labels that the app no longer shows. They are read and written back, so that nothing is lost. See [Story file format](story-file.md#old-data). The owner's rule is to keep a feature when in doubt, so they stay. Characters and themes themselves are now kinds of [tag](story-model.md#tags).

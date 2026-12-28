@@ -111,7 +111,7 @@ From 1 to 5 in steps of 0.5: how strongly the thread is felt in that scene. Stav
 
 ## Tags
 
-The tag library holds people, places, objects or anything else. A **tag link** ties a tag to a scene. It can have a **passage**, which is the name as it stands in the text, and a rich text **comment**. A scene is linked to a tag at most once.
+Tags are the main way to describe a scene. A tag is one general idea for people, places, objects, themes or anything else, and its type says which. A character is a tag, and so is a theme. The type is a word that the writer chooses, and has no effect of its own. A scene can have any number of tags, or none. A **tag link** ties a tag to a scene. It can have a **passage**, which is the name as it stands in the text, and a rich text **comment**. A scene is linked to a tag at most once.
 
 - Names are compared without regard to capitals or spaces at the ends. Two tags can't have the same main name. Adding a tag whose name exists gives the existing tag.
 - A new tag takes the next of the six tag colours in [Appearance](appearance.md#tags), going round.
