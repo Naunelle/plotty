@@ -201,8 +201,23 @@ describe("link and unlink", () => {
       tags[3],
     ]);
     expect(start.threads.unlink("1", "m")).toBe(start);
+    expect(start.threads.unlink("?", "a")).toBe(start);
     expect(start.threads.unlink("1", "?")).toBe(start);
   });
+});
+
+test("unlink settles the roles of the scenes that are left", () => {
+  const linked = (id: string, role: string) =>
+    scene(id, { chapterId: "one", act: 1, tags: [thread("Tide", role, { id: `t${id}` })] });
+  const start = new Story({
+    ...story,
+    chapters: [{ id: "one", title: "One" }],
+    cards: [linked("1", "setup"), linked("2", "step"), linked("3", "payoff")],
+  });
+  const left = start.threads.unlink("1", "t1").threads.settle();
+  expect(roles(left.data, "Tide")).toEqual([null, "setup", "payoff"]);
+  const last = left.threads.unlink("2", "t2").threads.settle();
+  expect(roles(last.data, "Tide")).toEqual([null, null, "setup"]);
 });
 
 describe("passage notes and their threads", () => {

@@ -194,6 +194,16 @@ test.describe("Detail, as cards", () => {
     await expect(beta.getByText(/^Thread: Tide/)).toHaveCount(1);
   });
 
+  test("Start and End settle again when a scene leaves a thread", async ({ page }) => {
+    for (const id of ["a", "b"]) {
+      await scene(page, id).getByLabel("Thread name").fill("Tide");
+      await page.keyboard.press("Enter");
+    }
+    await expect(scene(page, "b").getByText("Thread: Tide (End)")).toBeVisible();
+    await button(scene(page, "a"), "Remove from thread Tide").click();
+    await expect(scene(page, "b").getByText("Thread: Tide (Start)")).toBeVisible();
+  });
+
   test("scenes move between the chapters and the Unplaced column", async ({ page }) => {
     await expect(region(page, "Unplaced").locator("[data-scene]")).toHaveCount(1);
     await drag(page, "c", page.getByText("No placed scenes yet"));

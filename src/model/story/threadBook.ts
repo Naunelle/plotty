@@ -103,16 +103,18 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
     });
   }
 
-  /** Removes one link of a scene. Its other links to that thread get their role again. */
+  /** Removes one link of a scene. The links that are left in that thread get their role again. */
   unlink(cardId: string, linkId: string): Self {
+    const { cards } = this.data;
+    const card = cards.find((c) => c.id === cardId);
+    const gone = card?.tags.find((t) => t.id === linkId && t.type === "Thread");
+    if (!gone) return this.unchanged();
     return this.host.with({
-      cards: changeScene(this.data.cards, cardId, (scene) => {
-        const gone = scene.data.tags.find((t) => t.id === linkId && t.type === "Thread");
-        if (!gone) return scene;
-        return scene.tags
+      cards: changeScenes(cards, (scene) =>
+        scene.tags
           .remove((t) => t === gone)
-          .tags.change(inThread(gone.note ?? ""), (t) => ({ ...t, role: UNSETTLED }));
-      }),
+          .tags.change(inThread(gone.note ?? ""), (t) => ({ ...t, role: UNSETTLED })),
+      ),
     });
   }
 
