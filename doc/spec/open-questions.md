@@ -28,7 +28,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 20. **[Skins](appearance.md#skins).** Which come first, and what does each look like? Do Paper and Neon keep the same layout as each other?
 21. **Several [verbs](story-model.md#the-verb) on one link.** Can a link have more than one, when more than one thing happens to a tag in a scene?
 22. **What belongs in a tool for planning plots.** The owner said that Plotty is one. A scene has a summary and an optional [main text](story-model.md#a-scenes-summary-and-main-text), and both are written in [Edit scene](shared-windows.md#edit-scene). Nothing has been removed, but these parts are in question:
-    - A separate [Text](text.md) view, and the scene text panel beside other views. Is Edit scene enough, or is it useful to read the story from start to finish?
+    - The [scene text panel](writing-text.md#the-scene-text-panel) beside other views. Edit scene and the [Text](text.md) view may be enough.
     - Passage notes on the main text.
     - [Count](count.md), with its goals and targets.
     - [Find & replace](finding.md), which could still be of use for summaries, notes and names.
@@ -46,6 +46,7 @@ The owner asked for these:
 
 - **Tags** have an icon, a description, and a strength and a verb in each scene. There is a warning for what never matters, Staves plots any tags, and one tag can be followed. In the prototype a tag was only on a scene or not.
 - **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
+- **[Text](text.md) is one continuous column.** The prototype had a list of scenes beside a page for one of them.
 - **[Staves](staves.md) is only a graph.** The prototype could also play it as music. The owner dropped that, because it was an experiment without real value.
 - **A thread is a [view of a tag over time](threads.md).** In the prototype, threads were separate from tags, with an intensity in each scene and a mark for resolved ones, and their Start and End could end up the wrong way round.
 - **Ideas** can become tags, and stay linked to what they became. In the prototype they could only become scenes, or be added to one, and nothing joined the two afterwards. Ideas can also be linked to each other, with labels.
@@ -105,11 +106,12 @@ Nobody has confirmed these:
 - The names "Load story", "Save story" and "Export Markdown", and the messages about saving. The prototype said "Import .md" and "Export .md".
 - How [Threads](threads.md) works for tags: the names Introduced, Step and Last seen, the choice of tags that Threads, Staves and the wheel share, the words about how long a tag has been gone, and that notes and the window went from threads to tags. The owner decided that a thread is a view of a tag over time, and that it is there to see the timeline of anything in the story.
 - That a tag which falls to zero after it has mattered gets no warning.
+- How [Text](text.md) works: a summary in a lighter style where a scene has no main text, editing in place, small titles and chapter headings, and the contents at the side, which come from the prototype's list. The owner said that Text is a text-centred view of the same content, one scene after another, that looks continuous.
 - That the main text is folded in Edit scene while it is empty, and how that looks. The owner said that a scene has a title, tags and a summary, and that its main text can be written too.
 - How Staves draws strengths of 0 and below, plain points and lines in place of a musical look, and that negative ones count by their size in the overall energy. The owner said what Staves is for, and gave the themes of Cinderella as an example.
 - Where the verb of a link shows and is changed, that it can be any words, and that the field suggests verbs already used in the story. The owner said that it is an optional label on the link.
 - How icons, descriptions and strengths are saved, and where a strength can be changed.
-- [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes, Tags, Threads and Ideas.
+- [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes, Tags, Threads, Text and Ideas.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
 - That `Escape` closes one thing at a time.
 - How to show story colours in [Neon](appearance.md#story-colours-in-neon). The prototype has a rule for changing any colour, which isn't repeated here.

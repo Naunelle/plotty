@@ -1,53 +1,47 @@
 # Text
 
-> **In question.** The main text of a scene can be written in [Edit scene](shared-windows.md#edit-scene). Whether the app also has this view of its own is [open](open-questions.md#still-open). Ask the owner before building this page.
+The same story as in the other views, seen as text. One scene follows another in a single column that looks continuous, so that the story can be read from beginning to end.
 
-Writing the story itself: a list of scenes at the left, and a page for the text of the chosen one at the right. The page, its tools and the notes beside it are described in [Writing text](writing-text.md).
+## The column
+
+- Scenes of the chosen chapters follow each other in story order, and scroll as one page. There are no boxes, cards or page breaks between them.
+- Where a scene begins, its title stands in small letters above its text, with its colour dot. Where a chapter begins, its title stands above that as a heading. Chapters don't interrupt the column in any other way.
+- A scene shows its [main text](story-model.md#a-scenes-summary-and-main-text). **Without one, it shows its summary,** in a lighter style that can be told from main text at a glance. So a plan that is only summaries can be read from start to finish too. With neither, only the title shows, and a pale "Write the summary, or the main text".
+- Unplaced scenes come after the placed ones of their chapter, marked "unplaced".
+- Opening the view scrolls to the scene that was last clicked in any view, or else starts at the top.
+- A long story opens and scrolls without a delay that can be seen.
+- With no scenes at all it says "No scenes yet." and offers "+ Add scene".
+
+A tag or stamp filter fades the other scenes to 30%. They can still be read and edited.
+
+## Editing in place
+
+Clicking into a text starts editing it there, with the tools described in [Writing text](writing-text.md) in one bar at the top. The bar acts on the text that has the focus.
+
+- What shows is what is edited: the main text, or the summary where there is no main text.
+- "Write main text", at the title of a scene without one, starts an empty main text. The summary stays, folded above it. If the main text is left empty, the summary shows as before.
+- The title is edited by clicking it.
+- With the cursor at the end of a scene, `Down` goes on into the next. `Backspace` at the start of a scene never joins it to the one before.
+- Double-clicking a title opens [Edit scene](shared-windows.md#edit-scene).
+- `Delete`, `U` and the arrow keys do nothing to scenes here, because this view is for typing. There is no right-click menu.
+
+## The contents
+
+A list of chapters and scenes at the left, which can be hidden. It is for finding the way and for changing the order.
+
+- Clicking a scene scrolls the column to it. The scene being read is marked in the list as the column scrolls.
+- A row shows the title, the number of words in the main text, and stamps.
+- "+ Add scene" on a chapter's heading adds "New Card" after the chapter's last scene and puts the cursor in it. The new scene is placed if the one before it is, and unplaced if that one is or if the chapter was empty.
+- Dragging a scene onto the top half of another puts it before that one, and onto the bottom half after it. It takes the other scene's chapter, and is placed or unplaced like that scene.
+- Clicking a chapter's heading folds or unfolds it in the list. The column always shows every scene. "Fold all" and "Unfold all" do it for every chapter.
+- The edge between the list and the column can be dragged, and moved with the arrow keys when it has the focus. The list is 180 to 800 pixels wide and starts at 300.
+- What is folded, the width, and whether the list is hidden are remembered on this device.
 
 ## The bar
 
-"Total N words", which counts the text of the scenes that are listed, "Import text", "Import from Scrivener", which opens the [manuscript import](import.md), and "Colours".
+"Total N words", which counts the main texts that are shown, "Contents", which shows or hides the list, "Import text", "Import from Scrivener", which opens the [manuscript import](import.md), and "Colours".
 
-## The list
-
-- Scenes of the chosen chapters in story order, under the headings of their chapters. In each chapter, placed scenes come first and unplaced ones last, marked "unplaced".
-- A chapter without scenes has its heading too.
-- A row shows the title, the number of words in the text, and stamps. The title of the open scene can be edited there.
-- Opening the view opens the scene that was last clicked in any view, or else the first in the list. The page has the focus.
-- With no scenes at all it says "No scenes yet." and offers "+ Add scene".
-
-### Choosing scenes
-
-- Click opens a scene. `Cmd`+click and `Shift`+click select several, as in every view. Their texts then show one after another. A range leaves out scenes in folded chapters.
-- Double-click opens Edit scene.
-- `Delete`, `U` and the arrow keys do nothing to scenes here, because this view is for typing. There is no right-click menu.
-
-### Adding
-
-"+ Add scene" on a chapter's heading unfolds it, adds "New Card" after the chapter's last scene and opens it, ready to write. The new scene is placed if the one before it is, and unplaced if that one is or if the chapter was empty.
-
-### Moving
-
-Dragging a scene onto the top half of another puts it before that one, and onto the bottom half after it. It takes the other scene's chapter, and is placed or unplaced like that scene.
-
-### Folding and width
-
-- Clicking a chapter's heading folds or unfolds it. A folded heading shows the number of scenes. "Fold all" and "Unfold all" do it for every chapter. What is folded is remembered on this device.
-- The edge between the list and the page can be dragged, and moved with the arrow keys when it has the focus. The list is 180 to 800 pixels wide and starts at 300. The width is remembered on this device.
-
-A tag or stamp filter fades scenes in the list to 30%. They can still be opened.
-
-## The page
-
-Above the text: the scene's colour dot, its title in a field, the number of words, "+ Add note" and "Notes". Below that is a thin strip "Stamps" with the scene's stamps and "+ Stamp".
-
-Words are counted as they are typed, here, in the list, in the total and in the word meter.
-
-### Several scenes
-
-With two or more scenes selected, the heading says "N scenes selected" with their words together. The texts follow each other in story order. Between them is a line like a perforation, with a pair of scissors, the title of the next scene and its words. Each has its title in a field and its chapter's name.
-
-There is one bar of tools, which acts on the text that has the focus. The Notes column shows the notes of that scene, headed "Notes for: title". Everything works as with one scene, including tag notes and Detect tags.
+If [passage notes](writing-text.md#notes-on-the-text) stay, which is [open](open-questions.md#still-open), "+ Add note" and "Notes" are here too. They act on the scene that has the cursor.
 
 ## Import text
 
@@ -61,6 +55,8 @@ A quick way to paste text for scenes that already exist. "Import text" opens a b
 
 ## Checks
 
-- After typing three words in an empty scene, the row, the total and the word meter have gone up by three.
-- Pressing `Backspace` in the page with several scenes selected deletes only text.
+- Three scenes of which the second has only a summary read as one column: text, a lighter summary, text.
+- After typing three words in a scene's empty main text, its row, the total and the word meter have gone up by three. Typing in a summary changes none of them.
+- Moving a scene to another chapter in Scenes moves its text in the column.
+- Pressing `Backspace` at the start of a scene deletes nothing.
 - Pasting "# the STORM" matches a scene named "The storm".

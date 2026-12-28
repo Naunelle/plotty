@@ -204,7 +204,7 @@ Small bubbles that explain something once, in four places: the wheel's outer tra
 
 - **The page:** the skin, full width, tabs, hidden parts, tips that were seen, how autosave works, and the copies.
 - **Windows and panels:** place and size of the Jotter, Edit scene, Colours, Stamps, the window of a tag, Find & replace and the scene text panel, and which of them are open. All notes and dialogs always start closed.
-- **Text:** smart quotes, the strip of quick colours, whether Notes is open and its filter, folded chapters, and the width of the list.
+- **Text:** smart quotes, the strip of quick colours, whether Notes is open and its filter, folded chapters, and the width of the contents and whether they show.
 - **Wheel:** its place and size.
 
 Everything else starts afresh: the selection, filters, chosen chapters, "Include unplaced", and the switches inside a view, such as Overview or List.

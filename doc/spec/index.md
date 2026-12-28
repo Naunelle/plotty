@@ -42,7 +42,7 @@ It is a single web page that works without a server or an account. The story sta
 | [Finding things](finding.md)                | All notes, Jotter, Find & replace                                                       |
 | [Importing a manuscript](import.md)         | Bringing in text from Scrivener or other programs                                       |
 | [Scenes](scenes.md)                         | Overview, Cards and List                                                                |
-| [Text](text.md)                             | The list of scenes beside a page for writing                                            |
+| [Text](text.md)                             | The story as one continuous text, scene after scene                                     |
 | [Wheel](wheel.md)                           | The story as a circle, threads on the wheel, wheels by chapter                          |
 | [Book](book.md)                             | Parts and chapters as an outline                                                        |
 | [Threads](threads.md)                       | Each tag over time, as rows and as a web, and the window of a tag                       |

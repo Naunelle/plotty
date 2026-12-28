@@ -161,8 +161,8 @@ How names are found is in [Story model](story-model.md#finding-names-in-text).
 A scene's text beside any other view: Scenes, Wheel (not by chapter), Book, Threads, Tags, Count and Staves. "Scene text" in the bar above the view opens and closes it. Whether it is open is remembered on this device.
 
 - It shows the scene last clicked in any view, and stays with it when the view changes. With none it says "Click a scene to write or read its text here."
-- It has everything of the page in Text: the colour dot, title and chapter, stamps, words, "+ Add note", Notes and all tools.
-- When several scenes are selected in the view, or the window of a tag shows several, it shows them one after another, as in [Text](text.md#several-scenes).
+- It has the colour dot, title and chapter, stamps, words, "+ Add note", Notes and all tools.
+- When several scenes are selected in the view, or the window of a tag shows several, it shows them one after another in story order, as in [Text](text.md).
 - While the text has the focus, keys act on the text only and never on the scenes selected in the view.
 
 ### Where it is
