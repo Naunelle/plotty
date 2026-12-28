@@ -42,9 +42,10 @@ afterEach(() => {
 
 describe("the port behaves like the prototype", () => {
   test("constants", () => {
+    const protoValues: Record<string, unknown> = { ...proto };
     for (const [name, value] of Object.entries(port)) {
       if (typeof value === "function") continue;
-      expect(value, name).toEqual(proto[name as keyof Port]);
+      expect(value, name).toEqual(protoValues[name]);
       compared.add(name);
     }
   });
@@ -303,10 +304,10 @@ describe("the port behaves like the prototype", () => {
         ]),
       ];
       const targets: BandTarget[] = [
-        ...s.chapters.map((c) => ({ t: "card", id: c.id })),
-        ...bands.map((b) => ({ t: "band", key: b.key })),
+        ...s.chapters.map((c): BandTarget => ({ t: "card", id: c.id })),
+        ...bands.map((b): BandTarget => ({ t: "band", key: b.key })),
         { t: "new" },
-        { t: "end" },
+        { t: "none" },
       ];
       for (const d of drags)
         for (const t of targets)

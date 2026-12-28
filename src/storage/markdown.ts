@@ -18,6 +18,7 @@ import { stickersFromMd, stickersOf, stickersToMd } from "../model/stickers.ts";
 import { CIRCLE_STAGES, DICHOTOMY_DEFAULT } from "../model/structure.ts";
 import { TAG_REF_MODES } from "../model/tags.ts";
 import { parseWords } from "../model/words.ts";
+import { isRecord, parseJson, textOf } from "./json.ts";
 
 /**
  * Files say which version wrote them. Version 2 escapes backslashes, line breaks
@@ -477,13 +478,13 @@ export function markdownToCards(md: string): ParsedStory {
       }
       if (listMode === "critique" && (m = line.match(/^\s{2}-\s*(\{.*\})\s*$/))) {
         try {
-          const n = JSON.parse(m[1]);
-          if (n && n.id)
+          const n = parseJson(m[1]);
+          if (isRecord(n) && n.id)
             (current.critique ||= []).push({
-              id: String(n.id),
-              text: String(n.text || ""),
-              thread: String(n.thread || ""),
-              quote: String(n.quote || ""),
+              id: textOf(n.id),
+              text: textOf(n.text),
+              thread: textOf(n.thread),
+              quote: textOf(n.quote),
             });
         } catch {}
         continue;

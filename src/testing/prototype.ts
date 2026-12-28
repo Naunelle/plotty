@@ -46,7 +46,9 @@ export function loadPrototype(names: string[]): Port {
   const start = html.lastIndexOf("<script>") + "<script>".length;
   const script = html.slice(start, html.lastIndexOf("</script>"));
   const reactDom = { createRoot: () => ({ render: () => {} }), createPortal: () => null };
-  // oxlint-disable-next-line typescript/no-implied-eval
+  // The type is a claim, not a check: the prototype has no types, and the tests
+  // that use it are what check it.
+  // oxlint-disable-next-line typescript/no-implied-eval, typescript/no-unsafe-type-assertion
   const run = new Function("React", "ReactDOM", `${script}\nreturn { ${names.join(", ")} };`) as (
     react: object,
     reactDom: object,

@@ -16,15 +16,11 @@ export function wordStats(cards: Card[], goal: number | null): WordStats {
   const total = cards.reduce((n, c) => n + (c.words || 0), 0);
   const unwritten = cards.filter((c) => !isWritten(c));
   const auto = unwritten.filter((c) => !manual(c));
-  const manualSum = unwritten.filter(manual).reduce((n, c) => n + (c.wordTarget as number), 0);
+  const manualSum = unwritten.filter(manual).reduce((n, c) => n + (c.wordTarget || 0), 0);
   const remaining = target > 0 ? Math.max(0, target - total) : 0;
   const autoEach = target > 0 && auto.length ? Math.max(0, remaining - manualSum) / auto.length : 0;
   const targetOf = (c: Card): number | null =>
-    manual(c)
-      ? (c.wordTarget as number)
-      : !isWritten(c) && target > 0
-        ? Math.round(autoEach)
-        : null;
+    manual(c) ? c.wordTarget || 0 : !isWritten(c) && target > 0 ? Math.round(autoEach) : null;
   return {
     total,
     goal,

@@ -214,17 +214,13 @@ export interface Band {
   chs: string[];
 }
 
-export interface BandDrag {
-  t: "ch" | "part" | "unpart";
-  id?: string;
-  key?: string;
-}
+export type BandDrag = { t: "ch"; id: string } | { t: "part" | "unpart"; key: string };
 
-export interface BandTarget {
-  t: string;
-  id?: string;
-  key?: string;
-}
+export type BandTarget =
+  | { t: "card"; id: string }
+  | { t: "band"; key: string }
+  | { t: "new" }
+  | { t: "none" };
 
 export interface DraftSection {
   title: string;

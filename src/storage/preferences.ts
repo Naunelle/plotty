@@ -1,5 +1,6 @@
 /* Per-device view preferences, kept in localStorage. */
 import type { TabPrefs } from "../model/types.ts";
+import { isRecord, parseJson } from "./json.ts";
 
 export const TOUCH_FIRST =
   typeof window !== "undefined" &&
@@ -60,7 +61,7 @@ export function normaliseTabPrefs(prefs: Partial<TabPrefs> | null | undefined): 
     ...p,
     order: (p.order || []).map(ren),
     hidden: (p.hidden || []).map(ren),
-    start: ren(p.start as string),
+    start: ren(p.start ?? ""),
   };
   const order = (p.order || []).filter((v, i, a) => VIEWS.includes(v) && a.indexOf(v) === i);
   VIEWS.forEach((v) => {
@@ -73,6 +74,18 @@ export function normaliseTabPrefs(prefs: Partial<TabPrefs> | null | undefined): 
   };
 }
 
+const strings = (v: unknown): string[] | undefined =>
+  Array.isArray(v) ? v.filter((x) => typeof x === "string") : undefined;
+
+/** Stored preferences of an unexpected shape count as none. */
+function readTabPrefs(v: unknown): Partial<TabPrefs> | null {
+  if (!isRecord(v)) return null;
+  const order = strings(v.order);
+  const hidden = strings(v.hidden);
+  if ((v.order && !order) || (v.hidden && !hidden)) return null;
+  return { order, hidden, start: typeof v.start === "string" ? v.start : undefined };
+}
+
 export function loadTabPrefs(): TabPrefs {
   try {
     const raw = localStorage.getItem(TABS_KEY);
@@ -81,7 +94,7 @@ export function loadTabPrefs(): TabPrefs {
         hidden: VIEWS.filter((v) => v !== "Wheel" && v !== "Ideas"),
         start: "Wheel",
       });
-    return normaliseTabPrefs(JSON.parse(raw || "null"));
+    return normaliseTabPrefs(readTabPrefs(parseJson(raw || "null")));
   } catch {
     return normaliseTabPrefs(null);
   }

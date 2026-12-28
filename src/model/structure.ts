@@ -62,15 +62,15 @@ export function structureDrop(
 ): Band[] {
   let out: Band[] = bands.map((b) => ({ ...b, chs: [...b.chs] }));
   if (drag.t === "ch") {
-    const id = drag.id as string;
+    const id = drag.id;
     if (target.t === "card" && target.id === id) return bands;
     out.forEach((b) => {
       b.chs = b.chs.filter((x) => x !== id);
     });
     if (target.t === "card") {
-      const b = out.find((x) => x.chs.includes(target.id as string));
+      const b = out.find((x) => x.chs.includes(target.id));
       if (!b) return bands;
-      b.chs.splice(b.chs.indexOf(target.id as string), 0, id);
+      b.chs.splice(b.chs.indexOf(target.id), 0, id);
     } else if (target.t === "band") {
       const b = out.find((x) => x.key === target.key);
       if (!b) return bands;

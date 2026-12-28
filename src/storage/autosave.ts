@@ -1,4 +1,5 @@
 import type { StoreKind, Autosave } from "../model/types.ts";
+import { isRecord, parseJson } from "./json.ts";
 
 const STORE_KINDS: StoreKind[] = ["local", "session"];
 
@@ -26,8 +27,15 @@ export function listAutosaves(): Autosave[] {
         const k = st.key(i);
         if (k && k.startsWith(AUTOSAVE_PREFIX)) {
           try {
-            const v = JSON.parse(st.getItem(k) as string);
-            if (v && v.md) out.push({ key: k, kind, ...v });
+            const v = parseJson(st.getItem(k) ?? "null");
+            if (isRecord(v) && typeof v.md === "string" && v.md)
+              out.push({
+                key: k,
+                kind,
+                md: v.md,
+                title: typeof v.title === "string" ? v.title : "",
+                savedAt: typeof v.savedAt === "number" ? v.savedAt : 0,
+              });
           } catch {}
         }
       }

@@ -1,5 +1,5 @@
 /* Plot threads: a thread is a name, linked to scenes by tags of type "Thread". */
-import type { StoryState } from "./types.ts";
+import type { CardTag, StoryState } from "./types.ts";
 import { GENERIC_PLACEHOLDER, chronoOrderMap } from "./cards.ts";
 import { THREAD_COLORS, hashColorIndex } from "./colours.ts";
 import { uid } from "./id.ts";
@@ -108,11 +108,13 @@ export function threadDelete(s: StoryState, name: string): StoryState {
   };
 }
 
+const noteOf = (t: CardTag): string => t.note ?? "";
+
 export function settleThreadRoles(s: StoryState): StoryState {
   const names = new Set<string>();
   s.cards.forEach((c) =>
     (c.tags || []).forEach((t) => {
-      if (t.type === "Thread" && t.role === "auto") names.add(t.note as string);
+      if (t.type === "Thread" && t.role === "auto") names.add(noteOf(t));
     }),
   );
   if (!names.size) return s;
@@ -120,7 +122,7 @@ export function settleThreadRoles(s: StoryState): StoryState {
   const roleOf: Record<string, Record<string, string>> = {};
   names.forEach((name) => {
     const linked = s.cards
-      .filter((c) => (c.tags || []).some((t) => t.type === "Thread" && t.note === name))
+      .filter((c) => (c.tags || []).some((t) => t.type === "Thread" && noteOf(t) === name))
       .sort((a, b) => (order[a.id] ?? 1e9) - (order[b.id] ?? 1e9));
     roleOf[name] = {};
     linked.forEach((c, i) => {
@@ -130,12 +132,12 @@ export function settleThreadRoles(s: StoryState): StoryState {
   return {
     ...s,
     cards: s.cards.map((c) =>
-      (c.tags || []).some((t) => t.type === "Thread" && roleOf[t.note as string])
+      (c.tags || []).some((t) => t.type === "Thread" && roleOf[noteOf(t)])
         ? {
             ...c,
             tags: c.tags.map((t) =>
-              t.type === "Thread" && roleOf[t.note as string] && roleOf[t.note as string][c.id]
-                ? { ...t, role: roleOf[t.note as string][c.id] }
+              t.type === "Thread" && roleOf[noteOf(t)] && roleOf[noteOf(t)][c.id]
+                ? { ...t, role: roleOf[noteOf(t)][c.id] }
                 : t,
             ),
           }

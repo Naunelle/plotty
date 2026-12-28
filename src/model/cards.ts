@@ -79,7 +79,7 @@ export const scopeIds = (f: ChapterScope): string[] | null =>
   f === "all" || f == null ? null : Array.isArray(f) ? f : [f];
 
 export const inScope = (f: ChapterScope, id: string | null): boolean =>
-  f === "all" || f == null || (Array.isArray(f) ? f.includes(id as string) : f === id);
+  f === "all" || f == null || (Array.isArray(f) ? id !== null && f.includes(id) : f === id);
 
 export const scopeFirst = (f: ChapterScope): string | null =>
   f === "all" || f == null ? null : Array.isArray(f) ? f[0] || null : f;
