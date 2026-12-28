@@ -7,7 +7,7 @@ What is still to be decided, what is for later, what was inferred, and how this 
 Nobody has decided these. Ask the owner before building the parts that depend on them.
 
 1. **Setup and Payoff.** They are kinds of tag. Are a setup and its payoff joined in some way, so that the app can tell when a setup is never paid off?
-2. **Kinds.** Must every tag have one? Can the author add kinds? Can a kind carry more than its name, as a "kind of a kind"?
+2. **Kinds.** Must every tag have one? Can the author add kinds?
 3. **The warning about a tag that never matters.** Where does it show? Can the author dismiss it?
 4. **Tagging by names.** Tags found in a précis or a main text get an intensity of 1. Is that right for a name that is only mentioned?
 5. **Major turning points.** A scene can [have the mark](story-model.md#major-turning-point), but nothing sets it. How does the author do that, or is a turning point a kind of tag?
@@ -36,7 +36,6 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 21. **The overall band in [Intensity](intensity.md#overall).** The owner wants one single graph with a line for each tag. Is a sum of all lines still useful below it? It is hidden at first.
 22. **[Components to reuse](how-it-is-built.md#recommended).** The owner agreed to TypeScript with contracts, and asked for popular, well-designed components. The tools and components on that page are recommendations. Are they right?
 23. **The name of the app.** The owner calls it Plotty. The title on the page and in the browser's tab is [Story Shape](page-frame.md#buttons), as in the prototype. Which one does the new app have?
-24. **Details of a tag.** Is one free [description](story-model.md#what-a-tag-has) enough, or should a tag also have separate details, such as Cinderella's age and what she looks like? Until this is decided, there is one description.
 
 ## Later ideas
 

@@ -117,6 +117,10 @@ Tags are the main way to describe a scene. A tag is one general idea: a thing wi
 - **A colour** and **other names** (aliases).
 - **Notes,** in plain text, for commentary and quotations.
 
+**Every tag has the same shape, whatever its kind.** The kind only groups tags, for example in lists and in [Intensity](intensity.md). It never adds fields: a character has no field for age or looks, and an object none for its owner. Such things go into the description, which is one piece of free writing.
+
+**Why:** tags are free-form. Structured details for each kind would make the app far too complicated, and may never be needed. Don't add them.
+
 ### Linking a tag to a scene
 
 A new tag isn't linked to any scene. A scene can have any number of tags, or none, and is linked to a tag at most once. A **tag link** can have a **passage**, which is the name as it stands in the précis or the main text, and a rich text **comment**.
@@ -223,5 +227,6 @@ The author can give any scene any colour, and colours have no meaning of their o
 - "Mara" is found in a précis with "Mara's", and not in "Marathon".
 - Two changes 0.3 seconds apart are undone together, and two that are 2 seconds apart one by one.
 - After 101 changes, 100 can be undone.
+- Changing the kind of a tag changes nothing else about it, and shows no other fields.
 - A tag without a description works like any other, and nothing in the app remarks on it.
 - A chapter that is added has no scenes. A story always has at least one chapter.
