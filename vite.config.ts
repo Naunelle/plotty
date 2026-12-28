@@ -29,6 +29,76 @@ export default defineConfig({
       "vite-plus/prefer-vite-plus-imports": "error",
       "vite-plus/vitest-matcher-types": "error",
     },
+    // Layers import only from the layers below them. See doc/plans/architecture.md.
+    overrides: [
+      {
+        files: ["src/model/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            {
+              patterns: [
+                {
+                  group: [
+                    "react",
+                    "react-dom",
+                    "react-dom/*",
+                    "**/storage/**",
+                    "**/state/**",
+                    "**/features/**",
+                    "**/editor/**",
+                    "**/ui/**",
+                    "**/theme/**",
+                  ],
+                  message: "The model uses no React and nothing from other layers.",
+                },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        files: ["src/storage/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            {
+              patterns: [
+                {
+                  group: [
+                    "react",
+                    "react-dom",
+                    "react-dom/*",
+                    "**/state/**",
+                    "**/features/**",
+                    "**/editor/**",
+                    "**/ui/**",
+                    "**/theme/**",
+                  ],
+                  message: "Storage uses only the model.",
+                },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        files: ["src/state/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            {
+              patterns: [
+                {
+                  group: ["**/features/**", "**/editor/**", "**/ui/**"],
+                  message: "State uses only storage and the model.",
+                },
+              ],
+            },
+          ],
+        },
+      },
+    ],
     options: {
       typeAware: true,
       typeCheck: true,
