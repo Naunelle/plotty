@@ -1,0 +1,11 @@
+.note {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--file-ext);
+  background: var(--surface-help);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 5px 8px;
+  max-width: 340px;
+  margin: 4px 0 6px;
+}

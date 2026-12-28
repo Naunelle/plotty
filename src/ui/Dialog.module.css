@@ -1,0 +1,35 @@
+.dialog {
+  border: none;
+  border-radius: 10px;
+  padding: 20px;
+  width: 430px;
+  max-width: 92vw;
+  background: var(--surface);
+  color: var(--ink-body);
+  box-shadow: var(--shadow-dialog);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.title {
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}

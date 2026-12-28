@@ -1,0 +1,188 @@
+.bar {
+  padding: 0 16px var(--chapter-gap);
+  background: var(--chapter-bar);
+  border-bottom: 1px solid var(--chapter-border);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 16px;
+  padding-top: 6px;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--chapter-label);
+  align-self: center;
+  margin-right: 4px;
+}
+
+.tabs {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: flex-end;
+  gap: 3px;
+  min-width: 0;
+  overflow: auto hidden;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border: 1px solid var(--own-dark, var(--chapter-border));
+  border-bottom: var(--chapter-foot);
+  border-radius: var(--chapter-radius);
+  background: var(--own, var(--chapter-tab));
+  color: var(--chapter-ink);
+}
+
+.tab[data-on="true"] {
+  border-color: var(--chapter-on-edge);
+  border-bottom: 1px solid var(--chapter-on-foot);
+  border-top: 1px solid var(--chapter-on-edge);
+  background: var(--chapter-on-bg);
+  color: var(--chapter-on-ink);
+  box-shadow: var(--chapter-glow);
+}
+
+.tab[data-on="true"][data-coloured="true"] {
+  border-top: 4px solid var(--own-dark, var(--chapter-on-edge));
+}
+
+.tab[data-dragged="true"] {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+.name {
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  text-transform: var(--caps);
+  letter-spacing: var(--spacing);
+  white-space: nowrap;
+  padding: 6px 16px 5px;
+}
+
+.tab[data-on="true"] .name {
+  font-weight: 600;
+  padding: 7px 18px 6px;
+}
+
+.delete {
+  position: absolute;
+  right: 2px;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--chapter-border);
+  color: var(--chapter-ink);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0;
+}
+
+.tab:hover .delete,
+.pill:hover .delete,
+.delete:focus-visible {
+  opacity: 1;
+}
+
+.landing {
+  flex-shrink: 0;
+  width: 3px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.add {
+  border: none;
+  background: none;
+  color: var(--chapter-ink);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 6px 10px 5px;
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding-bottom: 5px;
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pillName {
+  border: 1px solid var(--pill-border);
+  border-radius: 12px;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 12px;
+  white-space: nowrap;
+}
+
+.pillName[aria-pressed="true"] {
+  border-color: var(--pill-on-bg);
+  background: var(--pill-on-bg);
+  color: var(--pill-on-ink);
+  font-weight: 600;
+}
+
+.addPart {
+  border: 1px dashed var(--pill-dashed);
+  border-radius: 12px;
+  background: none;
+  color: var(--chapter-ink);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 10px;
+}
+
+.addPart:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.loss {
+  padding: 8px 10px;
+  border: 1px solid var(--danger-border);
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.confirm {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.downloaded {
+  margin-left: 8px;
+  color: var(--saved-ink);
+}

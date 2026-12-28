@@ -1,0 +1,243 @@
+/*
+ * The two looks. A component's stylesheet uses these variables, never a fixed colour.
+ * The look is chosen by data-look on the root element. See look.ts.
+ */
+:root {
+  color-scheme: light;
+  --font: system-ui, sans-serif;
+  --tab-on-bg: #f0f5e9;
+  --shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.15);
+  --shadow-dialog: 0 8px 30px rgba(0, 0, 0, 0.25);
+  --backdrop: rgba(0, 0, 0, 0.35);
+
+  /* Text */
+  --ink: #222222;
+  --ink-strong: #333333;
+  --ink-body: #444444;
+  --ink-soft: #555555;
+  --ink-muted: #777777;
+  --ink-faint: #888888;
+  --ink-disabled: #999999;
+
+  /* Surfaces */
+  --page: #fdfdfc;
+  --surface: #ffffff;
+  --surface-soft: #fafaf8;
+  --surface-hover: #f4f4f4;
+  --surface-help: #f7f6f4;
+  --border: #dddddd;
+  --border-soft: #eeeeee;
+  --border-mid: #e4e2de;
+
+  /* Buttons that are switched on */
+  --on-bg: #333333;
+  --on-ink: #ffffff;
+
+  /* Top bar and view tabs */
+  --top-bg: #bdb9b0;
+  --top-edge: #a39e94;
+  --bar-bg: #f0f5e9;
+  --bar-border: #aebf9b;
+  --tab-bg: #c4d3b3;
+  --tab-ink: #44593a;
+  --tab-on-ink: #1f2d18;
+
+  /* Undo and redo */
+  --history-bg: #185fa5;
+  --history-ink: #ffffff;
+  --history-off-bg: #c9d6e6;
+  --history-off-ink: #8da3bf;
+  --history-border: transparent;
+
+  /* Accent */
+  --accent: #185fa5;
+  --meter: #378add;
+  --meter-track: #eeeeee;
+
+  /* Chapters and parts */
+  --chapter-bar: #e6f0fb;
+  --chapter-border: #aac1ec;
+  --chapter-tab: #c9dcf5;
+  --chapter-ink: #2a4a7a;
+  --chapter-on-bg: #ffffff;
+  --chapter-on-ink: #111111;
+  --chapter-label: #6b86b0;
+  --pill-bg: #f0eeec;
+  --pill-border: #c9c4bd;
+  --pill-ink: #5a5750;
+  --pill-on-bg: #2a4a7a;
+  --pill-on-ink: #ffffff;
+  --pill-dashed: #9ab3d8;
+
+  /* Messages */
+  --danger-bg: #fcebeb;
+  --danger-border: #f7c1c1;
+  --danger-ink: #791f1f;
+  --danger-strong: #e24b4a;
+  --danger-strong-border: #a32d2d;
+  --danger-off: #f3d4d4;
+  --danger-outline: #dd5240;
+  --restart-bg: #fbeaea;
+  --restart-border: #e8a8a8;
+  --restart-strong: #d85a30;
+  --warn-bg: #fff8e6;
+  --warn-border: #f0dca8;
+  --warn-ink: #6b5200;
+  --warn-line: #8a7a4a;
+  --warn-item: #d9c27a;
+  --restore-bg: #fac775;
+  --restore-border: #ba7517;
+  --restore-ink: #412402;
+  --info-bg: #eef4ff;
+  --info-border: #cfdcf5;
+  --info-ink: #2b4a7a;
+  --unsaved-ink: #b5651d;
+  --saved-ink: #3b6d11;
+
+  /* File buttons and the About button */
+  --file-border: #cfcab8;
+  --file-fold: #e1ddcc;
+  --file-ext: #8a8a8a;
+  --import-ink: #0c447c;
+  --export-ink: #27500a;
+  --about-bg: #f1efe8;
+  --about-border: #d3d1c7;
+
+  /* Shapes that differ between the looks */
+  --caps: none;
+  --spacing: normal;
+  --tab-size: 12px;
+  --tab-weight: 400;
+  --tab-on-weight: 600;
+  --tab-glow: none;
+  --tab-edge: var(--bar-border);
+  --tab-on-edge: var(--bar-border);
+  --history-size: 12px;
+  --history-glow: none;
+  --history-off-opacity: 1;
+  --chapter-radius: 8px 8px 0 0;
+  --chapter-gap: 0;
+  --chapter-foot: none;
+  --chapter-on-edge: var(--chapter-border);
+  --chapter-on-foot: var(--chapter-on-bg);
+  --chapter-glow: none;
+  --meter-bg: #e6f0fb;
+  --meter-border: #aac1ec;
+  --meter-ink: #555555;
+  --count-ink: #222222;
+  --count-bg: transparent;
+  --count-border: transparent;
+  --count-glow: none;
+  --look-on-bg: #44593a;
+  --look-on-ink: #ffffff;
+  --floor: none;
+}
+
+:root[data-look="neon"] {
+  color-scheme: dark;
+  --font: "Courier New", ui-monospace, monospace;
+  --tab-on-bg: #00e5ff;
+  --ink: #cfffff;
+  --ink-strong: #bbf6fb;
+  --ink-body: #a9f4fa;
+  --ink-soft: #98f1fa;
+  --ink-muted: #63bacb;
+  --ink-faint: #59b5c8;
+  --ink-disabled: #4fb1c4;
+  --page: #02030a;
+  --surface: #06080f;
+  --surface-soft: #14140b;
+  --surface-hover: #090c17;
+  --surface-help: #16130d;
+  --border: #161f3a;
+  --border-soft: #0a0e1b;
+  --border-mid: #151d37;
+  --on-bg: #bbf6fb;
+  --on-ink: #06080f;
+  --top-bg: #02030a;
+  --top-edge: #1f3a55;
+  --bar-bg: #17200a;
+  --bar-border: #374923;
+  --tab-bg: #02030a;
+  --tab-ink: #4aa8b8;
+  --tab-on-ink: #000000;
+  --history-bg: transparent;
+  --history-ink: #ff2bd6;
+  --history-off-bg: transparent;
+  --history-off-ink: #ff2bd6;
+  --history-border: #ff2bd6;
+  --accent: #0f85fa;
+  --meter: #00e5ff;
+  --meter-track: #0a0e1b;
+  --chapter-bar: #02030a;
+  --chapter-border: #1f3a55;
+  --chapter-tab: #02030a;
+  --chapter-ink: #9be9f5;
+  --chapter-on-bg: #02030a;
+  --chapter-on-ink: #ffe600;
+  --chapter-label: #5a82c1;
+  --pill-bg: #0a0e1b;
+  --pill-border: #3ca1b5;
+  --pill-ink: #98f1fa;
+  --pill-on-bg: #a7c3ed;
+  --pill-on-ink: #06080f;
+  --pill-dashed: #132a4d;
+  --danger-bg: #240101;
+  --danger-border: #3c0000;
+  --danger-ink: #f4a7a7;
+  --danger-strong: #f83534;
+  --danger-strong-border: #e12929;
+  --danger-off: #2e0707;
+  --danger-outline: #f44029;
+  --restart-bg: #240202;
+  --restart-border: #470909;
+  --restart-strong: #f14e18;
+  --warn-bg: #261b00;
+  --warn-border: #493603;
+  --warn-ink: #ffeeb5;
+  --warn-line: #bba04e;
+  --warn-item: #614d0e;
+  --restore-bg: #613c00;
+  --restore-border: #ff970b;
+  --restore-ink: #ffe7cb;
+  --info-bg: #000c22;
+  --info-border: #041433;
+  --info-ink: #a7c3ec;
+  --unsaved-ink: #f77f12;
+  --saved-ink: #d1fcad;
+  --file-border: #38321d;
+  --file-fold: #2e2914;
+  --file-ext: #58b5c7;
+  --import-ink: #a5d2ff;
+  --export-ink: #d9ffbe;
+  --about-bg: #1e1b0e;
+  --about-border: #1a2546;
+
+  --caps: uppercase;
+  --spacing: 0.06em;
+  --tab-size: 10.5px;
+  --tab-weight: 400;
+  --tab-on-weight: 700;
+  --tab-glow: 0 0 12px #00e5ff, 0 0 3px #00e5ff;
+  --tab-edge: #14284a;
+  --tab-on-edge: #00e5ff;
+  --history-size: 11px;
+  --history-glow: 0 0 8px #ff2bd666;
+  --history-off-opacity: 0.35;
+  --chapter-radius: 4px;
+  --chapter-gap: 6px;
+  --chapter-foot: 1px solid var(--chapter-border);
+  --chapter-on-edge: #ffe600;
+  --chapter-on-foot: #ffe600;
+  --chapter-glow: 0 0 8px #ffe600aa, inset 0 0 6px #ffe60033;
+  --meter-bg: transparent;
+  --meter-border: #00e5ff;
+  --meter-ink: #4aa8b8;
+  --count-ink: #ff4a1a;
+  --count-bg: #12040a;
+  --count-border: #3a1020;
+  --count-glow: 0 0 6px #ff4a1a;
+  --look-on-bg: #c3d9bb;
+  --look-on-ink: #06080f;
+  --floor: block;
+}

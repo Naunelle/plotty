@@ -1,0 +1,47 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--border-mid);
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid var(--meter-border);
+  border-radius: 6px;
+  background: var(--meter-bg);
+  color: var(--meter-ink);
+  letter-spacing: var(--spacing);
+  text-transform: var(--caps);
+}
+
+.total {
+  padding: 0 6px;
+  border: 1px solid var(--count-border);
+  border-radius: 3px;
+  background: var(--count-bg);
+  color: var(--count-ink);
+  text-shadow: var(--count-glow);
+}
+
+.meter progress {
+  width: 120px;
+  height: 6px;
+  accent-color: var(--meter);
+}
+
+.meter label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

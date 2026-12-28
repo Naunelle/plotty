@@ -1,0 +1,60 @@
+.button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.bar {
+  background: var(--bar-bg);
+  border-color: var(--bar-border);
+}
+
+.bar[aria-pressed="true"],
+.bar[aria-expanded="true"] {
+  background: var(--on-bg);
+  color: var(--on-ink);
+}
+
+.danger {
+  background: var(--danger-strong);
+  border-color: var(--danger-strong-border);
+  color: #ffffff;
+}
+
+.danger:disabled {
+  background: var(--danger-off);
+  border-color: var(--danger-off);
+}
+
+.restart {
+  background: var(--restart-bg);
+  border-color: var(--restart-border);
+  color: var(--danger-ink);
+}
+
+.quiet {
+  background: var(--about-bg);
+  border-color: var(--about-border);
+}
+
+.link {
+  border: none;
+  background: none;
+  text-decoration: underline;
+  color: inherit;
+}
+
+.restore {
+  background: var(--restore-bg);
+  border-color: var(--restore-border);
+  color: var(--restore-ink);
+  white-space: nowrap;
+}

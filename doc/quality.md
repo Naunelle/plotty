@@ -9,6 +9,7 @@ The rules are in [CLAUDE.md](../CLAUDE.md). This page says which tools check the
 | Coverage                               | `npm run test:coverage` |
 | Unused files, exports and packages     | `npm run unused`        |
 | Production build                       | `npm run build`         |
+| Browser tests, on a fresh build        | `npm run test:browser`  |
 
 All of these run on GitHub for every push to `main` and every pull request, in [.github/workflows/ci.yml](../.github/workflows/ci.yml). The site is published only from `main`, and only after they pass.
 
@@ -16,10 +17,11 @@ All of these run on GitHub for every push to `main` and every pull request, in [
 
 - **Unit tests** sit beside the file they test, as `name.test.ts`. Each one states the expected result in full.
 - **Prototype comparison** ([src/testing/prototype.test.ts](../src/testing/prototype.test.ts)) runs the prototype's own script next to the new code, with the same input, and expects the same answer. It is an addition to unit tests, not a replacement for them.
+- **Browser tests** ([e2e](../e2e)) use the built site in Chromium. `prototype.spec.ts` does the same steps in the prototype and here, and compares the files they export. The first time, run `npx playwright install --only-shell chromium`.
 
 ## Coverage
 
-At least 90% of statements, branches, functions and lines in `src/model`, and the same in `src/storage`. The prototype comparison is left out of this measurement, so it can't hide a function without its own tests. Reach the limit with more tests, not by leaving files out.
+At least 90% of statements, branches, functions and lines in `src/model`, and the same in `src/storage` and `src/state`. The hooks in `src/state` are covered by the browser tests instead. The prototype comparison is left out of this measurement, so it can't hide a function without its own tests. Reach the limit with more tests, not by leaving files out.
 
 ## Unused code
 

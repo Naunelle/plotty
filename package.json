@@ -9,6 +9,7 @@
     "check": "vp check",
     "test": "vp test",
     "test:coverage": "vp test --coverage --exclude src/testing/prototype.test.ts",
+    "test:browser": "npm run build && playwright test",
     "unused": "knip",
     "lint": "vp lint",
     "preview": "vp preview",
@@ -19,6 +20,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

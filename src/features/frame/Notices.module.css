@@ -1,0 +1,36 @@
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+.info {
+  background: var(--info-bg);
+  border-bottom: 1px solid var(--info-border);
+  color: var(--info-ink);
+}
+
+.warn {
+  background: var(--warn-bg);
+  border-bottom: 1px solid var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 5px 4px 9px;
+  border: 1px solid var(--warn-item);
+  border-radius: 6px 14px 6px 6px;
+  background: var(--surface);
+  color: var(--ink-strong);
+}
+
+.copy small {
+  color: var(--warn-line);
+  font-size: 11px;
+}
