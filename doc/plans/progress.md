@@ -45,22 +45,21 @@ The list of scenes, the page for writing and both imports are live. The page use
 - **Notes on the text** are beside the page: on passages, threads and tags, with Detect tags and the filters. `useNoteTools` adds them, and `src/editor/passages.ts` shows their highlights.
 - **Several selected scenes** are shown one after another (`ScenesText`), in the same frame as one scene (`TextFrame`).
 - **Find & replace** opens from every view. What it searches is a list in `src/model/storySearch.ts`. A new kind of text needs only an entry there.
-- **Next, in this order:** Jotter, and the scene text panel.
+- **Jotter** opens from every view. The notes it writes are in `src/model/storyNotes.ts`. The Jotter button on chapter wheels comes with Wheel.
+- **Next:** the scene text panel.
 - **Scrivener import** is live from Start Over and from Text. "Match on the wheel" comes with Wheel.
 - **All notes** is live. Until the scene text panel is here, choosing a note opens the Edit scene window, without selecting the note.
-- **Left, and needs the editor:** highlighting a passage for a note, the notes column beside the text, several scenes' texts at once, and the scene text panel.
 
-These parts of Wheel need parts of Text: matching imported scenes on the wheel (Scrivener import), reading scene text beside the wheel and from a thread's window, and setting how that text opens (scene text panel). The Jotter button on chapter wheels needs the Jotter, which can be built without the editor.
+These parts of Wheel need parts of Text: matching imported scenes on the wheel (Scrivener import), reading scene text beside the wheel and from a thread's window, and setting how that text opens (scene text panel).
 
 ## Not in the frame yet
 
-These buttons of the original arrive with the first view that needs them: Set up (including choosing which tabs show), Find & replace, Jotter and Scene text.
+These buttons of the original arrive with the first view that needs them: Set up (including choosing which tabs show) and Scene text.
 
 ## Not in the shared panels yet
 
 - **Tag filter:** "Library…" and "Scan text for tags…" come with Tags. A new view that dims scenes shows `TagFilterNote` above them, which says that a tag filter is on.
 - **Colours:** recolouring ideas comes with Ideas, and choosing a chapter by its place in the book with Book.
-- **Windows:** a click doesn't bring a window to the front. That comes with the Jotter, when there are more of them.
 - **Reset layout** comes with Set up.
 
 ## Open questions

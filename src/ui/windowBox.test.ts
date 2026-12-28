@@ -2,6 +2,7 @@ import { expect, test } from "vite-plus/test";
 import { broughtBack, cornerInside, resizedBox, shownBox } from "./windowBox.ts";
 
 const screen = { w: 1000, h: 700 };
+const limits = { w: { min: 320, max: 1000 }, h: { min: 160, max: 1000 } };
 const box = { x: 24, y: 240, w: 560, h: 400 };
 
 test("a window that fits is shown as it is", () => {
@@ -15,9 +16,9 @@ test("a window is shown no larger than the screen, and with a part in reach", ()
 });
 
 test("resizing stays within limits", () => {
-  expect(resizedBox(box, { w: 10, h: -20 }, screen)).toEqual({ ...box, w: 570, h: 380 });
-  expect(resizedBox(box, { w: -900, h: -900 }, screen)).toMatchObject({ w: 320, h: 160 });
-  expect(resizedBox(box, { w: 900, h: 900 }, screen)).toMatchObject({ w: 1000, h: 452 });
+  expect(resizedBox(box, { w: 10, h: -20 }, screen, limits)).toEqual({ ...box, w: 570, h: 380 });
+  expect(resizedBox(box, { w: -900, h: -900 }, screen, limits)).toMatchObject({ w: 320, h: 160 });
+  expect(resizedBox(box, { w: 900, h: 900 }, screen, limits)).toMatchObject({ w: 1000, h: 452 });
 });
 
 test("bringing back moves only a window that is partly off the screen", () => {

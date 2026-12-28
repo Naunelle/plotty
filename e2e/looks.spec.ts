@@ -78,6 +78,13 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
       await press(page, "Find next");
     },
   },
+  {
+    name: "Scenes, with the Jotter,",
+    view: "Scenes",
+    steps: async (page) => {
+      await press(page, "Jotter");
+    },
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

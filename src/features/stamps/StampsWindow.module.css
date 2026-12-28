@@ -1,6 +1,5 @@
 .window {
   position: fixed;
-  z-index: 1000;
   width: 296px;
   filter: drop-shadow(0 6px 10px var(--stamps-shadow));
   font-size: 12px;

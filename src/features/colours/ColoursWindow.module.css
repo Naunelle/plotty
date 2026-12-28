@@ -1,6 +1,5 @@
 .window {
   position: fixed;
-  z-index: 1000;
   min-width: 252px;
   max-width: calc(100vw - 16px);
   padding: 8px;

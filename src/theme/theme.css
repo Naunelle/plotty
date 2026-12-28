@@ -195,6 +195,18 @@
   --notes-bg: #fff8ec;
   --note-edge: #e0b040;
 
+  /* Jotter */
+  --jotter-bg: #fff9c9;
+  --jotter-bar: #f3eab5;
+  --jotter-tab: #e9dfa6;
+  --jotter-on-bg: #fff9c9;
+  --jotter-on-ink: #3b3200;
+  --jotter-edge: #cdbf73;
+  --jotter-ink: #3b3200;
+  --jotter-hint: #736728;
+  --jotter-line: rgba(88, 140, 190, 0.32);
+  --jotter-shadow: rgba(0, 0, 0, 0.28);
+
   /* Sheet of stamps */
   --stamps-ink: #b3292e;
   --stamps-paper: #f6ecd0;
@@ -364,6 +376,16 @@
   --frame-soft: #ff8a00;
   --notes-bg: #02030a;
   --note-edge: #ffb84d;
+  --jotter-bg: #020804;
+  --jotter-bar: #06140a;
+  --jotter-tab: #020804;
+  --jotter-on-bg: #7fff9a;
+  --jotter-on-ink: #020804;
+  --jotter-edge: #1f5a33;
+  --jotter-ink: #7fff9a;
+  --jotter-hint: #3fae62;
+  --jotter-line: #123f22;
+  --jotter-shadow: #3fff7a88;
   --stamps-ink: #cfffff;
   --stamps-paper: #0b1822;
   --stamps-field: #050a14;

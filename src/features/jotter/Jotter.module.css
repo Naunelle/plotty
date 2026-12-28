@@ -1,0 +1,136 @@
+.window {
+  --own-edge: var(--jotter-edge);
+  --paper-bg: var(--jotter-bg);
+  --paper-ink: var(--jotter-ink);
+  --paper-line: var(--jotter-line);
+  --paper-hint: var(--jotter-hint);
+
+  position: fixed;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding-bottom: 14px;
+  color: var(--jotter-ink);
+}
+
+/* Paper that was torn off a pad, along its lower edge. */
+.shadow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  filter: drop-shadow(2px 3px 4px var(--jotter-shadow));
+}
+
+.paper {
+  height: 100%;
+  background: linear-gradient(var(--jotter-edge), var(--jotter-edge)) top / 100% 1px no-repeat
+    var(--jotter-bg);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 6px),
+    95.83% calc(100% - 1px),
+    91.67% calc(100% - 6px),
+    87.5% calc(100% - 3px),
+    83.33% calc(100% - 6px),
+    79.17% calc(100% - 1px),
+    75% calc(100% - 6px),
+    70.83% calc(100% - 3px),
+    66.67% calc(100% - 6px),
+    62.5% calc(100% - 1px),
+    58.33% calc(100% - 6px),
+    54.17% calc(100% - 3px),
+    50% calc(100% - 6px),
+    45.83% calc(100% - 1px),
+    41.67% calc(100% - 6px),
+    37.5% calc(100% - 3px),
+    33.33% calc(100% - 6px),
+    29.17% calc(100% - 1px),
+    25% calc(100% - 6px),
+    20.83% calc(100% - 3px),
+    16.67% calc(100% - 6px),
+    12.5% calc(100% - 1px),
+    8.333% calc(100% - 6px),
+    4.167% calc(100% - 3px),
+    0% calc(100% - 6px)
+  );
+}
+
+.bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 6px 8px 0;
+  border-bottom: 1px solid var(--jotter-edge);
+  background: var(--jotter-bar);
+  cursor: move;
+  touch-action: none;
+}
+
+.bar button {
+  padding: 3px 7px;
+  border: none;
+  background: none;
+  color: var(--jotter-ink);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.bar .tab {
+  padding: 3px 10px;
+  border: 1px solid var(--jotter-edge);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: var(--jotter-tab);
+  font-size: 11px;
+}
+
+.bar .tab[aria-pressed="true"] {
+  margin-bottom: -1px;
+  padding-bottom: 4px;
+  background: var(--jotter-on-bg);
+  color: var(--jotter-on-ink);
+  font-weight: 600;
+}
+
+.bar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.bar .first {
+  margin-left: auto;
+}
+
+.name {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 6px 12px 4px;
+  overflow: hidden;
+  cursor: move;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  touch-action: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.window > [data-kind="paper"] {
+  padding: 0 10px;
+}
+
+.corner {
+  position: absolute;
+  right: 4px;
+  bottom: 10px;
+  width: 16px;
+  height: 16px;
+  color: var(--jotter-hint);
+  cursor: nwse-resize;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+}

@@ -149,8 +149,18 @@ export const colourStripSetting = new Setting("storyshape:colourstrip", switchFo
 
 export const stampsPlaceSetting = new Setting("storyshape:stampfloatpos", numbersFormat(CORNER));
 
+const BOX = ["x", "y", "w", "h"] as const;
+
 /** Where the Edit scene window was left, and its size. */
-export const sceneWindowSetting = new Setting(
-  "storyshape:scenefloatgeom",
-  numbersFormat(["x", "y", "w", "h"]),
-);
+export const sceneWindowSetting = new Setting("storyshape:scenefloatgeom", numbersFormat(BOX));
+
+/** Whether the Jotter is open, where it was left, and whether only its title shows. */
+export const jotterOpenSetting = new Setting("storyshape:notesopen", onOffFormat("off"));
+export const jotterBoxSetting = new Setting("storyshape:scratchpadgeom", {
+  read: (saved) => {
+    const box = numbersFormat(BOX).read(saved);
+    return box && { ...box, collapsed: /"collapsed":\s*true/.test(saved ?? "") };
+  },
+  write: (box: (Record<(typeof BOX)[number], number> & { collapsed: boolean }) | null) =>
+    box && JSON.stringify(box),
+});

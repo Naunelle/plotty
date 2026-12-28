@@ -9,6 +9,7 @@ import {
   smartQuotesSetting,
   tabsSetting,
   findSideSetting,
+  jotterBoxSetting,
   textListWidthSetting,
   tipsSeenSetting,
 } from "./settings.ts";
@@ -101,4 +102,13 @@ test("a width outside its limits counts as none", () => {
     return textListWidthSetting.load();
   };
   expect(["180", "412", "801", "9", "wide"].map(load)).toEqual([180, 412, 300, 300, 300]);
+});
+
+test("the Jotter is found where it was left, collapsed or not", () => {
+  const box = { x: 1, y: 2, w: 300, h: 200, collapsed: true };
+  expect(jotterBoxSetting.load()).toBeNull();
+  jotterBoxSetting.save(box);
+  expect(jotterBoxSetting.load()).toEqual(box);
+  localStorage.setItem("storyshape:scratchpadgeom", '{"x":1,"y":2,"w":300,"h":200}');
+  expect(jotterBoxSetting.load()).toEqual({ ...box, collapsed: false });
 });
