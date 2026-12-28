@@ -53,15 +53,15 @@ The list of scenes, the page for writing and both imports are live. The page use
 - **Several selected scenes** are shown one after another (`ScenesText`), in the same frame as one scene (`TextFrame`).
 - **Find & replace** opens from every view. What it searches is a list in `src/model/storySearch.ts`. A new kind of text needs only an entry there.
 - **Jotter** opens from every view. The notes it writes are in `src/model/storyNotes.ts`. The Jotter button on chapter wheels comes with Wheel.
-- **Next:** the scene text panel.
+- **The scene text panel** (`TextPanel`) shows the scene in focus, or the selected scenes, beside every view but Text and Ideas. It and Find & replace are both a `Dock` (`src/features/docks`), and `useDockRoom` gives a dock its column or row beside the view.
 - **Scrivener import** is live from Start Over and from Text. "Match on the wheel" comes with Wheel.
-- **All notes** is live. Until the scene text panel is here, choosing a note opens the Edit scene window, without selecting the note.
+- **All notes** is live. Choosing a note opens its scene's text with the note selected.
 
 These parts of Wheel need parts of Text: matching imported scenes on the wheel (Scrivener import), reading scene text beside the wheel and from a thread's window, and setting how that text opens (scene text panel).
 
 ## Not in the frame yet
 
-These buttons of the original arrive with the first view that needs them: Set up (including choosing which tabs show) and Scene text.
+These buttons of the original arrive with the first view that needs them: Set up (including choosing which tabs show).
 
 ## Not in the shared panels yet
 

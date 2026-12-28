@@ -195,6 +195,8 @@
   --notes-bg: #fff8ec;
   --note-edge: #e0b040;
 
+  --veil: rgba(255, 255, 255, 0.75);
+
   /* Jotter */
   --jotter-bg: #fff9c9;
   --jotter-bar: #f3eab5;
@@ -376,6 +378,7 @@
   --frame-soft: #ff8a00;
   --notes-bg: #02030a;
   --note-edge: #ffb84d;
+  --veil: rgba(0, 0, 0, 0.75);
   --jotter-bg: #020804;
   --jotter-bar: #06140a;
   --jotter-tab: #020804;

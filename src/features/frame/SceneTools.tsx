@@ -1,11 +1,12 @@
 import { Button } from "../../ui/Button.tsx";
 import { ColourButton } from "../scene-fields/SceneHead.tsx";
+import { takesTextPanel } from "../text/textPanelViews.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
 import styles from "./SceneTools.module.css";
 
 /** The scene in focus, and the windows that work on it. */
-export function SceneTools() {
-  const { focus, stamps, sceneWindow, jotter, layers } = useWorkspace();
+export function SceneTools({ view }: { view: string }) {
+  const { focus, stamps, sceneWindow, jotter, layers, textPanel } = useWorkspace();
   const { scene } = focus;
   const open = [
     { id: "sceneWindow", ...sceneWindow },
@@ -55,6 +56,17 @@ export function SceneTools() {
       >
         Jotter
       </button>
+      {takesTextPanel(view) && (
+        <button
+          type="button"
+          className={styles.tool}
+          aria-pressed={textPanel.isOpen}
+          title="Show or hide the text of the scene you last clicked"
+          onClick={textPanel.toggle}
+        >
+          Scene text
+        </button>
+      )}
       <button
         type="button"
         className={styles.tool}

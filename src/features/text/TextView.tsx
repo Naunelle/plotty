@@ -1,3 +1,4 @@
+import type { Editor } from "@tiptap/react";
 import { useState } from "react";
 import { blankCard, scopeFirst } from "../../model/cards.ts";
 import { draftWords } from "../../model/drafts.ts";
@@ -19,6 +20,9 @@ import { ScenesText } from "./ScenesText.tsx";
 import { TextList } from "./TextList.tsx";
 import styles from "./TextView.module.css";
 import { useTextRows } from "./useTextRows.ts";
+
+/** Tiptap's own command waits for the next frame, and would lose what is typed until then. */
+const startWriting = (editor: Editor) => editor.view.focus();
 
 /** Every scene listed beside a page for its text. */
 export function TextView({ name, scope }: ViewProps) {
@@ -83,7 +87,7 @@ export function TextView({ name, scope }: ViewProps) {
           {opened.length > 1 ? (
             <ScenesText cards={opened} />
           ) : (
-            <SceneText key={current.id} card={current} />
+            <SceneText key={current.id} card={current} onReady={startWriting} />
           )}
         </div>
       ) : (

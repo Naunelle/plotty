@@ -43,7 +43,7 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
     steps: async (page) => {
       await press(page, "Detail");
       await press(page, "List");
-      await page.locator("[data-scene]").first().click();
+      await page.locator("[data-scene]").first().dispatchEvent("click");
     },
   },
   {
@@ -87,6 +87,14 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
     },
   },
   {
+    name: "Scenes, with a scene's text,",
+    view: "Scenes",
+    steps: async (page) => {
+      await press(page, "Scene text");
+      await page.locator("[data-scene]").first().dispatchEvent("click");
+    },
+  },
+  {
     name: "Scenes, with the Jotter,",
     view: "Scenes",
     steps: async (page) => {
@@ -111,6 +119,10 @@ for (const width of [1280, 390]) {
         // Clicking would close the autosave panel, which should be measured too.
         await page.getByRole("button", { name: label, exact: true }).dispatchEvent("click");
         await expect(page.locator("html")).toHaveAttribute("data-look", label.toLowerCase());
+        // What is measured on the page, such as the height of its header, is used a frame later.
+        await page.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
         layouts.push(await layout(page));
       }
       expect(layouts[0].length).toBeGreaterThan(50);

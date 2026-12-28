@@ -9,6 +9,7 @@ import {
   smartQuotesSetting,
   tabsSetting,
   findSideSetting,
+  textPanelSidesSetting,
   jotterBoxSetting,
   textListWidthSetting,
   tipsSeenSetting,
@@ -111,4 +112,14 @@ test("the Jotter is found where it was left, collapsed or not", () => {
   expect(jotterBoxSetting.load()).toEqual(box);
   localStorage.setItem("storyshape:scratchpadgeom", '{"x":1,"y":2,"w":300,"h":200}');
   expect(jotterBoxSetting.load()).toEqual({ ...box, collapsed: false });
+});
+
+test("each view's side for the scene text is read as the original saved it", () => {
+  expect(textPanelSidesSetting.load()).toEqual({ shared: "right", locked: {} });
+  const saved = '{"def":"drawer","locks":{"Scenes":"side"}}';
+  localStorage.setItem("storyshape:panelmode", saved);
+  const sides = { shared: "bottom", locked: { Scenes: "right" } } as const;
+  expect(textPanelSidesSetting.load()).toEqual(sides);
+  textPanelSidesSetting.save(sides);
+  expect(localStorage.getItem("storyshape:panelmode")).toBe(saved);
 });

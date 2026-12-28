@@ -1,3 +1,4 @@
+import type { Editor } from "@tiptap/react";
 import { useEffect } from "react";
 import { Page } from "../../editor/Page.tsx";
 import { useSmartQuotes } from "../../editor/useSmartQuotes.ts";
@@ -11,15 +12,18 @@ import styles from "./SceneText.module.css";
 import { TextFrame } from "./TextFrame.tsx";
 import { useSceneEditor } from "./useSceneEditor.ts";
 
+interface SceneTextProps {
+  card: Card;
+  /** Gets the editor when the page opens. */
+  onReady?: (editor: Editor) => void;
+}
+
 /** One scene's text, ready to write, with its notes. Its key must be the scene's id. */
-export function SceneText({ card }: { card: Card }) {
+export function SceneText({ card, onReady }: SceneTextProps) {
   const { notes } = useWorkspace();
   const smartQuotes = useSmartQuotes();
   const editor = useSceneEditor(card, "Scene text", smartQuotes.onType);
-  useEffect(() => {
-    // Tiptap's own command waits for the next frame, and would lose what is typed until then.
-    editor.view.focus();
-  }, [editor]);
+  useEffect(() => onReady?.(editor), [editor, onReady]);
   return (
     <TextFrame
       card={card}

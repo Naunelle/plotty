@@ -6,6 +6,10 @@ import { FileButtons } from "./features/frame/FileButtons.tsx";
 import header from "./features/frame/Header.module.css";
 import { HistoryButtons } from "./features/frame/HistoryButtons.tsx";
 import { LookSwitch } from "./features/frame/LookSwitch.tsx";
+import docks from "./features/docks/Dock.module.css";
+import { measuredWork } from "./features/docks/measuredWork.ts";
+import { useDockRoom } from "./features/docks/useDockRoom.ts";
+import { TextPanel } from "./features/text/TextPanel.tsx";
 import { FindDock } from "./features/find/FindDock.tsx";
 import { AutosaveNotice, RecoveryNotice } from "./features/frame/Notices.tsx";
 import { StartOver } from "./features/frame/StartOver.tsx";
@@ -18,7 +22,8 @@ import { ViewTabs } from "./features/frame/ViewTabs.tsx";
 import { Windows } from "./features/workspace/Windows.tsx";
 import { views } from "./features/views/views.ts";
 import { WorkspaceContext, useWorkspaceState } from "./features/workspace/workspace.ts";
-import type { ChapterScope } from "./model/types.ts";
+import { inScope } from "./model/cards.ts";
+import type { Card, ChapterScope } from "./model/types.ts";
 import type { Project } from "./state/project.ts";
 import { ProjectContext, useProject, useStory } from "./state/useProject.ts";
 import { useSetting } from "./state/useSetting.ts";
@@ -60,6 +65,8 @@ function StoryShape() {
   const [isOldFile, setOldFile] = useState(false);
   const look = lookFor(lookId);
 
+  const dockRoom = useDockRoom(viewId);
+
   useUndoKeys(project);
   useSaveOnLeaving(project);
   useDocumentTitle(title);
@@ -71,6 +78,11 @@ function StoryShape() {
   const afterOpening = (isOpen: boolean) => {
     if (isOpen) setScope(WHOLE_BOOK);
     else setOldFile(true);
+  };
+  /** Opens a view where this scene is in sight. */
+  const openView = (id: string, { chapterId }: Card) => {
+    setViewId(id);
+    if (!inScope(scope, chapterId)) setScope(WHOLE_BOOK);
   };
   const exportStory = () => {
     const { name, md } = project.exportFile();
@@ -105,7 +117,7 @@ function StoryShape() {
               </span>
               <span className={header.group}>
                 <HistoryButtons />
-                <WorkspaceButtons />
+                <WorkspaceButtons view={viewId} onOpenView={openView} />
                 <FileButtons
                   onImport={(name, md) => afterOpening(project.importFile(name, md))}
                   onExport={exportStory}
@@ -125,7 +137,7 @@ function StoryShape() {
           <RecoveryNotice onRestore={(copy) => afterOpening(project.restore(copy))} />
           <AutosaveNotice />
           <ChapterBar scope={scope} setScope={setScope} onDownload={exportStory} />
-          <div className={styles.work}>
+          <div ref={measuredWork} className={docks.work} style={dockRoom}>
             <main>
               <h1 className={styles.heading}>Story Shape</h1>
               <ViewBar view={viewId} onOpenCount={() => setViewId("Count")} />
@@ -135,6 +147,7 @@ function StoryShape() {
                   <View key={id} name={id} scope={scope} setScope={setScope} />
                 ))}
             </main>
+            <TextPanel view={viewId} />
             <FindDock />
           </div>
           <Windows scope={scope} />

@@ -1,4 +1,5 @@
 /* Small view settings, each kept under its own key. A browser that blocks storage uses the defaults. */
+import type { DockSide, DockSides } from "../model/dockSides.ts";
 import { isRecord, parseJson } from "./json.ts";
 import { loadTabPrefs, normaliseTabPrefs, TABS_KEY } from "./preferences.ts";
 
@@ -109,15 +110,55 @@ export const textListWidthSetting = new Setting(
   numberFormat(TEXT_LIST_WIDTH),
 );
 
+/** The names that the original saves for the two sides. */
+const MODE_NAMES: Record<DockSide, string> = { right: "side", bottom: "drawer" };
+const sideOf = (mode: unknown): DockSide => (mode === MODE_NAMES.bottom ? "bottom" : "right");
+
 const sideFormat: SettingFormat<"right" | "bottom"> = {
   read: (saved) => (/"find":\s*"bottom"/.test(saved ?? "") ? "bottom" : "right"),
   write: (find) => JSON.stringify({ find }),
 };
 
-/** Where Find & replace is, and how tall it is at the bottom. */
+/** Where Find & replace is, and its size there. */
 export const findSideSetting = new Setting("storyshape:panelsides", sideFormat);
-export const BOTTOM_HEIGHT = { min: 150, max: 1200, start: 320 };
-export const bottomHeightSetting = new Setting("storyshape:bottomh", numberFormat(BOTTOM_HEIGHT));
+export const FIND_WIDTH = { min: 280, max: 900, start: 350 };
+export const findWidthSetting = new Setting("storyshape:findw", numberFormat(FIND_WIDTH));
+export const FIND_HEIGHT = { min: 150, max: 1200, start: 320 };
+export const findHeightSetting = new Setting("storyshape:bottomh", numberFormat(FIND_HEIGHT));
+
+const sidesFormat: SettingFormat<DockSides> = {
+  read: (saved) => {
+    const kept = parseJson(saved ?? "null");
+    const { def, locks } = isRecord(kept) ? kept : {};
+    return {
+      shared: sideOf(def),
+      locked: Object.fromEntries(
+        Object.entries(isRecord(locks) ? locks : {}).map(([view, mode]) => [view, sideOf(mode)]),
+      ),
+    };
+  },
+  write: ({ shared, locked }) =>
+    JSON.stringify({
+      def: MODE_NAMES[shared],
+      locks: Object.fromEntries(
+        Object.entries(locked).map(([view, side]) => [view, MODE_NAMES[side]]),
+      ),
+    }),
+};
+
+/** Whether the panel with a scene's text is open, where each view has it, and its size. */
+export const textPanelOpenSetting = new Setting("storyshape:wheeltextopen", onOffFormat("off"));
+export const textPanelSidesSetting = new Setting("storyshape:panelmode", sidesFormat);
+export const TEXT_PANEL_WIDTH = { min: 10, max: 2000, start: 560 };
+export const textPanelWidthSetting = new Setting(
+  "storyshape:textpanelw",
+  numberFormat(TEXT_PANEL_WIDTH),
+);
+export const TEXT_PANEL_HEIGHT = { min: 10, max: 1200, start: 420 };
+export const textPanelHeightSetting = new Setting(
+  "storyshape:textpanelh",
+  numberFormat(TEXT_PANEL_HEIGHT),
+);
 
 /** Whether typed quotes and dashes become curly quotes and long dashes. */
 export const smartQuotesSetting = new Setting("storyshape:smartquotes", onOffFormat("on"));
