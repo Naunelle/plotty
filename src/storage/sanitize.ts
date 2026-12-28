@@ -150,7 +150,12 @@ export function cleanHtml(html: string | null | undefined, rules: CleaningRules)
         const id = (n.getAttribute("data-n") || "").replace(/[^A-Za-z0-9_-]/g, "");
         out += id && rules.mark(id) ? '<mark data-n="' + id + '">' + inner + "</mark>" : inner;
       } else if (t === "ul" || t === "ol") out += "<" + t + ">" + inner + "</" + t + ">";
-      else if (t === "li") out += "<li>" + fmt(n, "", inner.replace(/<\/?p>/g, "")) + "</li>";
+      else if (t === "li")
+        // An item holds lines, not paragraphs.
+        out +=
+          "<li>" +
+          fmt(n, "", inner.replaceAll("</p><p>", "<br>").replaceAll(/<\/?p>/g, "")) +
+          "</li>";
       else if (BLOCK.includes(t)) {
         if (/<(p|ul|ol)>/.test(inner)) out += inner;
         else

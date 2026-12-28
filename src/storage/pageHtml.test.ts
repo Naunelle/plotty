@@ -40,6 +40,12 @@ test("an empty paragraph is saved with its line", () => {
   expect(fromPage("<p>a</p><p></p><p>b</p>")).toBe("<p>a</p><p><br></p><p>b</p>");
 });
 
+test("two paragraphs in a list item are saved as two lines", () => {
+  expect(fromPage("<ul><li><p>a</p><p>b</p><ul><li><p>c</p></li></ul></li></ul>")).toBe(
+    "<ul><li>a<br>b<ul><li>c</li></ul></li></ul>",
+  );
+});
+
 test("a page without words is saved as nothing", () => {
   expect(fromPage("<p></p><p></p>")).toBe("");
 });

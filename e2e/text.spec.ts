@@ -278,6 +278,19 @@ test.describe("The page", () => {
     await expect(paper(page)).toBeFocused();
   });
 
+  test("a line that Backspace takes out of its item stays apart from the one above", async ({
+    page,
+  }) => {
+    await paper(page).focus();
+    await keys(page, "ControlOrMeta+a");
+    await button(frame(page), "Bulleted list").click();
+    await keys(page, TEXT_END, ...Array.from({ length: 11 }, () => "ArrowLeft"), "Backspace");
+    const { md } = await exported(page);
+    expect(md).toContain("three.");
+    expect(md).not.toContain("three.Second");
+    await expect(total(page)).toHaveText("Total 9 words");
+  });
+
   test("Tab leaves the page when it isn't in a list", async ({ page }) => {
     await paper(page).focus();
     await keys(page, "Tab");
