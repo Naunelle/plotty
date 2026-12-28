@@ -6,14 +6,32 @@ function isElement(n: Node): n is Element {
   return n.nodeType === 1;
 }
 
+const ACTIVE = "img, script, iframe, object, embed, video, audio, source, link, meta";
+
+/** Stops the page from fetching anything, whatever is in it. */
+const NO_NETWORK =
+  "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">";
+
+/** Parses HTML without loading or running any of it, and takes out what could. */
+function withoutActiveContent(html: string): Document {
+  const page = new DOMParser().parseFromString(html, "text/html");
+  page.querySelectorAll(ACTIVE).forEach((el) => el.remove());
+  page.querySelectorAll("*").forEach((el) => {
+    for (const name of el.getAttributeNames()) if (/^on/i.test(name)) el.removeAttribute(name);
+  });
+  return page;
+}
+
+/**
+ * Pages such as Word's keep their formatting in style sheets, which don't survive
+ * pasting. This writes the formatting onto each element instead, by showing the
+ * page in a hidden, sandboxed frame.
+ */
 export function pasteHtml(html: string): string {
   if (!/<style|\sclass\s*=/i.test(html || "")) return html;
   let fr: HTMLIFrameElement | null = null;
   try {
-    const safe = html
-      .replace(/<(img|script|iframe|object|embed|video|audio|source|link|meta)\b[^>]*>/gi, "")
-      .replace(/url\([^)]*\)/gi, "")
-      .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, "");
+    const page = withoutActiveContent(html);
     fr = document.createElement("iframe");
     fr.setAttribute("sandbox", "allow-same-origin");
     fr.style.cssText =
@@ -21,8 +39,9 @@ export function pasteHtml(html: string): string {
     document.body.appendChild(fr);
     const d = fr.contentDocument!;
     d.open();
-    d.write("<!DOCTYPE html><html><body>" + safe + "</body></html>");
+    d.write(`<!DOCTYPE html><html><head>${NO_NETWORK}</head><body></body></html>`);
     d.close();
+    d.body.append(...page.head.childNodes, ...page.body.childNodes);
     const w = fr.contentWindow!;
     const wt = (v: string) => v === "bold" || v === "bolder" || parseInt(v, 10) >= 600;
     d.body.querySelectorAll("*").forEach((el) => {

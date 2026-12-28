@@ -96,6 +96,12 @@ describe("pasteHtml", () => {
     expect(out).not.toMatch(/onclick|<img|<script|x\.test/);
   });
 
+  test("isn't fooled by tags hidden inside other tags", () => {
+    const out = pasteHtml('<p class="x">a<im<img>g src="http://x.test/i.png" onerror="go()">b</p>');
+    const page = new DOMParser().parseFromString(out, "text/html");
+    expect(page.querySelector("img, [onerror]")).toBeNull();
+  });
+
   test("gives the HTML back unchanged when the page can't be built", () => {
     vi.spyOn(document, "createElement").mockImplementation(() => {
       throw new Error("no");
