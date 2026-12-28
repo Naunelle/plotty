@@ -2,16 +2,6 @@
   padding: 12px 16px;
 }
 
-.whole {
-  margin-bottom: 8px;
-  padding: 5px 10px;
-  border: 1px solid var(--info-border);
-  border-radius: 6px;
-  background: var(--info-bg);
-  color: var(--info-ink);
-  font-size: 12px;
-}
-
 .band {
   margin-bottom: 10px;
   padding: 8px 10px;

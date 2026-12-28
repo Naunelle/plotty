@@ -190,6 +190,9 @@ export const colourStripSetting = new Setting("storyshape:colourstrip", switchFo
 
 export const stampsPlaceSetting = new Setting("storyshape:stampfloatpos", numbersFormat(CORNER));
 
+/** Where the window for one thread was left. */
+export const threadPlaceSetting = new Setting("storyshape:threadwinpos", numbersFormat(CORNER));
+
 const BOX = ["x", "y", "w", "h"] as const;
 
 /** Where the Edit scene window was left, and its size. */

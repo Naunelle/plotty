@@ -109,6 +109,22 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
       await page.getByRole("button", { name: /^Move chapter 1/ }).dispatchEvent("click");
     },
   },
+  {
+    name: "Threads, as a web with a thread's window,",
+    view: "Threads",
+    steps: async (page) => {
+      await press(page, "Web");
+      await page
+        .getByRole("button", { name: /^Edit thread/ })
+        .first()
+        .dispatchEvent("click");
+    },
+  },
+  {
+    name: "Threads, clearing them,",
+    view: "Threads",
+    steps: (page) => press(page, "Clear Threads…"),
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

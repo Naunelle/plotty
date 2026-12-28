@@ -3,7 +3,7 @@ import type { PassageLooks } from "../../editor/passages.ts";
 import { kindOf } from "../../model/sceneNotes.ts";
 import type { Card } from "../../model/types.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
-import { useThreadColours } from "./useThreadColours.ts";
+import { useThreadColours } from "../workspace/useThreadColours.ts";
 
 /** How the text shows the passages of a scene's notes. */
 export function usePassageLooks({ critique }: Card): PassageLooks {

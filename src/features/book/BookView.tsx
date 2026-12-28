@@ -1,11 +1,11 @@
 import { useMemo, useRef } from "react";
-import { scopeIds } from "../../model/cards.ts";
 import { Scene } from "../../model/scene.ts";
 import { Story } from "../../model/story.ts";
 import { linkTo } from "../../model/traits/taggable.ts";
 import type { BandTarget } from "../../model/types.ts";
 import { useStory } from "../../state/useProject.ts";
 import { HelpNote } from "../../ui/HelpNote.tsx";
+import { WholeBookNote } from "../chapters/WholeBookNote.tsx";
 import { TagFilterBar } from "../tags/TagFilterBar.tsx";
 import type { ViewProps } from "../views/views.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
@@ -29,11 +29,7 @@ export function BookView({ scope }: ViewProps) {
   return (
     <div className={styles.view}>
       <TagFilterBar scope="all" />
-      {scopeIds(scope) !== null && (
-        <p className={styles.whole}>
-          This is the whole book. The chapters you chose above only narrow the other views.
-        </p>
-      )}
+      <WholeBookNote scope={scope} />
       <HelpNote>
         Choosing a tag above dims the chapters that have no scene with it. The book’s outline. Drag
         a chapter card onto another card to place it before that one, or onto a Part to add it at

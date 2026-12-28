@@ -8,7 +8,7 @@ import { NoteLinks } from "../scene-fields/NoteLinks.tsx";
 import { useWorkspace } from "../workspace/workspace.ts";
 import styles from "./Notes.module.css";
 import type { NoteTools } from "./useNoteTools.ts";
-import { useThreadColours } from "./useThreadColours.ts";
+import { useThreadColours } from "../workspace/useThreadColours.ts";
 
 interface NoteCardProps {
   card: Card;

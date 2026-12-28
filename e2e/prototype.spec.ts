@@ -189,3 +189,55 @@ test("book: chapters and parts dragged, and parts renamed and removed", async ({
     await p.getByRole("button", { name: "Remove Part 1" }).last().click();
   });
 });
+
+test("threads: made, filled, renamed, coloured, resolved, noted and deleted", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Threads", exact: true }).click();
+    await p.getByRole("button", { name: "+ New thread" }).click();
+    await p.keyboard.type("Storm");
+    await p.keyboard.press("Enter");
+    await p.getByText("Storm", { exact: true }).first().dblclick();
+    const window = p
+      .locator("div, section")
+      .filter({ has: p.getByPlaceholder(/^Paste a quote/) })
+      .last();
+    const scene = p.locator("select").filter({ hasText: "Choose a scene..." });
+    for (const title of ["Loose", "Zoë arrives", "Third"]) {
+      await scene.selectOption(title);
+      await p.getByRole("button", { name: "+ Add scene" }).click();
+    }
+    await p.getByRole("button", { name: "+ New unplaced card" }).click();
+    await p.getByPlaceholder("Card title").fill("Low water");
+    await p.keyboard.press("Enter");
+    // Third, which is a step. Taking out the Start or the End settles the rest only here.
+    await window
+      .locator("div, li")
+      .filter({ hasText: "Third" })
+      .filter({ has: p.getByText("×", { exact: true }) })
+      .last()
+      .getByText("×", { exact: true })
+      .click();
+    await window.getByTitle("Teal").click();
+    await window.getByRole("checkbox").check();
+    await window.getByPlaceholder(/^Paste a quote/).fill("One | two\nthree");
+    await p.locator('input[value="Storm"]').fill("Gale");
+    await p.keyboard.press("Enter");
+    await p.getByText("Tide", { exact: true }).first().dblclick();
+    await p.getByRole("button", { name: "Delete this thread" }).click();
+    await p.getByRole("button", { name: /^(Click again to confirm|Delete this thread)/ }).click();
+  });
+});
+
+test("threads: every link cleared", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Threads", exact: true }).click();
+    // Adding a thread gives every thread its row in the file. The prototype does so on opening Threads.
+    await p.getByRole("button", { name: "+ New thread" }).click();
+    await p.keyboard.type("Storm");
+    await p.keyboard.press("Enter");
+    await p.getByRole("button", { name: "Clear Threads…" }).click();
+    await p.getByRole("button", { name: "Clear links only" }).click();
+  });
+});

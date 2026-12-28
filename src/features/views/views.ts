@@ -5,6 +5,7 @@ import { WheelView } from "../wheel/WheelView.tsx";
 import { BookView } from "../book/BookView.tsx";
 import { ScenesView } from "../scenes/ScenesView.tsx";
 import { TextView } from "../text/TextView.tsx";
+import { ThreadsView } from "../threads/ThreadsView.tsx";
 import { NotMovedYet } from "./NotMovedYet.tsx";
 
 export interface ViewProps {
@@ -25,6 +26,7 @@ const moved: Record<string, View["component"]> = {
   Wheel: WheelView,
   Text: TextView,
   Book: BookView,
+  Threads: ThreadsView,
 };
 
 /** Every view, by the name on its tab. A view replaces NotMovedYet when it moves over. */
