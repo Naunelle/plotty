@@ -24,7 +24,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 What each view has to do is in [acceptance.md](acceptance.md).
 
-In progress: Wheel (claimed by Codex). Text is set aside until Wheel is live.
+In progress: Wheel (claimed by Codex), and Text in the main checkout.
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
@@ -38,11 +38,9 @@ Missing features come first. Improving or replacing parts that already work come
 - **`TagFilterNote`** says above a view that a tag filter is on.
 - **`useClearable`** holds a filter of the view's own, such as locked threads, which "Clear filters" resets.
 
-## Text is set aside
+## Text is being built
 
-The view still says that it hasn't moved yet. Its editor will use Tiptap 3.35.3, which passed its tests.
-
-The start of the editor is in a Git stash in the main checkout, named "Text: Tiptap editor, set aside for the Wheel". It isn't on GitHub. It holds the packages, curly quotes and dashes, turning saved text into HTML for the page, and `src/editor/NOTES.md` with what was decided and what is left. Bring it back with `git stash apply`, then run `npm install`.
+The view still says that it hasn't moved yet. Its editor uses Tiptap 3.35.3, which passed its tests.
 
 - **Done, with unit tests but no screens:** adding, changing and deleting notes on the text, moving them between threads, taking a note's highlight out of a draft, comments on thread and tag links, the kinds of notes and their filters, finding a scene's new tags, and finding tags by part of a name.
 - **Left, and doesn't need the editor:** Find & replace, Jotter, and the view's scene list and layout.

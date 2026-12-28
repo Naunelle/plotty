@@ -4,11 +4,11 @@
 | --------------------- | -------- | ------ |
 | Page frame            | 18       | 18     |
 | Chapter bar           | 10       | 10     |
-| Scenes                | 34       | 28     |
+| Scenes                | 34       | 33     |
 | Edit scene            | 6        | 6      |
-| Colours               | 8        | 7      |
+| Colours               | 8        | 8      |
 | Stamps                | 9        | 9      |
-| Filters               | 7        | 6      |
+| Filters               | 7        | 7      |
 | Scene menu            | 5        | 5      |
 | Text                  | 14       | 0      |
 | Rich text editor      | 9        | 0      |
@@ -33,7 +33,7 @@
 | Staves                | 14       | 0      |
 | Ideas                 | 19       | 0      |
 | Sketch panel          | 9        | 0      |
-| **Total**             | **322**  | **89** |
+| **Total**             | **322**  | **96** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -252,15 +252,15 @@ Arrange and edit every scene: as columns per chapter in Overview, or in full in 
   - Make less than 685 free: they are in an "Unplaced (n)" block at the end of each chapter. [browser test]
   - _Built from:_ `useDetailGeo`, `DetailUnplaced`.
   - _Checked:_ 0.1.27.
-- [ ] **SC-8 Show only unplaced scenes**
+- [x] **SC-8 Show only unplaced scenes**
   - Tick "Show only unplaced" in narrow Cards: placed scenes are hidden. "Clear filters" unticks it. [browser test]
   - _Built from:_ `SceneView`.
-  - _Checked:_ 0.1.27, not done: “Clear filters” leaves “Show only unplaced” ticked. The prototype unticks it.
-- [ ] **SC-9 Fold chapters in Detail**
+  - _Checked:_ 0.1.38.
+- [x] **SC-9 Fold chapters in Detail**
   - Click a chapter's heading: its scenes fold away. It stays in view while they scroll. [both]
   - Reload: folded chapters are still folded (D-10). [browser test]
   - _Built from:_ `useDetailFold`, `DetailChapterHead`.
-  - _Checked:_ 0.1.27, not done: folding works, but folded chapters are open again after a reload. The prototype forgets them too.
+  - _Checked:_ 0.1.38.
 - [x] **SC-10 Go from Overview to a scene in full**
   - Double-click a card: Detail opens at that scene, unfolds its chapter and rings it for about 1.5 seconds. [both]
   - _Built from:_ `openSceneInDetail`, `useRevealScene`.
@@ -277,12 +277,12 @@ Arrange and edit every scene: as columns per chapter in Overview, or in full in 
   - Type in its title in Overview or on its card: the title changes, and the scene isn't selected. [browser test]
   - _Built from:_ `CardFields`; `Titled`.
   - _Checked:_ 0.1.27.
-- [ ] **SC-14 Select one scene**
+- [x] **SC-14 Select one scene**
   - Click a scene in Overview or List: only it is selected. [browser test]
   - Press Escape: nothing is selected. [browser test]
   - Click empty space, inside a chapter's column or beside it: nothing is selected (D-14). [browser test]
   - _Built from:_ `nextSelection`; `clickSelection`.
-  - _Checked:_ 0.1.27, not done: clicking a scene and pressing Escape work. Clicking empty space clears the selection only at the very edge of the view, as in the prototype.
+  - _Checked:_ 0.1.38.
 - [x] **SC-15 Select several scenes**
   - Cmd+click scenes: each is added or taken out. [browser test]
   - Click one and Shift+click another: every scene between them, in story order, is selected. [browser test]
@@ -333,16 +333,16 @@ Arrange and edit every scene: as columns per chapter in Overview, or in full in 
   - Type in Words: only digits count, and an empty box means no count, not zero. [browser test]
   - _Built from:_ `parseWords`.
   - _Checked:_ 0.1.27.
-- [ ] **SC-26 Add a scene to a thread**
+- [x] **SC-26 Add a scene to a thread**
   - Type a name and press "+ Add" or Return: the scene joins it, and the thread is made if it is new (D-6). [browser test]
   - Add several scenes: the first says Start, the last End, and those between say Step. [browser test]
   - Add a thread the scene is in: nothing is added twice (D-6). [browser test]
   - _Built from:_ `TagEditor`; `ThreadBook`.
-  - _Checked:_ 0.1.27, not done: adding and the labels work, but adding the same thread again lists it twice.
-- [ ] **SC-27 Take a scene out of a thread**
+  - _Checked:_ 0.1.38.
+- [x] **SC-27 Take a scene out of a thread**
   - Press × on the thread: the scene leaves it, and Start, Step and End settle again in its other scenes (D-14). [browser test]
   - _Built from:_ `TagEditor`, `settleThreadRoles`; `ThreadBook`.
-  - _Checked:_ 0.1.27, not done: the scene leaves the thread, but the last one left still says End, not Start.
+  - _Checked:_ 0.1.38.
 - [x] **SC-28 Tag a scene**
   - Type in "+ tag" and press Return: that tag is linked, or made if there is none. [browser test]
   - _Built from:_ `SceneTagRow`; `TagLibrary`, `TagLinks`.
@@ -417,10 +417,10 @@ One window for colouring scenes, chapters, text and highlights.
   - Choose the same colour again, or "Automatic colour": the scene shows its quarter of the wheel, or grey if unplaced. [browser test]
   - _Built from:_ `resolveColor`; `SceneColours`.
   - _Checked:_ 0.1.27.
-- [ ] **CP-3 Colour several scenes at once**
+- [x] **CP-3 Colour several scenes at once**
   - Select several scenes and choose a colour: all of them change, and one Undo reverts them. [browser test]
   - _Built from:_ `ColourWindow`; `SceneColours`.
-  - _Checked:_ 0.1.27, not done: only the scene clicked last changes colour. This is planned with Text.
+  - _Checked:_ 0.1.38.
 - [x] **CP-4 Colour a chapter**
   - Choose Chapter and a colour: the chosen chapters' tabs and headings take it. "No colour" clears it. [browser test]
   - _Built from:_ `ColourWindow`; `ChapterList`.
@@ -499,10 +499,10 @@ Fade the scenes that don't match, to find the ones that do.
   - Choose both: only scenes with both stay bright. [browser test]
   - _Built from:_ `useFilters`.
   - _Checked:_ 0.1.27.
-- [ ] **TF-3 See that a filter is on in other views**
+- [x] **TF-3 See that a filter is on in other views**
   - Filter, then open another view: a line says so, with a button to clear it. [browser test]
   - _Built from:_ `TagFilterNote`.
-  - _Checked:_ 0.1.27, not done: no line appears in other views. This is planned with Text.
+  - _Checked:_ 0.1.38.
 - [x] **TF-4 Add a tag from the filter row**
   - Type in "Add tag…" and press Return: the tag is made. A name that exists isn't made twice. [browser test]
   - _Built from:_ `TagFilterBar`; `TagLibrary`.
