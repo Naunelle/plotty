@@ -20,7 +20,7 @@ A pre-commit hook runs `vp check --fix` on staged files.
 
 ## Publishing
 
-Every push to `main` runs the checks, tests and build, then publishes to GitHub Pages (`.github/workflows/deploy.yml`). In the repository settings, Pages must have "GitHub Actions" as its source.
+Every push to `main` runs the checks, tests and build, then publishes to GitHub Pages (`.github/workflows/ci.yml`). In the repository settings, Pages must have "GitHub Actions" as its source.
 
 ## Folders
 

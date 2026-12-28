@@ -3,7 +3,7 @@
 ## Working rules
 
 - For now, work in the main checkout of this repository, on the `main` branch. Do not create worktrees or separate branches.
-- Commit finished work and push it to `main` without asking first. Never force push or rewrite history.
+- Commit finished work and push it to `main` without asking first. Push each commit on its own, so that each one gets its own checks. Never force push or rewrite history.
 - Write everything in TypeScript. No untyped JavaScript unless there is a special reason, and say what the reason is in a comment in the file. `prototype/` is exempt because it is only the reference.
 
 ## Project facts
@@ -11,5 +11,5 @@
 - Built with Vite+. Use `npx vp check` for formatting, linting and types, `npx vp test` for tests, and `npm run build` for the production build.
 - The agreed target architecture is in [doc/plans/architecture.md](doc/plans/architecture.md).
 - `./dev-server.sh` installs dependencies if needed and starts the development server at `/plotty/`.
-- Every push to `main` is checked and published to GitHub Pages by `.github/workflows/deploy.yml`.
+- Every push to `main` is checked, then published to GitHub Pages, by `.github/workflows/ci.yml`.
 - `prototype/story-shape.html` is the original app, kept as the reference for behaviour. Do not edit or reformat it.
