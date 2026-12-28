@@ -60,7 +60,7 @@ It has the title "New Card", the prompt "What change turns the plot?", no colour
 
 ### Deleting a scene
 
-The scene goes, with its text and notes. Threads and tags stay in the story. The Start and End of its threads are not worked out again (see [Threads](#roles)).
+The scene goes, with its text and notes. Threads and tags stay in the story. The roles of its threads are [worked out again](#roles).
 
 ## Chapters
 
@@ -99,7 +99,9 @@ A thread is a plot line that runs through several scenes. A scene is **linked** 
 ### Roles
 
 - Only placed scenes have a role. In story order, the first linked scene is **Start**, the last is **End**, and those between are **Step**. A thread with one scene has only Start.
-- Roles are worked out again when a scene joins or leaves the thread through any screen. Cutting a scene, or putting it back, counts as that. A cut scene stays linked without a role, and is saved in the file as a Step. Deleting a scene, or reordering scenes, leaves the roles of the others as they are. See the open question about this.
+- **Roles always follow story order.** They are worked out again after every change that can affect them: linking, unlinking, moving, cutting, putting back or deleting scenes, and moving or deleting chapters. So Start is always the thread's first scene in the story, and End its last. The author never sets them by hand.
+- A cut scene stays linked without a role, and is saved in the file as a Step.
+- When a file is opened, work the roles out from story order and ignore the ones in it.
 - Views that number steps count them in story order: Step 1, Step 2.
 
 ### Links that come from notes

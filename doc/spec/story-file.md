@@ -235,7 +235,7 @@ Fields may be read in any order. Ignore fields with other names. Items of a list
 **Threads and tags** start with their kind:
 
 - `Thread | role | thread name (field) | intensity | comment (URL) | viaNote`
-  - The role is `setup` for Start, `step` for Step or `payoff` for End.
+  - The role is `setup` for Start, `step` for Step or `payoff` for End. It follows from the order of the scenes, so [work it out again](story-model.md#roles) when reading.
   - Intensity is 1 to 5 in steps of 0.5, or nothing. Round to the nearest half, and drop a value outside that range.
   - The comment is written if there is one, or if `viaNote` follows. Drop a comment that can't be decoded.
   - `viaNote` is written only for a scene that joined the thread because of a passage note.
@@ -272,6 +272,7 @@ After all sections are read:
 2. Give scenes without a chapter the first chapter.
 3. Fill in missing word counts from the text.
 4. Clean the parts, as described above.
+5. Work out the roles of threads.
 
 ## Files that are too old
 

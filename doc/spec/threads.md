@@ -64,5 +64,6 @@ When it is opened from Web, points 7 and 8 and the "×" buttons are replaced by 
 ## Checks
 
 - Scenes A, B and C in story order, added to a thread in the order C, A, B, show as Start A, Step 1 B, End C.
+- Moving C before A then makes C the Start and B the End.
 - Moving a chapter to another place changes the order of columns in Web.
 - After renaming a thread without a chosen colour, its colour is the same as before.
