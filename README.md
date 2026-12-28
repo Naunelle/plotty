@@ -24,6 +24,8 @@ Every push to `main` runs the checks, tests and build, then publishes to GitHub 
 
 ## Folders
 
+The target design is described in [doc/plans/architecture.md](doc/plans/architecture.md).
+
 | Folder         | What it is for                                 |
 | -------------- | ---------------------------------------------- |
 | `src/model`    | Types and story logic, with no React           |
