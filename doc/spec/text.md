@@ -49,7 +49,7 @@ There is one bar of tools, which acts on the text that has the focus. The Notes 
 
 ## Import text
 
-A quick way to paste text for scenes that already exist. "Import text" opens a box that says: "Paste text with each scene under a heading line (# Title) that matches a scene title. Matched scenes get that text; their existing draft is replaced."
+A quick way to paste text for scenes that already exist. "Import text" opens a box that says: "Paste text with each scene under a heading line (# Title) that matches a scene title. Matched scenes get that text; their existing text is replaced."
 
 - A heading is a line with one to six `#`, a space and a title. `#` at the end of the line is ignored. Text before the first heading is ignored.
 - A heading matches the first scene in the story, not already matched, whose title is the same without regard to capitals and to extra spaces.
