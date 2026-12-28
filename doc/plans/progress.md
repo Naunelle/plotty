@@ -25,7 +25,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 What each view has to do is in [acceptance.md](acceptance.md).
 
-In progress: Wheel (claimed by Codex).
+In progress: Wheel. Its first group is done, and what comes next is under "Wheel is being built".
 
 Missing features come first. Improving or replacing parts that already work comes later.
 

@@ -193,3 +193,54 @@ test("help explains the wheel", async ({ page }) => {
   await page.getByRole("button", { name: "? Help" }).click();
   await expect(help).toBeVisible();
 });
+
+test("details show the words, target, threads, chapter and quarter, and Space closes them", async ({
+  page,
+}) => {
+  const story = {
+    ...emptyStory,
+    chapters: [{ id: "ch1", title: "One" }],
+    threads: ["Tide"],
+    cards: [
+      card({
+        act: 1,
+        title: "Storm",
+        text: "It breaks",
+        words: 1200,
+        wordTarget: 2000,
+        tags: [{ id: "t", type: "Thread", role: "auto", note: "Tide" }],
+      }),
+    ],
+  };
+  await page.goto("");
+  await importStory(page, "story.md", cardsToMarkdown(story));
+  await page.getByRole("button", { name: "Wheel", exact: true }).click();
+  const wedge = page.locator("svg [data-scene]");
+  const details = page.getByRole("button", { name: /^Storm It breaks/ });
+  await wedge.hover();
+  await expect(details).toHaveText(/It breaks1,200 words \/ 2,000TideOne · Familiar$/);
+  await wedge.click();
+  await page.mouse.move(1, 1);
+  await expect(details).toBeHidden();
+  await page.keyboard.press("Space");
+  await expect(details).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(details).toBeHidden();
+});
+
+test("a right-click or a finger held on a scene opens its menu", async ({ page }) => {
+  await openWheel(page);
+  const menu = page.locator('[aria-label="Scene menu"]');
+  await scene(page, "alpha").click({ button: "right" });
+  await expect(menu.getByRole("button")).toHaveText(["Open", "Unplace", "Delete"]);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await scene(page, "bravo").dispatchEvent("pointerdown", { pointerType: "touch" });
+  await expect(menu).toBeVisible();
+  await expect(scene(page, "bravo")).toHaveAttribute("aria-pressed", "true");
+  await menu.getByRole("button", { name: "Unplace" }).click();
+  await expect(menu).toBeHidden();
+  await expect(scene(page, "bravo").locator("text")).toHaveText("Bravo");
+  await page.getByRole("button", { name: /Undo/ }).click();
+  await expect(page.locator("[data-scene]").nth(1)).toHaveAttribute("data-scene", "bravo");
+});

@@ -18,7 +18,7 @@
 | Scene text panel      | 6        | 2       |
 | Find & replace        | 8        | 8       |
 | Scrivener import      | 9        | 9       |
-| Wheel                 | 17       | 0       |
+| Wheel                 | 17       | 12      |
 | Hub                   | 5        | 0       |
 | Threads on the wheel  | 5        | 0       |
 | Wheels by chapter     | 4        | 0       |
@@ -33,7 +33,7 @@
 | Staves                | 14       | 0       |
 | Ideas                 | 19       | 0       |
 | Sketch panel          | 9        | 0       |
-| **Total**             | **322**  | **158** |
+| **Total**             | **322**  | **170** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -930,28 +930,35 @@ Bring in a manuscript and match its sections to scenes.
 
 The story as a circle, with scenes as wedges and unplaced scenes waiting in an outer track.
 
-- [ ] **WH-1 See the story as a wheel**
+- [x] **WH-1 See the story as a wheel**
   - Open Wheel: placed scenes go round in story order, coloured by quarter, and unplaced ones sit in the outer track. [both]
   - Open it with no scenes: it still draws. [browser test]
   - _Built from:_ `RingView` and the geometry at 3459–3617, split into rings, wedges, track and labels; `SceneOrder`, `autoDistributeGaps`.
-- [ ] **WH-2 Read a scene's details on the wheel**
+  - _Checked:_ 0.1.64.
+- [x] **WH-2 Read a scene's details on the wheel**
   - Hover a scene: a pop-up shows its summary, words, target, threads, chapter and quarter. [both]
   - _Built from:_ `RingView`.
-- [ ] **WH-3 Keep details open**
+  - _Checked:_ 0.1.64.
+- [x] **WH-3 Keep details open**
   - Press Space with scenes selected: their pop-ups stay. Space again, a click on one, or Escape closes them. [browser test]
   - _Built from:_ `RingView`.
-- [ ] **WH-4 Go from scene to scene**
+  - _Checked:_ 0.1.64.
+- [x] **WH-4 Go from scene to scene**
   - Press the Right or Left arrow: the next or previous scene is selected, stopping at the ends. [browser test]
   - _Built from:_ `RingView`.
-- [ ] **WH-5 Select scenes on the wheel**
+  - _Checked:_ 0.1.64.
+- [x] **WH-5 Select scenes on the wheel**
   - Click, Cmd+click and Shift+click: one, several or a range in story order is selected. Escape clears it. [browser test]
   - _Built from:_ `nextSelection`; `clickSelection`.
-- [ ] **WH-6 Open a scene from the wheel**
+  - _Checked:_ 0.1.64.
+- [x] **WH-6 Open a scene from the wheel**
   - Double-click a scene, or press Return with one selected: its editor opens. [browser test]
   - _Built from:_ `SceneEditorPopup`.
-- [ ] **WH-7 Use the scene menu on the wheel**
+  - _Checked:_ 0.1.64.
+- [x] **WH-7 Use the scene menu on the wheel**
   - Right-click or press and hold a scene: Open, Unplace and Delete are offered (D-3). [browser test]
   - _Built from:_ `ContextMenu`.
+  - _Checked:_ 0.1.64.
 - [ ] **WH-8 Place a scene by dragging it onto the wheel**
   - Drag it from the track to between two wedges: it is placed there and joins its neighbour's chapter. [both]
   - Move less than 6 pixels: it counts as a click. [browser test]
@@ -959,9 +966,10 @@ The story as a circle, with scenes as wedges and unplaced scenes waiting in an o
 - [ ] **WH-9 Unplace a scene by dragging it off the wheel**
   - Drag a wedge out to the track: it is unplaced. [both]
   - _Built from:_ `RingView`; `SceneMoves`.
-- [ ] **WH-10 Reorder scenes on the wheel**
+- [x] **WH-10 Reorder scenes on the wheel**
   - Press Cmd+Right or Cmd+Left: the selected scenes move one place (D-15). [browser test]
   - _Built from:_ `moveByOne`; `SceneMoves`.
+  - _Checked:_ 0.1.64.
 - [ ] **WH-11 Add a scene on the outer track**
   - Hover the track and click "+": an unplaced "New Card" is added there. [browser test]
   - _Built from:_ `RingView`; `SceneList`.
@@ -972,18 +980,22 @@ The story as a circle, with scenes as wedges and unplaced scenes waiting in an o
   - Use the Rotate slider, swipe sideways or twist on a trackpad: it turns. Reset puts it back. [both]
   - Reload: it starts unturned. [browser test]
   - _Built from:_ `RingView`.
-- [ ] **WH-14 Show only the chosen chapters**
+- [x] **WH-14 Show only the chosen chapters**
   - Choose a chapter: only its scenes are on the wheel. [browser test]
   - _Built from:_ `filterByChapter`.
-- [ ] **WH-15 Fade scenes that a filter leaves out**
+  - _Checked:_ 0.1.64.
+- [x] **WH-15 Fade scenes that a filter leaves out**
   - Filter by a tag or stamp: the others fade to 15%. [both]
   - _Built from:_ `useFilters`.
-- [ ] **WH-16 See stamps on the wheel**
+  - _Checked:_ 0.1.64.
+- [x] **WH-16 See stamps on the wheel**
   - Put four stamps on a scene: three show, then "+1". [browser test]
   - _Built from:_ `StickerBadges`; `Stickered`.
-- [ ] **WH-17 Keep where unplaced scenes sit**
+  - _Checked:_ 0.1.64.
+- [x] **WH-17 Keep where unplaced scenes sit**
   - Export and import: they are at the same places on the track. [browser test]
   - _Built from:_ scene codec, `trackAngle`.
+  - _Checked:_ 0.1.64.
 
 ### Hub
 
