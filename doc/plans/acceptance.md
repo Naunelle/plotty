@@ -26,14 +26,14 @@
 | Threads panel         | 12       | 0       |
 | Set up                | 9        | 0       |
 | Tips                  | 2        | 0       |
-| Book                  | 13       | 0       |
+| Book                  | 13       | 10      |
 | Threads               | 10       | 0       |
 | Tags                  | 20       | 0       |
 | Count                 | 12       | 0       |
 | Staves                | 14       | 0       |
 | Ideas                 | 19       | 0       |
 | Sketch panel          | 9        | 0       |
-| **Total**             | **322**  | **170** |
+| **Total**             | **322**  | **180** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -1157,48 +1157,61 @@ One-time hints beside what they are about.
 
 The book's outline: parts, and the chapters in them.
 
-- [ ] **BK-1 See the outline of the book**
+- [x] **BK-1 See the outline of the book**
   - Open Book: each part is a band with its name and chapter numbers, and chapters without one are under "No Part". [browser test]
   - Choose a chapter in the chapter bar: the whole book still shows, and it says so (D-9). [browser test]
   - _Built from:_ `BookStructureView`; `structureBands`.
+  - _Checked:_ 0.1.70.
 - [ ] **BK-2 See a chapter's size at a glance**
   - Look at a chapter: it shows its number, title, scenes and words, and a square per scene, up to 24 and then "+N". Placed ones are darker. [both]
   - _Built from:_ `BookStructureView`.
+  - _Checked:_ 0.1.70, by the browser tests. Not tried by hand yet.
 - [ ] **BK-3 Reorder chapters in the outline**
   - Drag a chapter onto another: it goes before it. [both]
   - Open another view: it follows the new order. [browser test]
   - _Built from:_ `structureDrop`; `ChapterList`.
-- [ ] **BK-4 Move a chapter to another part**
+  - _Checked:_ 0.1.70, by the browser tests. Not tried by hand yet.
+- [x] **BK-4 Move a chapter to another part**
   - Drag it onto a part, or onto a chapter there: it joins that part. [browser test]
   - Take the last chapter out of a part: that part goes. [browser test]
   - _Built from:_ `structureDrop`; `PartList`.
-- [ ] **BK-5 Start a new part**
+  - _Checked:_ 0.1.70.
+- [x] **BK-5 Start a new part**
   - Drop a chapter on "Drop a chapter here to start a new Part": a part is made, named "Part N" with the next free number. [browser test]
   - _Built from:_ `structureDrop`; `PartList`.
-- [ ] **BK-6 Take a chapter out of its part**
+  - _Checked:_ 0.1.70.
+- [x] **BK-6 Take a chapter out of its part**
   - Drop it on "leave it without a Part": it moves to the end, outside any part. [browser test]
   - _Built from:_ `structureDrop`, `mergeNoPart`.
+  - _Checked:_ 0.1.70.
 - [ ] **BK-7 Reorder parts**
   - Drag a part by its "⋮⋮" grip onto another: all of it moves before that one. [both]
   - _Built from:_ `structureDrop`; `PartList`.
-- [ ] **BK-8 Move chapters and parts with the keyboard**
+  - _Checked:_ 0.1.70, by the browser tests. Not tried by hand yet.
+- [x] **BK-8 Move chapters and parts with the keyboard**
   - Use only the keyboard: both can be moved. The prototype can't. [browser test]
   - _Built from:_ new; `structureDrop`.
-- [ ] **BK-9 Rename a part in the outline**
+  - _Checked:_ 0.1.70.
+- [x] **BK-9 Rename a part in the outline**
   - Double-click its name and type: Return saves it, and Escape leaves it as it was. [browser test]
   - _Built from:_ `BookStructureView`; `Named`.
-- [ ] **BK-10 Remove a part in the outline**
+  - _Checked:_ 0.1.70.
+- [x] **BK-10 Remove a part in the outline**
   - Press ×: its chapters and scenes stay. If it has a note, it asks first. [browser test]
   - _Built from:_ `BookStructureView`; `PartList`.
-- [ ] **BK-11 Colour a chapter from the outline**
+  - _Checked:_ 0.1.70.
+- [x] **BK-11 Colour a chapter from the outline**
   - Press its colour square: the Colours window opens on that chapter. [browser test]
   - _Built from:_ `ColourWindow`; `ChapterList`.
-- [ ] **BK-12 Find chapters by tag**
+  - _Checked:_ 0.1.70.
+- [x] **BK-12 Find chapters by tag**
   - Choose a tag: chapters with no scene that has it fade to 30%. [browser test]
   - _Built from:_ `TagFilterBar`; `useFilters`.
-- [ ] **BK-13 Keep the outline in the story file**
+  - _Checked:_ 0.1.70.
+- [x] **BK-13 Keep the outline in the story file**
   - Export and import: order, parts and colours come back. [browser test]
   - _Built from:_ codecs `Chapters`, `Parts`, `ChapterColors`.
+  - _Checked:_ 0.1.70.
 
 ## Threads
 

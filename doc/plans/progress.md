@@ -17,7 +17,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 - The store for the open story: undo and redo, its file, and autosave
 - App frame: view tabs, title, import and export, start over, autosave settings and recovery, chapters and parts, word meter, help, and the paper and neon looks, with browser tests
 - **Scenes view**, live: Overview, and Detail as cards or a list, with browser tests that also compare its exports with the prototype's
-- **Book view**: the outline of parts and chapters, with dragging, keys and menus, and browser tests that also compare its export with the prototype's
+- **Book view**, live since 0.1.70: the outline of parts and chapters, with dragging, keys and menus, and browser tests that also compare its export with the prototype's
 - Shared panels, for every view: scene fields, Edit scene window, Colours window, Stamps window, tags on a scene, tag filter, Clear filters, context menu, small rich note field
 - A version number that goes up with every published build, shown in the bottom right corner of the page
 
