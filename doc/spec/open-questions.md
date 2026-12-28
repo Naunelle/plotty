@@ -31,7 +31,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 
 These are for a future version. Don't design or build them now.
 
-- **Judging loose ends.** The app could tell a thread that is finished from one that just disappears, perhaps with a mark that the author sets. The owner sees this as a system to design later, because an early end can be right: a character can die in an early scene. The simple warning about a [gun that never fires](story-model.md#a-gun-that-never-fires) is part of the app now.
+- **Judging loose ends.** The app could tell a thread that is finished from one that just disappears, perhaps with a mark that the author sets. The owner sees this as a system to design later, because an early end can be right: a character can die in an early scene. Nor is a death the end, because a dead character [can return](threads.md#presence-not-life) or go on shaping the story. The simple warning about a [gun that never fires](story-model.md#a-gun-that-never-fires) is part of the app now.
 
 ## Differences from the prototype
 

@@ -139,6 +139,8 @@ Each link has a **strength**, which is 1 until the author changes it:
 | **Zero**       | It is clearly referenced and in view, but plays no part in the narrative yet | A gun on the wall in the first act                                                           |
 | **Below zero** | The tag works against itself                                                 | "Kindness repaid" where someone is penalised for their kindness, which may be dramatic irony |
 
+A link means that the tag is present in the story there, which needn't be in person. Someone who is dead or far away [can be present](threads.md#presence-not-life), and strongly.
+
 So zero isn't the same as no link, and every view that shows links must make the difference clear.
 
 ### Links that come from notes
