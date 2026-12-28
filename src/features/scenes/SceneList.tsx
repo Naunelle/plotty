@@ -58,9 +58,7 @@ export function SceneList({ scope, switches }: ViewProps & { switches: ReactNode
         label="Scene list"
         scope={scope}
         drag={drag}
-        placed={RowRun}
-        unplaced={RowRun}
-        unplacedInChapter={RowRun}
+        run={RowRun}
         onEmptySpace={clearsOnEmptySpace(selection.clear)}
       >
         <div className={view.switches}>{switches}</div>
@@ -72,9 +70,9 @@ export function SceneList({ scope, switches }: ViewProps & { switches: ReactNode
           separately: drag a scene to a spot between placed scenes to place it (drop it into a
           chapter with no placed scenes on the dashed strip), or drag a placed scene onto the
           Unplaced column to unplace it. In a narrower window, unplaced scenes sit in a dashed block
-          at the end of each chapter instead. Drop a row onto a folded chapter’s header to add it at
-          the end of that chapter. Each scene is marked with its own colour. Delete removes the
-          selected scenes (Undo brings them back).
+          after the last chapter instead. Drop a row onto a folded chapter’s header to add it at the
+          end of that chapter. Each scene is marked with its own colour. Delete removes the selected
+          scenes (Undo brings them back).
         </HelpNote>
       </ChapterSections>
       {menu && (

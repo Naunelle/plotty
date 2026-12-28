@@ -24,7 +24,7 @@
 }
 
 /* Here the page itself scrolls, under its own header. */
-.single .head {
+.single :is(.head, .looseHead) {
   top: var(--header-height, 0);
 }
 
@@ -73,12 +73,19 @@
 }
 
 .loose {
-  flex: 0 0 300px;
   padding: 0 8px 8px;
-  overflow-y: auto;
   border: 1px dashed var(--loose-edge);
   border-radius: 8px;
   background: var(--loose-bg);
+}
+
+.columns .loose {
+  flex: 0 0 300px;
+  overflow-y: auto;
+}
+
+.single .loose {
+  margin-top: 14px;
 }
 
 .empty[data-drop="into"],
@@ -105,19 +112,6 @@
 
 .looseHead span {
   font-weight: 400;
-}
-
-.looseBlock {
-  margin: 4px 0 6px;
-  padding: 5px 6px;
-  border: 1px dashed var(--loose-edge);
-  border-radius: 6px;
-}
-
-.looseBlock > p {
-  margin-bottom: 4px;
-  color: var(--ink-muted);
-  font-size: 11px;
 }
 
 .none {

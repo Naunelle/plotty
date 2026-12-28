@@ -71,28 +71,90 @@ test.describe("Overview", () => {
     await apart(page);
     const one = region(page, "One");
     await button(one, "Insert card here").nth(1).click();
-    await expect(one.locator("[data-scene]")).toHaveCount(4);
+    await expect(one.locator("[data-scene]")).toHaveCount(3);
     await expect(one.getByLabel("Scene title").nth(1)).toHaveValue("New Card");
     await undo(page);
-    await expect(one.locator("[data-scene]")).toHaveCount(3);
+    await expect(one.locator("[data-scene]")).toHaveCount(2);
     await expect(scene(page, "a").getByLabel("Scene title")).toHaveValue("Alef");
     await undo(page);
     await expect(scene(page, "a").getByLabel("Scene title")).toHaveValue("Alpha");
   });
 
-  test("scenes are dragged next to others, into a zone and onto a folded chapter", async ({
+  test("scenes are dragged next to others, into a column and onto a folded chapter", async ({
     page,
   }) => {
+    expect(await order(page)).toBe("a b d c");
     await drag(page, "c", scene(page, "a"), 4);
     expect(await order(page)).toBe("c a b d");
-    await drag(page, "a", region(page, "Three").getByText("No cards").nth(1));
+    await drag(page, "a", region(page, "Three").getByText("No cards"));
     expect(await order(page)).toBe("c b d a");
     await button(page, "Collapse all").click();
     await region(page, "Scenes overview").getByRole("button", { name: "Go to One" }).click();
     await drag(page, "b", page.getByTitle(/^Three \(click to open/));
     expect(await order(page)).toBe("c");
     await button(page, "Expand all").click();
-    expect(await order(page)).toBe("c d b a");
+    expect(await order(page)).toBe("c d a b");
+  });
+
+  test("scenes move between the chapters and the Unplaced column", async ({ page }) => {
+    const unplaced = region(page, "Unplaced");
+    await expect(unplaced.locator("[data-scene]")).toHaveCount(1);
+    await expect(scene(page, "c")).toContainText("One");
+    await drag(page, "d", unplaced, 300);
+    expect(await order(page)).toBe("a b c d");
+    await expect(unplaced.locator("[data-scene]")).toHaveCount(2);
+    await expect(scene(page, "d")).toContainText("Two");
+    await drag(page, "c", region(page, "Three").getByText("No cards"));
+    await expect(region(page, "Three").locator('[data-scene="c"]')).toBeVisible();
+
+    await unplaced.getByRole("button", { name: /^▾ Unplaced/ }).click();
+    await expect(scene(page, "d")).toBeHidden();
+    await button(page, "Expand all").click();
+    await expect(scene(page, "d")).toBeHidden();
+    const strip = page.getByTitle(/^Unplaced \(click to open/);
+    await drag(page, "a", strip);
+    await strip.click();
+    await expect(unplaced.locator("[data-scene]")).toHaveCount(2);
+    await expect(scene(page, "a")).toContainText("One");
+  });
+
+  test("a scene added to Unplaced joins its neighbour's chapter, or the first that shows", async ({
+    page,
+  }) => {
+    const unplaced = region(page, "Unplaced");
+    await drag(page, "d", unplaced, 300);
+    await button(unplaced, "Insert card here").last().click();
+    await expect(unplaced.locator("[data-scene]").nth(2)).toContainText("Two");
+    await expect(unplaced.getByLabel("Scene title").nth(2)).toHaveValue("New Card");
+    await chapterTab(page, "Three").click();
+    await expect(unplaced.getByText("No cards")).toBeVisible();
+    await button(unplaced, "Insert card here").click();
+    await expect(unplaced.locator("[data-scene]")).toContainText("Three");
+  });
+
+  test("Unplaced stays in sight while the chapters scroll, if there is room", async ({ page }) => {
+    const chapters = Array.from({ length: 9 }, (_, i) => ({ id: `ch${i}`, title: `Ch ${i}` }));
+    const cards = [
+      card({ id: "a", title: "Alpha", chapterId: "ch0", act: 1 }),
+      card({ id: "b", title: "Beta", chapterId: "ch0", act: null }),
+    ];
+    await importStory(page, "long.md", cardsToMarkdown({ ...story, chapters, cards }));
+    const unplaced = region(page, "Unplaced");
+    const jump = page.getByLabel("Jump to a column");
+    await expect(unplaced).toBeInViewport({ ratio: 1 });
+    await jump.selectOption("Ch 8");
+    await expect(region(page, "Ch 8")).toBeInViewport({ ratio: 1 });
+    await expect(unplaced).toBeInViewport({ ratio: 1 });
+    await drag(page, "b", region(page, "Ch 8").getByText("No cards"));
+    await expect(region(page, "Ch 8").locator('[data-scene="b"]')).toBeVisible();
+
+    await page.setViewportSize({ width: 390, height: 800 });
+    await expect(unplaced).toHaveCSS("position", "static");
+    await jump.selectOption("Ch 0");
+    await expect(region(page, "Ch 0")).toBeInViewport({ ratio: 0.9 });
+    await expect(unplaced).not.toBeInViewport();
+    await jump.selectOption("Unplaced");
+    await expect(unplaced).toBeInViewport({ ratio: 0.9 });
   });
 
   test("a chapter folds by its header and opens from the map", async ({ page }) => {
@@ -100,7 +162,7 @@ test.describe("Overview", () => {
       .getByRole("button", { name: /^▾ One/ })
       .click();
     await expect(scene(page, "a")).toBeHidden();
-    await page.getByLabel("Jump to a chapter").selectOption("One");
+    await page.getByLabel("Jump to a column").selectOption("One");
     await expect(scene(page, "a")).toBeVisible();
     await chapterTab(page, "One").click();
     await expect(region(page, "Two")).toBeHidden();
@@ -133,15 +195,15 @@ test.describe("Overview", () => {
   test("keys act on the selection, but not while typing", async ({ page }) => {
     await scene(page, "a").click({ position: { x: 4, y: 4 } });
     await page.keyboard.press("ControlOrMeta+ArrowRight");
-    expect(await order(page)).toBe("b a c d");
+    expect(await order(page)).toBe("b a d c");
     await page.keyboard.press("u");
-    expect(await order(page)).toBe("b a c d");
+    expect(await order(page)).toBe("b d a c");
     await scene(page, "b").getByLabel("Scene title").press("Backspace");
     await expect(page.locator("[data-scene]")).toHaveCount(4);
     await scene(page, "a").click({ position: { x: 4, y: 4 } });
     await apart(page);
     await page.keyboard.press("Delete");
-    expect(await order(page)).toBe("b c d");
+    expect(await order(page)).toBe("b d c");
     await page.keyboard.press("ControlOrMeta+z");
     await expect(page.locator("[data-scene]")).toHaveCount(4);
   });
@@ -241,15 +303,16 @@ test.describe("Detail, as cards", () => {
     await expect(region(page, "Edit scene").getByLabel("Scene summary")).toHaveText("a");
   });
 
-  test("in a narrow window the page scrolls, and unplaced scenes stay in their chapter", async ({
+  test("in a narrow window the page scrolls, and unplaced scenes are after the last chapter", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 600, height: 700 });
-    await expect(region(page, "Unplaced")).toBeHidden();
-    await expect(page.getByText("Unplaced (1)")).toBeVisible();
+    await expect(page.getByLabel("Show only unplaced")).toBeVisible();
+    await expect(region(page, "Unplaced").locator('[data-scene="c"]')).toContainText("One");
+    expect(await order(page)).toBe("a b d c");
     await scene(page, "b").scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 300);
-    await expect(page.getByRole("button", { name: /One 3 scenes/ })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: /One 2 scenes/ })).toBeInViewport({ ratio: 1 });
     await page.getByLabel("Show only unplaced").check();
     expect(await order(page)).toBe("c");
   });

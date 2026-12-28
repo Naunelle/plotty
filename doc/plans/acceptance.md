@@ -219,8 +219,10 @@ Chooses which chapters every view shows, and manages chapters and parts.
 Arrange and edit every scene: as columns per chapter in Overview, or in full in Detail, as Cards or a List.
 
 - [x] **SC-1 See each chapter as a column**
-  - Open Overview: each chapter is a column with its title, number of scenes, and "Unplaced" below "Scenes". [browser test]
-  - Leave one side empty: it says "No cards". [browser test]
+  - Open Overview: each chapter is a column with its title and number of placed scenes. [browser test]
+  - Look at the last column: "Unplaced" has the unplaced scenes of every chapter that shows, each with its chapter's name. [browser test]
+  - Scroll the chapters sideways with at least 735 pixels free: "Unplaced" stays in sight. With less, it is the last column of the row. [browser test]
+  - Leave a column empty: it says "No cards". [browser test]
   - Add more scenes than fit: that column scrolls on its own. [both]
   - _Built from:_ `FlowchartView`, `FlowchartChapterRow`; `sceneGroups`.
   - _Checked:_ 0.1.27.
@@ -230,13 +232,13 @@ Arrange and edit every scene: as columns per chapter in Overview, or in full in 
   - _Built from:_ `FlowchartView`.
   - _Checked:_ 0.1.27.
 - [x] **SC-3 Fold and unfold chapters in Overview**
-  - Click a chapter's heading: it folds to a narrow strip. Click the strip: it opens. [browser test]
+  - Click a chapter's heading: it folds to a narrow strip. Click the strip: it opens. "Unplaced" folds in the same way. [browser test]
   - Press "Collapse all", then "Expand all": every chapter folds, then opens. [browser test]
   - Show only one chapter: it can't be folded. [browser test]
   - _Built from:_ `FlowchartChapterRow`.
   - _Checked:_ 0.1.27.
 - [x] **SC-4 Jump to a chapter**
-  - Choose a chapter in "Jump to…" or click its small block: it opens and scrolls into view. [browser test]
+  - Choose a chapter in "Jump to…" or click its small block: it opens and scrolls into view. "Unplaced" is in the list too. [browser test]
   - _Built from:_ `FlowchartView`.
   - _Checked:_ 0.1.27.
 - [x] **SC-5 See every scene in full**
@@ -249,7 +251,7 @@ Arrange and edit every scene: as columns per chapter in Overview, or in full in 
   - _Checked:_ 0.1.27.
 - [x] **SC-7 See unplaced scenes apart**
   - Make at least 735 pixels free: Detail puts them in a column of their own, with their chapter's name, and each side scrolls by itself. [browser test]
-  - Make less than 685 free: they are in an "Unplaced (n)" block at the end of each chapter. [browser test]
+  - Make less than 685 free: they are together in an "Unplaced" block after the last chapter, with their chapter's name. [browser test]
   - _Built from:_ `useDetailGeo`, `DetailUnplaced`.
   - _Checked:_ 0.1.27.
 - [x] **SC-8 Show only unplaced scenes**
@@ -308,10 +310,11 @@ Arrange and edit every scene: as columns per chapter in Overview, or in full in 
 - [x] **SC-20 Place a scene**
   - Choose Placed on its card: it joins the placed scenes. [browser test]
   - Drag it among placed scenes, or onto "No placed scenes yet. Drop a scene here.": it is placed there. [browser test]
+  - Drag it from "Unplaced" into a chapter's column in Overview: it is placed in that chapter. [browser test]
   - _Built from:_ `ActSelect`, `relocateCard`; `SceneMoves`.
   - _Checked:_ 0.1.27.
 - [x] **SC-21 Unplace scenes**
-  - Choose Unplaced on a card, or drag a scene to Unplaced: it is unplaced. [browser test]
+  - Choose Unplaced on a card, or drag a scene to Unplaced: it is unplaced, and keeps its chapter. [browser test]
   - Press U, or choose Unplace in the menu: every selected scene is. [browser test]
   - _Built from:_ `ActSelect`, `relocateCard`; `SceneMoves`.
   - _Checked:_ 0.1.27.
