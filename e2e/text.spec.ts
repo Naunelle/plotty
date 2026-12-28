@@ -118,6 +118,7 @@ test.describe("The list", () => {
     await page.keyboard.type("Hello there");
     await expect(scene(page, "b")).toContainText("2");
     await expect(total(page)).toHaveText("Total 11 words");
+    await expect(page.getByText("11 words", { exact: true })).toBeVisible();
     await button(page, "Scenes").click();
     await button(page, "Text").click();
     await expect(paper(page)).toHaveText("Hello there");
@@ -311,6 +312,9 @@ test.describe("The page", () => {
     await page.reload();
     await button(page, "Text").click();
     await expect(button(frame(page), "Red")).toBeVisible();
+    await button(frame(page), "Text colour").click();
+    const colours = page.getByRole("region", { name: "Colours", exact: true });
+    await expect(button(colours, "Text")).toHaveAttribute("aria-pressed", "true");
   });
 
   test("Clear takes the formatting off and leaves the words", async ({ page }) => {

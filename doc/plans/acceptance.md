@@ -575,7 +575,7 @@ Write the story itself, with every scene listed beside a page for its text.
   - _Built from:_ `bookDrop`; `SceneMoves`.
 - [ ] **TX-7 Move a scene to another chapter from the list**
   - Drag a scene next to one in another chapter: it joins that chapter. [browser test]
-  - Drag a placed scene next to an unplaced one: it stays placed. [browser test]
+  - Drag a placed scene next to an unplaced one: it becomes unplaced, as in the prototype. [browser test]
   - _Built from:_ `bookDrop`; `SceneMoves`.
 - [ ] **TX-8 Open a scene's details from the list**
   - Double-click a scene: its editor opens. [browser test]

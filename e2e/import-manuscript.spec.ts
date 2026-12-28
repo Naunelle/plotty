@@ -1,5 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
-import { exported } from "./helpers.ts";
+import { freshDefaultCards } from "../src/model/cards.ts";
+import type { StoryState } from "../src/model/types.ts";
+import { cardsToMarkdown } from "../src/storage/markdown.ts";
+import { card, emptyStory } from "../src/testing/stories.ts";
+import { exported, importStory } from "./helpers.ts";
 
 const MANUSCRIPT = "# Alpha\nNew *alpha* text\n\n# The Betta scene\nbeta\n\n# Quite other\nmore";
 
@@ -76,4 +80,58 @@ test("several files come in the order of their numbers, and can be chosen again"
   await page.keyboard.press("Escape");
   await expect(dialog(page)).toHaveCount(0);
   expect((await exported(page)).md).not.toContain("Alpha");
+});
+
+test.describe("into a story with scenes", () => {
+  const story: StoryState = {
+    ...emptyStory,
+    chapters: ["First", "Last"].map((title) => ({ id: title, title })),
+    cards: [
+      card({ id: "a", title: "alpha", chapterId: "First", act: 1, draft: "<p>Old</p>" }),
+      ...freshDefaultCards("First").slice(0, 2),
+    ],
+  };
+  /** The titles in the list, from the buttons that select a scene. */
+  const titles = (page: Page) =>
+    page
+      .locator("[data-scene]")
+      .getByRole("button", { name: /^Select / })
+      .evaluateAll((all) => all.map((el) => el.getAttribute("aria-label")?.replace("Select ", "")));
+
+  test.beforeEach(async ({ page }) => {
+    await importStory(page, "story.md", cardsToMarkdown(story));
+    await page.getByRole("button", { name: "Text", exact: true }).first().click();
+    await page.getByRole("button", { name: "Import from Scrivener" }).click();
+    await choose(page, file("book.md", MANUSCRIPT));
+    await expect(dialog(page)).toContainText("in the last chapter, “Last”.");
+  });
+
+  test("scenes keep their titles, new ones are placed, and untouched starters go", async ({
+    page,
+  }) => {
+    await expect(dialog(page)).toContainText("1 scene already has text");
+    await press(page, "Import 3 sections");
+    expect(await titles(page)).toEqual(["alpha", "The Betta scene", "Quite other"]);
+    await expect(page.getByText("unplaced", { exact: true })).toHaveCount(0);
+  });
+
+  test("the titles option renames matched scenes, and starters can stay", async ({ page }) => {
+    // The import of the story is a step of its own for Undo.
+    await page.waitForTimeout(750);
+    const before = ["alpha", ...story.cards.slice(1).map((c) => c.title)];
+    await dialog(page).getByLabel("Rename matched scenes to the Scrivener titles").check();
+    await dialog(page)
+      .getByLabel(/Remove 2 untouched starter scenes/)
+      .uncheck();
+    await press(page, "Import 3 sections");
+    expect(await titles(page)).toEqual([
+      "Alpha",
+      ...before.slice(1),
+      "The Betta scene",
+      "Quite other",
+    ]);
+    await page.getByRole("button", { name: "Undo" }).click();
+    expect(await titles(page)).toEqual(before);
+    await expect(page.getByRole("textbox", { name: "Scene text" })).toHaveText("Old");
+  });
 });
