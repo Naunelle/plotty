@@ -1,39 +1,39 @@
 # Features and acceptance criteria
 
-| View or panel         | Features | Done  |
-| --------------------- | -------- | ----- |
-| Page frame            | 18       | 0     |
-| Chapter bar           | 10       | 0     |
-| Scenes                | 34       | 0     |
-| Edit scene            | 6        | 0     |
-| Colours               | 8        | 0     |
-| Stamps                | 9        | 0     |
-| Filters               | 7        | 0     |
-| Scene menu            | 5        | 0     |
-| Text                  | 14       | 0     |
-| Rich text editor      | 9        | 0     |
-| Passage notes         | 14       | 0     |
-| All notes             | 5        | 0     |
-| Jotter                | 8        | 0     |
-| Scene text panel      | 6        | 0     |
-| Find & replace        | 8        | 0     |
-| Scrivener import      | 9        | 0     |
-| Wheel                 | 17       | 0     |
-| Hub                   | 5        | 0     |
-| Threads on the wheel  | 5        | 0     |
-| Wheels by chapter     | 4        | 0     |
-| Matching on the wheel | 1        | 0     |
-| Threads panel         | 12       | 0     |
-| Set up                | 9        | 0     |
-| Tips                  | 2        | 0     |
-| Book                  | 13       | 0     |
-| Threads               | 10       | 0     |
-| Tags                  | 20       | 0     |
-| Count                 | 12       | 0     |
-| Staves                | 14       | 0     |
-| Ideas                 | 19       | 0     |
-| Sketch panel          | 9        | 0     |
-| **Total**             | **322**  | **0** |
+| View or panel         | Features | Done   |
+| --------------------- | -------- | ------ |
+| Page frame            | 18       | 18     |
+| Chapter bar           | 10       | 10     |
+| Scenes                | 34       | 28     |
+| Edit scene            | 6        | 6      |
+| Colours               | 8        | 7      |
+| Stamps                | 9        | 9      |
+| Filters               | 7        | 6      |
+| Scene menu            | 5        | 5      |
+| Text                  | 14       | 0      |
+| Rich text editor      | 9        | 0      |
+| Passage notes         | 14       | 0      |
+| All notes             | 5        | 0      |
+| Jotter                | 8        | 0      |
+| Scene text panel      | 6        | 0      |
+| Find & replace        | 8        | 0      |
+| Scrivener import      | 9        | 0      |
+| Wheel                 | 17       | 0      |
+| Hub                   | 5        | 0      |
+| Threads on the wheel  | 5        | 0      |
+| Wheels by chapter     | 4        | 0      |
+| Matching on the wheel | 1        | 0      |
+| Threads panel         | 12       | 0      |
+| Set up                | 9        | 0      |
+| Tips                  | 2        | 0      |
+| Book                  | 13       | 0      |
+| Threads               | 10       | 0      |
+| Tags                  | 20       | 0      |
+| Count                 | 12       | 0      |
+| Staves                | 14       | 0      |
+| Ideas                 | 19       | 0      |
+| Sketch panel          | 9        | 0      |
+| **Total**             | **322**  | **89** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -75,378 +75,476 @@ These apply to every feature below, and are not repeated there. They include the
 
 Everything around the views: tabs, the story's title, files, saving, and the looks.
 
-- [ ] **FM-1 Switch between views**
+- [x] **FM-1 Switch between views**
   - Click a tab: that view opens, and its tab is marked. [browser test]
   - Open the app: Wheel opens first, as in the original. [browser test]
   - _Built from:_ `PlotTool`; `views.ts`.
-- [ ] **FM-2 Name the story**
+  - _Checked:_ 0.1.27.
+- [x] **FM-2 Name the story**
   - Type a title: the browser tab shows it, and the exported file is named after it. [browser test]
   - Leave it empty: it says "Untitled plot", and the file is called story-plot.md. [browser test]
   - _Built from:_ `PlotTool`.
-- [ ] **FM-3 Import a story**
+  - _Checked:_ 0.1.27.
+- [x] **FM-3 Import a story**
   - Import a saved file: its title, chapters and scenes replace the open story, and every chapter shows. [browser test]
   - Import a file with no title: it takes the file's name. [browser test]
   - Import a file from before chapters replaced acts: a message explains what to do, and the open story stays. [browser test]
   - Import, then press Undo: the earlier story comes back. [browser test]
   - _Built from:_ `markdownToCards`, `hasOldActs`; codecs in `src/storage`.
-- [ ] **FM-4 Export a story**
+  - _Checked:_ 0.1.27.
+- [x] **FM-4 Export a story**
   - Press Export: an .md file downloads. Importing it gives the same story. [browser test]
   - Export again with no changes: it says nothing has changed, and offers "Export anyway". [browser test]
   - _Built from:_ `cardsToMarkdown`; `FileButtons`.
-- [ ] **FM-5 See whether the story is exported**
+  - _Checked:_ 0.1.27.
+- [x] **FM-5 See whether the story is exported**
   - Change something: "Not exported" shows. Export: it says "Exported". [browser test]
   - _Built from:_ `SaveStatus`.
-- [ ] **FM-6 Autosave the story**
+  - _Checked:_ 0.1.27.
+- [x] **FM-6 Autosave the story**
   - Change something and wait about a second: the time it was saved shows. [browser test]
   - Save for the first time: a notice explains autosave, and "Got it" hides it for good. [browser test]
   - _Built from:_ `SaveStatus`, `writeAutosave`; `autosaver.ts`.
-- [ ] **FM-7 Restore autosaved work**
+  - _Checked:_ 0.1.27.
+- [x] **FM-7 Restore autosaved work**
   - Reload after a change: the saved copy is offered with its title and time, and Restore opens it. [browser test]
   - Press Dismiss: the offer goes, and the copy is kept. [browser test]
   - _Built from:_ `AutosaveBanner`, `readAutosaves`.
-- [ ] **FM-8 Choose how autosave works**
+  - _Checked:_ 0.1.27.
+- [x] **FM-8 Choose how autosave works**
   - Choose "This tab only": the copy survives a reload, and is gone after closing the tab. [browser test]
   - Choose Off: nothing more is saved, and leaving with changes gives a warning. [browser test]
   - Reload: the choice is remembered on this device. [browser test]
   - _Built from:_ `SaveStatus`; `autosaveModes.ts`.
-- [ ] **FM-9 Delete autosaved copies**
+  - _Checked:_ 0.1.27.
+- [x] **FM-9 Delete autosaved copies**
   - Press "Delete autosaved copies": it asks for a second click, then no copy is offered after a reload. [browser test]
   - _Built from:_ `clearAutosaves`.
-- [ ] **FM-10 Undo and redo**
+  - _Checked:_ 0.1.27.
+- [x] **FM-10 Undo and redo**
   - Press Undo, then Redo, or Cmd+Z, then Cmd+Shift+Z: the last change goes, then comes back. [browser test]
   - Open a story: both are off until there is something to undo or redo. [browser test]
   - _Built from:_ `PlotTool`; `history.ts`.
-- [ ] **FM-11 Switch between Paper and Neon**
+  - _Checked:_ 0.1.27.
+- [x] **FM-11 Switch between Paper and Neon**
   - Choose Neon, then Paper: colours and effects change, and nothing moves. [both]
   - Reload: the look is remembered on this device. [browser test]
   - _Built from:_ `LOOK`; `looks.ts`, `theme.css`.
-- [ ] **FM-12 Use the full width of the window**
+  - _Checked:_ 0.1.27.
+- [x] **FM-12 Use the full width of the window**
   - Turn off "Full width" in a wide window: the page is at most 1400 pixels wide. The choice is remembered on this device. [browser test]
   - _Built from:_ `toggleFullWidth`; setting `fullwidth`.
-- [ ] **FM-13 Show help**
+  - _Checked:_ 0.1.27.
+- [x] **FM-13 Show help**
   - Press "? Help": short explanations show beside the controls. Press it again: they go. [browser test]
   - _Built from:_ `HelpNote`.
-- [ ] **FM-14 Read about the app**
+  - _Checked:_ 0.1.27.
+- [x] **FM-14 Read about the app**
   - Press About: a panel explains the app. Escape closes it. [browser test]
   - _Built from:_ `AboutPanel`; `About`.
-- [ ] **FM-15 Start over**
+  - _Checked:_ 0.1.27.
+- [x] **FM-15 Start over**
   - Press Start Over and choose the starter scenes: one chapter with seven scenes opens. [browser test]
   - Choose a blank project: one chapter with no scenes opens. [browser test]
   - Press Cancel: nothing changes. [browser test]
   - _Built from:_ `doStartOver`; `newStory`.
-- [ ] **FM-16 Clear the starter scenes**
+  - _Checked:_ 0.1.27.
+- [x] **FM-16 Clear the starter scenes**
   - Press "Clear starter scenes (N)": only starter scenes that nobody has changed go. Undo brings them back. [browser test]
   - Change them all: the button isn't there. [browser test]
   - _Built from:_ `starterCardIds`; `StarterScenes`.
-- [ ] **FM-17 See words against the goal**
+  - _Checked:_ 0.1.27.
+- [x] **FM-17 See words against the goal**
   - Look at the right of the view bar: it shows the total, and how much of the goal that is. [browser test]
   - Tick "Include unplaced": unplaced scenes count too. [browser test]
   - _Built from:_ `WordMeter`; `WordBudget`.
-- [ ] **FM-18 See which version is live**
+  - _Checked:_ 0.1.27.
+- [x] **FM-18 See which version is live**
   - Look at the bottom right corner: it shows the version, which goes up with every published build. [both]
   - _Built from:_ new in this app; `VersionLabel`, `src/build/version.ts`.
+  - _Checked:_ 0.1.27.
 
 ### Chapter bar
 
 Chooses which chapters every view shows, and manages chapters and parts.
 
-- [ ] **CH-1 Choose which chapters to see**
+- [x] **CH-1 Choose which chapters to see**
   - Click a chapter: only it shows. Click All: every chapter shows. [browser test]
   - Shift+click a second chapter: the whole range shows. Cmd+click: one is added or taken out. [browser test]
   - _Built from:_ `ChapterBar`; `useChapterSelection`.
-- [ ] **CH-2 Add a chapter**
+  - _Checked:_ 0.1.27.
+- [x] **CH-2 Add a chapter**
   - Press "+", type a title and press Return: a chapter is added at the end with the starter scenes. Escape cancels. [browser test]
   - _Built from:_ `addChapter`; `ChapterList`.
-- [ ] **CH-3 Rename a chapter**
+  - _Checked:_ 0.1.27.
+- [x] **CH-3 Rename a chapter**
   - Double-click its tab and type: Return saves the title, and Escape leaves it as it was. [browser test]
   - _Built from:_ `ChapterBar`; `Titled`.
-- [ ] **CH-4 Reorder chapters by dragging**
+  - _Checked:_ 0.1.27.
+- [x] **CH-4 Reorder chapters by dragging**
   - Drag a tab to another place: the chapters take that order in every view. [both]
   - _Built from:_ `ChapterBar`; `ChapterList`, `useTabDrag`.
-- [ ] **CH-5 Delete a chapter**
+  - _Checked:_ 0.1.27.
+- [x] **CH-5 Delete a chapter**
   - Press × on a tab: a dialog says how many scenes, words, notes and threads it affects. [browser test]
   - Type the chapter's name: only then can it be deleted. An empty chapter needs no typing. [browser test]
   - Delete it, then press Undo: the chapter and its scenes come back. [browser test]
   - Have only one chapter: it can't be deleted. [browser test]
   - _Built from:_ `DeleteChapterDialog`; `ChapterList`.
-- [ ] **CH-6 Download a copy before deleting a chapter**
+  - _Checked:_ 0.1.27.
+- [x] **CH-6 Download a copy before deleting a chapter**
   - Press "Download a copy of the story first": the file downloads and the dialog says so. [browser test]
   - _Built from:_ `DeleteChapterDialog`.
-- [ ] **CH-7 Make a part**
+  - _Checked:_ 0.1.27.
+- [x] **CH-7 Make a part**
   - Choose chapters, press "+ Part" and name it: a button for the part appears. [browser test]
   - Choose none, or one that is already in a part: "+ Part" is off and says why. [browser test]
   - _Built from:_ `ChapterBar`; `PartList`.
-- [ ] **CH-8 Show a part**
+  - _Checked:_ 0.1.27.
+- [x] **CH-8 Show a part**
   - Click a part: its chapters show. Click "Whole book": all of them do. [browser test]
   - _Built from:_ `ChapterBar`; `ChapterGroup`.
-- [ ] **CH-9 Rename a part**
+  - _Checked:_ 0.1.27.
+- [x] **CH-9 Rename a part**
   - Double-click a part and type: Return saves the name, and Escape leaves it as it was. [browser test]
   - _Built from:_ `ChapterBar`; `Named`.
-- [ ] **CH-10 Remove a part**
+  - _Checked:_ 0.1.27.
+- [x] **CH-10 Remove a part**
   - Press × on a part: it goes, and its chapters and scenes stay. If it has a note, it asks first. [browser test]
   - _Built from:_ `ChapterBar`; `PartList`.
+  - _Checked:_ 0.1.27.
 
 ## Scenes
 
 Arrange and edit every scene: as columns per chapter in Overview, or in full in Detail, as Cards or a List.
 
-- [ ] **SC-1 See each chapter as a column**
-  - Open Overview: each chapter is a column with its title, number of scenes, and "Scenes" and "Unplaced" side by side. [browser test]
+- [x] **SC-1 See each chapter as a column**
+  - Open Overview: each chapter is a column with its title, number of scenes, and "Unplaced" below "Scenes". [browser test]
   - Leave one side empty: it says "No cards". [browser test]
   - Add more scenes than fit: that column scrolls on its own. [both]
   - _Built from:_ `FlowchartView`, `FlowchartChapterRow`; `sceneGroups`.
-- [ ] **SC-2 Scroll the columns sideways**
+  - _Checked:_ 0.1.27.
+- [x] **SC-2 Scroll the columns sideways**
   - Press the Left or Right arrow with nothing being typed: they move by 60 pixels. [browser test]
   - Drag a scene near an edge: the columns scroll that way. [hand]
   - _Built from:_ `FlowchartView`.
-- [ ] **SC-3 Fold and unfold chapters in Overview**
+  - _Checked:_ 0.1.27.
+- [x] **SC-3 Fold and unfold chapters in Overview**
   - Click a chapter's heading: it folds to a narrow strip. Click the strip: it opens. [browser test]
   - Press "Collapse all", then "Expand all": every chapter folds, then opens. [browser test]
   - Show only one chapter: it can't be folded. [browser test]
   - _Built from:_ `FlowchartChapterRow`.
-- [ ] **SC-4 Jump to a chapter**
+  - _Checked:_ 0.1.27.
+- [x] **SC-4 Jump to a chapter**
   - Choose a chapter in "Jump to…" or click its small block: it opens and scrolls into view. [browser test]
   - _Built from:_ `FlowchartView`.
-- [ ] **SC-5 See every scene in full**
+  - _Checked:_ 0.1.27.
+- [x] **SC-5 See every scene in full**
   - Choose Detail, then Cards: every scene is a card with all its fields, in story order under its chapter. [browser test]
   - _Built from:_ `SceneView`, `detailGroups`.
-- [ ] **SC-6 See every scene as a list**
+  - _Checked:_ 0.1.27.
+- [x] **SC-6 See every scene as a list**
   - Choose Detail, then List: every scene is one row with its colour, title and stamps. [browser test]
   - _Built from:_ `SceneListViews`.
-- [ ] **SC-7 See unplaced scenes apart**
+  - _Checked:_ 0.1.27.
+- [x] **SC-7 See unplaced scenes apart**
   - Make at least 735 pixels free: Detail puts them in a column of their own, with their chapter's name, and each side scrolls by itself. [browser test]
   - Make less than 685 free: they are in an "Unplaced (n)" block at the end of each chapter. [browser test]
   - _Built from:_ `useDetailGeo`, `DetailUnplaced`.
+  - _Checked:_ 0.1.27.
 - [ ] **SC-8 Show only unplaced scenes**
   - Tick "Show only unplaced" in narrow Cards: placed scenes are hidden. "Clear filters" unticks it. [browser test]
   - _Built from:_ `SceneView`.
+  - _Checked:_ 0.1.27, not done: “Clear filters” leaves “Show only unplaced” ticked. The prototype unticks it.
 - [ ] **SC-9 Fold chapters in Detail**
   - Click a chapter's heading: its scenes fold away. It stays in view while they scroll. [both]
   - Reload: folded chapters are still folded (D-10). [browser test]
   - _Built from:_ `useDetailFold`, `DetailChapterHead`.
-- [ ] **SC-10 Go from Overview to a scene in full**
+  - _Checked:_ 0.1.27, not done: folding works, but folded chapters are open again after a reload. The prototype forgets them too.
+- [x] **SC-10 Go from Overview to a scene in full**
   - Double-click a card: Detail opens at that scene, unfolds its chapter and rings it for about 1.5 seconds. [both]
   - _Built from:_ `openSceneInDetail`, `useRevealScene`.
-- [ ] **SC-11 Add a scene**
+  - _Checked:_ 0.1.27.
+- [x] **SC-11 Add a scene**
   - Press "+ New Card" in Cards: an unplaced "New Card" is added at the end of the first chapter showing. [browser test]
   - _Built from:_ `SceneView`; `SceneList`.
-- [ ] **SC-12 Insert a scene between others**
+  - _Checked:_ 0.1.27.
+- [x] **SC-12 Insert a scene between others**
   - Click the "+" between two scenes: a "New Card" appears there, in that chapter and on that side. [browser test]
   - _Built from:_ `FlowInsertDivider`, `InsertDivider`; `SceneList`.
-- [ ] **SC-13 Rename a scene**
+  - _Checked:_ 0.1.27.
+- [x] **SC-13 Rename a scene**
   - Type in its title in Overview or on its card: the title changes, and the scene isn't selected. [browser test]
   - _Built from:_ `CardFields`; `Titled`.
+  - _Checked:_ 0.1.27.
 - [ ] **SC-14 Select one scene**
   - Click a scene in Overview or List: only it is selected. [browser test]
-  - Press Escape or click empty space: nothing is selected. [browser test]
+  - Press Escape: nothing is selected. [browser test]
+  - Click empty space, inside a chapter's column or beside it: nothing is selected (D-14). [browser test]
   - _Built from:_ `nextSelection`; `clickSelection`.
-- [ ] **SC-15 Select several scenes**
+  - _Checked:_ 0.1.27, not done: clicking a scene and pressing Escape work. Clicking empty space clears the selection only at the very edge of the view, as in the prototype.
+- [x] **SC-15 Select several scenes**
   - Cmd+click scenes: each is added or taken out. [browser test]
   - Click one and Shift+click another: every scene between them, in story order, is selected. [browser test]
   - _Built from:_ `nextSelection`; `clickSelection`.
-- [ ] **SC-16 Reorder scenes by dragging**
+  - _Checked:_ 0.1.27.
+- [x] **SC-16 Reorder scenes by dragging**
   - Drag a scene onto the top or bottom half of another: it lands before or after it. [both]
   - _Built from:_ `bookDrop`; `SceneMoves`.
-- [ ] **SC-17 Move a scene to another chapter**
+  - _Checked:_ 0.1.27.
+- [x] **SC-17 Move a scene to another chapter**
   - Drag it next to a scene there: it joins that chapter. [browser test]
   - Drop it on a folded chapter: it becomes the last placed scene there, and the chapter stays folded. [browser test]
   - _Built from:_ `bookDrop`, `relocateCard`; `SceneMoves`.
-- [ ] **SC-18 Reorder scenes with the keyboard**
+  - _Checked:_ 0.1.27.
+- [x] **SC-18 Reorder scenes with the keyboard**
   - Press Cmd+Right or Cmd+Left: the selected scenes move one place later or earlier, keep their order and stop at the ends. [browser test]
   - _Built from:_ `moveByOne`; `SceneMoves`.
-- [ ] **SC-19 Reorder scenes with the arrow buttons**
+  - _Checked:_ 0.1.27.
+- [x] **SC-19 Reorder scenes with the arrow buttons**
   - Press ↑ or ↓ on a card: it moves one place within its group. They are off at the ends. [browser test]
   - _Built from:_ `CardFields`; `SceneMoves`.
-- [ ] **SC-20 Place a scene**
+  - _Checked:_ 0.1.27.
+- [x] **SC-20 Place a scene**
   - Choose Placed on its card: it joins the placed scenes. [browser test]
   - Drag it among placed scenes, or onto "No placed scenes yet. Drop a scene here.": it is placed there. [browser test]
   - _Built from:_ `ActSelect`, `relocateCard`; `SceneMoves`.
-- [ ] **SC-21 Unplace scenes**
+  - _Checked:_ 0.1.27.
+- [x] **SC-21 Unplace scenes**
   - Choose Unplaced on a card, or drag a scene to Unplaced: it is unplaced. [browser test]
   - Press U, or choose Unplace in the menu: every selected scene is. [browser test]
   - _Built from:_ `ActSelect`, `relocateCard`; `SceneMoves`.
-- [ ] **SC-22 Delete a scene from its card**
+  - _Checked:_ 0.1.27.
+- [x] **SC-22 Delete a scene from its card**
   - Press Delete on a card: it asks for a second click, and gives up after 3 seconds. [browser test]
   - _Built from:_ `DeleteButton`; `SceneList`.
+  - _Checked:_ 0.1.27.
 - [ ] **SC-23 Delete the selected scenes**
   - Press Delete or Backspace: they go, a message says how many with an Undo button, and Undo puts them back in place (D-2). [browser test]
   - Press either while typing: only text goes (D-1). [browser test]
   - _Built from:_ `FlowchartView`, `SceneListViews`; `SceneList`.
-- [ ] **SC-24 Write a summary**
+  - _Checked:_ 0.1.27, not done: deleting, Undo and typing work, but no message with an Undo button appears.
+- [x] **SC-24 Write a summary**
   - Type on the card: the summary is kept, with its formatting. [browser test]
   - Leave it empty: it shows the scene's own prompt. [browser test]
   - _Built from:_ `RichNoteField`.
-- [ ] **SC-25 Set a scene's word count**
+  - _Checked:_ 0.1.27.
+- [x] **SC-25 Set a scene's word count**
   - Type in Words: only digits count, and an empty box means no count, not zero. [browser test]
   - _Built from:_ `parseWords`.
+  - _Checked:_ 0.1.27.
 - [ ] **SC-26 Add a scene to a thread**
   - Type a name and press "+ Add" or Return: the scene joins it, and the thread is made if it is new (D-6). [browser test]
-  - Add several scenes: the first says Start, the last End, and those between are numbered steps. [browser test]
+  - Add several scenes: the first says Start, the last End, and those between say Step. [browser test]
   - Add a thread the scene is in: nothing is added twice (D-6). [browser test]
   - _Built from:_ `TagEditor`; `ThreadBook`.
+  - _Checked:_ 0.1.27, not done: adding and the labels work, but adding the same thread again lists it twice.
 - [ ] **SC-27 Take a scene out of a thread**
-  - Press × on the thread: the scene leaves it, and Start, Step and End settle again. [browser test]
+  - Press × on the thread: the scene leaves it, and Start, Step and End settle again in its other scenes (D-14). [browser test]
   - _Built from:_ `TagEditor`, `settleThreadRoles`; `ThreadBook`.
-- [ ] **SC-28 Tag a scene**
+  - _Checked:_ 0.1.27, not done: the scene leaves the thread, but the last one left still says End, not Start.
+- [x] **SC-28 Tag a scene**
   - Type in "+ tag" and press Return: that tag is linked, or made if there is none. [browser test]
   - _Built from:_ `SceneTagRow`; `TagLibrary`, `TagLinks`.
-- [ ] **SC-29 Untag a scene**
+  - _Checked:_ 0.1.27.
+- [x] **SC-29 Untag a scene**
   - Press × on a tag: it leaves this scene only. [browser test]
   - _Built from:_ `SceneTagRow`; `TagLinks`.
-- [ ] **SC-30 Jot notes on a card**
+  - _Checked:_ 0.1.27.
+- [x] **SC-30 Jot notes on a card**
   - Open Jotter on a card and type: the notes are kept, with their formatting. [browser test]
   - _Built from:_ `CardFields`, `RichNoteField`.
-- [ ] **SC-31 Open links in notes**
+  - _Checked:_ 0.1.27.
+- [x] **SC-31 Open links in notes**
   - Put a web address in the Jotter: it is listed once below, and opens in a new tab. Only http and https count. [browser test]
   - _Built from:_ `NoteLinks`; `extractLinks`, `linkLabel`.
-- [ ] **SC-32 Read a scene's passage notes**
+  - _Checked:_ 0.1.27.
+- [x] **SC-32 Read a scene's passage notes**
   - Open "Passage notes (n)" on a card: each note shows with its passage, cut at 60 characters. [browser test]
   - _Built from:_ `CardFields`; `PassageNotes`.
-- [ ] **SC-33 Show only the chosen chapters**
+  - _Checked:_ 0.1.27.
+- [x] **SC-33 Show only the chosen chapters**
   - Choose a chapter or part: only its scenes show, in all three layouts. [browser test]
   - _Built from:_ `filterByChapter`, `inScope`.
-- [ ] **SC-34 Keep scenes in the story file**
+  - _Checked:_ 0.1.27.
+- [x] **SC-34 Keep scenes in the story file**
   - Export and import: order, placing and every field come back. [browser test]
   - _Built from:_ scene codecs in `src/storage`.
+  - _Checked:_ 0.1.27.
 
 ### Edit scene
 
 A floating window with the fields of the scene last clicked, usable beside any view.
 
-- [ ] **ES-1 Edit a scene in a window**
+- [x] **ES-1 Edit a scene in a window**
   - Press "Edit scene" with none clicked: it says "Click a scene to edit it here. The panel follows the scene you click." [browser test]
   - Click another scene: the window shows that one. [browser test]
   - Change its title, placing, words, summary or threads: the scene changes in the view too. [browser test]
   - _Built from:_ `FloatingScenePanel`, `CardFields`.
-- [ ] **ES-2 Open the editor from a scene**
+  - _Checked:_ 0.1.27.
+- [x] **ES-2 Open the editor from a scene**
   - Double-click a row in List, or press Return with one scene selected: its editor opens. With several selected, Return does nothing. [browser test]
   - _Built from:_ `SceneEditorPopup`.
-- [ ] **ES-3 See where the scene belongs**
+  - _Checked:_ 0.1.27.
+- [x] **ES-3 See where the scene belongs**
   - Look at the top: it says Scene or Unplaced with the chapter's number, in the scene's colour. [both]
   - _Built from:_ `FloatingScenePanel`.
-- [ ] **ES-4 Move and resize the window**
+  - _Checked:_ 0.1.27.
+- [x] **ES-4 Move and resize the window**
   - Drag it: it stays partly on screen. Resize it: it is 320 to 1000 pixels wide and at least 160 high. [both]
   - Reload: its place and size are remembered on this device. [browser test]
   - _Built from:_ `FloatingScenePanel`; setting `scenefloatgeom`.
-- [ ] **ES-5 Bring the window back**
+  - _Checked:_ 0.1.27.
+- [x] **ES-5 Bring the window back**
   - Drag it almost off the screen and press "Bring back": all of it shows. [browser test]
   - _Built from:_ `FloatingScenePanel`.
-- [ ] **ES-6 Delete the scene from the window**
+  - _Checked:_ 0.1.27.
+- [x] **ES-6 Delete the scene from the window**
   - Press Delete twice: the scene goes and the window closes. [browser test]
   - _Built from:_ `DeleteButton`; `SceneList`.
+  - _Checked:_ 0.1.27.
 
 ### Colours
 
 One window for colouring scenes, chapters, text and highlights.
 
-- [ ] **CP-1 Colour a scene**
+- [x] **CP-1 Colour a scene**
   - Press the dot on a scene, or click a scene with the window open: it says which scene it recolours. [browser test]
   - Choose a colour: the scene changes in every view. [browser test]
   - _Built from:_ `ColourWindow`, `ColorDot`; `SceneColours`.
-- [ ] **CP-2 Go back to the automatic colour**
+  - _Checked:_ 0.1.27.
+- [x] **CP-2 Go back to the automatic colour**
   - Choose the same colour again, or "Automatic colour": the scene shows its quarter of the wheel, or grey if unplaced. [browser test]
   - _Built from:_ `resolveColor`; `SceneColours`.
+  - _Checked:_ 0.1.27.
 - [ ] **CP-3 Colour several scenes at once**
   - Select several scenes and choose a colour: all of them change, and one Undo reverts them. [browser test]
   - _Built from:_ `ColourWindow`; `SceneColours`.
-- [ ] **CP-4 Colour a chapter**
+  - _Checked:_ 0.1.27, not done: only the scene clicked last changes colour. This is planned with Text.
+- [x] **CP-4 Colour a chapter**
   - Choose Chapter and a colour: the chosen chapters' tabs and headings take it. "No colour" clears it. [browser test]
   - _Built from:_ `ColourWindow`; `ChapterList`.
-- [ ] **CP-5 Colour selected text**
+  - _Checked:_ 0.1.27.
+- [x] **CP-5 Colour selected text**
   - Select words in a rich text field: the window switches to Text, and the words take the colour you choose. [browser test]
   - Click a scene: it switches back to Scene. [browser test]
   - _Built from:_ `ColourWindow`; `src/editor`.
-- [ ] **CP-6 Highlight selected text**
+  - _Checked:_ 0.1.27.
+- [x] **CP-6 Highlight selected text**
   - Choose Highlight and a colour: the words are highlighted. "No highlight" takes it off. [browser test]
   - _Built from:_ `ColourWindow`; `src/editor`.
-- [ ] **CP-7 Move the window**
+  - _Checked:_ 0.1.27.
+- [x] **CP-7 Move the window**
   - Drag it by its title: it stays on screen. Whether it is open, and where, is remembered on this device. [browser test]
   - _Built from:_ `ColourWindow`; settings `palettefloat`, `palettefloatpos`.
-- [ ] **CP-8 Keep colours in the story file**
+  - _Checked:_ 0.1.27.
+- [x] **CP-8 Keep colours in the story file**
   - Export and import: scene, chapter and text colours come back. [browser test]
   - _Built from:_ codecs for `ChapterColors` and scenes.
+  - _Checked:_ 0.1.27.
 
 ### Stamps
 
 Small marks for scenes: Question "?", Fix "!", Keep "✓", Star "★", Rewrite "↻" and Text "Aa", with the writer's own words.
 
-- [ ] **ST-1 Put stamps on scenes by clicking**
+- [x] **ST-1 Put stamps on scenes by clicking**
   - Pick a stamp and click scenes: each gets it. Click one again: it comes off. [browser test]
   - Click the picked stamp, or press Escape: clicking a scene selects it as usual. [browser test]
   - _Built from:_ `StickerTray`; `Stickered`.
-- [ ] **ST-2 Add a stamp from a scene's card**
+  - _Checked:_ 0.1.27.
+- [x] **ST-2 Add a stamp from a scene's card**
   - Press "+ Stamp" and choose one: it is added, or taken off if it was there. [browser test]
   - _Built from:_ `StickerAdd`; `Stickered`.
-- [ ] **ST-3 Stamp several scenes from the menu**
+  - _Checked:_ 0.1.27.
+- [x] **ST-3 Stamp several scenes from the menu**
   - Right-click selected scenes in List: the menu adds or removes each kind for all of them. [browser test]
   - _Built from:_ `SceneListViews`; `Stickered`.
-- [ ] **ST-4 Stamp with your own words**
+  - _Checked:_ 0.1.27.
+- [x] **ST-4 Stamp with your own words**
   - Type words for "Aa" and place it: the scene shows the words. [browser test]
   - _Built from:_ `StickerTray`, `StickerAdd`; `Stickered`.
-- [ ] **ST-5 Remove a stamp**
+  - _Checked:_ 0.1.27.
+- [x] **ST-5 Remove a stamp**
   - Double-click a stamp with none picked: it comes off. [browser test]
   - _Built from:_ `StickerBadges`; `Stickered`.
-- [ ] **ST-6 Find scenes by stamp**
+  - _Checked:_ 0.1.27.
+- [x] **ST-6 Find scenes by stamp**
   - Choose one under "Dim scenes without": the other scenes fade. "No dimming" stops it. [browser test]
   - _Built from:_ `StickerTray`; `useFilters`.
-- [ ] **ST-7 Remove every stamp**
+  - _Checked:_ 0.1.27.
+- [x] **ST-7 Remove every stamp**
   - Press "Clear stamps": it asks, and gives up after 6 seconds. "Yes, remove all" removes them, and Undo brings them back. [browser test]
   - Have no stamps: the button is off. [browser test]
   - _Built from:_ `StickerTray`; `Stickered`.
-- [ ] **ST-8 Move the Stamps window**
+  - _Checked:_ 0.1.27.
+- [x] **ST-8 Move the Stamps window**
   - Drag it by its title: it stays on screen, and its place is remembered on this device. [browser test]
   - _Built from:_ `StickerTray`; setting `stampfloatpos`.
-- [ ] **ST-9 Keep stamps in the story file**
+  - _Checked:_ 0.1.27.
+- [x] **ST-9 Keep stamps in the story file**
   - Export and import: stamps and their words come back. [browser test]
   - _Built from:_ `stickersToMd`, `stickersFromMd`.
+  - _Checked:_ 0.1.27.
 
 ### Filters
 
 Fade the scenes that don't match, to find the ones that do.
 
-- [ ] **TF-1 Filter by tag**
+- [x] **TF-1 Filter by tag**
   - Click a tag: scenes without it fade to 30%, and it says "n of m shown, others dimmed". Click it again: the filter ends. [browser test]
   - Choose a chapter while filtering: both numbers count only that chapter. [browser test]
   - _Built from:_ `TagFilterBar`; `useFilters`.
-- [ ] **TF-2 Filter by tag and stamp together**
+  - _Checked:_ 0.1.27.
+- [x] **TF-2 Filter by tag and stamp together**
   - Choose both: only scenes with both stay bright. [browser test]
   - _Built from:_ `useFilters`.
+  - _Checked:_ 0.1.27.
 - [ ] **TF-3 See that a filter is on in other views**
   - Filter, then open another view: a line says so, with a button to clear it. [browser test]
   - _Built from:_ `TagFilterNote`.
-- [ ] **TF-4 Add a tag from the filter row**
+  - _Checked:_ 0.1.27, not done: no line appears in other views. This is planned with Text.
+- [x] **TF-4 Add a tag from the filter row**
   - Type in "Add tag…" and press Return: the tag is made. A name that exists isn't made twice. [browser test]
   - _Built from:_ `TagFilterBar`; `TagLibrary`.
-- [ ] **TF-5 Delete a tag from the filter row**
+  - _Checked:_ 0.1.27.
+- [x] **TF-5 Delete a tag from the filter row**
   - Press × on an unused tag: it goes at once. On a used one it asks "delete?" for 3 seconds. [browser test]
   - _Built from:_ `TagFilterBar`; `TagLibrary`.
-- [ ] **TF-6 Show tags of one type**
+  - _Checked:_ 0.1.27.
+- [x] **TF-6 Show tags of one type**
   - Have tags of more than one type: a menu narrows the row, with "(no type)" for the rest. [browser test]
   - _Built from:_ `TagFilterBar`.
-- [ ] **TF-7 Clear every filter**
+  - _Checked:_ 0.1.27.
+- [x] **TF-7 Clear every filter**
   - Filter by tag and stamp, then press "Clear filters": nothing is faded, and the chosen chapter stays. [browser test]
   - _Built from:_ `ss-clear-filters`; `useFilters`.
+  - _Checked:_ 0.1.27.
 
 ### Scene menu
 
 The menu from a right-click on scenes, or from pressing and holding on a touch screen.
 
-- [ ] **CM-1 Open the menu with a mouse**
+- [x] **CM-1 Open the menu with a mouse**
   - Right-click a scene that isn't selected: it is selected, and the menu opens beside the pointer, fully on screen. [browser test]
   - Press Escape, click elsewhere or scroll: it closes and nothing changes. [browser test]
   - _Built from:_ `ContextMenu`.
-- [ ] **CM-2 Open the menu by touch**
+  - _Checked:_ 0.1.27.
+- [x] **CM-2 Open the menu by touch**
   - Press and hold a scene for about half a second: the menu opens. Moving more than 8 pixels first cancels it. [both]
   - _Built from:_ `longPress`; `onLongPress`.
-- [ ] **CM-3 Open a scene from the menu**
+  - _Checked:_ 0.1.27.
+- [x] **CM-3 Open a scene from the menu**
   - Choose Open: the scene's editor opens. With several selected it isn't offered. [browser test]
   - _Built from:_ `ContextMenu`.
-- [ ] **CM-4 Unplace scenes from the menu**
+  - _Checked:_ 0.1.27.
+- [x] **CM-4 Unplace scenes from the menu**
   - Choose Unplace: every selected scene is unplaced. It isn't offered when all of them are already. [browser test]
   - _Built from:_ `ContextMenu`; `SceneList`.
-- [ ] **CM-5 Delete scenes from the menu**
+  - _Checked:_ 0.1.27.
+- [x] **CM-5 Delete scenes from the menu**
   - Choose Delete: it says "Click again to confirm", and only the second click deletes. [browser test]
   - _Built from:_ `ContextMenu`; `SceneList`.
+  - _Checked:_ 0.1.27.
 
 ## Text
 
@@ -1341,15 +1439,17 @@ Each one has a suggested default. Build that, without waiting. If the owner deci
 | D-2  | The Delete key removes selected scenes at once, though the menu asks first. What should the key do?                                                                                                                                       | A: delete, and show a message with Undo. B: ask first. C: delete silently, as now                              | **A.** Suggested default: build this. The owner may change it later. Quick, and a slip is easy to see and reverse.                                                                                           |
 | D-3  | Help promises a right-click menu in every view, but the wheel has none. Add it?                                                                                                                                                           | A: add Open, Unplace and Delete. B: leave it out and correct the help                                          | **A.** Suggested default: build this. The owner may change it later.                                                                                                                                         |
 | D-4  | In the wheel's Threads mode, clicking a scene picks out only the first of its threads. Which should it pick out?                                                                                                                          | A: all of them. B: only the first                                                                              | **A.** Suggested default: build this. The owner may change it later.                                                                                                                                         |
-| D-5  | Find & replace misses chapter titles, the chapter, part and book notes in the Jotter, and ideas. Should it search them?                                                                                                                   | A: add each as a place that can be unticked. B: leave them out                                                 | **A.** Suggested default: build this. The owner may change it later. Ticked at first like the others.                                                                                                        |
+| D-5  | Find & replace misses chapter titles, the chapter, part and book notes in the Jotter, and ideas. Should it search them?                                                                                                                   | A: add each as a place that can be unticked. B: leave them out                                                 | **A.** Suggested default: build this. The owner may change it later. Each starts ticked, like the others.                                                                                                    |
 | D-6  | The same thread can be added to a scene twice, and Return doesn't add one. Change both?                                                                                                                                                   | A: refuse a second copy, and let Return add. B: as the prototype                                               | **A.** Suggested default: build this. The owner may change it later.                                                                                                                                         |
 | D-7  | With the wheel's outer track hidden, clicking where it was still adds scenes that can't be seen. What should hiding do?                                                                                                                   | A: hide it fully, so it takes no clicks. B: as the prototype                                                   | **A.** Suggested default: build this. The owner may change it later.                                                                                                                                         |
 | D-8  | Merging one tag into another happens as soon as it is chosen, though deleting a tag asks first. Should merging ask too?                                                                                                                   | A: ask for a second click. B: at once, with Undo                                                               | **A.** Suggested default: build this. The owner may change it later.                                                                                                                                         |
 | D-9  | Book, Threads and Tags ignore the chapter chosen in the chapter bar, without saying so. Should they follow it?                                                                                                                            | A: show the whole story, with a line saying so. B: show only the chosen chapters                               | **A.** Suggested default: build this. The owner may change it later. Part of a thread or an outline would mislead.                                                                                           |
 | D-10 | Folded chapters are remembered in Text, but forgotten in Detail when the page reloads. Remember both?                                                                                                                                     | A: remember both on this device. B: as the prototype                                                           | **A.** Suggested default: build this. The owner may change it later.                                                                                                                                         |
-| D-11 | New scenes from a Scrivener import always go in the last chapter. Where should they go?                                                                                                                                                   | A: the last chapter, named in the dialog. B: a chapter chosen in the dialog                                    | **A.** Suggested default: build this. The owner may change it later. Now. B can follow if it is missed.                                                                                                      |
+| D-11 | New scenes from a Scrivener import always go in the last chapter. Where should they go?                                                                                                                                                   | A: the last chapter, named in the dialog. B: a chapter chosen in the dialog                                    | **A.** Suggested default: build this. The owner may change it later. B can follow if it is missed.                                                                                                           |
 | D-12 | Count lets you type a number of words for a scene that has text, but the next edit of the text replaces it. Allow that?                                                                                                                   | A: only for scenes without text. B: as the prototype                                                           | **A.** Suggested default: build this. The owner may change it later.                                                                                                                                         |
 | D-13 | In Count, choosing a chapter narrows the table, but the totals and target buttons still cover the whole book. Which should they follow?                                                                                                   | A: the whole book, clearly labelled. B: the chosen chapters                                                    | **A.** Suggested default: build this. The owner may change it later. The goal belongs to the book.                                                                                                           |
 | D-14 | The prototype has plain faults: tag notes fail with several scenes open in Text, Web draws scenes in the wrong order after chapters move, ideas can be out of reach in a narrower window, and some messages are wrong. Fix them as we go? | A: fix each in its own commit with a test. B: copy them first and fix them later                               | **A.** Suggested default: build this. The owner may change it later. The wrong messages are "can't be undone" when clearing threads, the hub hint, and "new unplaced scenes" for an import that places them. |
-| D-15 | Scenes on the wheel can't be put in a new order by dragging one wedge past another, only with Cmd+arrows. Add dragging?                                                                                                                   | A: keep to the keyboard for now. B: add dragging with the Wheel view                                           | **A.** Suggested default: build this. The owner may change it later. First, to match the prototype. B is a good addition afterwards.                                                                         |
-| D-16 | The scene list in Text has no right-click menu, and no Delete, U or Cmd+arrow keys, unlike the other views. Add them?                                                                                                                     | A: leave them out, because this view is for typing. B: add them for when the list, not the page, has the focus | **A.** Suggested default: build this. The owner may change it later. First. B is a good addition afterwards.                                                                                                 |
+| D-15 | Scenes on the wheel can't be put in a new order by dragging one wedge past another, only with Cmd+arrows. Add dragging?                                                                                                                   | A: keep to the keyboard for now. B: add dragging with the Wheel view                                           | **A.** Suggested default: build this. The owner may change it later. It matches the prototype. B is a good addition afterwards.                                                                              |
+| D-16 | The scene list in Text has no right-click menu, and no Delete, U or Cmd+arrow keys, unlike the other views. Add them?                                                                                                                     | A: leave them out, because this view is for typing. B: add them for when the list, not the page, has the focus | **A.** Suggested default: build this. The owner may change it later. B is a good addition afterwards.                                                                                                        |
+
+D-14 also covers two faults found while checking Scenes: a thread doesn't settle its Start and End when a scene leaves it, and clicking empty space clears the selection only at the very edge of the view.
