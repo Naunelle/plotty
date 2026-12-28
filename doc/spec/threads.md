@@ -23,7 +23,7 @@ One row for each thread: its name, and its scenes in story order joined by short
 Each thread is a line that runs from left to right through its scenes.
 
 - Every scene that is in any thread has a column of its own, in story order, 140 pixels apart.
-- Each thread has a level of its own, 64 pixels apart, in the order of the list. Its name is at the left.
+- Each thread has a level of its own, 64 pixels apart, given by its [row number](story-model.md#row-number). Its name is at the left.
 - A scene in one thread is a dot of radius 6 in the thread's colour, at the thread's level. A scene in several threads is one grey dot of radius 8, halfway between their levels on average. All their lines run through it.
 - Hovering a dot shows "Step 1 — title". For a scene in several threads it shows the title.
 - With a thread picked out, other lines and dots fade to 20%.

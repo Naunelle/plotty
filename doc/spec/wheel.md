@@ -4,6 +4,16 @@ The whole story as a circle. Placed scenes are wedges in a ring, read clockwise 
 
 This is the view that opens first.
 
+## Where the idea comes from
+
+Many models of stories are circles: the story leaves a familiar place, goes through an unfamiliar one, and comes back changed.
+
+- The eight stages in the hub are those of Dan Harmon's Story Circle, which he based on Joseph Campbell's hero's journey. See [Harmon's essay](https://channel101.fandom.com/wiki/Story_Structure_101:_Super_Basic_Shit) and [Reedsy's summary](https://reedsy.com/blog/guide/story-structure/dan-harmon-story-circle/). The top half is the familiar world and order, and the bottom half the unfamiliar one and chaos.
+- Life and death, and order and chaos, are pairs that are often read into that circle. Ignorance and enlightenment seem to be the app's own.
+- Other models are cycles too, such as Maureen Murdock's [heroine's journey](https://en.wikipedia.org/wiki/Heroine%27s_journey) and Northrop Frye's four kinds of story, which follow the seasons.
+
+The wheel stands for the arc of the story. An author can put a beat in any part of it, because the parts of a story may be added in any order. The words in the hub can be changed, to follow another model.
+
 ## Parts of the wheel
 
 The drawing scales with its box. It is described here on a square of 1100 by 1100 units, with its centre in the middle.
@@ -26,6 +36,8 @@ The ring has eight **sections** of 45°, starting at the top. Two sections make 
 - The placed scenes that show, in story order, are dealt over the eight sections as evenly as possible. With _n_ scenes, each section gets _n_ divided by 8, rounded down. The first sections get one more each, until the remainder is used up. Scenes stay in order: the first section gets the first scenes, and so on.
 - Scenes in one section share it equally. A margin of 1.5° is left at the start of the first section and at the end of the last, so that the start of the story can be seen.
 - Section 1 and 2 are quarter 1, 3 and 4 are quarter 2, and so on.
+
+This is how the original works: adding a scene can move the others to another section. Whether a scene should stay where the author put it instead is an [open question](open-questions.md#what-a-feature-is-for).
 
 Example: with 10 scenes, sections 1 and 2 hold two scenes each and the others one. Scenes 1 to 4 are in quarter 1, 5 and 6 in quarter 2, 7 and 8 in quarter 3, and 9 and 10 in quarter 4.
 
