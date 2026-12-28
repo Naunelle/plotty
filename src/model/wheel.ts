@@ -1,6 +1,7 @@
 import { autoDistributeGaps, filterByChapter } from "./cards.ts";
 import { Story } from "./story.ts";
 import type { Card, ChapterScope, StoryState } from "./types.ts";
+import { fmtWords } from "./words.ts";
 
 export interface Wedge {
   card: Card;
@@ -78,4 +79,32 @@ export function labelFor({ card, start, end }: Wedge) {
       return { size, rows };
   }
   return { size: 8, rows: [] };
+}
+
+/** Where the nth stamp goes: along the side of the wedge that is higher on the screen, from the outer edge in. */
+export function stampPoint({ start, end, outer }: Wedge, n: number, rotation: number) {
+  const height = (angle: number) => point(1, angle + rotation).y;
+  const startIsHigher = height(start) <= height(end);
+  const radius = outer - 13 - n * 19;
+  const inset = Math.min(((13 / radius) * 180) / Math.PI, (end - start) / 2);
+  return point(radius, startIsHigher ? start + inset : end - inset);
+}
+
+/** The scene one step along, stopping at the ends. With none chosen, a step goes to the near end. */
+export function stepFrom(order: string[], current: string | undefined, by: 1 | -1) {
+  const at = current === undefined ? -1 : order.indexOf(current);
+  if (at < 0) return by > 0 ? order[0] : order.at(-1);
+  return order[Math.min(order.length - 1, Math.max(0, at + by))];
+}
+
+/** Keeps the details of the chosen scenes open, or closes them if all of them already are. */
+export const togglePins = (pinned: string[], chosen: string[]): string[] =>
+  chosen.every((id) => pinned.includes(id))
+    ? pinned.filter((id) => !chosen.includes(id))
+    : [...new Set([...pinned, ...chosen])];
+
+/** A scene's words and target, as its details show them. */
+export function wordsLine({ words, wordTarget }: Pick<Card, "words" | "wordTarget">): string {
+  if (words) return `${fmtWords(words)} words${wordTarget ? ` / ${fmtWords(wordTarget)}` : ""}`;
+  return wordTarget ? `target ${fmtWords(wordTarget)} words` : "";
 }

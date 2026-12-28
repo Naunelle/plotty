@@ -154,3 +154,5 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - Find & replace at the bottom of the screen has no Collapse button. It can be made smaller, moved or closed.
 - A click on a note also scrolls to its passage. In the prototype it only marked it.
 - Kept as it was: deleting a scene doesn't change the Start and End roles of the other scenes.
+- Details of scenes on the wheel are in a pile beside it, not next to each scene. Titles on the outer track are straight, not curved.
+- On the wheel, the arrow keys move the keyboard focus with the selection, and Return opens the scene in focus. A scene without a title says "Untitled".

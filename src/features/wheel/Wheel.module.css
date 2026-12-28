@@ -31,14 +31,60 @@
   color: var(--ink-muted);
   fill: currentColor;
 }
-.wedge {
+.track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 54;
+  stroke-dasharray: 3 6;
+  opacity: 0.55;
+}
+.sections {
+  fill: none;
+  stroke: var(--border);
+}
+.sections path {
+  stroke-dasharray: 4 4;
+}
+.scene {
   cursor: pointer;
   fill: var(--ink);
 }
-.wedge:hover path,
-.wedge:focus-visible path {
+.scene[data-dimmed="true"] {
+  opacity: 0.15;
+}
+.scene path {
+  fill: var(--own);
+  stroke: var(--own-edge);
+}
+/* The segment itself shows the focus. The browser's outline would be a rectangle around it. */
+.scene:focus {
+  outline: none;
+}
+.scene:hover path,
+.scene:focus-visible path {
   stroke: var(--select);
   stroke-width: 3;
+}
+.outline {
+  fill: none;
+  stroke: var(--select);
+  stroke-width: 4;
+  pointer-events: none;
+}
+.label,
+.moreStamps {
+  pointer-events: none;
+}
+.label[data-major="true"] {
+  font-weight: 700;
+}
+.stamp circle {
+  fill: var(--stamp-bg);
+  stroke: var(--stamp);
+  stroke-width: 1.2;
+}
+.stamp text {
+  fill: var(--stamp);
 }
 .details {
   position: absolute;
@@ -64,7 +110,16 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.details .pinned {
+.details button[data-pinned="true"] {
   pointer-events: auto;
   cursor: pointer;
+}
+.details span:empty {
+  display: none;
+}
+.details .summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }

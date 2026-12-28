@@ -38,6 +38,13 @@ Missing features come first. Improving or replacing parts that already work come
 - **`TagFilterNote`** says above a view that a tag filter is on.
 - **`useClearable`** holds a filter of the view's own, such as locked threads, which "Clear filters" resets.
 
+## Wheel is being built
+
+The first group is live: seeing, selecting and opening scenes, with their details, stamps, filters and the Rotate slider. `WheelScene` is any scene on the wheel, `RingScene` and `TrackScene` say how each kind looks, and `useWheelKeys` has the wheel's own keys.
+
+- **Next, in the order of the [prompt](../prompts/2026-12-28_001_wheel.md):** changing the story on the wheel (dragging, the track's "+", the message after deleting, turning by swipe or twist), then the hub, threads, wheels by chapter, and Set up with tips.
+- **Drag grips** come with dragging, so that nothing looks draggable before it is.
+
 ## Text is being built
 
 The list of scenes, the page for writing and both imports are live. The page uses Tiptap 3.35.3 (`src/editor`).
