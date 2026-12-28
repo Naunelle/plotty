@@ -50,6 +50,7 @@ These are for a future version. Don't design or build them now.
 
 The owner asked for these:
 
+- **The app is called Plotty.** The prototype's page says Story Shape.
 - **Tags** have an icon, a description, and an intensity and a verb in each scene. There is a warning for what never matters, Intensity plots any tags, and one tag can be followed. In the prototype a tag was only on a scene or not.
 - **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
 - **There is no Book view,** and chapters aren't grouped into parts, [for now](#later-ideas).
@@ -106,7 +107,6 @@ These were added, because everything must work without a mouse:
 Nobody has confirmed these:
 
 - That changes [merge by themselves](how-it-is-built.md#what-must-change-in-the-new-repository) once every test has passed, and that `main` takes in only branches that are up to date. The owner said that the app is to be developed autonomously, with tickets, branches, worktrees and several agents at the same time, and that it is published on every merge to main.
-- That the new app is named Plotty everywhere, also in the browser's tab and in the first line of a story file. The owner calls it that. The prototype's page says Story Shape.
 - That the descriptions of tags are part of the [outline in Markdown](data-and-markdown.md#the-markdown). The owner said that tags can have descriptions, and that some need none.
 - The [build order](build-order.md), apart from the three things that the owner fixed.
 - How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how dragging and splitting work, how places are saved, and that wheels [by chapter](wheel.md#by-chapter) are evenly spread. The owner decided that a story starts from a template, that beats can be split and inserted, that they needn't line up after one is deleted, that the author decides where each goes, and that one circle is the entire book.
