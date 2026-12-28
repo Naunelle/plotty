@@ -4,15 +4,15 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 
 ## What a story holds
 
-| Thing       | What it has                                                                                                                                                                                                                |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**   | title, scenes, chapters, parts, threads, tags, ideas, a word goal, notes on the whole book, and the words in the hub of the wheel                                                                                          |
-| **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                                               |
-| **Part**    | id, name, its chapters, notes                                                                                                                                                                                              |
-| **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, threads, tags, place on the wheel or on the outer track, and a mark for a major turning point |
-| **Thread**  | name, colour, notes, whether it is resolved, and a row number                                                                                                                                                              |
-| **Tag**     | id, name, type, colour, other names                                                                                                                                                                                        |
-| **Idea**    | id, type, words, drawing, place on the board, status, colour                                                                                                                                                               |
+| Thing       | What it has                                                                                                                                                                                                |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Story**   | title, scenes, chapters, parts, threads, tags, ideas, a word goal, notes on the whole book, and the words in the hub of the wheel                                                                          |
+| **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                               |
+| **Part**    | id, name, its chapters, notes                                                                                                                                                                              |
+| **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, threads, tags, place on the outer track, and a mark for a major turning point |
+| **Thread**  | name, colour, notes, whether it is resolved, and a row number                                                                                                                                              |
+| **Tag**     | id, name, type, colour, other names                                                                                                                                                                        |
+| **Idea**    | id, type, words, drawing, place on the board, status, colour                                                                                                                                               |
 
 Ids are short, unique and never shown. A thread has no id: its name identifies it, so names of threads are unique. They are compared exactly, including capitals.
 
@@ -20,8 +20,7 @@ Ids are short, unique and never shown. A thread has no id: its name identifies i
 
 ## Scenes and their order
 
-- A scene is **placed** when it has a place in the circle, and **unplaced** when it doesn't have one yet. An unplaced scene waits for the time being in the outer ring of the wheel. It still belongs to a chapter, and can have text, threads, tags and everything else.
-- Unplaced scenes are part of the story. They are left out of word totals unless "Include unplaced" is on. In threads and Staves they count like the others, after the placed ones.
+- A scene is **placed** when it has a place in the story, and **unplaced** when it doesn't have one yet. A writer can make a scene first and keep it unplaced for the time being, in the outer track of the wheel. An unplaced scene still belongs to a chapter.
 - The story has one list of all scenes. Views show parts of it.
 - **Story order** is used wherever this specification says so. It is: for each chapter in order, that chapter's placed scenes in the order of the list. After all of those come the remaining scenes, in the order of the list.
 - Placed scenes whose chapter no longer exists come after the known chapters, under the heading "No chapter". A story made in the app never has any.
@@ -36,35 +35,17 @@ Ids are short, unique and never shown. A thread has no id: its name identifies i
 - **One step earlier or later** (`Cmd`+arrow): the selected placed scenes each swap with the next placed scene in story order, and take that scene's chapter. Several selected scenes move together and keep their order. A scene that would have to pass another selected one, or the end of the story, stays. Unplaced scenes don't move.
 - **Up or down inside a group** (arrow buttons on a card): it swaps with its neighbour in the group that is shown.
 
-### Places on the wheel
-
-Each placed scene has a **place** on the circle of the [wheel](wheel.md#where-scenes-go): where it starts, in degrees clockwise from the top, and its width. Places never overlap or cross the top, and going round clockwise gives the story order. The author decides where a scene goes. The rules below follow from that, and are inferred.
-
-- **Deleting or unplacing** a scene leaves its stretch empty. No other scene moves.
-- **Reordering** scenes in any view, or chapters, keeps the places on the circle as they are. The scenes take them in the new order.
-- **A scene that becomes placed without a chosen place,** such as in Scenes, takes the empty stretch between its neighbours in story order, at most 45° of it, from the start. If there is none, the wedge of the scene before it is split in half, and it takes the second half. If it is the first, it takes the first half of the scene after it.
-- **Several at once,** such as the starter scenes of a new chapter or an import, share such a stretch equally, each at most 45° wide.
-- **"Spread evenly"** in the wheel's tools gives every placed scene a new place by the even spread below. It is one step of Undo. Nothing else spreads scenes out.
-
-### Even spread
-
-Deal the scenes, in story order, over eight sections of 45°. With _n_ scenes, each section gets _n_ divided by 8, rounded down, and the first sections get one more each until the remainder is used up. Scenes in one section share it equally.
-
-Example: with 10 scenes, sections 1 and 2 hold two scenes each and the others one.
-
-It is used for "Spread evenly", for files without places, for the wheels by chapter, and for automatic colours.
-
 ### A new scene
 
 It has the title "New Card", the prompt "What change turns the plot?", no colour and nothing else. Where it goes depends on the view.
 
 ### Major turning point
 
-The author can mark any scene as a **major turning point**, and take the mark off again. It shows as "★" before the scene's title. Any number of scenes can have it. It has no effect on order, colours or counts, and it isn't the same as the Star [stamp](shared-windows.md#stamps). It is set in [Edit scene](shared-windows.md#edit-scene), on a [card](scenes.md#a-card) or from the [scene menu](shared-windows.md#scene-menu). Each change is one step of Undo.
+A scene can be marked as a major turning point in the story file. It then shows "★" with its title. Nothing in the app sets the mark or takes it off, but it is kept when the story is saved. It isn't the same as the Star [stamp](shared-windows.md#stamps).
 
 ### Deleting a scene
 
-The scene goes, with its text and notes. Threads and tags stay in the story. The roles of its threads are [worked out again](#roles).
+The scene goes, with its text and notes. Threads and tags stay in the story. The Start and End of its threads are not worked out again (see [Threads](#roles)).
 
 ## Chapters
 
@@ -103,8 +84,7 @@ A thread is a plot line that runs through several scenes. A scene is **linked** 
 ### Roles
 
 - In story order, the first linked scene is **Start**, the last is **End**, and those between are **Step**. A thread with one scene has only Start.
-- **Roles always follow story order.** They are worked out again after every change that can affect them: linking, unlinking, moving, placing, unplacing or deleting scenes, and moving or deleting chapters. So Start is always the thread's first scene in story order, and End its last. Unplaced scenes come last in that order. The author never sets them by hand.
-- When a file is opened, work the roles out from story order and ignore the ones in it.
+- Roles are worked out again when a scene joins or leaves the thread through any screen. Deleting a scene, or reordering scenes, leaves the roles of the others as they are. So a Start can come after its End. The owner wants this to [change](wanted-changes.md#start-and-end-follow-the-story).
 - Views that number steps count them in story order: Step 1, Step 2.
 
 ### Links that come from notes
@@ -178,7 +158,7 @@ With a goal for the book, and a set of counted scenes:
 
 ## Quarters
 
-The author can give any scene any colour, and colours have no meaning of their own. A placed scene without a chosen colour starts with one of four, only so that the story isn't all one colour. It is the same in every view, and comes from the scene's order in its chapter. Deal the chapter's placed scenes, in story order, over eight sections, by the [even spread](#even-spread). Sections 1 and 2 give the first colour, 3 and 4 the second, 5 and 6 the third, and 7 and 8 the fourth. The colours are in [Appearance](appearance.md#quarters). So every chapter starts with the first colour, and a scene's colour doesn't depend on which chapters show, or on its place on the wheel.
+The author can give any scene any colour, and colours have no meaning of their own. A placed scene without a colour of its own takes one of four colours in every view, from its place in its chapter. Deal the chapter's placed scenes, in story order, over eight sections, in the way described in [Wheel](wheel.md#where-scenes-go). Sections 1 and 2 give the first colour, 3 and 4 the second, 5 and 6 the third, and 7 and 8 the fourth. The colours are in [Appearance](appearance.md#quarters). So every chapter starts with the first colour, and a scene's colour doesn't depend on which chapters show.
 
 ## Undo
 

@@ -12,8 +12,7 @@ Its heading says "SCENE / CH 3", or "UNPLACED / CH 3", with the number of the ch
 
 It holds:
 
-- The title, and its colour dot, which opens Colours.
-- A "★" button, "Major turning point", which marks the scene as [one](story-model.md#major-turning-point) or takes the mark off. It is filled when the mark is on and an outline when it is off.
+- The title, "★" if the scene is a major turning point, and its colour dot, which opens Colours.
 - A menu "Placed" or "Unplaced".
 - "Words". For a scene with text this shows the count and can't be typed in.
 - "↑" and "↓", which move the scene one place earlier or later, as `Cmd`+arrow keys do.
@@ -84,14 +83,12 @@ The filter isn't saved.
 
 Right-clicking a scene, or pressing it for 0.55 seconds, opens a menu for it. If the scene is one of several that are selected, the menu is for all of them. Otherwise the scene becomes the selection.
 
-| Item                                       | When                                                                                                                    |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| "Open"                                     | One scene                                                                                                               |
-| "Split"                                    | On the [wheel](wheel.md#adding-a-scene) only, for one placed scene                                                      |
-| "Unplace", or "Unplace 3 scenes"           | At least one of them is placed                                                                                          |
-| "Major turning point"                      | Always, with "✓" when all of them have the mark. It then takes the mark off all of them. Otherwise it marks all of them |
-| "Stamp: ?" and so on, or "Remove stamp: ?" | In List only. It says "Remove" when all of them have that stamp                                                         |
-| "Delete", or "Delete 3 scenes"             | Always. It becomes "Click again to confirm" and deletes on the second click                                             |
+| Item                                       | When                                                                        |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| "Open"                                     | One scene                                                                   |
+| "Unplace", or "Unplace 3 scenes"           | At least one of them is placed                                              |
+| "Stamp: ?" and so on, or "Remove stamp: ?" | In List only. It says "Remove" when all of them have that stamp             |
+| "Delete", or "Delete 3 scenes"             | Always. It becomes "Click again to confirm" and deletes on the second click |
 
 - "Stamp: Aa" asks for the words in a dialog. Cancelling it adds nothing.
 - Stamping several scenes adds the stamp to those that lack it, and leaves the others.
