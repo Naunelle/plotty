@@ -438,6 +438,18 @@ describe("the port behaves like the prototype", () => {
     ]);
   });
 
+  test("neon colours", () => {
+    const r = seeded(9);
+    for (let i = 0; i < 500; i++) {
+      const hex = `#${Math.floor(r() * 0x1000000)
+        .toString(16)
+        .padStart(6, "0")}`;
+      same("neonStr", (v) => v.neonStr(hex));
+    }
+    for (const hex of ["#000000", "#ffffff", "#808080", "#ff0000", "#c8c8c8"])
+      same("neonStr", (v) => v.neonStr(hex));
+  });
+
   test("every ported name was compared", () => {
     expect(Object.keys(port).filter((name) => !compared.has(name))).toEqual([]);
   });

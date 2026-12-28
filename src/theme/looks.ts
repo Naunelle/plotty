@@ -1,11 +1,14 @@
 import { createContext, useContext } from "react";
 import type { CSSProperties } from "react";
 import { darkenHex } from "../model/colours.ts";
+import { neonColour } from "./neon.ts";
 
 /** A look is a set of CSS values in theme.css, plus what CSS can't work out by itself. */
 export interface Look {
   id: string;
   label: string;
+  /** How to show a "#rrggbb" colour that the writer chose. */
+  shown: (colour: string) => string;
   /** How a chapter tab shows the colour that the writer gave it. */
   chapterTab: (colour: string) => CSSProperties;
 }
@@ -13,11 +16,17 @@ export interface Look {
 const paper: Look = {
   id: "paper",
   label: "Paper",
+  shown: (colour) => colour,
   chapterTab: (colour) => ({ "--own": colour, "--own-dark": darkenHex(colour, 0.2) }),
 };
 
 /** Neon tabs are all alike: the open one glows. */
-const neon: Look = { id: "neon", label: "Neon", chapterTab: () => ({}) };
+const neon: Look = {
+  id: "neon",
+  label: "Neon",
+  shown: neonColour,
+  chapterTab: () => ({}),
+};
 
 export const LOOKS = [paper, neon];
 

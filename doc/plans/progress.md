@@ -20,7 +20,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 ## Next
 
-1. Views, in this order: Scenes, Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas
+1. Views, each as a task of its own, following [views.md](views.md), in this order: Scenes, Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas
 2. Classes that come with the view that needs their behaviour: Thread with Threads, Idea with Ideas
 
 ## Not in the frame yet

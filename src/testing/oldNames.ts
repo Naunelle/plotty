@@ -23,6 +23,7 @@ import type {
   TagData,
   TagRef,
 } from "../model/types.ts";
+import { neonColour } from "../theme/neon.ts";
 import { card, emptyStory } from "./stories.ts";
 
 const storyOf = (cards: Card[], chapters?: Chapter[] | null) =>
@@ -31,6 +32,8 @@ const direction = (dir: number) => (dir > 0 ? 1 : -1);
 const texts = (o?: { summary?: boolean }) => (o?.summary ? [draftOf, summaryOf] : [draftOf]);
 
 export const oldNames = {
+  neonStr: neonColour,
+
   STOP_WORDS,
   TAG_REF_MODES,
   tagKey,

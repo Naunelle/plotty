@@ -10,6 +10,7 @@
 
 - Built with Vite+. Use `npx vp check` for formatting, linting and types, `npx vp test` for tests, and `npm run build` for the production build.
 - The agreed target architecture is in [doc/plans/architecture.md](doc/plans/architecture.md).
+- How to build a view, with a map of the prototype, is in [doc/plans/views.md](doc/plans/views.md). Each view is a task of its own.
 - `./dev-server.sh` installs dependencies if needed and starts the development server at `/plotty/`.
 - Every push to `main` is checked, then published to GitHub Pages, by `.github/workflows/ci.yml`.
 - `prototype/story-shape.html` is the original app, kept as the reference for behaviour. Do not edit or reformat it.
