@@ -119,7 +119,7 @@ Tags are the main way to describe a scene. A tag is one general idea: a thing wi
 
 **Every tag has the same shape, whatever its kind.** The kind only groups tags, for example in lists and in [Intensity](intensity.md). It never adds fields: a character has no field for age or looks, and an object none for its owner. Such things go into the description, which is one piece of free writing.
 
-**Why:** tags are free-form. Structured details for each kind would make the app far too complicated, and may never be needed. Don't add them.
+**Why:** tags are free-form. Structured details for each kind would make the app far too complicated, and the owner doesn't see a need for them yet. Don't add them unless the owner asks.
 
 ### Linking a tag to a scene
 
