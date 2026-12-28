@@ -49,7 +49,7 @@ These buttons of the original arrive with the first view that needs them: Set up
 
 ## Not in the shared panels yet
 
-- **Tag filter:** "Library…" and "Scan text for tags…" come with Tags. The note that a tag filter is on, shown above other views, comes with the next view that dims scenes.
+- **Tag filter:** "Library…" and "Scan text for tags…" come with Tags. A new view that dims scenes shows `TagFilterNote` above them, which says that a tag filter is on.
 - **Colours:** recolouring ideas comes with Ideas, choosing a chapter by its place in the book with Book, and recolouring several scenes at once with Text or Wheel, which share a selection.
 - **Windows:** a click doesn't bring a window to the front. That comes with the Jotter, when there are more of them.
 - **Reset layout** comes with Set up.

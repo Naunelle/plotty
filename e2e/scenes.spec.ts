@@ -424,6 +424,16 @@ test.describe("The windows", () => {
   });
 });
 
+test("other views say that a tag filter is on, and can end it", async ({ page }) => {
+  await page.getByRole("button", { name: /^Sea 1/ }).click();
+  await button(page, "Wheel").click();
+  await expect(page.getByText("Tag filter: scenes tagged Sea (1 of 4)")).toBeVisible();
+  await button(page, "Clear filter").click();
+  await expect(page.getByText("Tag filter:")).toBeHidden();
+  await button(page, "Scenes").click();
+  await expect(page.locator('[data-dimmed="true"]')).toHaveCount(0);
+});
+
 test("a tag dims the scenes without it, and can be made and deleted", async ({ page }) => {
   await page.getByRole("button", { name: /^Sea 1/ }).click();
   await expect(page.locator('[data-dimmed="true"]')).toHaveCount(3);
