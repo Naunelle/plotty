@@ -19,12 +19,41 @@ import { CIRCLE_STAGES, DICHOTOMY_DEFAULT } from "../model/structure.ts";
 import { TAG_REF_MODES } from "../model/tags.ts";
 import { parseWords } from "../model/words.ts";
 
+/**
+ * Files say which version wrote them. Version 2 escapes backslashes, line breaks
+ * and "|" so that every name survives. Files without a version predate that and
+ * are read by the original rules, where only "\\n" is special.
+ */
+const FORMAT_VERSION = 2;
+
+const ESCAPES: Record<string, string> = {
+  "\\": "\\\\",
+  "\n": "\\n",
+  "\r": "\\r",
+  "\u2028": "\\L",
+  "\u2029": "\\P",
+  "|": "\\p",
+};
+const UNESCAPES: Record<string, string> = Object.fromEntries(
+  Object.entries(ESCAPES).map(([raw, escaped]) => [escaped, raw]),
+);
+
+/** Escapes a value that has a line to itself. */
 function esc(s: string | null | undefined): string {
-  return (s || "").replace(/\n/g, "\\n");
+  return (s || "").replace(/[\\\n\r\u2028\u2029]/g, (c) => ESCAPES[c]);
 }
 
-function unesc(s: string | null | undefined): string {
+/** Escapes a value that shares its line with others, separated by "|". */
+function escField(s: string | null | undefined): string {
+  return esc(s).replace(/\|/g, ESCAPES["|"]);
+}
+
+function unescV1(s: string | null | undefined): string {
   return (s || "").replace(/\\n/g, "\n");
+}
+
+function unescV2(s: string | null | undefined): string {
+  return (s || "").replace(/\\[\\nrLPp]/g, (c) => UNESCAPES[c]);
 }
 
 export function cardsToMarkdown(state: StoryState): string {
@@ -53,12 +82,12 @@ export function cardsToMarkdown(state: StoryState): string {
     partNotes,
     ideas,
   } = state;
-  let md = "# STORY PLOT DATA\n\n";
+  let md = "# STORY PLOT DATA\n\n## FormatVersion\n- " + FORMAT_VERSION + "\n\n";
   const { tagLib, tagRefs, tagRes } = state;
   md += "## Title\n- " + esc(title || "") + "\n\n";
   md +=
     "## Chapters\n" +
-    (chapters || []).map((ch) => `- ${ch.id} | ${esc(ch.title)}`).join("\n") +
+    (chapters || []).map((ch) => `- ${ch.id} | ${escField(ch.title)}`).join("\n") +
     "\n\n";
   md +=
     "## ChapterColors\n" +
@@ -67,18 +96,20 @@ export function cardsToMarkdown(state: StoryState): string {
       .map((ch) => `- ${ch.id} | ${(chapterColors || {})[ch.id]}`)
       .join("\n") +
     "\n\n";
-  md += "## Characters\n" + characters.map((c) => `- ${c}`).join("\n") + "\n\n";
-  md += "## Themes\n" + themes.map((c) => `- ${c}`).join("\n") + "\n\n";
-  md += "## Threads\n" + threads.map((c) => `- ${c}`).join("\n") + "\n\n";
+  md += "## Characters\n" + characters.map((c) => `- ${esc(c)}`).join("\n") + "\n\n";
+  md += "## Themes\n" + themes.map((c) => `- ${esc(c)}`).join("\n") + "\n\n";
+  md += "## Threads\n" + threads.map((c) => `- ${esc(c)}`).join("\n") + "\n\n";
   md +=
     "## ThreadNotes\n" +
-    threads.map((t) => `- ${esc(t)} | ${esc((threadNotes && threadNotes[t]) || "")}`).join("\n") +
+    threads
+      .map((t) => `- ${escField(t)} | ${esc((threadNotes && threadNotes[t]) || "")}`)
+      .join("\n") +
     "\n\n";
   md +=
     "## ThreadColors\n" +
     threads
       .filter((t) => threadColors && threadColors[t])
-      .map((t) => `- ${esc(t)} | ${(threadColors || {})[t]}`)
+      .map((t) => `- ${escField(t)} | ${(threadColors || {})[t]}`)
       .join("\n") +
     "\n\n";
   md +=
@@ -92,10 +123,10 @@ export function cardsToMarkdown(state: StoryState): string {
     "## ThreadLanes\n" +
     threads
       .filter((t) => threadLanes && threadLanes[t] !== undefined)
-      .map((t) => `- ${esc(t)} | ${(threadLanes || {})[t]}`)
+      .map((t) => `- ${escField(t)} | ${(threadLanes || {})[t]}`)
       .join("\n") +
     "\n\n";
-  md += "## TagTypes\n" + (tagTypes || []).map((c) => `- ${c}`).join("\n") + "\n\n";
+  md += "## TagTypes\n" + (tagTypes || []).map((c) => `- ${esc(c)}`).join("\n") + "\n\n";
   const encT = (v: string | null | undefined) => encodeURIComponent(v || "");
   if (tagLib && tagLib.length)
     md +=
@@ -156,7 +187,7 @@ export function cardsToMarkdown(state: StoryState): string {
     "## Parts\n" +
     (parts || [])
       .filter((p) => p.chapterIds && p.chapterIds.length)
-      .map((p) => `- ${p.id} | ${esc(p.name)} | ${p.chapterIds.join(",")}`)
+      .map((p) => `- ${p.id} | ${escField(p.name)} | ${p.chapterIds.join(",")}`)
       .join("\n") +
     "\n\n";
   md +=
@@ -234,10 +265,10 @@ export function cardsToMarkdown(state: StoryState): string {
         md += `  - ${["TagLink", t.tagId, encodeURIComponent(t.anchor || ""), encodeURIComponent(t.comment || ""), ...(t.extra || [])].join(" | ")}
 `;
       } else if (t.type === "Thread") {
-        md += `  - Thread | ${t.role} | ${esc(t.note)} | ${t.intensity || ""}${t.comment || t.viaNote ? " | " + encodeURIComponent(t.comment || "") : ""}${t.viaNote ? " | viaNote" : ""}
+        md += `  - Thread | ${t.role} | ${escField(t.note)} | ${t.intensity || ""}${t.comment || t.viaNote ? " | " + encodeURIComponent(t.comment || "") : ""}${t.viaNote ? " | viaNote" : ""}
 `;
       } else {
-        md += `  - ${t.type} | ${esc(t.char || "")} | ${t.direction || "up"} | ${esc(t.note || "")}
+        md += `  - ${escField(t.type)} | ${escField(t.char || "")} | ${t.direction || "up"} | ${escField(t.note || "")}
 `;
       }
     });
@@ -251,7 +282,11 @@ export function hasOldActs(md: string): boolean {
 }
 
 export function markdownToCards(md: string): ParsedStory {
-  const lines = md.split("\n");
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  let version = 1;
+  const unesc = (v: string | null | undefined) => (version >= 2 ? unescV2(v) : unescV1(v));
+  // Version 1 stored these values with no escaping at all.
+  const plain = (v: string) => (version >= 2 ? unescV2(v) : v);
   const characters: string[] = [],
     themes: string[] = [],
     threads: string[] = [],
@@ -299,7 +334,8 @@ export function markdownToCards(md: string): ParsedStory {
     if (h2) {
       pushCurrent();
       const name = h2[1].trim().toLowerCase();
-      if (name === "title") section = "title";
+      if (name === "formatversion") section = "formatVersion";
+      else if (name === "title") section = "title";
       else if (name === "chapters") section = "chapters";
       else if (name === "characters") section = "characters";
       else if (name === "themes") section = "themes";
@@ -487,7 +523,7 @@ export function markdownToCards(md: string): ParsedStory {
         } else {
           current.tags.push({
             id: uid(),
-            type: parts2[0],
+            type: plain(parts2[0]),
             char: unesc(parts2[1] || ""),
             direction: parts2[2] || "up",
             note: unesc(parts2[3] || ""),
@@ -541,6 +577,11 @@ export function markdownToCards(md: string): ParsedStory {
         if (parts2[1] !== undefined && parts2[1] !== "")
           threadLanes[unesc(parts2[0])] = parseInt(parts2[1], 10);
       }
+      continue;
+    }
+    if (section === "formatVersion") {
+      const m = line.match(/^-\s+(\d+)\s*$/);
+      if (m) version = parseInt(m[1], 10);
       continue;
     }
     if (section === "title") {
@@ -648,10 +689,10 @@ export function markdownToCards(md: string): ParsedStory {
     if (section && section !== "cards") {
       const m = line.match(/^-\s+(.*)$/);
       if (m && m[1].trim()) {
-        if (section === "characters") characters.push(m[1].trim());
-        else if (section === "themes") themes.push(m[1].trim());
-        else if (section === "threads") threads.push(m[1].trim());
-        else if (section === "tagTypes") tagTypes.push(m[1].trim());
+        if (section === "characters") characters.push(plain(m[1].trim()));
+        else if (section === "themes") themes.push(plain(m[1].trim()));
+        else if (section === "threads") threads.push(plain(m[1].trim()));
+        else if (section === "tagTypes") tagTypes.push(plain(m[1].trim()));
         else if (section === "circleStages") circleStages.push(unesc(m[1].trim()));
         else if (section === "dichotomy") dichotomy.push(unesc(m[1].trim()));
       }

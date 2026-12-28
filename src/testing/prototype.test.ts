@@ -49,11 +49,10 @@ describe("the port behaves like the prototype", () => {
     }
   });
 
-  test("saving and opening files", () => {
+  test("opening files the prototype saved", () => {
     for (const s of stories) {
-      const md = same("cardsToMarkdown", (v) => v.cardsToMarkdown(s));
-      const parsed = same("markdownToCards", (v) => v.markdownToCards(md));
-      same("cardsToMarkdown", (v) => v.cardsToMarkdown(parsed));
+      const md = proto.cardsToMarkdown(s);
+      same("markdownToCards", (v) => v.markdownToCards(md));
       same("hasOldActs", (v) => v.hasOldActs(md));
     }
     for (const md of [
@@ -67,6 +66,13 @@ describe("the port behaves like the prototype", () => {
     ]) {
       same("markdownToCards", (v) => v.markdownToCards(md));
       same("hasOldActs", (v) => v.hasOldActs(md));
+    }
+  });
+
+  test("saving files, apart from the format version", () => {
+    for (let seed = 1; seed <= 300; seed++) {
+      const s = randomStory(seed, true);
+      same("cardsToMarkdown", (v) => v.cardsToMarkdown(s).replace("## FormatVersion\n- 2\n\n", ""));
     }
   });
 

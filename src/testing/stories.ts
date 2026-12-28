@@ -188,13 +188,14 @@ const WORDS = [
   "  ",
 ];
 
-/** An arbitrary story, including awkward characters. */
-export function randomStory(seed: number): StoryState {
+/** An arbitrary story. Unless `tame`, it includes characters the save format has to escape. */
+export function randomStory(seed: number, tame = false): StoryState {
   const r = seeded(seed);
+  const words = tame ? WORDS.filter((w) => !/[\\|\n]/.test(w)) : WORDS;
   const pick = <T>(list: T[]): T => list[Math.floor(r() * list.length)];
   const some = <T>(n: number, make: (i: number) => T): T[] =>
     Array.from({ length: Math.floor(r() * (n + 1)) }, (_, i) => make(i));
-  const text = (n = 6) => some(n, () => pick(WORDS)).join(" ");
+  const text = (n = 6) => some(n, () => pick(words)).join(" ");
   const html = () =>
     some(3, () => `<p>${text().replace(/[<>]/g, "")} <i>${pick(["Zoë", "x"])}</i></p>`).join("");
   const chapters = some(4, (i) => ({ id: `ch${i}`, title: text(3) }));
