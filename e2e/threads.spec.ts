@@ -110,6 +110,21 @@ test("Web shows a dot for each scene, larger and grey where threads meet", async
   await expect(label).toBeHidden();
 });
 
+test("scenes in Web follow the order of the chapters", async ({ page }) => {
+  await button(view(page), "Web").click();
+  const order = () =>
+    dots(page).evaluateAll((all) =>
+      all
+        .sort((a, b) => Number(a.getAttribute("cx")) - Number(b.getAttribute("cx")))
+        .map((dot) => dot.getAttribute("data-scene")),
+    );
+  expect(await order()).toEqual(["a", "b", "d", "e"]);
+  await chapterTab(page, "Two").dragTo(chapterTab(page, "One"), {
+    targetPosition: { x: 5, y: 5 },
+  });
+  await expect.poll(order).toEqual(["d", "e", "a", "b"]);
+});
+
 test("a scene opens from either layout, with the mouse or with Return", async ({ page }) => {
   const title = editScene(page).getByLabel("Scene title");
   await stops(page, "Tide").nth(2).getByRole("button").click();

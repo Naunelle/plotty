@@ -1,4 +1,5 @@
 import { useState, type KeyboardEvent } from "react";
+import { Story } from "../../model/story.ts";
 import { threadWeb } from "../../model/threadWeb.ts";
 import { useStory } from "../../state/useProject.ts";
 import { useThreadColours } from "../workspace/useThreadColours.ts";
@@ -24,12 +25,11 @@ const onPress = (act: () => void) => (e: KeyboardEvent) => {
 
 /** Each thread as a line. Lines meet at the scenes that they share. */
 export function Web({ threads, isFaded, onOpen }: LayoutProps) {
-  const { cards } = useStory();
+  const story = useStory();
   const colours = useThreadColours();
   const sceneOf = useThreadScene();
   const [shownId, show] = useState<string | null>(null);
-  const positions = Object.fromEntries(cards.map((c, i) => [c.id, i]));
-  const { lines, dots, width, height } = threadWeb(threads, positions);
+  const { lines, dots, width, height } = threadWeb(threads, new Story(story).order.positions());
   const shown = dots.find((d) => d.cardId === shownId);
   return (
     <div className={styles.web} style={{ width }}>
