@@ -8,11 +8,16 @@ interface HasDraft {
 }
 
 export class Drafted<Self> extends Trait<HasDraft, Self> {
+  /** Whether the word count comes from the text, so that typing one would not last. */
+  isCounted(): boolean {
+    return draftWords(this.data.draft) > 0;
+  }
+
   /** Sets the text and counts it. A count typed by hand stays while there was never any text. */
   write(draft: string): Self {
     const words = draftWords(draft);
     if (words > 0) return this.host.with({ draft, words });
-    return this.host.with(draftWords(this.data.draft) > 0 ? { draft, words: null } : { draft });
+    return this.host.with(this.isCounted() ? { draft, words: null } : { draft });
   }
 
   private rewrite(change: (draft: string) => string): Self {

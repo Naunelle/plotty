@@ -177,3 +177,4 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - Merging a tag asks for a second click (D-8).
 - A scene opened from the library over another view closes the library, so that Edit scene can be seen. In the prototype it opened behind the library. The library opens again at the same tag.
 - Kept as it was: changing what a reference means in a scene doesn't take away the tag that an earlier choice gave it.
+- The words of a scene with text can't be typed over, in Count or anywhere else (D-12). A count that was typed over the text in the prototype stays until the text is changed.

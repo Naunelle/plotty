@@ -110,7 +110,8 @@ test("scene cards: every field, the arrows, threads, tags and new scenes", async
   await compare(page, async (p) => {
     await openScenes(p, "Detail", "Cards");
     await p.getByRole("button", { name: "+ New Card" }).click();
-    await p.locator("input[type=number]").nth(1).fill("450");
+    // The second scene has text, so its words can't be typed here (D-12). The third has none.
+    await p.locator("input[type=number]").nth(2).fill("450");
     await p.getByPlaceholder("thread name").nth(1).fill("Storm");
     await p.getByRole("button", { name: "+ Add" }).nth(1).click();
     await p.getByPlaceholder("thread name").nth(2).fill("Storm");

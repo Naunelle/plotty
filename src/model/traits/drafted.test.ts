@@ -36,3 +36,9 @@ test("unmark takes a note's highlight off its words", () => {
   expect(scene.draft.unmark("n1").data).toMatchObject({ draft: "<p>a b</p>", words: 2 });
   expect(scene.draft.unmark("?")).toBe(scene);
 });
+
+test("isCounted is true only for a text with words", () => {
+  expect(new Scene(card({ draft: "<p>One</p>" })).draft.isCounted()).toBe(true);
+  expect(new Scene(card({ draft: "<p> </p>", words: 5 })).draft.isCounted()).toBe(false);
+  expect(new Scene(card({ words: 5 })).draft.isCounted()).toBe(false);
+});

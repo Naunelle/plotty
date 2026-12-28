@@ -246,6 +246,17 @@ test.describe("Detail, as cards", () => {
     await expect(beta.locator("[data-stamp]")).toHaveCount(1);
   });
 
+  test("words are typed only for a scene without text", async ({ page }) => {
+    const cards = [
+      card({ id: "a", title: "Alpha", chapterId: "one", act: 1, draft: "<p>One two</p>" }),
+      card({ id: "b", title: "Beta", chapterId: "one", act: 1 }),
+    ];
+    await importStory(page, "text.md", cardsToMarkdown({ ...story, cards }));
+    await expect(scene(page, "a").getByLabel("Words")).toHaveValue("2");
+    await expect(scene(page, "a").getByLabel("Words")).not.toBeEditable();
+    await expect(scene(page, "b").getByLabel("Words")).toBeEditable();
+  });
+
   test("a scene is added to a thread once", async ({ page }) => {
     const beta = scene(page, "b");
     for (const _ of [1, 2]) {

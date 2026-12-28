@@ -1,19 +1,14 @@
+import { useId } from "react";
 import type { Card } from "../../model/types.ts";
-import { parseWords } from "../../model/words.ts";
 import styles from "./SceneFields.module.css";
-import { useSceneChange } from "./useSceneChange.ts";
+import { WordsInput } from "./WordsInput.tsx";
 
 export function WordsField({ card }: { card: Card }) {
-  const change = useSceneChange(card.id);
+  const id = useId();
   return (
-    <label className={styles.words}>
+    <label className={styles.words} htmlFor={id}>
       Words
-      <input
-        type="number"
-        min="0"
-        value={card.words ?? ""}
-        onChange={(e) => change((scene) => scene.with({ words: parseWords(e.target.value) }))}
-      />
+      <WordsInput id={id} card={card} />
     </label>
   );
 }
