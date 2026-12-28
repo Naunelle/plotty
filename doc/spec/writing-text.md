@@ -51,7 +51,7 @@ When it is on, these change as they are typed, one character at a time. Pasted t
 
 ## Rich text
 
-Summaries, scene texts and all notes can hold only this formatting. It is given here as HTML. How the story file writes it down follows from the [format of the data structure](data-and-markdown.md#what-isnt-decided).
+Summaries, scene texts and all notes can hold only this formatting. It is given here as HTML. The [story file](story-file.md) keeps it in this form.
 
 | Form                                      | Meaning                                                    |
 | ----------------------------------------- | ---------------------------------------------------------- |

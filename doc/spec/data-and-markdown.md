@@ -1,6 +1,6 @@
 # Data and Markdown
 
-How a story is represented. This is the owner's direction, described while thinking aloud, and the details are still [open](open-questions.md#still-open).
+How a story is represented: a formal record, saved as TypeScript, and a readable outline in Markdown that is made from it. What isn't decided yet is at the [end](#what-isnt-decided).
 
 ## Two things with different purposes
 
@@ -21,15 +21,14 @@ _High priority: saving and loading stories is built early, and depends on this._
 
 - **It is formal.** It says exactly which things a story can have, which values are allowed and how things refer to each other. So a story can be checked, and one that breaks the rules is found at once.
 - **It is complete.** The views and the Markdown are all made from it, and nothing in the story is kept only somewhere else.
+- **It is saved as TypeScript** that only defines the story, and holds no logic. [Story file](story-file.md) says exactly how.
 - **It keeps what is in the background.** Some data matters although no view shows it, such as a [link between two ideas](ideas.md#linking-ideas) that have become tags.
 
 ### Saving and loading
 
 - Saving and then loading gives back the same story, and saving it again gives the same file.
-- Any text can stand in a title, name or note, including line breaks and every sign that the format itself uses.
-- A damaged value doesn't make the rest unreadable. The app loads what can be understood, and says what it left out.
 - Nothing in a file is run or fetched. Rich text is [cleaned](writing-text.md#cleaning-rich-text).
-- The file names the version of its format, so that the format can change later.
+- A mistake in a file doesn't make the rest unreadable, and the author is told what was wrong. See [Loading](story-file.md#loading).
 - What follows from other data, such as the [roles in a thread](story-model.md#roles), is worked out again when loading.
 
 **The new app doesn't open stories saved by the prototype, or by the version built from it.** The owner decided this, because it is a new system. So the old format isn't described here, and nothing in the new one has to fit it.
@@ -44,4 +43,4 @@ _High priority: saving and loading stories is built early, and depends on this._
 
 ## What isn't decided
 
-No format for the data structure has been chosen, and no AI service. The owner's leading idea is a saved file in TypeScript that defines the story, with the Markdown as its compiled version. Which parts of the plan the outline shows, and how importing it works, are open too. They are all in [Open questions](open-questions.md#still-open).
+No AI service has been chosen. Which parts of the plan the outline shows, and how importing it works, are open too. They are all in [Open questions](open-questions.md#still-open).

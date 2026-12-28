@@ -16,7 +16,7 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 - **Tags are the main way to describe a scene.** A tag is one general idea. Characters and themes are kinds of tag, and not things of their own. Each link between a tag and a scene has a strength, so tags can be followed through the story, and what is shown but never matters can be found.
 - **Ideas are for free association.** They are a labelled mind map: ideas can be linked, and each link can say what it means. An idea can be as large as a character or as small as a costume. It can be promoted into a scene or a tag, and stays linked to it.
 - **It is for experimenting creatively with stories.** A story is just a story, however it [began](starting-a-story.md). It is never marked as a draft or as trusted.
-- **The plan is useful outside the app.** A formal data structure is the record of the story. A readable outline in Markdown is made from it, which a person or an AI can write the book from.
+- **The plan is useful outside the app.** A formal data structure is the record of the story, saved as TypeScript that holds no logic. A readable outline in Markdown is made from it, which a person or an AI can write the book from.
 - **Colours have no meaning of their own.** The author can give any beat any colour. The automatic colours are only a starting look.
 - **When in doubt, keep the feature.** Don't leave out something this specification describes because it seems small or rarely used.
 - **Chapters and beats differ in length,** as in any fiction. Nothing in the app may assume that they are equal, or suggest to the writer that they should be.
@@ -32,6 +32,7 @@ It is a single web page that works without a server or an account. The story sta
 | [Story model](story-model.md)               | Scenes, chapters, parts, threads, tags, words, and their rules                          |
 | [Starting a story](starting-a-story.md)     | A blank canvas, a saved story, or one imported from elsewhere                           |
 | [Data and Markdown](data-and-markdown.md)   | The formal record of a story, and the readable outline that is made from it             |
+| [Story file](story-file.md)                 | How a story is saved as TypeScript, and loaded                                          |
 | [The page around the views](page-frame.md)  | Tabs, title, both settings, files, autosave, chapter bar, Set up, tips                  |
 | [Shared windows](shared-windows.md)         | Edit scene, Colours, Stamps, filters, the scene menu                                    |
 | [Writing text](writing-text.md)             | The rich text editor, notes on the text, the scene text panel                           |
@@ -62,8 +63,8 @@ It is a single web page that works without a server or an account. The story sta
 
 ## What to build first
 
-The owner has set one priority so far: **saving and loading stories comes early, and [importing an existing story](starting-a-story.md#importing-an-existing-story) comes late.** So the format of the [data structure](data-and-markdown.md#the-data-structure) is one of the first things to decide with the owner.
+The owner has set one priority so far: **saving and loading stories comes early, and [importing an existing story](starting-a-story.md#importing-an-existing-story) comes late.** How a story is saved is in [Story file](story-file.md).
 
 ## What is free to choose
 
-Programming language, libraries, structure, names in code, and how preferences are stored on the device are all open. So are details of layout that aren't described. The format of the [data structure](data-and-markdown.md) isn't chosen yet. These are fixed: what each action does, the words on the screen, and the rule that every feature works in every skin.
+Programming language, libraries, structure, names in code, and how preferences are stored on the device are all open. So are details of layout that aren't described. These are fixed: the [story file](story-file.md), what each action does, the words on the screen, and the rule that every feature works in every skin.

@@ -59,7 +59,7 @@ The skin has no button at the top. Which other buttons move into settings is [op
 
 ### Save
 
-Saves the story as a file that the browser downloads, in the format of the [data structure](data-and-markdown.md#saving-and-loading). The name is the title, with the ending that belongs to the format. The characters `\ / : * ? " < > |` and control characters are left out, and runs of spaces become one. Without a title it is named `story`.
+Saves the story as a file that the browser downloads, as described in [Story file](story-file.md). The name is the title with `.story.ts`. The characters `\ / : * ? " < > |` and control characters are left out, and runs of spaces become one. Without a title it is `untitled.story.ts`.
 
 If nothing changed since the story was last saved or loaded, it first asks. "No changes since you last saved": "Nothing has changed since you last saved or loaded, so a new file would be identical to name." with "Cancel" and "Save anyway".
 
@@ -71,7 +71,7 @@ Reads a story file and puts it in place of the story.
 - If the file has no title, the title is the file's name without its ending.
 - All chapters are shown.
 - The loaded story counts as saved until it is changed.
-- A file that isn't a story, or can't be read, gives a message and changes nothing.
+- A file that isn't a story, or holds more than definitions, gives a message and changes nothing. A file with mistakes opens, and a window lists them. Both are in [Story file](story-file.md#loading).
 - The same file can be chosen twice in a row.
 
 ### Export Markdown
@@ -213,7 +213,7 @@ If the browser gives nothing back, or something that makes no sense, use the sta
 
 ## Checks
 
-- Type a title "A/B: the _end_". The saved file is named "AB the end", and its ending.
+- Type a title "A/B: the _end_". The saved file is named "AB the _end_.story.ts".
 - Change something, wait two seconds, reload: the banner offers the change.
 - With autosave off, changing something and closing the page makes the browser ask.
 - Loading a file and pressing Undo brings back the story from before.

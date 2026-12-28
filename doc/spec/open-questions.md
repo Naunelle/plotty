@@ -17,9 +17,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 9. **Following a tag.** Does it work in every view, or is it a view of its own? Can several tags be followed at once?
 10. **Links between ideas.** Does the explanation of a label belong to one [link](ideas.md#linking-ideas), or to every link with that label? Has a link a direction, as in "A creates B"? A link carries over when both ideas are promoted. Does it then show between the tags or scenes, or stay in the background?
 11. **Types of ideas and kinds of tags.** Ideas are Place, Person, Event, Object or Theme. Tags have [kinds](story-model.md#what-a-tag-has), such as Character, Object and Theme. Are they the same list, and does a promoted idea give its type to the tag? Until this is decided, the new tag has no kind.
-12. **The format of the data structure.** What is it written in, and how are its rules checked? What does the writer save and open: the data structure, the Markdown, or both?
-    - **The owner's leading idea,** not decided: the saved file is a TypeScript program that defines the story, and the Markdown is its compiled version.
-    - **A trade-off to weigh,** which is this specification's view and not the owner's: if the file is run as a program, opening someone else's story runs their code, which goes against the rule that [nothing from a file is run](common-rules.md#speed-and-safety). The app also couldn't reliably save changes back into a file with logic of its own. A file in the syntax of TypeScript that holds only typed declarations, and is read without being run, would avoid both. Which of the two is meant?
+12. **Editing a story file by hand.** A [story file](story-file.md) can be read and changed in an editor. Does the author want to do that? Then comments might have to be kept when the app saves.
 13. **The outline in Markdown.** Which parts of the plan does it show: summaries, tags and strengths, threads, notes, text that is written already? What are its headings: parts, chapters, scenes?
 14. **Importing into an open story.** Reading Markdown back in is an [import](starting-a-story.md#importing-an-existing-story) that works out the structure, not an exact reverse. When a story is already open, does the import match its scenes, for example after someone filled in the outline, or does it always start a new story?
 15. **Writing with an AI.** Does it happen in the app, or outside it with the exported Markdown? Writing in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
@@ -37,7 +35,7 @@ The owner asked for these:
 - **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
 - **Start and End of a thread** always follow the order of the story. In the prototype they could end up the wrong way round.
 - **Ideas** can become tags, and stay linked to what they became. In the prototype they could only become scenes, or be added to one, and nothing joined the two afterwards. Ideas can also be linked to each other, with labels.
-- **A formal data structure** is the record, and the Markdown is an outline made from it. In the prototype, one file in the style of Markdown was both.
+- **A formal data structure** is the record, saved as [TypeScript without logic](story-file.md), and the Markdown is an outline made from it. In the prototype, one file in the style of Markdown was both.
 - **Stories saved by the prototype,** or by the version built from it, don't open in the new app. Characters, themes and labels from an earlier way of tagging, which only came from such files, are gone.
 - **Any existing story** can be imported, and the app works out its structure. The prototype could only bring in text that had a heading for each scene.
 - **Story settings and System settings** are two separate places. In the prototype the look had buttons at the top.
@@ -90,6 +88,7 @@ Nobody has confirmed these:
 - That every feature works in every skin. The owner decided only that skins can be radically different, and that things needn't stay in the same place.
 - The word "skin". The owner said that the appearance should be skinnable, and apart from the themes of a story.
 - That changing the [kind of story](story-model.md#kind-of-story) leaves the author's own words alone, and that a story without one uses the words of a novel.
+- The details of the [story file](story-file.md): one definition for each thing, the names of types and fields, the ending `.story.ts`, that the app reads a file without running it, that a file with anything besides definitions is refused, and what happens with each kind of mistake. The owner decided that it is TypeScript and holds no logic.
 - The names "Load story", "Save story" and "Export Markdown", and the messages about saving. The prototype said "Import .md" and "Export .md".
 - How icons, descriptions and strengths are saved, and where a strength can be changed.
 - [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes, Tags and Ideas.
