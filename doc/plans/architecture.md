@@ -13,7 +13,7 @@ Each layer uses only the ones below it.
 
 ## Decisions
 
-- **Libraries:** the app is built on React, because the prototype already is, so its behaviour carries over. Free, maintained components are added where they save writing our own, as described under "Reusing components". So far React is the only one. Screens use standard HTML elements, with SVG for the wheel and staves.
+- **Libraries:** the app is built on React, because the prototype already is, so its behaviour carries over. Free, maintained components are added where they save writing our own, as described under "Reusing components". They are listed there. Screens use standard HTML elements, with SVG for the wheel and staves.
 - **Styling:** CSS stylesheets (CSS Modules) sit beside their components. The paper and neon looks are two sets of CSS variables. Nothing patches React.
 - **State:** one store holds the open story, with undo and redo. Screens change the story only through it.
 - **Story files:** Markdown. New files carry a format version. Existing files must keep opening.
@@ -34,6 +34,8 @@ Before building a general-purpose component:
 Parts that already work aren't replaced just to follow this rule.
 
 Wheel uses native SVG paths and text with browser pointer and keyboard events. The prototype already computes variable angles, radial wrapping and circular hit positions. [visx shape](https://visx.airbnb.tech/docs/shape) 4.0.0 can draw arcs but leaves those calculations to us. [Motion](https://motion.dev/docs/react-reduce-bundle-size) 15.0.3 supports gestures but still needs our angular mapping for touch and keys. Both are MIT and support React 19. Direct positioning adds no library bytes and no animated transitions, including under reduced motion. Edits go through the story store.
+
+Book drags chapters and parts with [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/) 4.0.2, by Atlassian (Apache 2.0). It adds about 7 kB compressed. It uses the browser's own dragging, handles places inside places, and draws nothing, so it can't change the layout. [dnd kit](https://dndkit.com)'s React package (MIT) adds about 35 kB and is still at 0.5. The keys and the menu are ours, because what a step means in a book is specific to Plotty. Scenes and the chapter tabs still have their own dragging.
 
 ## Order of work
 

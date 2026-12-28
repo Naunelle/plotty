@@ -72,8 +72,8 @@ export function ContextMenu({ x, y, label, items, onClose }: ContextMenuProps) {
         top: Math.max(4, Math.min(y, window.innerHeight - items.length * ITEM_HEIGHT - 16)),
       }}
     >
-      {items.map((item) => (
-        <li key={item.label}>
+      {items.map((item, i) => (
+        <li key={`${i} ${item.label}`}>
           <button
             type="button"
             data-warns={!!item.confirm}

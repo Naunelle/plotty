@@ -15,7 +15,7 @@ import { clearsOnEmptySpace } from "./emptySpace.ts";
 import styles from "./Overview.module.css";
 import { FoldedColumn, OpenColumn } from "./OverviewColumn.tsx";
 import view from "./ScenesView.module.css";
-import { useChapterColour } from "./useChapterColour.ts";
+import { useChapterColour } from "../workspace/useChapterColour.ts";
 import { scrollAcross, useSceneDrag } from "./useSceneDrag.ts";
 import { useSceneSelection } from "./useSceneSelection.ts";
 

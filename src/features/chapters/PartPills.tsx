@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { scopeIds } from "../../model/cards.ts";
-import { draftToText } from "../../model/drafts.ts";
 import { uid } from "../../model/id.ts";
 import type { ChapterScope, Part } from "../../model/types.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
-import { Button } from "../../ui/Button.tsx";
-import { Dialog } from "../../ui/Dialog.tsx";
 import { NameInput } from "../../ui/NameInput.tsx";
 import styles from "./ChapterBar.module.css";
+import { RemovePart } from "./RemovePart.tsx";
 import { isSameSet } from "./selection.ts";
 
 interface PartPillsProps {
@@ -27,20 +25,14 @@ function addHint(chosen: string[], isTaken: boolean): string {
 
 export function PartPills({ scope, onShowAll, onChoose }: PartPillsProps) {
   const project = useProject();
-  const { chapters, parts = [], partNotes = {} } = useStory();
+  const { chapters, parts = [] } = useStory();
   const [renaming, setRenaming] = useState<string | null>(null);
   const [isAdding, setAdding] = useState(false);
-  const [removing, setRemoving] = useState<Part | null>(null);
 
   const ids = chapters.map((c) => c.id);
   const chosen = ids.filter((id) => scopeIds(scope)?.includes(id));
   const isTaken = parts.some((p) => p.chapterIds.some((id) => chosen.includes(id)));
 
-  const remove = (part: Part) => {
-    project.update((story) => story.parts.delete(part.id));
-    setRemoving(null);
-  };
-  const hasNote = (part: Part) => draftToText(partNotes[part.id] ?? "").trim() !== "";
   const numbersOf = (part: Part) =>
     ids.flatMap((id, i) => (part.chapterIds.includes(id) ? [i + 1] : [])).join(", ");
 
@@ -77,15 +69,7 @@ export function PartPills({ scope, onShowAll, onChoose }: PartPillsProps) {
             >
               {part.name}
             </button>
-            <button
-              type="button"
-              className={styles.delete}
-              aria-label={`Remove ${part.name}`}
-              title="Remove this Part (the chapters and scenes are kept)"
-              onClick={() => (hasNote(part) ? setRemoving(part) : remove(part))}
-            >
-              ×
-            </button>
+            <RemovePart part={part} className={styles.delete} />
           </span>
         ),
       )}
@@ -108,22 +92,6 @@ export function PartPills({ scope, onShowAll, onChoose }: PartPillsProps) {
         >
           + Part
         </button>
-      )}
-      {removing && (
-        <Dialog
-          title={`Remove “${removing.name}”?`}
-          onClose={() => setRemoving(null)}
-          actions={
-            <>
-              <Button onClick={() => setRemoving(null)}>Cancel</Button>
-              <Button kind="danger" onClick={() => remove(removing)}>
-                Remove Part
-              </Button>
-            </>
-          }
-        >
-          <p>This also removes its Jotter note. The chapters and scenes are kept.</p>
-        </Dialog>
       )}
     </div>
   );

@@ -16,6 +16,7 @@
     "prepare": "vp config"
   },
   "dependencies": {
+    "@atlaskit/pragmatic-drag-and-drop": "4.0.2",
     "@tiptap/core": "3.35.3",
     "@tiptap/extension-bold": "3.35.3",
     "@tiptap/extension-document": "3.35.3",

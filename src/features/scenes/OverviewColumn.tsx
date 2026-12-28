@@ -5,7 +5,7 @@ import { useProject } from "../../state/useProject.ts";
 import { InsertPoint } from "./InsertPoint.tsx";
 import styles from "./Overview.module.css";
 import { OverviewCard } from "./OverviewCard.tsx";
-import { useChapterColour } from "./useChapterColour.ts";
+import { useChapterColour } from "../workspace/useChapterColour.ts";
 import { scrollDown, type SceneDrag } from "./useSceneDrag.ts";
 import type { SceneSelection } from "./useSceneSelection.ts";
 

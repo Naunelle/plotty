@@ -5,7 +5,7 @@ import { fmtWords } from "../../model/words.ts";
 import { Button } from "../../ui/Button.tsx";
 import { TitleField } from "../scene-fields/SceneHead.tsx";
 import { SelectButton } from "../scenes/SelectButton.tsx";
-import { useChapterColour } from "../scenes/useChapterColour.ts";
+import { useChapterColour } from "../workspace/useChapterColour.ts";
 import { scrollDown, useSceneDrag, type SceneDrag } from "../scenes/useSceneDrag.ts";
 import { StampBadges } from "../stamps/StampBadges.tsx";
 import { useSceneTarget } from "../workspace/useSceneTarget.ts";

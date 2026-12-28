@@ -88,11 +88,12 @@ Line numbers are for `prototype/story-shape.html`, which never changes. Some lin
 - **Story logic:** [story.ts](../../src/model/story.ts), [scene.ts](../../src/model/scene.ts) and the other classes list their traits. Look there before writing anything.
 - **Screens:** `Button`, `Dialog`, `NameInput`, `HelpNote`, `Segments`, `DeleteButton`, `ContextMenu`, `useSecondClick`, `isTyping`, `usePopup` and `downloadText` in `src/ui`. `useTabDrag` in `src/features/chapters` shows drag to reorder.
 - **What the page shares:** `useWorkspace()` in [workspace.ts](../../src/features/workspace/workspace.ts) has the scene in focus, the filters, and the windows. It keeps them from view to view. Put a view's own layout there too if it should be found as it was left.
-- **An element that shows a scene:** spread `useSceneTarget()(id)` on it. That makes clicks focus the scene, place a picked stamp and choose what Colours recolours. `useShownColours()(card)` gives its colours as `--own` and `--own-edge`, and `useWorkspace().filters.dims(card)` says whether to dim it.
+- **An element that shows a scene:** spread `useSceneTarget()(id)` on it. That makes clicks focus the scene, place a picked stamp and choose what Colours recolours. `useChapterColour()(id)` gives the colour of a chapter, and `useShownColours()(card)` gives its colours as `--own` and `--own-edge`, and `useWorkspace().filters.dims(card)` says whether to dim it.
 - **Opening things:** `sceneWindow.open(id)`, `colours.show("scene", id)`, and `scenesLayout.showInDetail(id, groupKey)`, which scrolls to a scene and rings it.
 - **Scene parts:** the fields in `src/features/scene-fields`, `SceneTags` and `TagFilterBar` in `tags`, `StampBadges` and `StampMenu` in `stamps`.
 - **Choosing and dragging scenes:** `useSceneSelection`, `useSceneDrag` and `InsertPoint` in `src/features/scenes`. Move them to a shared folder when a second view needs them.
 - **Rich text:** in `src/editor`, `usePage`, `Page` and `PageToolbar` for a scene's text (Tiptap), and `RichField` for notes. Everything that uses `execCommand` is in `commands.ts` there. `toolsFor` gives the toolbar and Colours the same tools for both. A new field needs `richTextProps`, so that Colours can find it.
+- **Dragging:** `useDragged` and `useDropPlace` in `src/features/book` use Pragmatic drag and drop. Move them to a shared folder when a second view needs them. `MoveButton` there gives the same moves to the keyboard and to touch.
 - **Small windows:** `useCorner` for a window that only moves, `useDrag` and `windowBox.ts` for one that is resized too. Add the window to [Windows.tsx](../../src/features/workspace/Windows.tsx).
 - **A view with columns that scroll by themselves:** put `data-fill-window` on it, and the page stays as tall as the window. What sticks below the page's header uses `--header-height`.
 - **Looks:** the CSS variables in [theme.css](../../src/theme/theme.css). `useLook().shown(colour)` gives the version to show of a colour that the writer chose.
@@ -156,6 +157,8 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - The scene text panel has no Layout menu. Its Lock and Move buttons do the same, and unlocking every view comes with Reset layout in Set up. Pressing Scene text brings back a panel that was slid out.
 - Find & replace at the bottom of the screen has no Collapse button. It can be made smaller, moved or closed.
 - A click on a note also scrolls to its passage. In the prototype it only marked it.
+- In Book, removing a part leaves the order of the chapters alone. The prototype also put the chapters of a part together if they were spread out in the book.
+- In Book, each chapter has a "⋯" button and each band's "⋮⋮" opens a menu, for moving without a mouse.
 - Kept as it was: deleting a scene doesn't change the Start and End roles of the other scenes.
 - Details of scenes on the wheel are in a pile beside it, not next to each scene. Titles on the outer track are straight, not curved.
 - On the wheel, the arrow keys move the keyboard focus with the selection, and Return opens the scene in focus. A scene without a title says "Untitled".

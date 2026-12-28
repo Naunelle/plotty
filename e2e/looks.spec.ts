@@ -101,6 +101,14 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
       await press(page, "Jotter");
     },
   },
+  {
+    name: "Book, with a chapter's menu and Colours,",
+    view: "Book",
+    steps: async (page) => {
+      await page.getByRole("button", { name: /^Colour of chapter 1/ }).dispatchEvent("click");
+      await page.getByRole("button", { name: /^Move chapter 1/ }).dispatchEvent("click");
+    },
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

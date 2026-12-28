@@ -9,7 +9,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 - Quality tools: strict linting, unit tests, coverage limits, unused code, CodeQL, Dependabot updates and security alerts
 - The save format as a list of codecs: one per section, scene field and kind of tag
 - Classes composed of traits:
-  - **Story:** scene order, scene moves, chapters, parts, starter scenes, tag library, tag links, tag references, tag search, tag replacement, thread book, word budget, manuscript import
+  - **Story:** scene order, scene moves, chapters, parts, starter scenes, book outline, tag library, tag links, tag references, tag search, tag replacement, thread book, word budget, manuscript import
   - **Scene:** title, draft, tags, passage notes, stickers
   - **Chapter:** title
   - **Part:** name, chapters
@@ -17,6 +17,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 - The store for the open story: undo and redo, its file, and autosave
 - App frame: view tabs, title, import and export, start over, autosave settings and recovery, chapters and parts, word meter, help, and the paper and neon looks, with browser tests
 - **Scenes view**, live: Overview, and Detail as cards or a list, with browser tests that also compare its exports with the prototype's
+- **Book view**: the outline of parts and chapters, with dragging, keys and menus, and browser tests that also compare its export with the prototype's
 - Shared panels, for every view: scene fields, Edit scene window, Colours window, Stamps window, tags on a scene, tag filter, Clear filters, context menu, small rich note field
 - A version number that goes up with every published build, shown in the bottom right corner of the page
 
@@ -28,7 +29,7 @@ In progress: Wheel (claimed by Codex).
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
-1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Text, Book, Threads, Tags, Count, Staves, Ideas
+1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Threads, Tags, Count, Staves, Ideas
 2. Classes that come with the view that needs their behaviour: Thread with Threads, Idea with Ideas
 
 ## Ready for Wheel
@@ -66,7 +67,7 @@ These buttons of the original arrive with the first view that needs them: Set up
 ## Not in the shared panels yet
 
 - **Tag filter:** "Library…" and "Scan text for tags…" come with Tags. A new view that dims scenes shows `TagFilterNote` above them, which says that a tag filter is on.
-- **Colours:** recolouring ideas comes with Ideas, and choosing a chapter by its place in the book with Book.
+- **Colours:** recolouring ideas comes with Ideas.
 - **Reset layout** comes with Set up.
 
 ## Open questions

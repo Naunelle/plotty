@@ -6,7 +6,7 @@ import { useProject, useStory } from "../../state/useProject.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
 import styles from "./ChapterSections.module.css";
 import view from "./ScenesView.module.css";
-import { useChapterColour } from "./useChapterColour.ts";
+import { useChapterColour } from "../workspace/useChapterColour.ts";
 import { useIsWide } from "./useIsWide.ts";
 import { useReveal } from "./useReveal.ts";
 import type { SceneDrag } from "./useSceneDrag.ts";

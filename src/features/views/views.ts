@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { VIEWS } from "../../storage/preferences.ts";
 import type { ChapterScope } from "../../model/types.ts";
 import { WheelView } from "../wheel/WheelView.tsx";
+import { BookView } from "../book/BookView.tsx";
 import { ScenesView } from "../scenes/ScenesView.tsx";
 import { TextView } from "../text/TextView.tsx";
 import { NotMovedYet } from "./NotMovedYet.tsx";
@@ -23,6 +24,7 @@ const moved: Record<string, View["component"]> = {
   Scenes: ScenesView,
   Wheel: WheelView,
   Text: TextView,
+  Book: BookView,
 };
 
 /** Every view, by the name on its tab. A view replaces NotMovedYet when it moves over. */

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { hasSelectedText } from "../../editor/commands.ts";
 import { NO_HIGHLIGHT, toolsAtSelection } from "../../editor/textTools.ts";
 import { inScope, scopeIds } from "../../model/cards.ts";
@@ -35,7 +35,14 @@ const MODES = [
 export function ColoursWindow({ scope }: ModeProps) {
   const { colours } = useWorkspace();
   const place = useCorner(coloursPlaceSetting, START);
-  const { mode, setMode } = colours;
+  const { mode, setMode, unpinChapter } = colours;
+
+  // Choosing a chapter tab takes over from a chapter that was pointed out in Book.
+  const lastScope = useRef(scope);
+  useEffect(() => {
+    if (lastScope.current !== scope) unpinChapter();
+    lastScope.current = scope;
+  }, [scope, unpinChapter]);
 
   useEffect(() => {
     if (mode !== "scene") return;
@@ -81,7 +88,7 @@ function useScenesToColour(scope: ChapterScope): Card[] {
   const { cards } = useStory();
   const { colours, focus, selection } = useWorkspace();
   const selected = cards.filter((c) => selection.ids.includes(c.id) && inScope(scope, c.chapterId));
-  const single = cards.find((c) => c.id === colours.pinned);
+  const single = cards.find((c) => c.id === colours.pinnedFor("scene"));
   if (single && !selected.includes(single)) return [single];
   if (selected.length) return selected;
   return focus.scene ? [focus.scene] : [];
@@ -129,8 +136,10 @@ function SceneColours({ scope }: ModeProps) {
 
 function ChapterColours({ scope }: ModeProps) {
   const project = useProject();
+  const { colours } = useWorkspace();
   const { chapters, chapterColors = {} } = useStory();
-  const chosen = chapters.filter((ch) => scopeIds(scope)?.includes(ch.id));
+  const pinned = chapters.filter((ch) => ch.id === colours.pinnedFor("chapter"));
+  const chosen = pinned.length ? pinned : chapters.filter((ch) => scopeIds(scope)?.includes(ch.id));
   const [first] = chosen;
   const shared = sharedColour(chosen.map((ch) => chapterColors[ch.id]));
   const recolour = (colour: string | null) =>
@@ -144,7 +153,7 @@ function ChapterColours({ scope }: ModeProps) {
     <>
       <p className={styles.target}>
         {chosen.length === 0
-          ? "Choose a chapter tab"
+          ? "Choose a chapter tab, or press a chapter’s colour square in the Book view"
           : `Recolouring: ${chosen.length === 1 ? first.title || "Untitled chapter" : `${chosen.length} chapters`}`}
       </p>
       <Palette

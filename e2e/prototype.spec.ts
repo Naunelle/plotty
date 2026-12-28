@@ -167,3 +167,25 @@ test("wheel: scenes moved along and deleted with the keys", async ({ page }) => 
     await p.keyboard.press("Delete");
   });
 });
+
+test("book: chapters and parts dragged, and parts renamed and removed", async ({ page }) => {
+  await compare(page, async (p) => {
+    for (const name of ["Two", "Three", "Four", "Five"]) await addChapter(p, name);
+    await p.getByRole("button", { name: /Clear starter scenes/ }).click();
+    await p.getByRole("button", { name: "Book", exact: true }).click();
+    const outline = p.locator("[data-card-ch], [data-chapter]");
+    const chapter = (title: string) => outline.filter({ hasText: title });
+    const newPart = p.getByText("Drop a chapter here to start a new Part");
+    await chapter("Two").dragTo(newPart);
+    await chapter("Three").dragTo(newPart);
+    await chapter("Four").dragTo(chapter("Three"));
+    await p.getByText("⋮⋮").last().dragTo(p.getByText("⋮⋮").nth(1));
+    await chapter("Five").dragTo(p.getByTitle("Double-click to rename").last());
+    await chapter("Four").dragTo(p.getByText("Drop a chapter here to leave it without a Part"));
+    await p.getByTitle("Double-click to rename").first().dblclick();
+    await p.keyboard.type("Middle");
+    await p.keyboard.press("Enter");
+    // The chapter bar has a × for each part too. The outline's comes later on the page.
+    await p.getByRole("button", { name: "Remove Part 1" }).last().click();
+  });
+});
