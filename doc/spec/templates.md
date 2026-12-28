@@ -2,7 +2,7 @@
 
 A new story starts from a template. A template fills in the first beats, and the chapters or acts where it has them. **It is a starting point and never a rule.** Authors are expected to change the structures and to make their own: everything can be renamed, split, moved and deleted, like anything else in the story.
 
-**Why:** the templates show how flexible the app is. Many models of how stories work exist, and an author may want to begin with one of them, or with none. The list isn't meant to be complete.
+**Why:** the templates show how flexible the app is. Many models of how stories work exist, and an author may want to begin with one of them, or with none. The list isn't meant to be complete. Saving a story of one's own as a template is an idea for [later](open-questions.md#later-ideas).
 
 ## Choosing one
 

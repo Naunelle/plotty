@@ -23,7 +23,6 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 15. **Writing with an AI.** Does it happen in the app, or outside it with the exported Markdown? Writing in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
 16. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
 17. **[Templates](templates.md).** The owner chose nine structures and six genres.
-    - Authors make their own structures. Can they save one as a template, to start other stories from?
     - Does a genre also bring tags to begin with, such as "Clue" and "Red herring" for a murder mystery? This is a suggestion.
     - Are the beats of the genres right? They are put together from several sources, and those of body horror follow one film.
     - Save the Cat, Story Circle and others are methods with names that belong to other people. The names, and the use of their beats, need checking before the app has them.
@@ -48,6 +47,8 @@ These are for a future version. Don't design or build them now.
 - **Judging loose ends.** The app could tell a thread that is finished from one that just disappears, perhaps with a mark that the author sets. The owner sees this as a system to design later, because an early end can be right: a character can die in an early scene. Nor is a death the end, because a dead character [can return](threads.md#presence-not-life) or go on shaping the story. The simple warning about a [gun that never fires](story-model.md#a-gun-that-never-fires) is part of the app now.
 - **Count.** The prototype has a view for words. It sets a word goal for the book, shares it out over the scenes that aren't written yet, lets each scene have a target of its own, and draws a chart of how the words add up against an even pace. The owner took it out for now. Plain word counts stay.
 - **Book and parts.** The prototype has a view with the chapters as cards and without their scenes. The cards can be dragged into another order, and grouped into named parts, such as "Part One", which have notes of their own. The owner took the view out for now. Chapters are moved in [Scenes](scenes.md#moving-chapters) instead. That parts go with it is a reading of this, and still to be confirmed.
+
+- **Saving a story as a structure.** An author could save a story of their own as a [template](templates.md), and start other stories from it. The owner likes the idea, and wants the basic version to save and load stories only.
 
 ## Differences from the prototype
 
