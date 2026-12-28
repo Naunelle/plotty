@@ -181,6 +181,7 @@ Fields 9 and later are written only if there is a colour or an extra field.
 - wordTarget:
 - stickers: q,t:check%20tide
 - trackAngle:
+- wheelPlace: 0 45
 - placeholder: What change turns the plot?
 - text: <p>Mara rows ashore at dusk.</p>
 - notes:
@@ -197,26 +198,35 @@ Fields 9 and later are written only if there is a colour or an extra field.
 
 The heading holds the scene's title (line). After the last field come an empty line, `---` and an empty line. An empty value still has the space after the colon.
 
-| Field         | Value                                                                | When reading                                                 |
-| ------------- | -------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `id`          | the scene's id                                                       | make a new id if it is missing                               |
-| `chapterId`   | id of its chapter                                                    | if empty, use the first chapter                              |
-| `act`         | `1` if the scene is placed, nothing if it is unplaced                | any number other than 0 means placed                         |
-| `gapIndex`    | nothing. Not used any more                                           | keep a whole number if there is one                          |
-| `major`       | `true` or `false`: a major turning point                             | only `true` is true                                          |
-| `color`       | chosen colour, or nothing                                            | nothing means automatic                                      |
-| `words`       | number of words, or nothing                                          | keep only digits. If empty and there is text, count the text |
-| `wordTarget`  | target number of words, or nothing                                   | keep only digits                                             |
-| `stickers`    | stamps, separated by `,`. Omit the field if there are none           | ignore unknown stamps                                        |
-| `trackAngle`  | place on the wheel's outer track, in degrees, or nothing             | nothing if it isn't a number                                 |
-| `placeholder` | the scene's own prompt (line)                                        | if empty, use "What change turns the plot?"                  |
-| `text`        | the summary (line), as rich text                                     |                                                              |
-| `notes`       | the scene's Jotter notes (line), as rich text                        |                                                              |
-| `draft`       | the scene's text (line), as rich text. Omit the field if it is empty |                                                              |
-| `critique`    | passage notes, one JSON object per line. Omit the field if none      | skip a line that isn't valid JSON or has no `id`             |
-| `tags`        | threads and tags, one per line. Always written                       |                                                              |
+| Field         | Value                                                                                                                         | When reading                                                 |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `id`          | the scene's id                                                                                                                | make a new id if it is missing                               |
+| `chapterId`   | id of its chapter                                                                                                             | if empty, use the first chapter                              |
+| `act`         | `1` if the scene is placed, nothing if it is unplaced                                                                         | any number other than 0 means placed                         |
+| `gapIndex`    | nothing. Not used any more                                                                                                    | keep a whole number if there is one                          |
+| `major`       | `true` or `false`: a major turning point                                                                                      | only `true` is true                                          |
+| `color`       | chosen colour, or nothing                                                                                                     | nothing means automatic                                      |
+| `words`       | number of words, or nothing                                                                                                   | keep only digits. If empty and there is text, count the text |
+| `wordTarget`  | target number of words, or nothing                                                                                            | keep only digits                                             |
+| `stickers`    | stamps, separated by `,`. Omit the field if there are none                                                                    | ignore unknown stamps                                        |
+| `trackAngle`  | place on the wheel's outer track, in degrees, or nothing                                                                      | nothing if it isn't a number                                 |
+| `wheelPlace`  | a placed scene's start and width on the wheel, in degrees from the top, separated by a space. Omit the field if there is none | see below                                                    |
+| `placeholder` | the scene's own prompt (line)                                                                                                 | if empty, use "What change turns the plot?"                  |
+| `text`        | the summary (line), as rich text                                                                                              |                                                              |
+| `notes`       | the scene's Jotter notes (line), as rich text                                                                                 |                                                              |
+| `draft`       | the scene's text (line), as rich text. Omit the field if it is empty                                                          |                                                              |
+| `critique`    | passage notes, one JSON object per line. Omit the field if none                                                               | skip a line that isn't valid JSON or has no `id`             |
+| `tags`        | threads and tags, one per line. Always written                                                                                |                                                              |
 
 Fields may be read in any order. Ignore fields with other names. Items of a list are indented by two spaces and start with `- `.
+
+**Places on the wheel** are new. Files from the original app and from earlier versions don't have them, and must open as before. These details are inferred.
+
+- The start is from 0 up to 360, and the width is above 0. Together they are at most 360. Write up to 6 decimals, without zeros at the end.
+- If no placed scene has a place, use the [even spread](story-model.md#even-spread). Until a placed scene is added, moved or removed, don't write places, so that an old file stays the same. After that, write them for every placed scene.
+- Go through the placed scenes in story order. Drop a place that is damaged, or that begins before the end of the one before it, allowing for a difference of 0.001. Then give scenes without one a place by the rules in [Story model](story-model.md#places-on-the-wheel).
+- Ignore the place of an unplaced scene.
+- The version stays 2, because older readers skip a field they don't know. They lose the places if they save the file again.
 
 **Stamps** are a letter, and for the text stamp optionally `:` and its words (URL). The letters are `q` Question, `f` Fix, `k` Keep, `s` Star, `r` Rewrite and `t` Text.
 
@@ -278,5 +288,6 @@ Some old files have a list field named `values` on scenes. Skip it and its items
 - Writing a story, reading it and writing it again gives the same file, byte for byte.
 - A story with `|`, `\`, line breaks and the text `\n` in every title, name and note comes back unchanged.
 - A version 1 file that contains the text `\n` in a title opens with a line break there.
+- A file without `wheelPlace` opens with its scenes spread evenly, and exporting it at once gives the same file.
 - A file with unknown sections, unknown fields and damaged lines opens, and everything that can be understood is there.
 - A file with a script, an event handler or an image in any rich text opens, runs nothing and loads nothing.

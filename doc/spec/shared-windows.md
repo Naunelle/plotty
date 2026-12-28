@@ -86,6 +86,7 @@ Right-clicking a scene, or pressing it for 0.55 seconds, opens a menu for it. If
 | Item                                       | When                                                                        |
 | ------------------------------------------ | --------------------------------------------------------------------------- |
 | "Open"                                     | One scene                                                                   |
+| "Split"                                    | On the [wheel](wheel.md#adding-a-scene) only, for one placed scene          |
 | "Unplace", or "Unplace 3 scenes"           | At least one of them is placed                                              |
 | "Stamp: ?" and so on, or "Remove stamp: ?" | In List only. It says "Remove" when all of them have that stamp             |
 | "Delete", or "Delete 3 scenes"             | Always. It becomes "Click again to confirm" and deletes on the second click |
