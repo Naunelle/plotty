@@ -24,8 +24,9 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 14. **Importing into an open story.** Reading Markdown back in is an [import](starting-a-story.md#importing-an-existing-story) that works out the structure, not an exact reverse. When a story is already open, does the import match its scenes, for example after someone filled in the outline, or does it always start a new story?
 15. **Writing with an AI.** Does it happen in the app, or outside it with the exported Markdown? Writing in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
 16. **Stories saved so far.** Must the new app open them? The version before it had to.
-17. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source without acts? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
+17. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
 18. **A blank canvas.** Is it entirely empty, or does it have the standard beats? The owner said both that a story starts with the standard beats and that one can start from a blank canvas. Until this is decided, [Start Over](page-frame.md#start-over) offers both.
+19. **The word for a chapter.** Chapters and acts are [the same concept](story-model.md#chapters). Can the author choose which word the app shows, so that a play has "Act 1" and a novel "Chapter 1"?
 
 ## Differences from the prototype
 

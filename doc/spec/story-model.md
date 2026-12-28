@@ -66,6 +66,8 @@ The scene goes, with its text and notes. Threads and tags stay in the story. The
 
 ## Chapters
 
+A chapter and an act are the same concept: a play has acts, and a book has chapters. The app has one such thing, and this specification calls it a chapter. Whether the author can choose which word the app shows is [open](open-questions.md#still-open).
+
 - A story always has at least one chapter. The last one can't be deleted.
 - A new chapter goes at the end and gets the seven starter scenes.
 - Deleting a chapter deletes its scenes, notes and colour, and takes it out of its part. A part with no chapters left goes too, with its notes.

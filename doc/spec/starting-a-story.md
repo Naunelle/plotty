@@ -20,7 +20,7 @@ The import works out:
 
 1. **The scenes.** Each scene in the source becomes a scene, in the same order.
 2. **The tags.** It infers which [tags](story-model.md#tags) the story needs, such as its characters and objects, and links each to the scenes it belongs to.
-3. **The chapters.** It works out the acts of the source. Each act becomes a chapter, which holds the scenes of that act.
+3. **The chapters.** Each act of a play, or chapter of a book, becomes a chapter with its scenes. Acts and chapters are [the same concept](story-model.md#chapters).
 
 It probably also gives each scene its place on the wheel, but the owner hasn't settled that.
 
