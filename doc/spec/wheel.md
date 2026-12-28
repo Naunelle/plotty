@@ -68,7 +68,7 @@ In the bar above the view: "Story" and "Threads", "Book" or "By chapter", "Rotat
 Hovering a scene shows a dark pop-up near the pointer with:
 
 1. Its summary, in at most two lines, with "…" if there is more.
-2. "820 words", "820 words / 1,000", or "target 1,000 words". Nothing if it has neither.
+2. "820 words", or nothing if it has none.
 3. Its tags.
 4. "Chapter title · name of the quarter", or "Unplaced · Chapter title". The quarter's name is the word on that diagonal of the hub.
 

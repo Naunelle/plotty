@@ -6,7 +6,7 @@ From top to bottom: the top bar with tabs and buttons, the row with the title an
 
 ## Tabs
 
-One tab for each view. At first they are in this order: Scenes, Book, Wheel, Ideas, Threads, Staves, Count, Text, Tags. The app opens on Wheel. Which tabs show, their order and the one that opens first can be changed in [Set up](#set-up).
+One tab for each view. At first they are in this order: Scenes, Book, Wheel, Ideas, Threads, Staves, Text, Tags. The app opens on Wheel. Which tabs show, their order and the one that opens first can be changed in [Set up](#set-up).
 
 A hidden view is in the menu "More ▾". While it is open, it shows as a tab too. On a device whose main input is touch, only Wheel and Ideas show at first.
 
@@ -183,7 +183,7 @@ The scene that was last clicked is shared by all views. Changing the view keeps 
 
 ### Word meter
 
-"12,400 / 80,000 words" with a bar and a rounded percentage. Without a goal it shows only the words. It covers the whole story. "Include unplaced" counts unplaced scenes too. While it is off, "(+800 not counted)" says how many words they have. It starts off and isn't remembered. "Word count" opens the [Count](count.md) view.
+"12,400 words": the words of the whole story. "Include unplaced" counts unplaced scenes too. While it is off, "(+800 not counted)" says how many words they have. It starts off and isn't remembered.
 
 ## Set up
 

@@ -4,14 +4,14 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 
 ## What a story holds
 
-| Thing       | What it has                                                                                                                                                                                                       |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, parts, tags, ideas and the links between them, a word goal, notes on the whole book, and the words in the hub of the wheel                              |
-| **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                                      |
-| **Part**    | id, name, its chapters, notes                                                                                                                                                                                     |
-| **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, tags, place on the wheel or on the outer track, and a mark for a major turning point |
-| **Tag**     | id, name, icon, description, kind, colour, other names, notes                                                                                                                                                     |
-| **Idea**    | id, type, words, drawing, place on the board, status, colour, and links to the scenes and tags it became                                                                                                          |
+| Thing       | What it has                                                                                                                                                                                               |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, parts, tags, ideas and the links between them, notes on the whole book, and the words in the hub of the wheel                                   |
+| **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                              |
+| **Part**    | id, name, its chapters, notes                                                                                                                                                                             |
+| **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, colour, stamps, tags, place on the wheel or on the outer track, and a mark for a major turning point |
+| **Tag**     | id, name, icon, description, kind, colour, other names, notes                                                                                                                                             |
+| **Idea**    | id, type, words, drawing, place on the board, status, colour, and links to the scenes and tags it became                                                                                                  |
 
 Ids are short, unique and never shown.
 
@@ -24,7 +24,7 @@ A scene has two pieces of writing, and either can be empty.
 - **The summary** is the one that matters most. Once the author knows roughly what happens in the scene, they write a rough précis of it here. Later they can use it to write the novel. It is what the views show, and what the plan takes along.
 - **The main text** is optional. An author can write the entire scene in the app, and needn't. This specification often calls it just the text.
 
-A scene without a main text isn't unfinished, and no view or message says so. Only [Count](count.md), which is about words, tells such scenes apart. Both are written in [Edit scene](shared-windows.md#edit-scene).
+A scene without a main text isn't unfinished, and no view or message says so. Both are written in [Edit scene](shared-windows.md#edit-scene).
 
 ## Scenes and their order
 
@@ -84,7 +84,7 @@ Each story has one setting for what kind of story it is, such as a novel, a nove
 
 **It may also guide how a story is written or imported.** A play is read and written in another way than a novel. The owner sees this as the direction, but what it means in detail isn't decided.
 
-The full list of kinds, what each calls its divisions, and whether a kind suggests a [word goal](count.md), are [open](open-questions.md#still-open).
+The full list of kinds, and what each calls its divisions, are [open](open-questions.md#still-open).
 
 ## Chapters
 
@@ -114,7 +114,7 @@ A new chapter gets these scenes, all placed, each with its own prompt:
 | Resolution        | How does the story settle?                                       |
 | Loose Ends        | What threads resolve or remain deliberately open?                |
 
-A starter scene is **untouched** when it still has one of these titles with its own prompt, is placed, and has no summary, text, notes, passage notes, tags, colour, words, target, stamps or major mark. Its chapter doesn't matter. "Clear starter scenes" and the manuscript import remove only untouched ones.
+A starter scene is **untouched** when it still has one of these titles with its own prompt, is placed, and has no summary, text, notes, passage notes, tags, colour, words, stamps or major mark. Its chapter doesn't matter. "Clear starter scenes" and the manuscript import remove only untouched ones.
 
 A new story has the title "", one chapter named "Chapter 1", and either the starter scenes or none.
 
@@ -210,17 +210,8 @@ Each match belongs to one of three groups: a **tag**, when exactly one tag has t
 
 - A word is a run of characters without spaces. The count of a text is the number of such runs, ignoring formatting.
 - When a scene's text changes and has words, the scene's word count becomes that number. When a text that had words is emptied, the count is cleared. A scene with no text keeps a count that was typed by hand.
-- A typed count or target keeps only its digits. No digits means none, which is not the same as zero.
+- A typed count keeps only its digits. No digits means none, which is not the same as zero.
 - **Counted scenes** are the placed ones, or all of them when "Include unplaced" is on.
-
-### Goals and targets
-
-With a goal for the book, and a set of counted scenes:
-
-- **Total** is the sum of their words. **Remaining** is the goal minus the total, never less than 0.
-- A scene is **written** when its count is above 0.
-- A scene's **target** is the one set by hand. Without one, an unwritten scene gets an equal share: remaining, minus the targets set by hand on unwritten scenes, never less than 0, divided by the number of unwritten scenes that have no target. The share is shown rounded.
-- A written scene without its own target has none.
 
 ## Quarters
 

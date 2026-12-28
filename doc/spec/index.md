@@ -8,7 +8,7 @@ An earlier prototype exists. It can be looked at as an example, but **none of it
 
 ## What the app is
 
-It helps an author plan the plot of a story. The author makes scenes, arranges them in chapters, tags them with people, places and themes, and follows each tag through the story. Once it is clear what happens in a scene, the author writes a rough précis of it, to write the novel from later. The entire scene can be written in it too, but needn't be. The same story can be seen in nine views, such as a wheel, a list and an outline. The scene ties them together: eight views show the same scenes in different ways, and the ninth, Ideas, holds what may become a scene or a tag. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
+It helps an author plan the plot of a story. The author makes scenes, arranges them in chapters, tags them with people, places and themes, and follows each tag through the story. Once it is clear what happens in a scene, the author writes a rough précis of it, to write the novel from later. The entire scene can be written in it too, but needn't be. The same story can be seen in eight views, such as a wheel, a list and an outline. The scene ties them together: seven views show the same scenes in different ways, and the eighth, Ideas, holds what may become a scene or a tag. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
 
 It is meant as a new take on the architecture of stories. Its owner gives these reasons:
 
@@ -47,7 +47,6 @@ It is a single web page that works without a server or an account. The story sta
 | [Book](book.md)                             | Parts and chapters as an outline                                                        |
 | [Threads](threads.md)                       | Each tag over time, as rows and as a web, and the window of a tag                       |
 | [Tags](tags.md)                             | The tag library                                                                         |
-| [Count](count.md)                           | Words, goals and targets                                                                |
 | [Staves](staves.md)                         | A graph of the strength of tags over time                                               |
 | [Ideas](ideas.md)                           | Free association: notes and sketches, and promoting them to scenes and tags             |
 | [Appearance](appearance.md)                 | The skins, such as Paper and Neon, and every palette                                    |

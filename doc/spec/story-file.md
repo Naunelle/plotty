@@ -104,7 +104,6 @@ interface Story {
   /** In the order of the grid. */
   ideas?: Idea[];
   links?: Link[];
-  wordGoal?: number;
   notes?: RichText;
   hub?: Hub;
 }
@@ -152,7 +151,6 @@ interface Scene {
   color?: Color;
   stamps?: Stamp[];
   words?: number;
-  target?: number;
   summary?: RichText;
   text?: RichText;
   notes?: RichText;

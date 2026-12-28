@@ -23,14 +23,13 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 15. **Writing with an AI.** Does it happen in the app, or outside it with the exported Markdown? Writing in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
 16. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
 17. **A blank canvas.** Is it entirely empty, or does it have the standard beats? The owner said both that a story starts with the standard beats and that one can start from a blank canvas. Until this is decided, [Start Over](page-frame.md#start-over) offers both.
-18. **The [kind of story](story-model.md#kind-of-story).** The owner's examples are a novel, a novella, a short story, a play and a solo speech. Are there others? What does each call its divisions, and which other words does it change? How does it guide importing and writing? Does it suggest a word goal? Does an import work out the kind?
+18. **The [kind of story](story-model.md#kind-of-story).** The owner's examples are a novel, a novella, a short story, a play and a solo speech. Are there others? What does each call its divisions, and which other words does it change? How does it guide importing and writing? Does an import work out the kind?
 19. **[Settings](page-frame.md#settings).** Story settings hold the kind of story, and System settings the skin. What else belongs in each? Which other buttons move from the top, and does Set up become a part of System settings?
 20. **[Skins](appearance.md#skins).** Which come first, and what does each look like? Do Paper and Neon keep the same layout as each other?
 21. **Several [verbs](story-model.md#the-verb) on one link.** Can a link have more than one, when more than one thing happens to a tag in a scene?
 22. **What belongs in a tool for planning plots.** The owner said that Plotty is one. A scene has a summary and an optional [main text](story-model.md#a-scenes-summary-and-main-text), and both are written in [Edit scene](shared-windows.md#edit-scene). Nothing has been removed, but these parts are in question:
     - The [scene text panel](writing-text.md#the-scene-text-panel) beside other views. Edit scene and the [Text](text.md) view may be enough.
     - Passage notes on the main text.
-    - [Count](count.md), with its goals and targets.
     - [Find & replace](finding.md), which could still be of use for summaries, notes and names.
     - [Importing a manuscript](import.md) with its text, as opposed to working out the plan of an existing story.
 23. **Writing in the [Text](text.md) view.** Is it only for reading, with changes made in Edit scene, or can the author also write in the page itself, if that doesn't spoil the reading?
@@ -40,6 +39,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 These are for a future version. Don't design or build them now.
 
 - **Judging loose ends.** The app could tell a thread that is finished from one that just disappears, perhaps with a mark that the author sets. The owner sees this as a system to design later, because an early end can be right: a character can die in an early scene. Nor is a death the end, because a dead character [can return](threads.md#presence-not-life) or go on shaping the story. The simple warning about a [gun that never fires](story-model.md#a-gun-that-never-fires) is part of the app now.
+- **Count.** The prototype has a view for words. It sets a word goal for the book, shares it out over the scenes that aren't written yet, lets each scene have a target of its own, and draws a chart of how the words add up against an even pace. The owner took it out for now. Plain word counts stay.
 
 ## Differences from the prototype
 
@@ -47,6 +47,7 @@ The owner asked for these:
 
 - **Tags** have an icon, a description, and a strength and a verb in each scene. There is a warning for what never matters, Staves plots any tags, and one tag can be followed. In the prototype a tag was only on a scene or not.
 - **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
+- **There is no Count view,** and there are no word goals or targets, [for now](#later-ideas).
 - **[Text](text.md) is one continuous column.** The prototype had a list of scenes beside a page for one of them.
 - **[Staves](staves.md) is only a graph.** The prototype could also play it as music. The owner dropped that, because it was an experiment without real value.
 - **A thread is a [view of a tag over time](threads.md).** In the prototype, threads were separate from tags, with an intensity in each scene and a mark for resolved ones, and their Start and End could end up the wrong way round.
@@ -83,7 +84,6 @@ Here the prototype does something surprising, and this specification has a safer
 | Folded chapters in Cards                      | Forgotten                                   | Remembered on this device                      |
 | New scenes from a manuscript                  | Go in the last chapter without a word       | Go in the last chapter, which the window names |
 | Typing a word count for a scene that has text | Possible, but the next edit replaces it     | Not possible                                   |
-| Totals in Count with chapters chosen          | Cover the whole book without saying so      | Cover the whole book and say so                |
 
 These were added, because everything must work without a mouse:
 
