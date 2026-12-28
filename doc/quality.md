@@ -23,7 +23,12 @@ At least 90% of statements, branches, functions and lines in `src/model`, and th
 
 ## Unused code
 
-[Knip](https://knip.dev) reports files, exports and packages that nothing uses. Its settings are in [knip.jsonc](../knip.jsonc). Tests count as use, so logic that is moved and tested before its screen exists is not reported.
+[Knip](https://knip.dev) reports files, exports and packages that nothing uses. Tests count as use, so logic that is moved and tested before its screen exists is not reported.
+
+## Updates and security
+
+- **Dependabot** ([.github/dependabot.yml](../.github/dependabot.yml)) proposes updates once a week as pull requests. They get the same checks as any other change and are merged by hand. Vite+ and everything that must match its bundled Vitest are updated together.
+- **CodeQL** ([.github/workflows/codeql.yml](../.github/workflows/codeql.yml)) looks for security problems in the code and the workflows, on every push to `main` and once a week. It skips `prototype/`.
 
 ## Linting
 

@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # These must match the versions bundled in Vite+, so they move together.
+      vite-plus:
+        patterns:
+          - vite
+          - vite-plus
+          - "@voidzero-dev/*"
+          - vitest
+          - "@vitest/*"
+      everything-else:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - vite
+          - vite-plus
+          - "@voidzero-dev/*"
+          - vitest
+          - "@vitest/*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
