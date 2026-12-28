@@ -6,7 +6,7 @@ An earlier prototype exists. It can be looked at as an example, but **none of it
 
 ## What the app is
 
-Story Shape helps a writer plan and write a book. The writer makes scenes, arranges them in chapters, follows plot threads through them, tags people and places, and writes the text itself. The same story can be seen in nine views, such as a wheel, a list and an outline. The scene ties them together: eight views show the same scenes in different ways, and the ninth, Ideas, holds what may become a scene or a tag. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
+Story Shape helps a writer plan and write a book. The writer makes scenes, arranges them in chapters, tags them with people, places and themes, follows each tag through the story, and writes the text itself. The same story can be seen in nine views, such as a wheel, a list and an outline. The scene ties them together: eight views show the same scenes in different ways, and the ninth, Ideas, holds what may become a scene or a tag. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
 
 It is meant as a new take on the architecture of stories. Its owner gives these reasons:
 
@@ -14,6 +14,7 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 - **The staves** plot how strong the chosen tags are, scene by scene, from beginning to end. The musical look is only one way to draw it.
 - **An unplaced scene has no place in the circle yet.** A scene can be made first and kept in the wheel's outer track for the time being, until the author places it.
 - **Tags are the main way to describe a scene.** A tag is one general idea. Characters and themes are kinds of tag, and not things of their own. Each link between a tag and a scene has a strength, so tags can be followed through the story, and what is shown but never matters can be found.
+- **A thread is a view of a tag over time.** The author can see the timeline of any character or object, and judge it. It can show someone who helps the hero and then just disappears from the story.
 - **Ideas are for free association.** They are a labelled mind map: ideas can be linked, and each link can say what it means. An idea can be as large as a character or as small as a costume. It can be promoted into a scene or a tag, and stays linked to it.
 - **It is for experimenting creatively with stories.** A story is just a story, however it [began](starting-a-story.md). It is never marked as a draft or as trusted.
 - **The plan is useful outside the app.** A formal data structure is the record of the story, saved as TypeScript that holds no logic. A readable outline in Markdown is made from it, which a person or an AI can write the book from.
@@ -29,7 +30,7 @@ It is a single web page that works without a server or an account. The story sta
 | ------------------------------------------- | --------------------------------------------------------------------------------------- |
 | [How the views relate](how-views-relate.md) | What the views share, what each is for, and what a change shows elsewhere               |
 | [Rules for every view](common-rules.md)     | Selection, keys, undo, touch, accessibility, requirements                               |
-| [Story model](story-model.md)               | Scenes, chapters, parts, threads, tags, words, and their rules                          |
+| [Story model](story-model.md)               | Scenes, chapters, parts, tags, words, and their rules                                   |
 | [Starting a story](starting-a-story.md)     | A blank canvas, a saved story, or one imported from elsewhere                           |
 | [Data and Markdown](data-and-markdown.md)   | The formal record of a story, and the readable outline that is made from it             |
 | [Story file](story-file.md)                 | How a story is saved as TypeScript, and loaded                                          |
@@ -42,10 +43,10 @@ It is a single web page that works without a server or an account. The story sta
 | [Text](text.md)                             | The list of scenes beside a page for writing                                            |
 | [Wheel](wheel.md)                           | The story as a circle, threads on the wheel, wheels by chapter                          |
 | [Book](book.md)                             | Parts and chapters as an outline                                                        |
-| [Threads](threads.md)                       | Rows, web, and the window for one thread                                                |
+| [Threads](threads.md)                       | Each tag over time, as rows and as a web, and the window of a tag                       |
 | [Tags](tags.md)                             | The tag library                                                                         |
 | [Count](count.md)                           | Words, goals and targets                                                                |
-| [Staves](staves.md)                         | Threads as music                                                                        |
+| [Staves](staves.md)                         | The strength of tags, drawn as music                                                    |
 | [Ideas](ideas.md)                           | Free association: notes and sketches, and promoting them to scenes and tags             |
 | [Appearance](appearance.md)                 | The skins, such as Paper and Neon, and every palette                                    |
 | [Open questions](open-questions.md)         | What is still to be decided, what was inferred, and how this differs from the prototype |

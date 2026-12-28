@@ -69,7 +69,7 @@ Hovering a scene shows a dark pop-up near the pointer with:
 
 1. Its summary, in at most two lines, with "…" if there is more.
 2. "820 words", "820 words / 1,000", or "target 1,000 words". Nothing if it has neither.
-3. Its threads.
+3. Its tags.
 4. "Chapter title · name of the quarter", or "Unplaced · Chapter title". The quarter's name is the word on that diagonal of the hub.
 
 `Space` keeps the pop-ups of the selected scenes open. They stand outside the ring beside their scenes and are moved apart so that they don't cover each other. `Space` again, a click on a pop-up, or `Escape` closes them.
@@ -125,24 +125,25 @@ The stages show in Story mode only. The words turn with the wheel.
 
 ## Threads mode
 
-- Each thread has a dot in the hub, in its colour. The dots are in a small grid round the centre, about 30 units apart across and 15 down.
-- Lines run from the dot to the inner edge of the thread's scenes: solid to the Start and End, and dashed to the Steps.
-- Above the wheel is "All threads", and a button for each thread. With no threads it says "No threads yet — add a thread to a scene first."
-- Hovering a dot, or a scene that has threads, makes those threads stand out while the pointer is there. Other threads and scenes fade.
-- Clicking a dot **picks out** the thread, so that it stays. Several can be picked out. Clicking the dot again lets it go.
-- Clicking a scene picks out every thread it belongs to. If they were all picked out already, they are let go.
-- "All threads" lets them all go. So does "Clear filters".
-- Double-clicking a dot, or clicking a thread's button, opens [its window](threads.md#the-window-of-a-thread). The button also picks the thread out.
-- Dragging a dot onto a scene, placed or not, links that scene to the thread. A line follows the pointer, and the scene under it is marked. If the scene is in the thread already, nothing changes.
+Shows which scenes each chosen tag runs through. The tags are chosen as in [Threads](threads.md#the-list-of-tags), and it is the same choice.
+
+- Each chosen tag has a dot in the hub, in its colour. The dots are in a small grid round the centre, about 30 units apart across and 15 down.
+- Lines run from the dot to the inner edge of the tag's scenes: solid to those where it is introduced and last seen, and dashed to the steps between.
+- Above the wheel is "All tags", and a button for each chosen tag. With no tags it says "No tags yet. Tag a scene to follow it here."
+- Hovering a dot, or a scene that has chosen tags, makes those tags stand out while the pointer is there. Other tags and scenes fade.
+- Clicking a dot **picks out** the tag, so that it stays. Several can be picked out. Clicking the dot again lets it go.
+- Clicking a scene picks out every chosen tag it has. If they were all picked out already, they are let go.
+- "All tags" lets them all go. So does "Clear filters".
+- Double-clicking a dot, or clicking a tag's button, opens [its window](threads.md#the-window-of-a-tag). The button also picks the tag out.
+- Dragging a dot onto a scene, placed or not, links that scene to the tag. A line follows the pointer, and the scene under it is marked. If the scene has the tag already, nothing changes.
 
 ## Threads panel
 
-In Threads mode, a list of threads stands beside the wheel. It has the threads that have at least one scene.
+In Threads mode, a list of tags stands beside the wheel. It has the chosen tags that are linked to at least one scene.
 
-- "All", "Unresolved" and "Resolved" choose what is listed, under the headings "Open" and "Resolved". An empty group says "None".
-- A row shows the thread's colour and name, a "Resolved" box, and "Linked scenes:" with their titles in story order.
-- Clicking a row picks the thread out on the wheel, or lets it go. While any are picked out, the other rows fade.
-- "✎" opens the window of the thread.
+- A row shows the tag's icon, colour and name, and "Linked scenes:" with their titles in story order.
+- Clicking a row picks the tag out on the wheel, or lets it go. While any are picked out, the other rows fade.
+- "✎" opens the window of the tag.
 
 ## By chapter
 
@@ -174,7 +175,7 @@ The width of the wheel is at most 1100 pixels and at least 300 at 100%, and neve
 ## Tips
 
 - "Drag an unplaced scene from the outer track onto the wheel to place it", when there are unplaced scenes.
-- "Drag a thread's dot onto a scene to link them", in Threads mode.
+- "Drag a tag's dot onto a scene to link them", in Threads mode.
 
 ## Checks
 

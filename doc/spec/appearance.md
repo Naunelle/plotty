@@ -90,15 +90,13 @@ Below these is a table with the same hues, with saturation 68% and lightness 28,
 
 A table with the same hues, with saturation 92% and lightness 90, 83 and 76%, and greys of 94, 86 and 78%.
 
-### Threads
-
-The order matters, because a thread's automatic colour is found by number, from 0:
-
-0 Violet `#7f77dd`, 1 Coral `#d85a30`, 2 Teal `#1d9e75`, 3 Pink `#d4537e`, 4 Amber `#ba7517`, 5 Blue `#378add`, 6 Green `#639922`, 7 Gray `#888780`.
-
 ### Tags
 
-`#d6e4f7`, `#d8eed8`, `#f1dff0`, `#f6e8cc`, `#e6e4df`, `#f3d9c8`, or any other colour.
+A new tag takes the next of these six: `#d6e4f7`, `#d8eed8`, `#f1dff0`, `#f6e8cc`, `#e6e4df`, `#f3d9c8`.
+
+The author can also choose one of eight strong colours, or any other: Violet `#7f77dd`, Coral `#d85a30`, Teal `#1d9e75`, Pink `#d4537e`, Amber `#ba7517`, Blue `#378add`, Green `#639922`, Gray `#888780`.
+
+Where a tag is drawn as a line or a dot, a pale colour takes a darker shade of the same hue, so that it can be seen with a contrast of at least 3 to 1.
 
 ### Stamps
 
@@ -138,4 +136,4 @@ The four inks for sketches, by number:
 - Measure any control in Paper and in Neon: its place and size are the same.
 - Adding a skin with other colours, a larger font and thicker borders needs a new style sheet, and no change to any view.
 - A story saved in one skin is the same file as in any other.
-- A thread without a chosen colour has the same colour in Wheel, Threads and Staves.
+- A tag has the same colour in Wheel, Threads and Staves.

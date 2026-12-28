@@ -29,7 +29,7 @@ _High priority: saving and loading stories is built early, and depends on this._
 - Saving and then loading gives back the same story, and saving it again gives the same file.
 - Nothing in a file is run or fetched. Rich text is [cleaned](writing-text.md#cleaning-rich-text).
 - A mistake in a file doesn't make the rest unreadable, and the author is told what was wrong. See [Loading](story-file.md#loading).
-- What follows from other data, such as the [roles in a thread](story-model.md#roles), is worked out again when loading.
+- What follows from other data, such as [threads](story-model.md#threads), is worked out again when loading.
 
 **The new app doesn't open stories saved by the prototype, or by the version built from it.** The owner decided this, because it is a new system. So the old format isn't described here, and nothing in the new one has to fit it.
 

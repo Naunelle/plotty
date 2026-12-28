@@ -48,7 +48,7 @@ Options:
 
 ## What the import does
 
-- A matched scene gets the section's text in place of its own, and its word count. Its notes, threads, tags, summary and place stay. Passage notes whose highlight is gone become detached.
+- A matched scene gets the section's text in place of its own, and its word count. Its notes, tags, summary and place stay. Passage notes whose highlight is gone become detached.
 - New scenes take the section's title and text. They go in the last chapter, after its other scenes, in the order of the sections, and are placed or unplaced as chosen.
 - Skipped sections leave no trace.
 - Starter scenes are removed if that was chosen.

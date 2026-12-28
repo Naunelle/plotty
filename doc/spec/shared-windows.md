@@ -2,7 +2,7 @@
 
 Windows and menus that work the same in several views: Edit scene, Colours, Stamps, the filters and the scene menu.
 
-Edit scene, the Jotter, Colours, Stamps and the thread window float over the page. Each is dragged by its title, stays within reach when the window changes size, and comes to the front when it is clicked. The view behind stays usable.
+Edit scene, the Jotter, Colours, Stamps and the window of a tag float over the page. Each is dragged by its title, stays within reach when the window changes size, and comes to the front when it is clicked. The view behind stays usable.
 
 ## Edit scene
 
@@ -18,9 +18,9 @@ It holds:
 - "↑" and "↓", which move the scene one place earlier or later, as `Cmd`+arrow keys do.
 - Delete, which needs a second click within 3 seconds and closes the window.
 - The summary, a [note field](writing-text.md) on ruled paper. When empty it shows the scene's own prompt, or a general one.
-- Its threads, as "Thread: Debt (Start)", each with "×", and a field "thread name" with "+ Add". The field suggests the story's threads, and `Return` adds too. A new name makes a new thread. A thread the scene already has isn't added twice.
+- Its tags, each with its icon, its strength, which can be changed, and "×", and a field "+ tag", as on [a card](scenes.md#a-card). A tag the scene already has isn't added twice.
 - "From idea:" with the ideas it [came from](ideas.md#the-link-back), if any.
-- "Passage notes (3)", folded: each with its number, the first 60 characters of its passage, its thread and its words, or "No note text yet".
+- "Passage notes (3)", folded: each with its number, the first 60 characters of its passage, its tag and its words, or "No note text yet".
 
 It starts at 560 by 480 pixels, 24 from the left and 240 from the top. It can be 320 to 1000 wide and 160 to 1000 high. At least 80 pixels of its width and 40 of its height stay on the screen. Place and size are remembered on this device.
 

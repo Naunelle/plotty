@@ -7,15 +7,10 @@ The owner decided three things. A story file is written in **TypeScript** and de
 ## What a file looks like
 
 ```ts
-import type { Chapter, Idea, Scene, Story, Tag, Thread } from "story-shape";
+import type { Chapter, Idea, Scene, Story, Tag } from "story-shape";
 
 const chapter_a1: Chapter = {
   title: "The Ball",
-};
-
-const thread_c1: Thread = {
-  name: "Will she be found?",
-  level: 0,
 };
 
 const tag_k1: Tag = {
@@ -41,7 +36,6 @@ const scene_m2: Scene = {
   title: "Midnight",
   prompt: "What change turns the plot?",
   place: { on: "track", angle: 120 },
-  threads: [{ thread: thread_c1, intensity: 4.5 }],
   tags: [{ tag: tag_k1, strength: 3, passage: "the slipper" }],
 };
 
@@ -60,7 +54,6 @@ export const story: Story = {
   title: "Cinder",
   kind: "novel",
   chapters: [chapter_a1],
-  threads: [thread_c1],
   tags: [tag_k1],
   scenes: [scene_m1, scene_m2],
   ideas: [idea_p1],
@@ -104,7 +97,6 @@ interface Story {
   /** At least one. */
   chapters: Chapter[];
   parts?: Part[];
-  threads?: Thread[];
   tags?: Tag[];
   references?: Reference[];
   /** The list of all scenes, in its order. */
@@ -130,16 +122,6 @@ interface Part {
   notes?: RichText;
 }
 
-interface Thread {
-  /** No two threads have the same name. */
-  name: string;
-  /** The row in Web, a whole number from 0. */
-  level: number;
-  color?: Color;
-  resolved?: true;
-  notes?: RichText;
-}
-
 interface Tag {
   /** No two tags have the same name. */
   name: string;
@@ -148,6 +130,7 @@ interface Tag {
   kind?: string;
   color: Color;
   otherNames?: string[];
+  notes?: string;
 }
 
 interface Reference {
@@ -174,7 +157,6 @@ interface Scene {
   text?: RichText;
   notes?: RichText;
   passageNotes?: PassageNote[];
-  threads?: ThreadLink[];
   tags?: TagLink[];
 }
 
@@ -185,16 +167,7 @@ interface PassageNote {
   id: string;
   passage: string;
   note?: RichText;
-  thread?: Thread;
-}
-
-interface ThreadLink {
-  thread: Thread;
-  /** 1 to 5, in steps of 0.5. */
-  intensity?: number;
-  comment?: RichText;
-  /** A passage note made this link. */
-  fromNote?: true;
+  tag?: Tag;
 }
 
 interface TagLink {
@@ -203,6 +176,8 @@ interface TagLink {
   strength?: number;
   passage?: string;
   comment?: RichText;
+  /** A passage note made this link. */
+  fromNote?: true;
 }
 
 interface Idea {
@@ -240,16 +215,16 @@ interface Hub {
 
 About some of them:
 
-- **Colours that the app works out** aren't saved, and neither are the [roles in a thread](story-model.md#roles). They follow from the rest.
+- **What the app works out** isn't saved, such as automatic colours and [threads](story-model.md#threads). It follows from the rest.
 - **`links`** holds the [links between ideas](ideas.md#linking-ideas), and also those that carried over to the scenes and tags which the ideas became. This is how they are kept in the background.
 - **`drawing`** is described in [Ideas](ideas.md#how-a-drawing-is-saved).
 - **`fix`, `keep` and `rewrite`** are the stamps for something to fix, a tick and a rewrite. `{ words: … }` is the one with the writer's own words.
-- **What is still open can change the types:** threads that become tags, the list of kinds, the range of strengths, and links with a direction.
+- **What is still open can change the types:** the list of kinds, the range of strengths, and links with a direction.
 
 ## Saving
 
 - The file is UTF-8, with line feeds, and its name ends in `.story.ts`.
-- Definitions come in this order: chapters, threads, tags, scenes, ideas, `story`. Within each group they follow the story. A name is always defined before it is used.
+- Definitions come in this order: chapters, tags, scenes, ideas, `story`. Within each group they follow the story. A name is always defined before it is used.
 - References, parts and links stand in the lists of `story` as objects, because nothing refers to them.
 - Fields come in the order of the types. A field that is empty, or has the value that it would have anyway, is left out.
 - Text is in double quotation marks, with `\"`, `\\`, `\n` and the other escapes of JSON. So every text comes back exactly as it was.
@@ -277,17 +252,17 @@ A file with anything else in it is refused as a whole. Leaving that part out cou
 
 A file that holds only definitions opens, even if some of them are wrong:
 
-| Mistake                                                               | What happens                                                                                             |
-| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| A name that isn't defined, or is another kind of thing                | That link or entry is left out. A scene without a chapter goes in the first one                          |
-| A field that is missing but needed                                    | It gets the value that a new thing would have                                                            |
-| A field of the wrong type, or with a value that isn't allowed         | It is treated as missing                                                                                 |
-| A number that is too high or too low                                  | The nearest one that is allowed                                                                          |
-| A field that the types don't have                                     | It is left out                                                                                           |
-| Something defined but in no list of `story`                           | It is added at the end of its list                                                                       |
-| Two threads or two tags with the same name, or one thing linked twice | The first one counts. A thread or tag of the same name gets a number after its name                      |
-| Places on the wheel that overlap or don't follow the story order      | The first of them stays. The others get a place by the [usual rules](story-model.md#places-on-the-wheel) |
-| No chapters                                                           | There is one, named "Chapter 1"                                                                          |
+| Mistake                                                          | What happens                                                                                             |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| A name that isn't defined, or is another kind of thing           | That link or entry is left out. A scene without a chapter goes in the first one                          |
+| A field that is missing but needed                               | It gets the value that a new thing would have                                                            |
+| A field of the wrong type, or with a value that isn't allowed    | It is treated as missing                                                                                 |
+| A number that is too high or too low                             | The nearest one that is allowed                                                                          |
+| A field that the types don't have                                | It is left out                                                                                           |
+| Something defined but in no list of `story`                      | It is added at the end of its list                                                                       |
+| Two tags with the same name, or a scene linked to a tag twice    | The first link counts. The second tag gets a number after its name                                       |
+| Places on the wheel that overlap or don't follow the story order | The first of them stays. The others get a place by the [usual rules](story-model.md#places-on-the-wheel) |
+| No chapters                                                      | There is one, named "Chapter 1"                                                                          |
 
 Then a window says "The story opened, but N things in the file weren't right." and lists each one with its line, what was wrong and what the app did. The story counts as not saved to a file. The file itself is never changed.
 

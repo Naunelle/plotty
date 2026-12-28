@@ -4,17 +4,16 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 
 ## What a story holds
 
-| Thing       | What it has                                                                                                                                                                                                                |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, parts, threads, tags, ideas and the links between them, a word goal, notes on the whole book, and the words in the hub of the wheel                              |
-| **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                                               |
-| **Part**    | id, name, its chapters, notes                                                                                                                                                                                              |
-| **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, threads, tags, place on the wheel or on the outer track, and a mark for a major turning point |
-| **Thread**  | name, colour, notes, whether it is resolved, and a row number                                                                                                                                                              |
-| **Tag**     | id, name, icon, description, kind, colour, other names                                                                                                                                                                     |
-| **Idea**    | id, type, words, drawing, place on the board, status, colour, and links to the scenes and tags it became                                                                                                                   |
+| Thing       | What it has                                                                                                                                                                                                       |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, parts, tags, ideas and the links between them, a word goal, notes on the whole book, and the words in the hub of the wheel                              |
+| **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                                      |
+| **Part**    | id, name, its chapters, notes                                                                                                                                                                                     |
+| **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, tags, place on the wheel or on the outer track, and a mark for a major turning point |
+| **Tag**     | id, name, icon, description, kind, colour, other names, notes                                                                                                                                                     |
+| **Idea**    | id, type, words, drawing, place on the board, status, colour, and links to the scenes and tags it became                                                                                                          |
 
-Ids are short, unique and never shown. A thread has no id: its name identifies it, so names of threads are unique. They are compared exactly, including capitals.
+Ids are short, unique and never shown.
 
 "Rich text" below means text with the formatting that [Writing text](writing-text.md) allows.
 
@@ -62,7 +61,7 @@ A scene can be marked as a major turning point. It then shows "★" with its tit
 
 ### Deleting a scene
 
-The scene goes, with its text and notes. Threads and tags stay in the story. The roles of its threads are [worked out again](#roles).
+The scene goes, with its text and notes. Its tags stay in the story, also when no other scene has them.
 
 ## Kind of story
 
@@ -106,42 +105,13 @@ A new chapter gets these scenes, all placed, each with its own prompt:
 | Resolution        | How does the story settle?                                       |
 | Loose Ends        | What threads resolve or remain deliberately open?                |
 
-A starter scene is **untouched** when it still has one of these titles with its own prompt, is placed, and has no summary, text, notes, passage notes, threads, tags, colour, words, target, stamps or major mark. Its chapter doesn't matter. "Clear starter scenes" and the manuscript import remove only untouched ones.
+A starter scene is **untouched** when it still has one of these titles with its own prompt, is placed, and has no summary, text, notes, passage notes, tags, colour, words, target, stamps or major mark. Its chapter doesn't matter. "Clear starter scenes" and the manuscript import remove only untouched ones.
 
 A new story has the title "", one chapter named "Chapter 1", and either the starter scenes or none.
 
 ## Threads
 
-A thread is a plot line that runs through several scenes. The direction is that a thread becomes one kind of [tag](#tags), but how is [open](open-questions.md#still-open). Until that is decided, threads are as described here. A scene is **linked** to a thread at most once. A link has a role, an optional intensity and an optional comment.
-
-### Roles
-
-- In story order, the first linked scene is **Start**, the last is **End**, and those between are **Step**. A thread with one scene has only Start.
-- **Roles always follow story order.** They are worked out again after every change that can affect them: linking, unlinking, moving, placing, unplacing or deleting scenes, and moving or deleting chapters. So Start is always the thread's first scene in story order, and End its last. The author never sets them by hand.
-- When a file is opened, work the roles out from story order and ignore the ones in it.
-- Views that number steps count them in story order: Step 1, Step 2.
-
-### Links that come from notes
-
-When a passage note is given a thread, the scene joins that thread, and the link remembers that a note made it. When the scene's last note for that thread is deleted or given another thread, the scene leaves the thread, but only if a note had made the link. A link made any other way stays.
-
-### Renaming, merging and deleting
-
-- **Renaming** changes the name in every scene and passage note, and keeps the thread's colour, notes, resolved mark and row number. A thread without a chosen colour keeps the automatic colour it had, which is then stored as chosen. An empty name, or the name of another thread, is refused.
-- **Deleting** removes the thread and all its links. Scenes stay. Passage notes stay, without a thread.
-- Two threads become one only through Find & replace, which is described in [Finding things](finding.md#replacing-thread-names).
-
-### Row number
-
-Each thread has a whole number from 0, saved with the story, which gives its level in Web. A new thread, or one without a number, takes the smallest one that is free.
-
-### Colours
-
-A thread without a chosen colour gets one from its name, so that it is the same in every view and every time. Go through the name's UTF-16 code units with a running number that starts at 0: multiply by 31, add the code unit, and keep the lowest 32 bits as an unsigned number. The remainder after dividing by 8 picks from the thread palette in [Appearance](appearance.md#threads).
-
-### Intensity
-
-From 1 to 5 in steps of 0.5: how strongly the thread is felt in that scene. Staves shows and sets it. A link without one is drawn as 3.
+A thread is not a thing in the story. It is a [view of a tag over time](threads.md): the scenes that have the tag, in story order, from the one that introduces it to the one where it is last seen. What a thread shows follows from the tags and the order of the scenes, so it is worked out and never saved.
 
 ## Tags
 
@@ -154,6 +124,7 @@ Tags are the main way to describe a scene. A tag is one general idea: a thing wi
 - **A description** of what it is or means.
 - **A kind.** The obvious ones are Character, Emotion, Scene type, Setup, Payoff, Object and Theme. A theme and a concept are roughly the same thing, so Theme covers both, and there is no kind named Concept. Whether every tag needs one, and whether authors can add their own, is [open](open-questions.md#still-open).
 - **A colour** and **other names** (aliases).
+- **Notes,** in plain text, for commentary and quotations.
 
 ### Linking a tag to a scene
 
@@ -170,17 +141,23 @@ Each link has a **strength**, which is 1 until the author changes it:
 
 So zero isn't the same as no link, and every view that shows links must make the difference clear.
 
+### Links that come from notes
+
+When a passage note is given a tag, the scene gets that tag, and the link remembers that a note made it. When the scene's last note with that tag is deleted or given another tag, the scene loses the tag, but only if a note had made the link. A link made any other way stays.
+
 ### A gun that never fires
 
 What is shown should matter in the end. This is known as Chekhov's gun. The app **warns** about a tag that is linked at zero and never matters in a later scene, because from the point of view of the narrative that is a sort of bug.
+
+A gun that works is introduced passively, perhaps with a reminder on the way, and then pays off in a pivotal scene. [Staves](staves.md#an-example) shows what that looks like. A tag that does matter and then disappears from the story is another matter, and gets no warning. [Threads](threads.md#reading-a-timeline) says why.
 
 ### Names, merging and deleting
 
 - Names are compared without regard to capitals or spaces at the ends. Two tags can't have the same main name. Adding a tag whose name exists gives the existing tag.
 - A new tag takes the next of the six tag colours in [Appearance](appearance.md#tags), going round.
 - A tag's **other names** (aliases) are also searched for. Adding one that the tag already has changes nothing. The same alias may belong to two tags, and is then a shared name.
-- **Merging** tag A into tag B: A's name and other names become other names of B. Links to A become links to B, with their strengths, unless the scene already has B, in which case A's link goes. Ideas linked to A are linked to B. References and decisions that named A name B. Then A goes.
-- **Deleting** a tag removes its links, takes it out of every reference, and removes decisions that chose it. A reference set to Assign that has no tags left becomes Ignore.
+- **Merging** tag A into tag B: A's name and other names become other names of B. Links to A become links to B, with their strengths, unless the scene already has B, in which case A's link goes. Ideas linked to A are linked to B. Passage notes with A get B. References and decisions that named A name B. B keeps its own colour, description and notes. Then A goes.
+- **Deleting** a tag removes its links, takes it off passage notes, which stay, takes it out of every reference, and removes decisions that chose it. A reference set to Assign that has no tags left becomes Ignore.
 
 ### References and decisions
 

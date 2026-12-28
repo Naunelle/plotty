@@ -6,13 +6,13 @@ All notes, the Jotter, and Find & replace. Each can be opened from any view.
 
 "All notes" in the top bar opens a list of every note on the text of every scene: passage notes, and tag notes. Its heading counts them all: "12 notes in 5 scenes".
 
-- **Tabs:** All, Text notes (passage notes without a thread), Thread notes (passage notes with one) and Tag notes.
-- **"Search notes":** keeps notes where the words typed are in the note, its passage, the scene's title, the thread or the tag. Capitals don't matter. What was found is marked. The field has the focus when the list opens.
+- **Tabs:** All, Text notes (passage notes without a tag) and Tag notes (the others).
+- **"Search notes":** keeps notes where the words typed are in the note, its passage, the scene's title or the tag. Capitals don't matter. What was found is marked. The field has the focus when the list opens.
 - **Chapter:** "All chapters" or one of them. This is separate from the chapter bar.
-- **Order:** "Story order", "By thread" or "By tag". The last two sort by that name, with notes that have none at the end, and keep story order within a name.
+- **Order:** "Story order" or "By tag". The second sorts by the tag's name, with notes that have none at the end, and keep story order within a name.
 - **Tags:** a button for each tag that has a note. Choosing some shows only their notes.
 
-A row shows the scene's title, its chapter and "· unplaced"; the passage, or "Tagged for the whole scene"; the note as plain text; and "Thread: name" or "Tag: name".
+A row shows the scene's title, its chapter and "· unplaced"; the passage, or "Tagged for the whole scene"; the note as plain text; and "Tag: name".
 
 Clicking a row closes the list, opens the scene's text with the Notes column, and selects the note. If the scene's chapter isn't showing, every chapter is shown first. From Ideas and from the wheels by chapter, which can't show a scene's text, it goes to the Text view.
 
@@ -73,7 +73,7 @@ It always covers the whole story, whichever chapters show. It has two modes, "Te
 | Scene text                 |                        |
 | Jotter                     | The notes of scenes    |
 | Notes on text              | Passage notes          |
-| Thread names               |                        |
+| Tag names                  | Names and other names  |
 | Chapter and part titles    |                        |
 | Chapter, part & book notes | The rest of the Jotter |
 | Ideas                      | Their words            |
@@ -92,15 +92,11 @@ Replacing:
 - An empty "Replace with" deletes the matches.
 - Changing a scene's text updates its word count.
 
-### Replacing thread names
+### Replacing tag names
 
-When thread names are ticked and match, a line explains: "Heads up: renaming a thread changes it everywhere. It keeps its colour, lane and notes. If the new name matches a thread that already exists, the two threads merge and the existing one's colour, lane and notes are kept. Untick Thread names to leave threads alone."
+When tag names are ticked and match, a line explains: "Heads up: renaming a tag changes it everywhere. It keeps its colour and notes. If the new name matches a tag that already exists, the two tags merge and the existing one's colour and notes are kept. Untick Tag names to leave tags alone."
 
-When two threads become one:
-
-- Scenes that were in either are in it once, and Start, Step and End are worked out again.
-- The thread that already had the name keeps its colour, also if that was the automatic one, and its notes and resolved mark.
-- Passage notes follow.
+Two tags become one by the rules for [merging](story-model.md#names-merging-and-deleting).
 
 ### By tag
 
@@ -120,4 +116,4 @@ Replaces the names of one tag, such as when a character gets a new name.
 - Finding "Ann" with whole words on doesn't find "Annual" or "Ann_1".
 - Finding "a.c" doesn't find "abc".
 - Replacing "Mara" with "Mara Quill" one at a time through "Mara met Mara" gives "Mara Quill met Mara Quill" and stops.
-- Renaming thread "Debt" to an existing "The debt" gives one thread with every scene of both.
+- Renaming the tag "Debt" to an existing "The debt" gives one tag with every scene of both.

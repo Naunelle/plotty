@@ -20,7 +20,8 @@ With no tags it says "No tags yet. Add one with + New tag, or tag a scene from t
 - **"Icon":** a single Unicode symbol, or none. It shows before the tag's name wherever the name shows.
 - **"Description":** what the tag is or means.
 - **"Kind":** a word, with suggestions: Character, Emotion, Scene type, Setup, Payoff, Object, Theme and the kinds in use.
-- **"Colour":** six colours, or any other.
+- **"Colour":** the tag colours in [Appearance](appearance.md#tags), or any other.
+- **"Notes":** commentary and quotations.
 - **"From idea:"** the ideas it [came from](ideas.md#the-link-back), if any.
 - **"Merge into…":** a menu of the other tags. Choosing one asks for a second click, and then gives all of this tag's scenes and names to that one. It says "Merged “A” into “B”. Its names are now aliases of “B”."
 - **"Delete":** becomes "Delete tag from 4 scenes?" for 3 seconds, and deletes on the second click.
@@ -37,15 +38,18 @@ Below that, "Scenes — 4 tagged, 2 found in text but not tagged".
 
 ### Following a tag through the story
 
-The author can **show only the scenes that have a tag**, such as those with the fairy godmother in them. The scenes follow each other in story order, each with its strength, and the rest are out of the way.
+There are two ways to follow a tag:
 
-It is there to check continuity. Every object needs it. The glass slippers of Cinderella are made, one of them is lost, and at the end it is back on her foot. Read one after another, the scenes with that tag show whether each step is there and whether they make sense together.
+- **Its [thread](threads.md)** shows the tag over time, against the whole story: where it is introduced, where it is seen again, and where it disappears. "Show its thread" opens Threads with this tag picked out.
+- **"Only its scenes"** shows the scenes that have the tag, such as those with the fairy godmother in them, and nothing else. They follow each other in story order, each with its strength.
+
+The second is there to check continuity. Every object needs it. The glass slippers of Cinderella are made, one of them is lost, and at the end it is back on her foot. Read one after another, the scenes with that tag show whether each step is there and whether they make sense together.
 
 This is more than the [tag filter](shared-windows.md#tag-filter), which only fades the other scenes.
 
 ### Tags that never matter
 
-The app warns about each tag that is linked at zero and never matters in a later scene, as described in [Story model](story-model.md#a-gun-that-never-fires).
+The app warns about each tag that is linked at zero and never matters in a later scene, as described in [Story model](story-model.md#a-gun-that-never-fires). A tag that matters and then disappears gets no warning, because that may be meant. [Threads](threads.md#reading-a-timeline) shows it.
 
 ## By reference
 

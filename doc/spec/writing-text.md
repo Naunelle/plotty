@@ -88,52 +88,47 @@ A **passage note** belongs to some words in a scene's text. The words are highli
 
 - Notes are numbered by the place of their passage in the text, from 1. Notes that have lost their passage come last.
 - One highlight can lie inside or across another. Deleting a note takes off only its own.
-- A note with a thread has the thread's colour, at 30%, with a line below it. Others are pale yellow. The selected one is stronger.
+- A note with a tag has the tag's colour, at 30%, with a line below it. Others are pale yellow. The selected one is stronger.
 
 ### Adding
 
 "+ Add note" opens a menu:
 
-| Choice          | Description shown                                  | What it does                                                           |
-| --------------- | -------------------------------------------------- | ---------------------------------------------------------------------- |
-| **Note**        | "A comment on the text"                            | Highlights the selected words and adds an empty note, ready to type in |
-| **Thread note** | "Comment + link to a thread on the Wheel"          | The same, and opens the menu of threads on the new note                |
-| **Tag note**    | "Tag this scene, with an optional comment"         | Opens the box for a tag, with the selected words as its passage        |
-| **Detect tags** | "Find known tag names in this scene, then confirm" | Looks for the names of all tags in this scene                          |
+| Choice          | Description shown                                  | What it does                                                                                           |
+| --------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Note**        | "A comment on the text"                            | Highlights the selected words and adds an empty note, ready to type in                                 |
+| **Tag note**    | "Tag this scene, with an optional comment"         | The same, and opens the box for a tag on the new note. With no words selected, it tags the whole scene |
+| **Detect tags** | "Find known tag names in this scene, then confirm" | Looks for the names of all tags in this scene                                                          |
 
-For the first two, words must be selected within one paragraph. Otherwise a hint shows for 3 seconds: "Highlight some text first" or "Highlight within one paragraph". Each choice opens the Notes column if it is closed.
+For a note, and for a tag note with a passage, words must be selected within one paragraph. Otherwise a hint shows for 3 seconds: "Highlight some text first" or "Highlight within one paragraph". Each choice opens the Notes column if it is closed.
 
 ### The Notes column
 
 "Notes" shows or hides it, with the number of passage notes and tag links as "Notes (3)". Whether it is open is remembered on this device. It starts closed.
 
-At the top are the filters All, Text, Thread and Tag. The choice is remembered on this device. With All or Tag there are also buttons for tags. Choosing some shows only their notes, and this is remembered too. "Clear filters" ends it. The highlights of notes that are filtered out don't show.
+At the top are the filters All, Text and Tag. The choice is remembered on this device. With All or Tag there are also buttons for tags. Choosing some shows only their notes, and this is remembered too. "Clear filters" ends it. The highlights of notes that are filtered out don't show.
 
 **A passage note** shows:
 
 - Its number, and "· detached" if the passage is gone.
-- "+ Thread", or a menu with its thread and "No thread". With no threads in the story it isn't there. Choosing one adds the scene to that thread.
-- "+ Tag", which opens the box for a tag with this passage.
+- "+ Tag", or its tag with its icon, its strength in this scene, which can be changed, and "×" to take the tag off the note. "+ Tag" opens the box for a tag with this passage. Choosing one tags the scene.
 - "×", which deletes the note and its highlight. The words stay. It needs no second click, and Undo brings it back.
 - The passage in quotation marks, and a field "Your note...". Web addresses in the note are listed below it, as in the [Jotter](finding.md#links).
 
-What the thread of a note does to the scene is in [Story model](story-model.md#links-that-come-from-notes).
+What the tag of a note does to the scene is in [Story model](story-model.md#links-that-come-from-notes).
 
-**A thread without a passage,** for a scene that is in a thread no note names: its name with Start, Step or End, and "Linked from the Wheel. No passage marked yet.", a field "Comment on this thread link...", and "Mark selected passage". That makes a note for the selected words, with this thread and the comment. The comment moves from the link to the note.
-
-**A tag note** shows the tag's icon, name and kind, its strength in this scene, which can be changed, its passage or "Tagged for the whole scene.", with "Edit" or "Add name", a field "Comment on this tag...", and "×" to untag the scene. An empty passage means the whole scene.
+**A tag that no passage note has** shows the tag's icon, name and kind, its strength in this scene, which can be changed, its passage or "Tagged for the whole scene.", with "Edit" or "Add name", a field "Comment on this tag...", and "×" to untag the scene. An empty passage means the whole scene. "Mark selected passage" turns it into a passage note for the selected words, with this tag and its comment.
 
 Clicking a highlight selects its note and scrolls it into view. Clicking a note selects it and scrolls its passage into view.
 
 What an empty column says:
 
-| When                                        | Text                                                                                             |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Nothing at all                              | "Highlight a passage in the text and press Add note. Your notes appear here, numbered to match." |
-| Thread is chosen, and there are other notes | "No thread notes on this scene."                                                                 |
-| Text is chosen, and there are other notes   | "No text notes on this scene."                                                                   |
-| Tag is chosen                               | "No tag notes on this scene."                                                                    |
-| Tag is chosen, with tags picked             | "No notes for the chosen tags on this scene."                                                    |
+| When                                      | Text                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Nothing at all                            | "Highlight a passage in the text and press Add note. Your notes appear here, numbered to match." |
+| Text is chosen, and there are other notes | "No text notes on this scene."                                                                   |
+| Tag is chosen                             | "No tag notes on this scene."                                                                    |
+| Tag is chosen, with tags picked           | "No notes for the chosen tags on this scene."                                                    |
 
 ### Notes that lost their passage
 
@@ -165,7 +160,7 @@ A scene's text beside any other view: Scenes, Wheel (not by chapter), Book, Thre
 
 - It shows the scene last clicked in any view, and stays with it when the view changes. With none it says "Click a scene to write or read its text here."
 - It has everything of the page in Text: the colour dot, title and chapter, stamps, words, "+ Add note", Notes and all tools.
-- When several scenes are selected in the view, or the window of a thread shows several, it shows them one after another, as in [Text](text.md#several-scenes).
+- When several scenes are selected in the view, or the window of a tag shows several, it shows them one after another, as in [Text](text.md#several-scenes).
 - While the text has the focus, keys act on the text only and never on the scenes selected in the view.
 
 ### Where it is

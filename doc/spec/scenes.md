@@ -56,7 +56,6 @@ It has the scene's colour, and holds:
 - "Placed" or "Unplaced", "★" for a [major turning point](story-model.md#major-turning-point), the title, the colour dot, and "↑" and "↓", which swap it with the scene before or after it in the same group.
 - The summary, as formatted text.
 - "Words", with the stamps and "+ Stamp" beside it. For a scene with text the count can't be typed in.
-- Its threads, as in [Edit scene](shared-windows.md#edit-scene).
 - "Jotter", folded: the scene's notes, which say "Jot ideas, quotes or citations here..." when empty, and the links in them.
 - "Passage notes (3)", folded, when there are any.
 - Delete, which needs a second click within 3 seconds.

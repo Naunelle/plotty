@@ -14,22 +14,22 @@ The top bar stays at the top of the window while the page scrolls.
 
 ## Buttons
 
-| Button                 | What it does                                                                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **? Help**             | Shows or hides an explanation in every view and window. Starts off                                                                                     |
-| **Reset tips**         | Shows the [tips](#tips) again. Only there while help is on                                                                                             |
-| **↔ Full width**       | The page uses the whole window. Off, it is at most 1400 pixels wide, in the middle. Starts on, and is remembered on this device                        |
-| **Colours**            | Opens or closes the [Colours window](shared-windows.md#colours)                                                                                        |
-| **Set up**             | Opens or closes [Set up](#set-up). Says "Set-up on" while open                                                                                         |
-| **↶ Undo**, **↷ Redo** | See [Rules for every view](common-rules.md#undo). Off when there is nothing to undo or redo                                                            |
-| **Clear filters**      | Ends every way of narrowing down: the tag filter, dimming by stamp, "Show only unplaced", the tags chosen in Notes, and the picked-out thread or scene |
-| **Load story**         | [Opens a story file](#load)                                                                                                                            |
-| **Save story**         | [Saves the story as a file](#save)                                                                                                                     |
-| **Export Markdown**    | [Makes the readable outline](#export-markdown)                                                                                                         |
-| **Start Over**         | [Begins a new story](#start-over)                                                                                                                      |
-| **Story settings**     | Opens the [settings of this story](#story-settings)                                                                                                    |
-| **System settings**    | Opens the [settings of the app](#system-settings)                                                                                                      |
-| **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                                         |
+| Button                 | What it does                                                                                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **? Help**             | Shows or hides an explanation in every view and window. Starts off                                                                                  |
+| **Reset tips**         | Shows the [tips](#tips) again. Only there while help is on                                                                                          |
+| **↔ Full width**       | The page uses the whole window. Off, it is at most 1400 pixels wide, in the middle. Starts on, and is remembered on this device                     |
+| **Colours**            | Opens or closes the [Colours window](shared-windows.md#colours)                                                                                     |
+| **Set up**             | Opens or closes [Set up](#set-up). Says "Set-up on" while open                                                                                      |
+| **↶ Undo**, **↷ Redo** | See [Rules for every view](common-rules.md#undo). Off when there is nothing to undo or redo                                                         |
+| **Clear filters**      | Ends every way of narrowing down: the tag filter, dimming by stamp, "Show only unplaced", the tags chosen in Notes, and the picked-out tag or scene |
+| **Load story**         | [Opens a story file](#load)                                                                                                                         |
+| **Save story**         | [Saves the story as a file](#save)                                                                                                                  |
+| **Export Markdown**    | [Makes the readable outline](#export-markdown)                                                                                                      |
+| **Start Over**         | [Begins a new story](#start-over)                                                                                                                   |
+| **Story settings**     | Opens the [settings of this story](#story-settings)                                                                                                 |
+| **System settings**    | Opens the [settings of the app](#system-settings)                                                                                                   |
+| **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                                      |
 
 The second row has the title, the state of saving, "Autosave", "All notes", "Find & replace", and "Clear starter scenes (N)".
 
@@ -148,7 +148,7 @@ What Book, Threads and Tags do with the choice: they show the whole story and sa
 A dialog "Delete “title”?" says what goes with it:
 
 - "This chapter has no scenes.", or "This will permanently remove 5 scenes, 3,200 words of text, and 4 notes (jotter entries and notes on the text)."
-- "Threads that run through it: Debt, Weather. Their continuity may break.", if there are any.
+- "Tags that are also in other chapters: Mara, The storm. Their threads may break.", if there are any.
 - "Undo brings the chapter back straight afterwards, but not once you close or reload this page."
 - "Download a copy of the story first", which saves it and then says "Copy downloaded".
 - For a chapter with scenes, "Type the chapter name to confirm" and a field. "Delete chapter" works only once the name is there. Capitals and spaces at the ends don't matter. An empty chapter needs neither the name nor the download.
@@ -193,7 +193,7 @@ A bar for arranging the app. Everything in it is remembered on this device. Whil
 - **Wheel:** "Left", "Centre", "Right" and a size from 40% to 160%. While Set up is open the wheel can also be dragged on the Wheel tab, as described in [Wheel](wheel.md#place-and-size).
 - **Scene text panel:** "Side" or "Drawer", and how much of the view it "starts covering", from 10% to 100%.
 - **Show:** "Hub button", "Outer track" and "Word meter". Hiding a part of the page never changes the story.
-- **"Reset layout"** puts the wheel, the text panels, the Jotter, Edit scene, Colours, Stamps, the thread window and the hidden parts back as they were at first. It doesn't touch the tabs or the story.
+- **"Reset layout"** puts the wheel, the text panels, the Jotter, Edit scene, Colours, Stamps, the window of a tag and the hidden parts back as they were at first. It doesn't touch the tabs or the story.
 - **"Done"** closes it.
 
 ## Tips
@@ -203,7 +203,7 @@ Small bubbles that explain something once, in four places: the wheel's outer tra
 ## Remembered on this device
 
 - **The page:** the skin, full width, tabs, hidden parts, tips that were seen, how autosave works, and the copies.
-- **Windows and panels:** place and size of the Jotter, Edit scene, Colours, Stamps, the thread window, Find & replace and the scene text panel, and which of them are open. All notes and dialogs always start closed.
+- **Windows and panels:** place and size of the Jotter, Edit scene, Colours, Stamps, the window of a tag, Find & replace and the scene text panel, and which of them are open. All notes and dialogs always start closed.
 - **Text:** smart quotes, the strip of quick colours, whether Notes is open and its filter, folded chapters, and the width of the list.
 - **Wheel:** its place and size.
 
