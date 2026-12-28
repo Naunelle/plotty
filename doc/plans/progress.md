@@ -24,7 +24,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 What each view has to do is in [acceptance.md](acceptance.md).
 
-In progress: Wheel (claimed by Codex), and Text in the main checkout.
+In progress: Wheel (claimed by Codex).
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
@@ -45,9 +45,9 @@ The first group is live: seeing, selecting and opening scenes, with their detail
 - **Next, in the order of the [prompt](../prompts/2026-12-28_001_wheel.md):** changing the story on the wheel (dragging, the track's "+", the message after deleting, turning by swipe or twist), then the hub, threads, wheels by chapter, and Set up with tips.
 - **Drag grips** come with dragging, so that nothing looks draggable before it is.
 
-## Text is being built
+## Text is built
 
-The list of scenes, the page for writing and both imports are live. The page uses Tiptap 3.35.3 (`src/editor`).
+Everything is live since 0.1.49. What is left is trying it by hand, as noted in [acceptance.md](acceptance.md). The page uses Tiptap 3.35.3 (`src/editor`).
 
 - **Notes on the text** are beside the page: on passages, threads and tags, with Detect tags and the filters. `useNoteTools` adds them, and `src/editor/passages.ts` shows their highlights.
 - **Several selected scenes** are shown one after another (`ScenesText`), in the same frame as one scene (`TextFrame`).

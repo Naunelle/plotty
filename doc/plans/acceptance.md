@@ -1,39 +1,39 @@
 # Features and acceptance criteria
 
-| View or panel         | Features | Done   |
-| --------------------- | -------- | ------ |
-| Page frame            | 18       | 18     |
-| Chapter bar           | 10       | 10     |
-| Scenes                | 34       | 33     |
-| Edit scene            | 6        | 6      |
-| Colours               | 8        | 8      |
-| Stamps                | 9        | 9      |
-| Filters               | 7        | 7      |
-| Scene menu            | 5        | 5      |
-| Text                  | 14       | 0      |
-| Rich text editor      | 9        | 0      |
-| Passage notes         | 14       | 0      |
-| All notes             | 5        | 0      |
-| Jotter                | 8        | 0      |
-| Scene text panel      | 6        | 0      |
-| Find & replace        | 8        | 0      |
-| Scrivener import      | 9        | 0      |
-| Wheel                 | 17       | 0      |
-| Hub                   | 5        | 0      |
-| Threads on the wheel  | 5        | 0      |
-| Wheels by chapter     | 4        | 0      |
-| Matching on the wheel | 1        | 0      |
-| Threads panel         | 12       | 0      |
-| Set up                | 9        | 0      |
-| Tips                  | 2        | 0      |
-| Book                  | 13       | 0      |
-| Threads               | 10       | 0      |
-| Tags                  | 20       | 0      |
-| Count                 | 12       | 0      |
-| Staves                | 14       | 0      |
-| Ideas                 | 19       | 0      |
-| Sketch panel          | 9        | 0      |
-| **Total**             | **322**  | **96** |
+| View or panel         | Features | Done    |
+| --------------------- | -------- | ------- |
+| Page frame            | 18       | 18      |
+| Chapter bar           | 10       | 10      |
+| Scenes                | 34       | 33      |
+| Edit scene            | 6        | 6       |
+| Colours               | 8        | 8       |
+| Stamps                | 9        | 9       |
+| Filters               | 7        | 7       |
+| Scene menu            | 5        | 5       |
+| Text                  | 14       | 11      |
+| Rich text editor      | 9        | 7       |
+| Passage notes         | 14       | 14      |
+| All notes             | 5        | 4       |
+| Jotter                | 8        | 7       |
+| Scene text panel      | 6        | 2       |
+| Find & replace        | 8        | 8       |
+| Scrivener import      | 9        | 9       |
+| Wheel                 | 17       | 0       |
+| Hub                   | 5        | 0       |
+| Threads on the wheel  | 5        | 0       |
+| Wheels by chapter     | 4        | 0       |
+| Matching on the wheel | 1        | 0       |
+| Threads panel         | 12       | 0       |
+| Set up                | 9        | 0       |
+| Tips                  | 2        | 0       |
+| Book                  | 13       | 0       |
+| Threads               | 10       | 0       |
+| Tags                  | 20       | 0       |
+| Count                 | 12       | 0       |
+| Staves                | 14       | 0       |
+| Ideas                 | 19       | 0       |
+| Sketch panel          | 9        | 0       |
+| **Total**             | **322**  | **158** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -550,211 +550,261 @@ The menu from a right-click on scenes, or from pressing and holding on a touch s
 
 Write the story itself, with every scene listed beside a page for its text.
 
-- [ ] **TX-1 List every scene beside the page**
+- [x] **TX-1 List every scene beside the page**
   - Open Text: scenes are listed on the left in story order under their chapters, and the first one's text is open. [browser test]
   - Look at a row: it shows the title, words, stamps, and "unplaced" where that applies. [browser test]
   - _Built from:_ `TextView`; `SceneOrder`, `sceneGroups`.
-- [ ] **TX-2 Open a scene to write**
+  - _Checked:_ 0.1.49.
+- [x] **TX-2 Open a scene to write**
   - Click a scene in the list: its text opens on the page. [browser test]
   - Type on the page, then open another view: the same words are there. [browser test]
   - _Built from:_ `TextView`, `RichDraftEditor`; `Drafted`.
-- [ ] **TX-3 Open several scenes together**
+  - _Checked:_ 0.1.49.
+- [x] **TX-3 Open several scenes together**
   - Cmd+click or Shift+click more scenes: their texts show one after another in story order, and each can be edited. [browser test]
   - With several open, add a tag note or detect tags: it works as it does with one (D-14). [browser test]
   - _Built from:_ `MultiSceneBody`, `useSceneNotes`; `clickSelection`.
-- [ ] **TX-4 Rename a scene from the list**
+  - _Checked:_ 0.1.49.
+- [x] **TX-4 Rename a scene from the list**
   - Edit the open scene's title in the list: it changes in every view. [browser test]
   - _Built from:_ `TextView`; `Titled`.
-- [ ] **TX-5 Add a scene from the list**
+  - _Checked:_ 0.1.49.
+- [x] **TX-5 Add a scene from the list**
   - Press "+ Add scene" under a chapter: a scene is added at its end, selected and ready to write. [browser test]
   - Add one after a placed scene: it is placed. After an unplaced one: it is unplaced. [browser test]
   - Open Text with no scenes: it says "No scenes yet." and offers "+ Add scene". [browser test]
   - _Built from:_ `TextView`; `SceneList`.
+  - _Checked:_ 0.1.49.
 - [ ] **TX-6 Reorder scenes in the list by dragging**
   - Drag a scene onto the top or bottom half of another: it goes before or after it. [both]
   - _Built from:_ `bookDrop`; `SceneMoves`.
-- [ ] **TX-7 Move a scene to another chapter from the list**
+  - _Checked:_ 0.1.49, by the browser tests. Not tried by hand yet.
+- [x] **TX-7 Move a scene to another chapter from the list**
   - Drag a scene next to one in another chapter: it joins that chapter. [browser test]
   - Drag a placed scene next to an unplaced one: it becomes unplaced, as in the prototype. [browser test]
   - _Built from:_ `bookDrop`; `SceneMoves`.
-- [ ] **TX-8 Open a scene's details from the list**
+  - _Checked:_ 0.1.49.
+- [x] **TX-8 Open a scene's details from the list**
   - Double-click a scene: its editor opens. [browser test]
   - _Built from:_ `SceneEditorPopup`.
-- [ ] **TX-9 Fold chapters in the list**
+  - _Checked:_ 0.1.49.
+- [x] **TX-9 Fold chapters in the list**
   - Click a chapter's heading: its scenes fold away, and the heading shows how many there are. [browser test]
   - Press "Fold all", then "Unfold all": every chapter folds, then opens. [browser test]
   - Reload: folded chapters are still folded. That is remembered on this device. [browser test]
   - _Built from:_ `TextView`; setting `textfold`.
+  - _Checked:_ 0.1.49.
 - [ ] **TX-10 Change the width of the list**
   - Drag its edge: it stays between 180 and 800 pixels, and starts at 300. [both]
   - Reload: the width is remembered on this device. [browser test]
   - _Built from:_ `TextView`; setting `textcolw`.
-- [ ] **TX-11 See word counts while writing**
+  - _Checked:_ 0.1.49, by the browser tests. Not tried by hand yet.
+- [x] **TX-11 See word counts while writing**
   - Type in a scene: its count, the total and the word meter change as you type. [browser test]
   - Empty a scene's text: its count clears. [browser test]
   - Choose a chapter: the total counts only that chapter. [browser test]
   - _Built from:_ `withDraft`, `draftWords`; `Drafted`.
-- [ ] **TX-12 Show only the chosen chapters**
+  - _Checked:_ 0.1.49.
+- [x] **TX-12 Show only the chosen chapters**
   - Choose a chapter or part in the chapter bar: only its scenes are listed. [browser test]
   - _Built from:_ `filterByChapter`.
+  - _Checked:_ 0.1.49.
 - [ ] **TX-13 Fade scenes that a filter leaves out**
   - Filter by a tag or stamp: scenes without it fade to 30% in the list, and can still be opened. [both]
   - _Built from:_ `TagFilterNote`; `useFilters`.
-- [ ] **TX-14 Paste in text for scenes by title**
+  - _Checked:_ 0.1.49, by the browser tests. Not tried by hand yet.
+- [x] **TX-14 Paste in text for scenes by title**
   - Paste text with "# Title" headings into "Import text": it says how many headings match a scene before anything changes. Capitals and extra spaces don't matter. [browser test]
   - Apply it: matched scenes get the new text, and headings without a match are listed and left out. [browser test]
   - Press Undo once: every scene has its old text back. [browser test]
   - _Built from:_ `parseDraftSections`; `ManuscriptImport`.
+  - _Checked:_ 0.1.49.
 
 ### Rich text editor
 
 The page itself. The small fields for summaries and notes share its tools.
 
-- [ ] **ED-1 Make text bold, italic or underlined**
+- [x] **ED-1 Make text bold, italic or underlined**
   - Select words and use B, I or U, or Cmd+B, Cmd+I or Cmd+U: they change, and again changes them back. [browser test]
   - _Built from:_ `RichDraftEditor`, `RichNoteField`; `src/editor`.
-- [ ] **ED-2 Make bulleted and numbered lists**
+  - _Checked:_ 0.1.49.
+- [x] **ED-2 Make bulleted and numbered lists**
   - Press the bullet or number button: the paragraphs become a list. [browser test]
   - Press Tab or Shift+Tab in a list: the item moves in or out. Elsewhere, Tab leaves the editor. [browser test]
   - _Built from:_ `RichDraftEditor`.
-- [ ] **ED-3 Colour text**
+  - _Checked:_ 0.1.49.
+- [x] **ED-3 Colour text**
   - Press "A": the Colours window opens on Text. [browser test]
   - Open the strip beside it: Default, Red, Green, Blue, Purple and Grey are one click away. Whether it is open is remembered on this device. [browser test]
   - _Built from:_ `TextColourButton`; setting `colourstrip`.
-- [ ] **ED-4 Clear formatting**
+  - _Checked:_ 0.1.49.
+- [x] **ED-4 Clear formatting**
   - Select words and press Clear: the formatting goes and the words stay. [browser test]
   - _Built from:_ `RichDraftEditor`.
-- [ ] **ED-5 Turn smart quotes on or off**
+  - _Checked:_ 0.1.49.
+- [x] **ED-5 Turn smart quotes on or off**
   - Type quotes, two hyphens and three dots with it on: they become curly quotes, a long dash and an ellipsis. Off, they stay as typed. [browser test]
   - Open the app for the first time: it is on. The choice is remembered on this device. [browser test]
   - _Built from:_ `RichDraftEditor`; setting `smartquotes`.
+  - _Checked:_ 0.1.49.
 - [ ] **ED-6 Paste from other programs**
   - Paste from a word processor or web page: bold, italics, underline, lists and readable colours stay. Fonts, sizes and highlights don't. [both]
   - Paste a heading: it becomes a bold paragraph. [browser test]
   - Paste or import harmful HTML: nothing in it runs. [browser test]
   - _Built from:_ `pasteHtml`, `sanitizeDraftHtml`, with named sets of rules in place of its options.
-- [ ] **ED-7 Count selected words**
+  - _Checked:_ 0.1.49, by the browser tests. Not tried by hand yet.
+- [x] **ED-7 Count selected words**
   - Select some words: "N selected" shows how many. [browser test]
   - _Built from:_ `RichDraftEditor`; `draftWords`.
+  - _Checked:_ 0.1.49.
 - [ ] **ED-8 Write comfortably**
   - Open an empty scene: it says "Write or paste this scene's text here...". [browser test]
   - Write several paragraphs: each has its first line indented. [hand]
   - Type in a scene of 10,000 words: letters appear without delay. [hand]
   - _Built from:_ `RichDraftEditor`.
-- [ ] **ED-9 Keep formatting in the story file**
+  - _Checked:_ 0.1.49, the hint in an empty scene. Not tried by hand yet: the indents, and typing in a scene of 10,000 words.
+- [x] **ED-9 Keep formatting in the story file**
   - Use every kind of formatting, export and import: the text comes back the same. [browser test]
   - _Built from:_ `draftToHtml`, `sanitizeDraftHtml`.
+  - _Checked:_ 0.1.49.
 
 ### Passage notes
 
 Numbered notes on highlighted words, which can also link the scene to a thread or tag.
 
-- [ ] **PN-1 Add a note to a passage**
+- [x] **PN-1 Add a note to a passage**
   - Select words and choose "+ Add note", then Note: they are highlighted with a number, the Notes column opens and the note is ready to type in. [browser test]
   - Choose it with nothing selected, or across two paragraphs: a hint says "Highlight some text first" or "Highlight within one paragraph". [browser test]
   - Add a note before an earlier one: numbers follow the order in the text. [browser test]
   - _Built from:_ `AddNoteMenu`, `useSceneNotes`; `PassageNotes`.
-- [ ] **PN-2 Show or hide the Notes column**
+  - _Checked:_ 0.1.49.
+- [x] **PN-2 Show or hide the Notes column**
   - Press Notes: the column opens or closes, and shows how many notes there are. It is remembered on this device. [browser test]
   - _Built from:_ `CritiqueMargin`; setting `critiqueopen`.
-- [ ] **PN-3 Go between a note and its passage**
+  - _Checked:_ 0.1.49.
+- [x] **PN-3 Go between a note and its passage**
   - Click a highlight: its note scrolls into view. Click a note: its highlight does. [browser test]
   - _Built from:_ `CritiqueMargin`.
-- [ ] **PN-4 Edit a note**
+  - _Checked:_ 0.1.49.
+- [x] **PN-4 Edit a note**
   - Type in a note: the words are kept, and Undo works. [browser test]
   - _Built from:_ `CritiqueMargin`; `PassageNotes`.
-- [ ] **PN-5 Delete a note**
+  - _Checked:_ 0.1.49.
+- [x] **PN-5 Delete a note**
   - Press ×: the note and its highlight go and the words stay. Undo brings both back. [browser test]
   - _Built from:_ `useSceneNotes`; `PassageNotes`.
-- [ ] **PN-6 Link a passage to a thread**
+  - _Checked:_ 0.1.49.
+- [x] **PN-6 Link a passage to a thread**
   - Choose Thread note: the scene joins the thread, and the highlight takes the thread's colour. [browser test]
   - Delete the thread's last note in the scene: the scene leaves the thread, if a note had linked it. [browser test]
   - _Built from:_ `useSceneNotes`; `ThreadBook`, `PassageNotes`.
-- [ ] **PN-7 Mark the passage for a thread that is already linked**
+  - _Checked:_ 0.1.49.
+- [x] **PN-7 Mark the passage for a thread that is already linked**
   - Open Notes on a scene linked elsewhere: it says "No passage marked yet." Select words and press "Mark selected passage": they are highlighted for that thread. [browser test]
   - _Built from:_ `CritiqueMargin`; `ThreadBook`.
-- [ ] **PN-8 Tag a passage**
+  - _Checked:_ 0.1.49.
+- [x] **PN-8 Tag a passage**
   - Choose Tag note and type part of a tag or one of its other names: up to 8 matches show. [browser test]
   - Press Return: an exact match is used, or a new tag is made. Escape cancels. [browser test]
   - _Built from:_ `TagComposer`, `TagNoteCard`; `TagLinks`, `TagLibrary`.
-- [ ] **PN-9 Comment on a tag note**
+  - _Checked:_ 0.1.49.
+- [x] **PN-9 Comment on a tag note**
   - Add a comment to a tag note, export and import: it is saved in the story. [browser test]
   - _Built from:_ `TagNoteCard`; `TagLinks`.
-- [ ] **PN-10 Detect tags in a scene**
+  - _Checked:_ 0.1.49.
+- [x] **PN-10 Detect tags in a scene**
   - Choose Detect tags: known names in the text are listed and ticked, and "Tag scene with N" links them. [browser test]
   - Use a name shared by two tags: it says so and isn't applied. [browser test]
   - Find nothing: it says "Nothing new found." [browser test]
   - _Built from:_ `DetectPanel`; `TagSearch`.
-- [ ] **PN-11 Re-attach a note that lost its passage**
+  - _Checked:_ 0.1.49.
+- [x] **PN-11 Re-attach a note that lost its passage**
   - Delete the highlighted words: the note stays and says it is detached. [browser test]
   - Select other words and press "Re-attach": the note belongs to them. [browser test]
   - _Built from:_ `CritiqueMargin`; `PassageNotes`.
-- [ ] **PN-12 Filter notes by kind**
+  - _Checked:_ 0.1.49.
+- [x] **PN-12 Filter notes by kind**
   - Choose Text, Thread or Tag: only that kind shows. The choice is remembered on this device. [browser test]
   - _Built from:_ `useNotesFilter`; setting `notesfilter`.
-- [ ] **PN-13 Filter notes by tag**
+  - _Checked:_ 0.1.49.
+- [x] **PN-13 Filter notes by tag**
   - Choose a tag above the notes: only its notes show. "Clear filters" ends it. [browser test]
   - _Built from:_ `useNotesFilter`, `NoteTagsProvider`; setting `notetags`.
-- [ ] **PN-14 Keep notes in the story file**
+  - _Checked:_ 0.1.49.
+- [x] **PN-14 Keep notes in the story file**
   - Export and import: notes, their passages, threads and tags all come back. [browser test]
   - _Built from:_ `PassageNotes`.
+  - _Checked:_ 0.1.49.
 
 ### All notes
 
 Every note in the story in one list, opened from the top bar of any view.
 
-- [ ] **AN-1 List every note**
+- [x] **AN-1 List every note**
   - Press "All notes": every note is listed, with "N notes in M scenes". [browser test]
   - Open it with no notes: it says how to add one. [browser test]
   - Press Escape, Close or click outside: it closes. [browser test]
   - _Built from:_ `AllNotesPopup`; `PassageNotes`.
-- [ ] **AN-2 Search notes**
+  - _Checked:_ 0.1.49.
+- [x] **AN-2 Search notes**
   - Type in the search box: notes match by their text, passage, scene, thread or tag, and the match is marked. [browser test]
   - Match nothing: it says "No notes match." [browser test]
   - _Built from:_ `AllNotesPopup`.
-- [ ] **AN-3 Narrow the list by kind, chapter or tag**
+  - _Checked:_ 0.1.49.
+- [x] **AN-3 Narrow the list by kind, chapter or tag**
   - Use the tabs, the chapter menu and the tags: only matching notes stay. [browser test]
   - _Built from:_ `AllNotesPopup`.
-- [ ] **AN-4 Change the order of the list**
+  - _Checked:_ 0.1.49.
+- [x] **AN-4 Change the order of the list**
   - Choose By thread or By tag: notes are grouped that way. Story goes back. [browser test]
   - _Built from:_ `AllNotesPopup`.
+  - _Checked:_ 0.1.49.
 - [ ] **AN-5 Go from the list to a note**
   - Click a note: the list closes, its scene's text opens and the note is selected. [browser test]
   - Do it from Ideas, or from Wheel by chapter: Text opens. [browser test]
   - _Built from:_ `openNoteFromList` in `PlotTool`.
+  - _Checked:_ 0.1.49, from Scenes and Ideas. Wheel by chapter isn't built yet.
 
 ### Jotter
 
 A floating notepad with separate notes for the scene, chapter, part and whole book.
 
-- [ ] **JO-1 Jot notes on a scene**
+- [x] **JO-1 Jot notes on a scene**
   - Press Jotter and click a scene: the Scene tab shows its notes. Clicking another scene follows it. [browser test]
   - _Built from:_ `ScratchPad`; `Scene`.
-- [ ] **JO-2 Jot notes on a chapter**
+  - _Checked:_ 0.1.49.
+- [x] **JO-2 Jot notes on a chapter**
   - Click no scene and choose one chapter: the Jotter opens on Chapter, and what you write belongs to it. [browser test]
   - _Built from:_ `ScratchPad`; `ChapterList`.
-- [ ] **JO-3 Jot notes on a part**
+  - _Checked:_ 0.1.49.
+- [x] **JO-3 Jot notes on a part**
   - Choose exactly the chapters of a part: it opens on Part, and what you write belongs to it. [browser test]
   - _Built from:_ `ScratchPad`; `PartList`.
-- [ ] **JO-4 Jot notes on the whole book**
+  - _Checked:_ 0.1.49.
+- [x] **JO-4 Jot notes on the whole book**
   - Click no scene and choose All: it opens on Book. [browser test]
   - _Built from:_ `ScratchPad`.
-- [ ] **JO-5 Choose which notes to see**
+  - _Checked:_ 0.1.49.
+- [x] **JO-5 Choose which notes to see**
   - Choose another tab: it stays until you pick another scene or chapter. [browser test]
   - Look at a tab that doesn't apply: it is off, and says why. [browser test]
   - _Built from:_ `ScratchPad`.
+  - _Checked:_ 0.1.49.
 - [ ] **JO-6 Move, resize and collapse the Jotter**
   - Drag and resize it: it stays partly on screen, 240 to 720 pixels wide and at least 180 high. [both]
   - Collapse it: only its title strip shows. [browser test]
   - Reload: its place and size are remembered on this device. [browser test]
   - _Built from:_ `ScratchPad`, on the shared window hooks; setting `scratchpadgeom`.
-- [ ] **JO-7 Bring floating windows to the front**
+  - _Checked:_ 0.1.49, by the browser tests. Not tried by hand yet.
+- [x] **JO-7 Bring floating windows to the front**
   - Click a window that is behind another: it comes to the front. [browser test]
   - Drag the Jotter almost off the screen and press "Bring back": all of it shows. [browser test]
   - _Built from:_ `FLOAT_Z`, replaced by the workspace.
-- [ ] **JO-8 Keep Jotter notes in the story file**
+  - _Checked:_ 0.1.49.
+- [x] **JO-8 Keep Jotter notes in the story file**
   - Write on all four tabs, export and import: all four come back. [browser test]
   - _Built from:_ codecs for notes, `ChapterNotes`, `PartNotes`, `BookNotes`.
+  - _Checked:_ 0.1.49.
 
 ### Scene text panel
 
@@ -765,93 +815,116 @@ A scene's text beside any other view. Not in Text, which has its own page, nor i
   - Open it with none clicked: it says "Click a scene to write or read its text here." [browser test]
   - Press Delete while writing with scenes selected in the view: only text is deleted (D-1). [browser test]
   - _Built from:_ `SharedSceneText`, `SceneTextPanel`, `TextFrame`; `Drafted`.
-- [ ] **SP-2 Read several scenes in a row**
+  - _Checked:_ 0.1.49, in Scenes. Not checked in the other views, which are still being built.
+- [x] **SP-2 Read several scenes in a row**
   - Select several scenes: it says "N scenes selected" and shows every text in story order, with the total words. [browser test]
   - _Built from:_ `MultiSceneBody`.
-- [ ] **SP-3 Add notes and stamps from the panel**
+  - _Checked:_ 0.1.49.
+- [x] **SP-3 Add notes and stamps from the panel**
   - Use "+ Add note", Notes and the stamps there: they work as in Text. [browser test]
   - _Built from:_ `useSceneNotes`, `StickerAdd`; `PassageNotes`, `Stickered`.
+  - _Checked:_ 0.1.49.
 - [ ] **SP-4 Show the panel at the side or as a drawer**
   - Switch between side panel and lower drawer: the view makes room for it. [both]
   - Lock this view's choice and change it elsewhere: this view keeps its own. [browser test]
   - _Built from:_ `usePanelMode`, `TextLayoutMenu`; setting `panelmode`.
+  - _Checked:_ 0.1.49, by the browser tests. Not tried by hand yet.
 - [ ] **SP-5 Resize or slide away the panel**
   - Drag its edge: it resizes, at least 340 pixels wide, plus 272 with Notes open. Dragging on slides it out. [both]
   - Reload: whether it is open, and its size, are remembered on this device. [browser test]
   - _Built from:_ `TextFrame`; settings `chapterstext`, `textlayout`, `wheeltextopen`.
+  - _Checked:_ 0.1.49, by the browser tests. Not tried by hand yet.
 - [ ] **SP-6 Write without distractions**
   - Press Cmd+Shift+Return: only the page is bright. Escape or a click outside goes back. [both]
   - _Built from:_ `SharedSceneText`.
+  - _Checked:_ 0.1.49, by the browser tests. Not tried by hand yet.
 
 ### Find & replace
 
 Search the whole story, and change words or tagged names everywhere.
 
-- [ ] **FR-1 Find words in the story**
+- [x] **FR-1 Find words in the story**
   - Type a word: the number of matches shows for each place. [browser test]
   - Press Return and Shift+Return: it goes to the next and previous match, and round again at the ends. [browser test]
   - Search for something that isn't there: it says "No matches". [browser test]
   - _Built from:_ `FindReplacePanel`; `wholeWords`.
-- [ ] **FR-2 Choose how words match**
+  - _Checked:_ 0.1.49.
+- [x] **FR-2 Choose how words match**
   - Open it: Match case is off and Whole word is on. Changing either changes the matches. [browser test]
   - _Built from:_ `FindReplacePanel`; `wholeWords`.
-- [ ] **FR-3 Choose where to search**
+  - _Checked:_ 0.1.49.
+- [x] **FR-3 Choose where to search**
   - Untick a place: its matches are left out, and Replace all leaves it alone. [browser test]
   - Search for a word that is only in a chapter's title, a chapter, part or book note, or an idea: it is found (D-5). [browser test]
   - _Built from:_ `FindReplacePanel`, with each place as one entry in a list.
-- [ ] **FR-4 Replace one match at a time**
+  - _Checked:_ 0.1.49.
+- [x] **FR-4 Replace one match at a time**
   - Press Replace: the first press finds a match, and each later press changes it and moves on. [browser test]
   - Replace inside formatted text: formatting and note highlights stay. [browser test]
   - _Built from:_ `FindReplacePanel`; `mapDraftText`.
-- [ ] **FR-5 Replace every match**
+  - _Checked:_ 0.1.49.
+- [x] **FR-5 Replace every match**
   - Press "Replace all (N)": it says "Replaced N", and one Undo reverts them all. [browser test]
   - Change a thread's name to one that exists: the two threads become one. [browser test]
   - _Built from:_ `FindReplacePanel`; `ThreadBook`.
-- [ ] **FR-6 Replace the names of a tag**
+  - _Checked:_ 0.1.49.
+- [x] **FR-6 Replace the names of a tag**
   - Choose "By tag", a tag and some of its names, and replace: only those names change. [browser test]
   - Use a name shared with another tag: it is left alone. [browser test]
   - _Built from:_ `TagReplaceBody`; `TagReplacement`.
-- [ ] **FR-7 Open the scene of a match**
+  - _Checked:_ 0.1.49.
+- [x] **FR-7 Open the scene of a match**
   - Press "Open scene": that scene's editor opens. [browser test]
   - _Built from:_ `FindReplacePanel`.
-- [ ] **FR-8 Dock the panel at the right or bottom**
+  - _Checked:_ 0.1.49.
+- [x] **FR-8 Dock the panel at the right or bottom**
   - Move it to the bottom, resize it and reload: its height is remembered on this device. Escape closes it. [browser test]
   - _Built from:_ `PanelArea`; settings `panelsides`, `bottomh`.
+  - _Checked:_ 0.1.49.
 
 ### Scrivener import
 
 Bring in a manuscript and match its sections to scenes.
 
-- [ ] **SI-1 Choose what to import**
+- [x] **SI-1 Choose what to import**
   - Choose one file with "#" headings, several files, or paste text: each heading or file becomes a section. [browser test]
   - Choose files 2 and 10: 2 comes first. [browser test]
   - _Built from:_ `ScrivenerImportModal`; `sectionsFromMarkdown`.
-- [ ] **SI-2 Match sections to scenes automatically**
+  - _Checked:_ 0.1.49.
+- [x] **SI-2 Match sections to scenes automatically**
   - Import sections with the same titles as scenes: they say "Matched". Similar titles say "Check", and the rest "New scene". [browser test]
   - _Built from:_ `autoMatchSections`, `titleSimilarity`.
-- [ ] **SI-3 Change a match**
+  - _Checked:_ 0.1.49.
+- [x] **SI-3 Change a match**
   - Choose a scene that another section has: this one gets it, and the other becomes a new scene. [browser test]
   - _Built from:_ `reassign`.
-- [ ] **SI-4 Skip a section**
+  - _Checked:_ 0.1.49.
+- [x] **SI-4 Skip a section**
   - Skip a section: nothing of it is imported. [browser test]
   - _Built from:_ `ScrivenerImportModal`.
-- [ ] **SI-5 Replace the text of matched scenes**
+  - _Checked:_ 0.1.49.
+- [x] **SI-5 Replace the text of matched scenes**
   - Match scenes that have text: a warning first says how many will have it replaced. [browser test]
   - Leave the titles option alone: scenes keep their titles. Turn it on: they take the sections' titles. [browser test]
   - _Built from:_ `ManuscriptImport`.
-- [ ] **SI-6 Add new scenes from the manuscript**
+  - _Checked:_ 0.1.49.
+- [x] **SI-6 Add new scenes from the manuscript**
   - Choose "in order" or "unplaced": new scenes are placed or not to match, and the dialog names the chapter they go in (D-11). [browser test]
   - _Built from:_ `PlacementControl`; `ManuscriptImport`.
-- [ ] **SI-7 Remove untouched starter scenes**
+  - _Checked:_ 0.1.49.
+- [x] **SI-7 Remove untouched starter scenes**
   - Leave that option on: starter scenes nobody has changed go, and changed ones stay. [browser test]
   - _Built from:_ `StarterScenes`, `ManuscriptImport`.
-- [ ] **SI-8 Cancel or undo an import**
+  - _Checked:_ 0.1.49.
+- [x] **SI-8 Cancel or undo an import**
   - Press Escape before importing: nothing changes. [browser test]
   - Import, then press Undo once: the story is as it was. [browser test]
   - _Built from:_ `ScrivenerImportModal`.
-- [ ] **SI-9 Start a new story from Scrivener**
+  - _Checked:_ 0.1.49.
+- [x] **SI-9 Start a new story from Scrivener**
   - Choose Scrivener in Start Over: the new story is empty and the import dialog opens. [browser test]
   - _Built from:_ `doStartOver` in `PlotTool`.
+  - _Checked:_ 0.1.49.
 
 ## Wheel
 
