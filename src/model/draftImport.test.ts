@@ -1,12 +1,14 @@
-import { expect, test } from "vite-plus/test";
+import { describe, expect, test } from "vite-plus/test";
 import { card } from "../testing/stories.ts";
 import {
   autoMatchSections,
   editDistance,
+  matchedScenes,
   mdToDraftHtml,
   normTitle,
   parseDraftSections,
   reassign,
+  sectionsFromFiles,
   sectionsFromMarkdown,
   titleSimilarity,
 } from "./draftImport.ts";
@@ -97,4 +99,37 @@ test("reassign sets one section and frees the scene from any other", () => {
   ]);
   expect(reassign(start, 0, "skip")).toEqual([{ target: "skip", status: "skip" }, start[1]]);
   expect(reassign(start, 0, "new")).toEqual([{ target: "new", status: "new" }, start[1]]);
+});
+
+describe("sections from files", () => {
+  const titles = (files: { name: string; text: string }[]) =>
+    sectionsFromFiles(files).map((s) => s.title);
+
+  test("one file has a section under each heading", () => {
+    expect(titles([{ name: "book.md", text: "# One\na\n# Two\nb" }])).toEqual(["One", "Two"]);
+  });
+
+  test("one file without headings is one section", () => {
+    expect(sectionsFromFiles([{ name: "The storm.txt", text: "It *rained*." }])).toEqual([
+      { title: "The storm", html: "<p>It <i>rained</i>.</p>", words: 2 },
+    ]);
+    expect(titles([{ name: "empty.txt", text: " " }])).toEqual([]);
+  });
+
+  test("several files are a section each, in the order of their numbers", () => {
+    const files = ["10 End.txt", "2 Middle.txt", "1 Start.txt"].map((name) => ({
+      name,
+      text: "# Heading\nx",
+    }));
+    expect(titles([...files, { name: "3.txt", text: "" }])).toEqual([
+      "1 Start",
+      "2 Middle",
+      "10 End",
+    ]);
+  });
+});
+
+test("matchedScenes leaves out new and skipped sections", () => {
+  const matches = ["a", "new", "skip", "b"].map((target) => ({ target, status: "" }));
+  expect(matchedScenes(matches)).toEqual(["a", "b"]);
 });

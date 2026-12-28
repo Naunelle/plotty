@@ -114,14 +114,31 @@ export function parseDraftSections(raw: string): { title: string; text: string }
   return out.map((sec) => ({ title: sec.title, text: sec.lines.join("\n").trim() }));
 }
 
-export function sectionsFromMarkdown(raw: string): DraftSection[] {
-  return parseDraftSections(raw)
-    .filter((s) => s.text.trim())
-    .map((s) => {
-      const html = mdToDraftHtml(s.text);
-      return { title: s.title, html, words: draftWords(html) };
-    });
+/** One section with everything in the text, or none if it is empty. */
+function wholeText(title: string, raw: string): DraftSection[] {
+  const html = mdToDraftHtml(raw);
+  return html ? [{ title, html, words: draftWords(html) }] : [];
 }
+
+export function sectionsFromMarkdown(raw: string): DraftSection[] {
+  return parseDraftSections(raw).flatMap((s) => wholeText(s.title, s.text));
+}
+
+/**
+ * One file has a section under each heading, or is one section if it has no headings.
+ * Of several files, each is one section, in the order of the numbers in their names.
+ */
+export function sectionsFromFiles(files: { name: string; text: string }[]): DraftSection[] {
+  const whole = files
+    .toSorted((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+    .flatMap(({ name, text }) => wholeText(name.replace(/\.[^.]+$/, ""), text));
+  const underHeadings = files.length === 1 ? sectionsFromMarkdown(files[0].text) : [];
+  return underHeadings.length ? underHeadings : whole;
+}
+
+/** The scenes that receive a section. */
+export const matchedScenes = (matches: SectionMatch[]): string[] =>
+  matches.map((m) => m.target).filter((target) => target !== "new" && target !== "skip");
 
 export function reassign(assign: SectionMatch[], i: number, target: string): SectionMatch[] {
   return assign.map((a, j) => {
