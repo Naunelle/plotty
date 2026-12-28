@@ -22,6 +22,10 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 ## Next
 
+What each view has to do is in [acceptance.md](acceptance.md).
+
+In progress: Text
+
 Missing features come first. Improving or replacing parts that already work comes later.
 
 1. Views, each as a task of its own, following [views.md](views.md), in this order: Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas

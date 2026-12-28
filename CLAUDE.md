@@ -5,6 +5,7 @@
 - For now, work in the main checkout of this repository, on the `main` branch. Do not create worktrees or separate branches.
 - Commit finished work and push it to `main` without asking first. Push each commit on its own, so that each one gets its own checks. Never force push or rewrite history.
 - Write everything in TypeScript. No untyped JavaScript unless there is a special reason, and say what the reason is in a comment in the file. `prototype/` is exempt because it is only the reference.
+- Prompts for other tools go in `doc/prompts/`, named `<date>_<serial>_<filename>.md`, for example `2026-12-28_001_wheel.md`. The serial restarts at 001 each day.
 
 ## Project facts
 

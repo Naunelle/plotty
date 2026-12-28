@@ -16,6 +16,7 @@ Large views take several commits, each of which passes on its own. The view stay
 
 ## Done means
 
+- The view meets its criteria in [acceptance.md](acceptance.md).
 - Every function moved over has unit tests in the same commit, and is compared with the prototype where it has a counterpart there.
 - Coverage limits still hold for `src/model`, `src/storage` and `src/state`.
 - The view has browser tests for what a writer does in it, including undo.
