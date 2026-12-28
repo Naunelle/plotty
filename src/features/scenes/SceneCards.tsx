@@ -1,10 +1,11 @@
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { blankCard, scopeFirst } from "../../model/cards.ts";
 import type { Card } from "../../model/types.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
 import { HelpNote } from "../../ui/HelpNote.tsx";
 import { TagFilterBar } from "../tags/TagFilterBar.tsx";
 import type { ViewProps } from "../views/views.ts";
+import { useClearable } from "../workspace/useClearable.ts";
 import { ChapterSections, type SceneRunProps } from "./ChapterSections.tsx";
 import { InsertPoint } from "./InsertPoint.tsx";
 import { SceneCard } from "./SceneCard.tsx";
@@ -17,7 +18,7 @@ export function SceneCards({ scope, switches }: ViewProps & { switches: ReactNod
   const project = useProject();
   const { chapters } = useStory();
   const drag = useSceneDrag();
-  const [onlyUnplaced, setOnlyUnplaced] = useState(false);
+  const [onlyUnplaced, setOnlyUnplaced] = useClearable(false);
   const add = () =>
     project.update((s) =>
       s.scenes.add(

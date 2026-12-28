@@ -216,6 +216,17 @@ test.describe("Detail, as cards", () => {
     await page.getByLabel("Show only unplaced").check();
     expect(await order(page)).toBe("c");
   });
+
+  test("Clear filters shows the placed scenes again", async ({ page }) => {
+    await page.setViewportSize({ width: 600, height: 700 });
+    const onlyUnplaced = page.getByLabel("Show only unplaced");
+    await onlyUnplaced.check();
+    await button(page, "Clear filters").click();
+    await expect(onlyUnplaced).not.toBeChecked();
+    await expect(page.locator("[data-scene]")).toHaveCount(4);
+    await onlyUnplaced.check();
+    expect(await order(page)).toBe("c");
+  });
 });
 
 test.describe("Detail, as a list", () => {

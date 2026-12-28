@@ -9,15 +9,19 @@ export function useFilters() {
   const { tagLib = [] } = useStory();
   const [tagId, setTagId] = useState("");
   const [stamp, setStamp] = useState("");
+  const [timesCleared, setTimesCleared] = useState(0);
   const tag = tagLib.find((t) => t.id === tagId) ?? null;
   return {
     tag,
     stamp,
     toggleTag: (id: string) => setTagId(tag?.id === id ? "" : id),
     setStamp,
+    /** Tells the filters that belong to one view when to clear. */
+    timesCleared,
     clear: () => {
       setTagId("");
       setStamp("");
+      setTimesCleared((times) => times + 1);
     },
     dims: (card: Card): boolean => {
       const scene = new Scene(card);
