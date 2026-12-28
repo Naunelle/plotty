@@ -6,7 +6,7 @@ What the owner may still decide, and what was inferred. Each has a default, whic
 
 These would change the most.
 
-1. **Beats of unequal length.** The owner says that chapters and beats needn't be equal. Chapters can already have any number of scenes. But the wheel deals scenes evenly over its eight sections, so every beat gets about the same number. Should a writer be able to say which scene begins each beat? Default: deal them evenly, as in the original.
+1. **Where a scene sits on the wheel.** The owner says that the wheel stands for the arc of the story, and that an author can put a beat in any part of it, in any order. The original spreads the placed scenes evenly, so adding one moves others along the arc. Should a scene stay where the author put it, so that gaps show what is still missing? If so, its place must be saved in the story file. Default: spread them evenly, as in the original.
 2. **What the colours show.** A scene's automatic colour comes from its place in its chapter, so the four colours repeat for each chapter and don't match the quarters of a wheel of the whole book. Default: as in the original.
 3. **Start and End of a thread.** They are worked out when a scene joins or leaves the thread, and not when scenes are moved or deleted. A thread's Start can then come after its End. Default: as in the original, described in [Story model](story-model.md#roles).
 4. **Major turning point.** A scene can be marked as one in the file, and shows "★", but nothing in the app sets it. Default: keep and show it.

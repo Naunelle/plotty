@@ -12,7 +12,7 @@ Many models of stories are circles: the story leaves a familiar place, goes thro
 - Life and death, and order and chaos, are pairs that are often read into that circle. Ignorance and enlightenment seem to be the app's own.
 - Other models are cycles too, such as Maureen Murdock's [heroine's journey](https://en.wikipedia.org/wiki/Heroine%27s_journey) and Northrop Frye's four kinds of story, which follow the seasons.
 
-So a writer can see where each scene falls in the cycle, and which part of it has many scenes or few. The words in the hub can be changed, to follow another model.
+The wheel stands for the arc of the story. An author can put a beat in any part of it, because the parts of a story may be added in any order. The words in the hub can be changed, to follow another model.
 
 ## Parts of the wheel
 
@@ -37,7 +37,7 @@ The ring has eight **sections** of 45°, starting at the top. Two sections make 
 - Scenes in one section share it equally. A margin of 1.5° is left at the start of the first section and at the end of the last, so that the start of the story can be seen.
 - Section 1 and 2 are quarter 1, 3 and 4 are quarter 2, and so on.
 
-This is how the original works. It makes every section hold about the same number of scenes, though the beats of a story needn't be equal. Whether a writer should be able to say where a beat begins is an [open question](open-questions.md#what-a-feature-is-for).
+This is how the original works: adding a scene can move the others to another section. Whether a scene should stay where the author put it instead is an [open question](open-questions.md#what-a-feature-is-for).
 
 Example: with 10 scenes, sections 1 and 2 hold two scenes each and the others one. Scenes 1 to 4 are in quarter 1, 5 and 6 in quarter 2, 7 and 8 in quarter 3, and 9 and 10 in quarter 4.
 
