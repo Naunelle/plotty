@@ -19,11 +19,11 @@ It is a single web page that works without a server or an account. The story sta
 | [Story file format](story-file.md)         | The exact contents of a saved file                             |      |
 | [The page around the views](page-frame.md) | Tabs, title, files, autosave, chapter bar, Set up, tips        | soon |
 | [Shared windows](shared-windows.md)        | Edit scene, Colours, Stamps, filters, the scene menu           | soon |
-| [Writing text](writing-text.md)            | The rich text editor, notes on the text, the scene text panel  | soon |
-| [Finding things](finding.md)               | All notes, Jotter, Find & replace                              | soon |
-| [Importing a manuscript](import.md)        | Bringing in text from Scrivener or other programs              | soon |
+| [Writing text](writing-text.md)            | The rich text editor, notes on the text, the scene text panel  |      |
+| [Finding things](finding.md)               | All notes, Jotter, Find & replace                              |      |
+| [Importing a manuscript](import.md)        | Bringing in text from Scrivener or other programs              |      |
 | [Scenes](scenes.md)                        | Overview, Cards and List                                       | soon |
-| [Text](text.md)                            | The list of scenes beside a page for writing                   | soon |
+| [Text](text.md)                            | The list of scenes beside a page for writing                   |      |
 | [Wheel](wheel.md)                          | The story as a circle, threads on the wheel, wheels by chapter |      |
 | [Book](book.md)                            | Parts and chapters as an outline                               |      |
 | [Threads](threads.md)                      | Rows, web, and the window for one thread                       |      |
