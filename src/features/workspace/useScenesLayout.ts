@@ -1,11 +1,12 @@
 import { useCallback, useState } from "react";
+import { useSetting } from "../../state/useSetting.ts";
+import { detailFoldsSetting } from "../../storage/settings.ts";
 
 export type ScenesMode = "overview" | "detail";
 export type DetailStyle = "cards" | "list";
 
 /** The ids that are folded. Anything new starts unfolded. */
-function useFolds() {
-  const [folded, setFolded] = useState<string[]>([]);
+function foldsOf([folded, setFolded]: readonly [string[], (ids: string[]) => void]) {
   const others = (id: string) => folded.filter((x) => x !== id);
   return {
     has: (id: string) => folded.includes(id),
@@ -20,8 +21,8 @@ export function useScenesLayout() {
   const [mode, setMode] = useState<ScenesMode>("overview");
   const [style, setStyle] = useState<DetailStyle>("cards");
   const [revealed, setRevealed] = useState<string | null>(null);
-  const columns = useFolds();
-  const chapters = useFolds();
+  const columns = foldsOf(useState<string[]>([]));
+  const chapters = foldsOf(useSetting(detailFoldsSetting));
   return {
     mode,
     setMode,

@@ -217,6 +217,18 @@ test.describe("Detail, as cards", () => {
     expect(await order(page)).toBe("c");
   });
 
+  test("folded chapters are still folded after a reload", async ({ page }) => {
+    const one = page.getByRole("button", { name: /One 2 scenes/ });
+    await one.click();
+    await page.reload();
+    await importStory(page, "story.md", cardsToMarkdown(story));
+    await button(page, "Scenes").click();
+    await button(page, "Detail").click();
+    await expect(one).toHaveAttribute("aria-expanded", "false");
+    await expect(scene(page, "a")).toBeHidden();
+    await expect(scene(page, "d")).toBeVisible();
+  });
+
   test("Clear filters shows the placed scenes again", async ({ page }) => {
     await page.setViewportSize({ width: 600, height: 700 });
     const onlyUnplaced = page.getByLabel("Show only unplaced");

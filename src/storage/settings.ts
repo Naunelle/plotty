@@ -41,6 +41,12 @@ function readIds(saved: string | null): string[] {
   return Array.isArray(ids) ? ids.filter((id) => typeof id === "string") : [];
 }
 
+/** Ids of any kind, none to begin with. */
+const idsFormat: SettingFormat<string[]> = {
+  read: readIds,
+  write: (ids) => (ids.length ? JSON.stringify(ids) : null),
+};
+
 /** A switch that is off until it is turned on. */
 const switchFormat: SettingFormat<boolean> = {
   read: (saved) => saved === "1",
@@ -69,10 +75,10 @@ export const fullWidthSetting = new Setting("storyshape:fullwidth", {
   write: (full) => (full ? "1" : "0"),
 });
 
-export const tipsSeenSetting = new Setting("storyshape:tips-seen", {
-  read: readIds,
-  write: (ids) => (ids.length ? JSON.stringify(ids) : null),
-});
+export const tipsSeenSetting = new Setting("storyshape:tips-seen", idsFormat);
+
+/** The chapters that are folded in the Detail of Scenes. */
+export const detailFoldsSetting = new Setting("storyshape:detailfold", idsFormat);
 
 export const lookSetting = new Setting("storyshape:look", {
   read: (saved) => saved ?? "",
