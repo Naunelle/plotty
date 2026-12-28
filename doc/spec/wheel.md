@@ -1,6 +1,6 @@
 # Wheel
 
-The whole story as a circle. Placed scenes are wedges in a ring, read clockwise from the top. Unplaced scenes, which were cut from the story, are kept in an outer track round the ring, from where they can be put back. The middle, called the hub, holds words that describe the shape of a story.
+The whole story as a circle. Placed scenes are wedges in a ring, read clockwise from the top. Unplaced scenes, which have no place yet, wait in an outer track round the ring. The middle, called the hub, holds words that describe the shape of a story.
 
 This is the view that opens first.
 
@@ -30,6 +30,8 @@ Angles are measured clockwise. 0° is at the right and -90° is at the top.
 With no scenes, the wheel still draws, with its hub and an empty ring and track.
 
 ## Where scenes go
+
+One circle represents the entire book, with the scenes of all its chapters.
 
 **Each placed scene keeps the place on the circle that the author gave it.** Nothing is spread out again when scenes are added, moved or deleted. An empty stretch shows where the story isn't written yet. The details of how places are given are in [Story model](story-model.md#places-on-the-wheel).
 
@@ -148,7 +150,7 @@ In Threads mode, a list of threads stands beside the wheel. It has the threads t
 
 ## By chapter
 
-A smaller wheel for each chapter that shows, with that chapter's scenes only. The ring goes from 95 to 230 units and the track from 240 to 276. There is no hub and no Threads mode.
+A way of looking at one chapter's scenes at a time. The circle of the book stays the one that counts. There is a smaller wheel for each chapter that shows, with that chapter's scenes only. The ring goes from 95 to 230 units and the track from 240 to 276. There is no hub and no Threads mode.
 
 - Above each wheel: the chapter's title, a "Jotter" button, the number of scenes, and its own Rotate and Reset. Turning one doesn't turn the others.
 - Double-clicking the title renames the chapter. `Return` or leaving the field saves, and `Escape` cancels. An empty title is ignored.

@@ -11,7 +11,7 @@ It is marked as an experiment in its help. With no threads that have scenes it s
 - Scenes of the chosen chapters run from left to right in story order, one column of 44 pixels each. Their numbers are at the bottom, with the title on hover. The score scrolls sideways when it is wide.
 - Bar lines separate chapters, with the chapter's title above.
 - Threads with at least one scene showing each have a stave, in the order of the story's list of threads. The name is at the left, cut to 22 characters. A line in the thread's colour joins its notes.
-- Unplaced scenes are left out, because they were cut. The original includes them.
+- Unplaced scenes are included, after the placed ones.
 
 ### Notes
 
@@ -23,7 +23,7 @@ It is marked as an experiment in its help. With no threads that have scenes it s
 
 Height is the intensity: 1 is the bottom line, 5 the top line, and halves are the spaces between. A note without one is drawn at 3, the middle line.
 
-Hovering a note shows small arrows for up and down, and a pop-up: the scene's title; its chapter; the thread, the role and "intensity N" or "intensity not set"; and "Also:" with the scene's other threads.
+Hovering a note shows small arrows for up and down, and a pop-up: the scene's title; its chapter and "Scenes" or "Unplaced"; the thread, the role and "intensity N" or "intensity not set"; and "Also:" with the scene's other threads.
 
 ### Overall energy
 
