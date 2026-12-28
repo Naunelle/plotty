@@ -34,6 +34,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
     - [Importing a manuscript](import.md) with its text, as opposed to working out the plan of an existing story.
 20. **Writing in the [Text](text.md) view.** Is it only for reading, with changes made in Edit scene, or can the author also write in the page itself, if that doesn't spoil the reading?
 21. **The overall band in [Intensity](intensity.md#overall).** The owner wants one single graph with a line for each tag. Is a sum of all lines still useful below it? It is hidden at first.
+22. **[Components to reuse](how-it-is-built.md#recommended).** The owner agreed to TypeScript with contracts, and asked for popular, well-designed components. The tools and components on that page are recommendations. Are they right?
 
 ## Later ideas
 
