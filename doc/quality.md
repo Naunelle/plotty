@@ -11,7 +11,7 @@ The rules are in [CLAUDE.md](../CLAUDE.md). This page says which tools check the
 | Production build                       | `npm run build`         |
 | Browser tests, on a fresh build        | `npm run test:browser`  |
 
-All of these run on GitHub for every push to `main` and every pull request, in [.github/workflows/ci.yml](../.github/workflows/ci.yml). The site is published only from `main`, and only after they pass.
+All of these run on GitHub for every push to `main` and every pull request, in [.github/workflows/ci.yml](../.github/workflows/ci.yml). The site is published only from `main`, and only after they pass. Every commit that passes is published in turn, unless a newer one already is.
 
 ## Tests
 
