@@ -75,22 +75,23 @@ type Drop = (id: string, side: Side) => void;
 
 export type SceneDrag = ReturnType<typeof useSceneDrag>;
 
-const EDGE_PX = 48;
-const STEP_PX = 14;
+/** How near an edge the pointer has to be, and how far each step scrolls, in pixels. */
+const DOWN = { edge: 48, by: 14 };
+const ACROSS = { edge: 56, by: 16 };
 
-const step = (at: number, from: number, to: number) =>
-  at < from + EDGE_PX ? -STEP_PX : at > to - EDGE_PX ? STEP_PX : 0;
+const step = ({ edge, by }: typeof DOWN, at: number, from: number, to: number) =>
+  at < from + edge ? -by : at > to - edge ? by : 0;
 
 /** Scrolls a list while something is dragged near its top or bottom. */
-export function scrollDown(e: DragEvent): void {
+export function scrollDown(e: Pick<DragEvent, "clientY" | "currentTarget">): void {
   const { top, bottom } = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.scrollTop += step(e.clientY, top, bottom);
+  e.currentTarget.scrollTop += step(DOWN, e.clientY, top, bottom);
 }
 
 /** Scrolls a row while something is dragged near its left or right end. */
-export function scrollAcross(e: DragEvent): void {
+export function scrollAcross(e: Pick<DragEvent, "clientX" | "currentTarget">): void {
   const { left, right } = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.scrollLeft += step(e.clientX, left, right);
+  e.currentTarget.scrollLeft += step(ACROSS, e.clientX, left, right);
 }
 
 export const DragContext = createContext<SceneDrag | null>(null);
