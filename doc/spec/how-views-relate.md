@@ -28,7 +28,7 @@ The owner gave the reasons for the Wheel, Staves, Scenes, Tags and Ideas. The ot
 - **Staves:** to plot how strong the chosen tags are, over the story from beginning to end. The music is only a way to draw it.
 - **Scenes:** to read the story as a table. Chapters run from left to right, and time runs from top to bottom. The reader goes down one chapter and then on to the next.
 - **Tags:** the main way to say what a scene is about. A tag is one general idea, and a scene can have none, one or many. Characters and themes are kinds of tag, and not things of their own. Following one tag shows whether a person or an object has continuity, and a tag that is shown but never matters gives a warning.
-- **Ideas:** to associate freely, as in a mind map. An idea can be as major as a character or the main thrust of the story, or as small as a detail of a costume or a setting.
+- **Ideas:** to associate freely, as a labelled mind map in which ideas can be joined. An idea can be as major as a character or the main thrust of the story, or as small as a detail of a costume or a setting.
 - **Book:** to see the outline without the scenes in the way, and to move whole chapters and parts.
 - **Text:** to write without leaving the plan. What is written also feeds Count and Tags.
 - **Threads:** to follow one plot line from start to end, across chapters.

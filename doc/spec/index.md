@@ -14,7 +14,7 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 - **The staves** plot how strong the chosen tags are, scene by scene, from beginning to end. The musical look is only one way to draw it.
 - **An unplaced scene has no place in the circle yet.** A scene can be made first and kept in the wheel's outer track for the time being, until the author places it.
 - **Tags are the main way to describe a scene.** A tag is one general idea. Characters and themes are kinds of tag, and not things of their own. Each link between a tag and a scene has a strength, so tags can be followed through the story, and what is shown but never matters can be found.
-- **Ideas are for free association,** like a mind map. An idea can be as large as a character or as small as a costume. It can be promoted into a scene or a tag, and stays linked to it.
+- **Ideas are for free association.** They are a labelled mind map: ideas can be linked, and each link can say what it means. An idea can be as large as a character or as small as a costume. It can be promoted into a scene or a tag, and stays linked to it.
 - **Colours have no meaning of their own.** The author can give any beat any colour. The automatic colours are only a starting look.
 - **When in doubt, keep the feature.** Don't leave out something this specification describes because it seems small or rarely used.
 - **Chapters and beats differ in length,** as in any fiction. Nothing in the app may assume that they are equal, or suggest to the writer that they should be.

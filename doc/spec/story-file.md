@@ -167,6 +167,10 @@ Fields 9 and later are written only if one of them has a value.
 - i1 | Place | 120 | 80 | board | A%20lamp%20that%20never%20goes%20out |  |
 ```
 
+### Links between ideas
+
+[Links between ideas](ideas.md#linking-ideas), with their labels and explanations, need a section of their own, left out when there are none. Its fields can be fixed once it is decided whether an explanation belongs to one link or to a label, and whether links have a direction. See [Open questions](open-questions.md#still-open).
+
 ### Scenes
 
 `## Cards` is followed by an empty line, then the scenes in the order of the story's scene list. Each scene is:

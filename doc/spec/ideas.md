@@ -1,6 +1,6 @@
 # Ideas
 
-A place to associate freely and come up with ideas, in the way of a mind map. An idea can later be **promoted** into a scene or a tag, and keeps a link to what it became.
+A labelled mind map: a place to associate freely, come up with ideas, and join them with links that say how they belong together. An idea can later be **promoted** into a scene or a tag, and keeps a link to what it became.
 
 An idea can be of any size. It may be as major as a character or the main thrust of the story. It may be as small as a detail of a costume, or of a setting, such as the particular winter in which some historical event happened. So nothing has to be decided when an idea is written down, and the app never asks how important it is or where it belongs.
 
@@ -46,6 +46,21 @@ Tidy up and Shuffle are each one step of Undo.
 - Click selects a card and opens the Sketch panel if it is closed. `Cmd`+click or `Shift`+click adds or removes one. A click on the empty board clears the selection.
 - With two or more cards selected, "Merge N cards" makes one new card: the words of all of them on lines of their own, in the order they were selected, their sketches on top of each other, and the type, colour and place of the first. The originals go to Used with the note "Merged". If the sketches together are too large, only the first one's is kept. A line says "N ideas merged. Undo brings them back."
 
+### Linking ideas
+
+Any two ideas can be linked. A link shows as a line between their cards on the board.
+
+- **A link can have a label,** a few words on the line. "The fairy godmother" and "Glass slippers" could be joined by "creates".
+- **A label can be explained:** a longer text says what it means. It shows when the pointer is over the link or the link has the focus, and when the link is chosen.
+- **Making one:** "Link to…" in the [menu](#promoting-an-idea) of an idea, and then the other idea. A field for the label opens at once, and can be left empty.
+- **Changing one:** choosing a link opens its label, its explanation and "Delete link".
+- An idea can have any number of links. It can't be linked to itself.
+- Moving a card moves the ends of its links. Links to a card that isn't on the board don't show, and are there again when it comes back.
+- When ideas are merged, the new card gets their links to other ideas. Deleting an idea deletes its links.
+- Making, changing or deleting a link is one step of Undo. Links, labels and explanations are saved in the story.
+
+What happens to these links when an idea is promoted is [open](open-questions.md#still-open).
+
 ### Against the clock
 
 "5-min burst" shows a bar that fills in five minutes, with "1:20 elapsed, 3:40 left", and puts the focus in the box. At the end it says "Time's up" with "Close". "Stop" ends it early.
@@ -66,6 +81,7 @@ Right-clicking an idea opens its menu. A long press does the same by touch, and 
 | **"Promote to scene"** | Makes a new unplaced scene from the idea                               |
 | **"Promote to tag"**   | Makes a new tag from the idea                                          |
 | **"Add to scene…"**    | Offers the story's scenes, and adds the idea's words to the chosen one |
+| **"Link to…"**         | [Links](#linking-ideas) the idea to another idea                       |
 | **"Park"**             | Sets the idea aside                                                    |
 
 Ideas may be promoted into other things later, so the menu, the links and the story file must have room for more kinds of target. There are none besides scenes and tags now.
@@ -77,6 +93,8 @@ Ideas may be promoted into other things later, so the menu, the links and the st
 A sketch isn't copied. It stays with the idea, and can be reached through the link. Each of these is one step of Undo.
 
 ### The link back
+
+This is the link between an idea and what it became. It isn't one of the labelled links between ideas.
 
 - An idea is linked to every scene and tag that it was promoted into or added to. It can have several, because it can be brought back from Used and promoted again.
 - A used idea names what it became, and clicking that name opens the scene in Edit scene, or the tag in Tags.
@@ -136,6 +154,7 @@ Free or Grid, the number of columns, snapping, the open panel, the tool and the 
 
 ## Checks
 
+- Linking two ideas with the label "creates", moving both, and saving and opening the file leaves them joined, with the label. Deleting one of them removes the link, and Undo brings back both.
 - Promoting the idea "Glass slippers" to a tag makes a tag with that name and no scenes. The tag shows "From idea: Glass slippers", and the used idea names the tag. After saving and opening the file, both still do.
 - Bringing that idea back and promoting it to a scene leaves it linked to both.
 - With an idea "Fog" on the board, dropping it on a scene whose summary is one bold paragraph gives that paragraph, still bold, and then "Fog".

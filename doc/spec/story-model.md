@@ -6,7 +6,7 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 
 | Thing       | What it has                                                                                                                                                                                                                |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**   | title, scenes, chapters, parts, threads, tags, ideas, a word goal, notes on the whole book, and the words in the hub of the wheel                                                                                          |
+| **Story**   | title, scenes, chapters, parts, threads, tags, ideas and the links between them, a word goal, notes on the whole book, and the words in the hub of the wheel                                                               |
 | **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                                               |
 | **Part**    | id, name, its chapters, notes                                                                                                                                                                                              |
 | **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, threads, tags, place on the wheel or on the outer track, and a mark for a major turning point |

@@ -15,7 +15,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 7. **Tagging from the text.** Tags found in the text get a strength of 1. Is that right for a name that is only mentioned?
 8. **Old labels.** Some older files have labels made of a kind, a character and a direction, up or down, such as an emotion of one character that goes down. They are [kept](story-file.md#old-data) but not shown. Should they become tags with a strength above or below zero?
 9. **Following a tag.** Does it work in every view, or is it a view of its own? Can several tags be followed at once?
-10. **Links between ideas.** The owner sees Ideas as a kind of mind map. Can ideas be joined to each other, and what does a link between two of them mean?
+10. **Links between ideas.** Does the explanation of a label belong to one [link](ideas.md#linking-ideas), or to every link with that label? Has a link a direction, as in "A creates B"? When linked ideas are promoted, does their link carry over to the scenes and tags they become?
 11. **Types of ideas and kinds of tags.** Ideas are Place, Person, Event, Object or Theme. Tags have [kinds](story-model.md#what-a-tag-has), such as Character, Object and Theme. Are they the same list, and does a promoted idea give its type to the tag? Until this is decided, the new tag has no kind.
 
 ## Differences from the prototype
@@ -25,7 +25,7 @@ The owner asked for these:
 - **Tags** have an icon, a description, and a strength in each scene. There is a warning for what never matters, Staves plots any tags, and one tag can be followed. In the prototype a tag was only on a scene or not.
 - **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
 - **Start and End of a thread** always follow the order of the story. In the prototype they could end up the wrong way round.
-- **Ideas** can become tags, and stay linked to what they became. In the prototype they could only become scenes, or be added to one, and nothing joined the two afterwards.
+- **Ideas** can become tags, and stay linked to what they became. In the prototype they could only become scenes, or be added to one, and nothing joined the two afterwards. Ideas can also be linked to each other, with labels.
 - **Unplaced scenes** have a column of their own in Overview. In the prototype they were in a part of each chapter's column.
 
 ### Faults that aren't repeated
@@ -70,6 +70,7 @@ Nobody has confirmed these:
 - How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how dragging and splitting work, how places are saved, and that wheels [by chapter](wheel.md#by-chapter) are evenly spread. The owner decided that a story starts with the standard beats, that beats can be split and inserted, that they needn't line up after one is deleted, that the author decides where each goes, and that one circle is the entire book.
 - The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter.
 - The details of [promoting an idea](ideas.md#promoting-an-idea): what is copied, that the idea then goes to Used, where the link shows and how it is saved. The owner decided that an idea can be promoted into a scene or a tag from its right-click menu, that it keeps the link, and that other targets may follow.
+- How links between ideas are made, changed and shown, and what merging, parking and deleting do to them. The owner decided that ideas can be linked, that links can have labels, and that a label's meaning can be explained.
 - How icons, descriptions and strengths are saved, and where a strength can be changed.
 - [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes, Tags and Ideas.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
