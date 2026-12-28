@@ -30,4 +30,4 @@ In the prototype, and in the version built from it, one file does both. It looks
 
 ## What isn't decided
 
-No format for the data structure has been chosen, and no AI service. Which parts of the plan the outline shows, whether changes to it can be read back in, and whether the app must open stories saved so far are open too. They are all in [Open questions](open-questions.md#still-open).
+No format for the data structure has been chosen, and no AI service. The owner's leading idea is a saved file in TypeScript that defines the story, with the Markdown as its compiled version. Which parts of the plan the outline shows, whether changes to it can be read back in, and whether the app must open stories saved so far are open too. They are all in [Open questions](open-questions.md#still-open).
