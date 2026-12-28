@@ -27,3 +27,9 @@ The [story file](story-file.md) has no field for a place on the ring, so this ne
 **Wanted:** they have a column of their own.
 
 **Why:** they are the scenes in the outer track of the wheel, which have no place in the story yet.
+
+**One way it has been done,** as an example and not a requirement:
+
+- One "Unplaced" column for all chapters, as the last one. While the view is wide, from 735 pixels until it drops below 685, it stays in sight at the right edge.
+- "Jump to..." lists it too.
+- In narrow Cards and List, the unplaced scenes are in one block. Its heading is "Unplaced" with "3 scenes", and it shows even when it is empty.
