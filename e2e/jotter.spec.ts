@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import type { StoryState } from "../src/model/types.ts";
 import { cardsToMarkdown } from "../src/storage/markdown.ts";
 import { card, emptyStory } from "../src/testing/stories.ts";
-import { exported, importStory } from "./helpers.ts";
+import { exported, importStory, keys } from "./helpers.ts";
 
 const story: StoryState = {
   ...emptyStory,
@@ -110,7 +110,7 @@ test("what is written on all four levels is in the file, and comes back", async 
   await move(page, 700, 0);
   const write = async (text: string) => {
     await field(page).click();
-    await page.keyboard.press("End");
+    await keys(page, "End");
     await page.keyboard.type(text);
   };
   await write("on the book");

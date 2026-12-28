@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import type { StoryState } from "../src/model/types.ts";
 import { cardsToMarkdown } from "../src/storage/markdown.ts";
 import { card, emptyStory } from "../src/testing/stories.ts";
-import { exported, importStory } from "./helpers.ts";
+import { exported, importStory, keys } from "./helpers.ts";
 
 const story: StoryState = {
   ...emptyStory,
@@ -68,7 +68,7 @@ test("the text of the scene that is clicked can be written beside the view", asy
   await expect(writing(page)).toHaveText("Four five");
   await expect(writing(page)).not.toBeFocused();
   await writing(page).click();
-  await page.keyboard.press("End");
+  await keys(page, "End");
   await page.keyboard.type(" and more");
   await scene(page, "c").click();
   await expect(writing(page)).toHaveText("Six");
@@ -98,8 +98,7 @@ test("several selected scenes are shown in story order, and Delete only deletes 
   await expect(parts).toHaveCount(2);
   await expect(parts.first()).toHaveAccessibleName("Alpha");
   await panel(page).getByRole("textbox", { name: "Text of Gamma" }).click();
-  await page.keyboard.press("Home");
-  await page.keyboard.press("Delete");
+  await keys(page, "Home", "Delete");
   await expect(panel(page).getByRole("textbox", { name: "Text of Gamma" })).toHaveText("ix");
   await expect(scene(page, "a")).toBeVisible();
   await expect(scene(page, "c")).toBeVisible();

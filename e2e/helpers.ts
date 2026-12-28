@@ -39,3 +39,11 @@ export function withoutIds(md: string): string {
 
 export const chapterTab = (page: Page, title: string): Locator =>
   page.getByRole("button", { name: title, exact: true });
+
+/** The selection reaches the editor just after the key, as it would for a person. */
+export async function keys(page: Page, ...all: string[]): Promise<void> {
+  for (const key of all) {
+    await page.keyboard.press(key);
+    await page.waitForTimeout(25);
+  }
+}

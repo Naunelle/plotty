@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { StoryState } from "../src/model/types.ts";
 import { cardsToMarkdown } from "../src/storage/markdown.ts";
 import { card, emptyStory } from "../src/testing/stories.ts";
-import { chapterTab, exported, importStory } from "./helpers.ts";
+import { chapterTab, exported, importStory, keys } from "./helpers.ts";
 
 const story: StoryState = {
   ...emptyStory,
@@ -61,13 +61,6 @@ const TEXT_END = isMac ? "Meta+ArrowDown" : "Control+End";
 /** Changes less than 700 ms apart are undone together. */
 const apart = (page: Page) => page.waitForTimeout(750);
 
-/** The selection reaches the editor just after the key, as it would for a person. */
-async function keys(page: Page, ...all: string[]) {
-  for (const key of all) {
-    await page.keyboard.press(key);
-    await page.waitForTimeout(25);
-  }
-}
 const selectWords = async (page: Page, count: number) => {
   await paper(page).focus();
   await keys(page, TEXT_START, ...Array.from({ length: count }, () => NEXT_WORD));
