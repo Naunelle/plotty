@@ -118,7 +118,7 @@ The first time a copy is saved, a notice says: "Autosave is on: a copy of your w
 
 The [New story screen](starting-a-story.md#the-new-story-screen) shows only when no copy is kept, or when the author asks for it. There, the other copies are listed under "Autosaved in this browser", the newest first, each with its title, the date and time like "28 Dec, 16:15", and "Open". Opening one puts it in place of the story that is open, and can be undone.
 
-**A copy in the browser isn't a file.** It lives in this one browser on this one device, and is gone when the browser's data is cleared. The [saved file](#save) is what an author keeps, and moves to another computer. The choices below say so, and "● Not saved to a file" stays in sight as a reminder.
+**A copy in the browser isn't a file.** It lives in this one browser on this one device, and is gone when the browser's data is cleared. The [saved file](#save) is what an author keeps, and moves to another computer. With autosave [off](#choosing-how), nothing is remembered. "● Not saved to a file" stays in sight as a reminder.
 
 ### Leaving the page
 
