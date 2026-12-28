@@ -66,18 +66,17 @@ It always covers the whole story, whichever chapters show. It has two modes, "Te
 - **"Match case"** starts off. **"Whole word"** starts on: the characters beside a match may not be letters, digits or `_`, in any script. What is typed is always taken literally.
 - **Places,** all ticked at first, each with the number of matches in it:
 
-| Place                      | What it covers                                                                    |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| Scene titles               |                                                                                   |
-| Scene summaries            |                                                                                   |
-| Scene text                 |                                                                                   |
-| Jotter                     | The notes of scenes                                                               |
-| Notes on text              | Passage notes                                                                     |
-| Character & theme names    | The names and old labels described in [Story file format](story-file.md#old-data) |
-| Thread names               |                                                                                   |
-| Chapter and part titles    |                                                                                   |
-| Chapter, part & book notes | The rest of the Jotter                                                            |
-| Ideas                      | Their words                                                                       |
+| Place                      | What it covers         |
+| -------------------------- | ---------------------- |
+| Scene titles               |                        |
+| Scene summaries            |                        |
+| Scene text                 |                        |
+| Jotter                     | The notes of scenes    |
+| Notes on text              | Passage notes          |
+| Thread names               |                        |
+| Chapter and part titles    |                        |
+| Chapter, part & book notes | The rest of the Jotter |
+| Ideas                      | Their words            |
 
 Moving through the matches, which are in story order, place by place within a scene, and then the names and everything else:
 

@@ -115,5 +115,5 @@ The four inks for sketches, by number:
 ## Checks
 
 - Measure any control in Paper and in Neon: its place and size are the same.
-- A story exported in Neon is the same file as in Paper.
+- A story saved in Neon is the same file as in Paper.
 - A thread without a chosen colour has the same colour in Wheel, Threads and Staves.

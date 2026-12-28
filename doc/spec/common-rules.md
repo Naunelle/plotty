@@ -80,13 +80,13 @@ From 390 pixels wide, every control can be reached, and the page itself doesn't 
 - A story with 60 chapters, 1,000 scenes and 300,000 words stays usable: typing, dragging and scrolling show no delay that can be seen.
 - Nothing from a file, a paste or the browser's storage is ever run as code. Formatted text is always [cleaned](writing-text.md#cleaning-rich-text) before it is shown.
 - The app sends nothing anywhere. It works without a connection once it is loaded.
-- If a view fails, it says so in its place, and the rest of the app, with export, keeps working.
+- If a view fails, it says so in its place, and the rest of the app, with saving, keeps working.
 
 ## Requirements for every view
 
 1. Changing the look changes colours and effects and nothing else.
 2. Undo and then redo gives exactly the same story.
-3. Changing one thing and exporting changes only that thing in the file.
+3. Changing one thing and saving changes only that thing in the file.
 4. After a reload, the autosaved copy has the last change.
 5. "? Help" shows an explanation of the view, and hides it.
 6. Using the view from start to finish gives no errors.

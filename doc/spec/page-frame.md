@@ -23,8 +23,9 @@ The top bar stays at the top of the window while the page scrolls.
 | **Set up**             | Opens or closes [Set up](#set-up). Says "Set-up on" while open                                                                                         |
 | **↶ Undo**, **↷ Redo** | See [Rules for every view](common-rules.md#undo). Off when there is nothing to undo or redo                                                            |
 | **Clear filters**      | Ends every way of narrowing down: the tag filter, dimming by stamp, "Show only unplaced", the tags chosen in Notes, and the picked-out thread or scene |
-| **Import .md**         | [Opens a story file](#import)                                                                                                                          |
-| **Export .md**         | [Saves the story as a file](#export)                                                                                                                   |
+| **Load story**         | [Opens a story file](#load)                                                                                                                            |
+| **Save story**         | [Saves the story as a file](#save)                                                                                                                     |
+| **Export Markdown**    | [Makes the readable outline](#export-markdown)                                                                                                         |
 | **Start Over**         | [Begins a new story](#start-over)                                                                                                                      |
 | **Paper**, **Neon**    | Changes the [look](appearance.md). Remembered on this device                                                                                           |
 | **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                                         |
@@ -41,25 +42,26 @@ A setting for the whole story says what [kind of story](story-model.md#kind-of-s
 
 ## Files
 
-### Export
+### Save
 
-Export and import are described here for the [format of the stories saved so far](story-file.md). How they work with the [data structure and the outline](data-and-markdown.md) is [open](open-questions.md#still-open).
+Saves the story as a file that the browser downloads, in the format of the [data structure](data-and-markdown.md#saving-and-loading). The name is the title, with the ending that belongs to the format. The characters `\ / : * ? " < > |` and control characters are left out, and runs of spaces become one. Without a title it is named `story`.
 
-Saves the story as a file that the browser downloads, in the [story file format](story-file.md). The name is the title with `.md`. The characters `\ / : * ? " < > |` and control characters are left out, and runs of spaces become one. Without a title it is `story-plot.md`.
+If nothing changed since the story was last saved or loaded, it first asks. "No changes since you last saved": "Nothing has changed since you last saved or loaded, so a new file would be identical to name." with "Cancel" and "Save anyway".
 
-If nothing changed since the last export or import, it first asks. "No changes since your last export": "Nothing has changed since you last exported or imported, so a new file would be identical to name.md." with "Cancel" and "Export anyway".
-
-### Import
+### Load
 
 Reads a story file and puts it in place of the story.
 
-- It can be undone, which brings the old story back.
+- It can be undone, which brings the story from before back.
 - If the file has no title, the title is the file's name without its ending.
 - All chapters are shown.
-- The imported story counts as exported until it is changed.
-- A file from before chapters has the message "This file is from an older version": "It still uses the old act structure. Run it through the Story Shape file converter first, then import the updated file here." The story stays as it was. How to tell is in [Story file format](story-file.md#files-that-are-too-old).
+- The loaded story counts as saved until it is changed.
 - A file that isn't a story, or can't be read, gives a message and changes nothing.
 - The same file can be chosen twice in a row.
+
+### Export Markdown
+
+Makes the [readable outline](data-and-markdown.md#the-markdown) as a file with the ending `.md`, named like the story file. It isn't a way to save: the story doesn't count as saved after it.
 
 ### Start over
 
@@ -75,7 +77,7 @@ Reads a story file and puts it in place of the story.
 
 Beside the title:
 
-- "✓ Exported" if the story is the same as the last file exported or imported, or "● Not exported".
+- "✓ Saved to a file" if the story is the same as the last file saved or loaded, or "● Not saved to a file".
 - Then "autosaved 14:05"; "autosaved 14:05 (this tab only)"; "autosave on" or "autosave: this tab only" before the first copy; "autosave off"; or "autosave unavailable", when the browser refuses to store.
 
 ## Autosave
@@ -95,7 +97,7 @@ A copy of the story is kept in the browser, so that work isn't lost when the pag
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | **Save in this browser** | "Kept on this device until you delete it. Survives closing the tab and restarting the computer."                             |
 | **This tab only**        | "Kept only while this tab stays open. It survives a refresh, and is gone when you close the tab. Best on a shared computer." |
-| **Off**                  | "Nothing is stored. Export a .md file to keep your work."                                                                    |
+| **Off**                  | "Nothing is stored. Save the story to a file to keep your work."                                                             |
 
 It starts on the first, and the choice is remembered on this device. Changing it doesn't delete copies that were saved before. Below the choices is a paragraph "Privacy.": saved copies stay on this device, inside this browser, and nothing is sent anywhere; anyone who can open this browser can read them; private windows don't keep them; and switching to another choice doesn't delete them. Then comes "Delete autosaved copies". That becomes "Click again to delete" for 3 seconds, and then deletes all of them.
 
@@ -105,13 +107,13 @@ The first time a copy is saved, a notice says: "Autosave is on: a copy of your w
 
 When the app opens and there are copies, a banner says "Autosaved work found in this browser:" with up to 3 of them, the newest first. Each has its title, the date and time like "28 Dec, 16:15", and "↺ Restore".
 
-- Restoring puts that copy in place of the story, and shows all chapters. It counts as not exported.
+- Restoring puts that copy in place of the story, and shows all chapters. It counts as not saved to a file.
 - "Dismiss" hides the banner and keeps the copies.
 - The banner goes once the new story is changed.
 
 ### Leaving the page
 
-The browser asks before the page is closed if there are changes that aren't exported and aren't safe either: autosave is off, set to this tab only, or failed.
+The browser asks before the page is closed if there are changes that aren't saved to a file and aren't safe either: autosave is off, set to this tab only, or failed.
 
 ## Chapter bar
 
@@ -133,7 +135,7 @@ A dialog "Delete “title”?" says what goes with it:
 - "This chapter has no scenes.", or "This will permanently remove 5 scenes, 3,200 words of text, and 4 notes (jotter entries and notes on the text)."
 - "Threads that run through it: Debt, Weather. Their continuity may break.", if there are any.
 - "Undo brings the chapter back straight afterwards, but not once you close or reload this page."
-- "Download a copy of the story first", which exports it and then says "Copy downloaded".
+- "Download a copy of the story first", which saves it and then says "Copy downloaded".
 - For a chapter with scenes, "Type the chapter name to confirm" and a field. "Delete chapter" works only once the name is there. Capitals and spaces at the ends don't matter. An empty chapter needs neither the name nor the download.
 
 "Cancel" has the focus at first.
@@ -196,8 +198,8 @@ If the browser gives nothing back, or something that makes no sense, use the sta
 
 ## Checks
 
-- Type a title "A/B: the _end_". The exported file is named "AB the end.md".
+- Type a title "A/B: the _end_". The saved file is named "AB the end", and its ending.
 - Change something, wait two seconds, reload: the banner offers the change.
 - With autosave off, changing something and closing the page makes the browser ask.
-- Importing a file and pressing Undo brings back the story from before.
+- Loading a file and pressing Undo brings back the story from before.
 - Start Over and then Undo brings everything back.

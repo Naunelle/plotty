@@ -49,9 +49,23 @@ When it is on, these change as they are typed, one character at a time. Pasted t
 - A text colour is kept only if its lightness is above 45 and below 225 on a scale to 255. Lightness is (299 × red + 587 × green + 114 × blue) / 1000. So black, white and near-white text takes the colour of the page.
 - Plain text is pasted as it is.
 
+## Rich text
+
+Summaries, scene texts and all notes can hold only this formatting. It is given here as HTML. How the story file writes it down follows from the [format of the data structure](data-and-markdown.md#what-isnt-decided).
+
+| Form                                      | Meaning                                                    |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| `<p>…</p>`                                | a paragraph                                                |
+| `<br>`                                    | a line break                                               |
+| `<b>`, `<i>`, `<u>`                       | bold, italic, underlined                                   |
+| `<ul>`, `<ol>`, `<li>`                    | lists, which can be nested. An item holds lines, not `<p>` |
+| `<span style="color:#rrggbb">`            | text colour                                                |
+| `<span style="background-color:#rrggbb">` | highlight                                                  |
+| `<mark data-n="noteid">`                  | the passage of a note. Only in a scene's text              |
+
 ## Cleaning rich text
 
-Everything that comes from a file, from pasting or from the editor itself is reduced to the forms in [Story file format](story-file.md#rich-text) before it is kept or shown. The rules, for any HTML:
+Everything that comes from a file, from pasting or from the editor itself is reduced to the [forms of rich text](#rich-text) before it is kept or shown. The rules, for any HTML:
 
 1. Parse it without running scripts or loading anything.
 2. Remove `script`, `style`, `meta`, `head`, `title` and `link` with what is in them. Remove other unknown elements but keep what is in them. Remove every attribute.

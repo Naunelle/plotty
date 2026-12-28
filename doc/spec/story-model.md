@@ -1,6 +1,6 @@
 # Story model
 
-What a story is made of, and the rules that hold whichever view changes it. How it is represented is in [Data and Markdown](data-and-markdown.md). The format of the stories saved so far is in [Story file format](story-file.md).
+What a story is made of, and the rules that hold whichever view changes it. How it is represented is in [Data and Markdown](data-and-markdown.md).
 
 ## What a story holds
 
@@ -50,7 +50,7 @@ Deal the scenes, in story order, over eight sections of 45°. With _n_ scenes, e
 
 Example: with 10 scenes, sections 1 and 2 hold two scenes each and the others one.
 
-It is used for files without places, for the wheels by chapter, and for automatic colours.
+It is used for the wheels by chapter, and for automatic colours.
 
 ### A new scene
 
@@ -58,7 +58,7 @@ It has the title "New Card", the prompt "What change turns the plot?", no colour
 
 ### Major turning point
 
-A scene can be marked as a major turning point in the story file. It then shows "★" with its title. Nothing in the app sets the mark or takes it off, but it is kept when the story is saved. It isn't the same as the Star [stamp](shared-windows.md#stamps).
+A scene can be marked as a major turning point. It then shows "★" with its title. How the author sets the mark is [open](open-questions.md#still-open). In the prototype it could only come from a file. It isn't the same as the Star [stamp](shared-windows.md#stamps).
 
 ### Deleting a scene
 
@@ -228,7 +228,3 @@ The author can give any scene any colour, and colours have no meaning of their o
 - A new change after Undo clears what could be redone.
 - The last 100 steps can be undone.
 - Selection, filters, open windows and settings aren't part of the story and aren't undone.
-
-## Kept but not used
-
-The app keeps these in the file but never changes or shows them: a scene's old position number, extra fields from newer versions, and the notes on an idea.

@@ -178,12 +178,12 @@ The width of the wheel is at most 1100 pixels and at least 300 at 100%, and neve
 
 ## Checks
 
-- A file without places and with 10 placed scenes opens with the wedges spread 2, 2, 1, 1, 1, 1, 1, 1.
+- On the wheels by chapter, a chapter with 10 placed scenes has its wedges spread 2, 2, 1, 1, 1, 1, 1, 1.
 - Dropping a track scene between scenes of chapters 1 and 2 puts it in chapter 1.
-- After export and import, unplaced scenes are at the same angles.
+- After saving and loading, unplaced scenes are at the same angles.
 - Turning the wheel by any angle leaves no label upside down.
 - Pressing `Delete` while typing anywhere removes no scene.
 - In a new story, deleting Climax leaves an empty stretch in the fourth section, and no other wedge moves. Undo brings it back to the same place.
 - Splitting Beginning gives two wedges of 22.5° in the first section, and no other wedge moves.
 - Dragging Resolution to the empty eighth section moves only that wedge.
-- After saving and opening the file, every wedge is where it was.
+- After saving and loading, every wedge is where it was.

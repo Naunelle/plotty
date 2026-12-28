@@ -21,7 +21,7 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 - **When in doubt, keep the feature.** Don't leave out something this specification describes because it seems small or rarely used.
 - **Chapters and beats differ in length,** as in any fiction. Nothing in the app may assume that they are equal, or suggest to the writer that they should be.
 
-It is a single web page that works without a server or an account. The story stays on the writer's device: it is autosaved in the browser, and saved for good by exporting it as a file.
+It is a single web page that works without a server or an account. The story stays on the writer's device: it is autosaved in the browser, and saved for good as a file.
 
 ## Pages
 
@@ -32,7 +32,6 @@ It is a single web page that works without a server or an account. The story sta
 | [Story model](story-model.md)               | Scenes, chapters, parts, threads, tags, words, and their rules                          |
 | [Starting a story](starting-a-story.md)     | A blank canvas, a saved story, or one imported from elsewhere                           |
 | [Data and Markdown](data-and-markdown.md)   | The formal record of a story, and the readable outline that is made from it             |
-| [Story file format](story-file.md)          | The exact contents of the files that were saved so far                                  |
 | [The page around the views](page-frame.md)  | Tabs, title, files, autosave, chapter bar, Set up, tips                                 |
 | [Shared windows](shared-windows.md)         | Edit scene, Colours, Stamps, filters, the scene menu                                    |
 | [Writing text](writing-text.md)             | The rich text editor, notes on the text, the scene text panel                           |
@@ -57,7 +56,7 @@ It is a single web page that works without a server or an account. The story sta
 - **Words in quotation marks** are the exact words on the screen. The app is in British English. Where a text says "chapter", the word follows from the [kind of story](story-model.md#kind-of-story).
 - **Numbers** such as sizes, limits and times are meant exactly, unless they say "about". Sizes are in CSS pixels.
 - **"Cmd"** means the Command key on a Mac and Ctrl elsewhere.
-- **"Saved in the story"** means it is in the exported file. **"Remembered on this device"** means that the browser keeps it, and that it never reaches the file.
+- **"Saved in the story"** means it is in the story's file. **"Remembered on this device"** means that the browser keeps it, and that it never reaches the file.
 - **"Checks"** at the end of a page say how to tell that it works.
 
 ## What to build first

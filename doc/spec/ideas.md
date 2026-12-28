@@ -155,8 +155,8 @@ Free or Grid, the number of columns, snapping, the open panel, the tool and the 
 ## Checks
 
 - After two linked ideas are promoted to tags, the story's data joins the two tags with the same label.
-- Linking two ideas with the label "creates", moving both, and saving and opening the file leaves them joined, with the label. Deleting one of them removes the link, and Undo brings back both.
-- Promoting the idea "Glass slippers" to a tag makes a tag with that name and no scenes. The tag shows "From idea: Glass slippers", and the used idea names the tag. After saving and opening the file, both still do.
+- Linking two ideas with the label "creates", moving both, and saving and loading the story leaves them joined, with the label. Deleting one of them removes the link, and Undo brings back both.
+- Promoting the idea "Glass slippers" to a tag makes a tag with that name and no scenes. The tag shows "From idea: Glass slippers", and the used idea names the tag. After saving and loading the story, both still do.
 - Bringing that idea back and promoting it to a scene leaves it linked to both.
 - With an idea "Fog" on the board, dropping it on a scene whose summary is one bold paragraph gives that paragraph, still bold, and then "Fog".
 - An idea of 81 characters makes a scene whose title has 80, and whose summary has all 81.
