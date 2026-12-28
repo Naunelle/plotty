@@ -5,6 +5,8 @@ import { Trait, type Host } from "../entity.ts";
 import { uid } from "../id.ts";
 import { filterKept, mapKept, renameKey, withoutKey, type Records } from "../lists.ts";
 import { Scene, changeScene, changeScenes } from "../scene.ts";
+import { Thread } from "../thread.ts";
+import type { ThreadLink } from "../traits/stops.ts";
 import { inThread } from "../traits/taggable.ts";
 import type { Card, CardTag, StoryState } from "../types.ts";
 import type { SceneOrder } from "./sceneOrder.ts";
@@ -42,6 +44,87 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
       threadLanes: change(threadLanes),
       threadResolved: change(threadResolved),
     };
+  }
+
+  /** Every thread, with what the story keeps under its name. */
+  all(): Thread[] {
+    const { cards, threads, threadNotes, threadColors, threadResolved } = this.data;
+    const lanes = this.lanes(threads);
+    const links = new Map(threads.map((name): [string, ThreadLink[]] => [name, []]));
+    for (const { id: cardId, title, tags } of this.config.order.sort(cards, (c) => c.id))
+      for (const { type, id, note = "", role = "" } of tags)
+        if (type === "Thread") links.get(note)?.push({ id, cardId, title, role });
+    return threads.map(
+      (name) =>
+        new Thread({
+          name,
+          notes: threadNotes?.[name] ?? "",
+          colour: this.colourOf(name),
+          ownColour: threadColors?.[name] || null,
+          lane: lanes[name],
+          isResolved: !!threadResolved?.[name],
+          links: links.get(name) ?? [],
+        }),
+    );
+  }
+
+  /** The row of each thread in Web. A thread that was never given one takes the first free row. */
+  private lanes(threads: string[]): Record<string, number> {
+    const lanes = { ...this.data.threadLanes };
+    for (const name of threads) {
+      if (name in lanes) continue;
+      const used = new Set(Object.values(lanes));
+      let free = 0;
+      while (used.has(free)) free++;
+      lanes[name] = free;
+    }
+    return lanes;
+  }
+
+  /** Adds a thread without scenes, in a row of its own. An empty name, or one in use, changes nothing. */
+  add(newName: string): Self {
+    const name = newName.trim();
+    const { threads } = this.data;
+    if (!name || threads.includes(name)) return this.unchanged();
+    const all = [...threads, name];
+    return this.host.with({ threads: all, threadLanes: this.lanes(all) });
+  }
+
+  resolve(name: string, isResolved: boolean): Self {
+    const { threadResolved } = this.data;
+    return this.host.with({
+      threadResolved: {
+        ...withoutKey(threadResolved, name),
+        ...(isResolved && { [name]: true }),
+      },
+    });
+  }
+
+  /** Gives a thread a colour. Without one, it goes back to the colour that fits its name. */
+  recolour(name: string, colour: string | null): Self {
+    const { threadColors } = this.data;
+    return this.host.with({
+      threadColors: { ...withoutKey(threadColors, name), ...(colour && { [name]: colour }) },
+    });
+  }
+
+  /** Writes the notes on a thread. */
+  write(name: string, notes: string): Self {
+    return this.host.with({ threadNotes: { ...this.data.threadNotes, [name]: notes } });
+  }
+
+  /** Takes every scene out of its threads. The threads stay. */
+  clearLinks(): Self {
+    return this.host.with({ cards: this.withoutLinks() });
+  }
+
+  /** Takes away every thread, with its links and notes. */
+  clear(): Self {
+    return this.host.with({ cards: this.withoutLinks(), threads: [], threadNotes: {} });
+  }
+
+  private withoutLinks(): Card[] {
+    return changeScenes(this.data.cards, ({ tags }) => tags.remove((t) => t.type === "Thread"));
   }
 
   /** An empty name, or one in use, changes nothing. The thread keeps the colour it was shown in. */
@@ -143,8 +226,8 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
     });
   }
 
-  /** Adds a new, unplaced scene that is linked to the thread. */
-  addNewScene(name: string, title: string, role: string, chapterId: string | null): Self {
+  /** Adds a new, unplaced scene that is linked to the thread. Its role is worked out, unless told. */
+  addNewScene(name: string, title: string, chapterId: string | null, role = UNSETTLED): Self {
     const id = uid();
     const tags = [{ id: uid(), type: "Thread", role, note: name }];
     return this.host.with({

@@ -161,7 +161,7 @@ export const oldNames = {
     title: string,
     role: string,
     chapterId: string | null,
-  ) => new Story(s).threads.addNewScene(name, title, role, chapterId).data,
+  ) => new Story(s).threads.addNewScene(name, title, chapterId, role).data,
   settleThreadRoles: (s: StoryState) => new Story(s).threads.settle().data,
   threadLinkScene: (s: StoryState, cardId: string, name: string) =>
     new Story(s).threads.linkByNote(cardId, name).data,

@@ -103,7 +103,7 @@ test("addScene links one scene", () => {
 });
 
 test("addNewScene adds an unplaced scene that is linked to the thread", () => {
-  const s = new Story(story).threads.addNewScene("Tide", "Low water", "step", "ch1").data;
+  const s = new Story(story).threads.addNewScene("Tide", "Low water", "ch1", "step").data;
   expect(s.cards).toHaveLength(3);
   expect(s.cards[2]).toMatchObject({
     title: "Low water",
@@ -295,4 +295,103 @@ test("a thread is shown in its own colour, or in one that goes with its name", (
   expect(threads.colourOf("Tide")).toBe("#111111");
   const byName = THREAD_COLORS[hashColorIndex("Letter") % THREAD_COLORS.length];
   expect(threads.colourOf("Letter")).toBe(byName);
+});
+
+describe("all", () => {
+  test("gives every thread, with its scenes in story order and what belongs to its name", () => {
+    const [tide, letter] = new Story({
+      ...story,
+      chapters: [
+        { id: "ch2", title: "" },
+        { id: "ch1", title: "" },
+      ],
+      cards: [
+        scene("a", { title: "A", tags: [thread("Tide", "payoff", { id: "ta" })] }),
+        scene("b", { title: "B", chapterId: "ch2", tags: [thread("Tide", "setup", { id: "tb" })] }),
+        scene("c", { tags: [thread("Gone"), { id: "m", type: "Mood", note: "Tide" }] }),
+      ],
+    }).threads.all();
+    expect(tide.data).toEqual({
+      name: "Tide",
+      notes: "note",
+      colour: "#111111",
+      ownColour: "#111111",
+      lane: 2,
+      isResolved: true,
+      links: [
+        { id: "tb", cardId: "b", title: "B", role: "setup" },
+        { id: "ta", cardId: "a", title: "A", role: "payoff" },
+      ],
+    });
+    expect(letter.data).toEqual({
+      name: "Letter",
+      notes: "",
+      colour: new Story(story).threads.colourOf("Letter"),
+      ownColour: null,
+      lane: 0,
+      isResolved: false,
+      links: [],
+    });
+  });
+
+  test("a link without a name or a role is no trouble", () => {
+    const { threads } = new Story({
+      ...story,
+      threads: [""],
+      cards: [scene("1", { tags: [{ id: "x", type: "Thread" }] })],
+    });
+    expect(threads.all()[0].data.links).toEqual([
+      { id: "x", cardId: "1", title: "Scene", role: "" },
+    ]);
+  });
+});
+
+describe("add", () => {
+  test("adds a thread, and gives every thread without a row the first free one", () => {
+    const next = new Story(story).threads.add(" Storm ").data;
+    expect(next.threads).toEqual(["Tide", "Letter", "Storm"]);
+    expect(next.threadLanes).toEqual({ Tide: 2, Letter: 0, Storm: 1 });
+  });
+
+  test("ignores an empty name, and one that is taken", () => {
+    const start = new Story(story);
+    expect(start.threads.add("  ")).toBe(start);
+    expect(start.threads.add("Tide ")).toBe(start);
+  });
+});
+
+test("resolve marks a thread, or takes the mark off", () => {
+  const { threads } = new Story(story);
+  expect(threads.resolve("Letter", true).data.threadResolved).toEqual({ Tide: true, Letter: true });
+  expect(threads.resolve("Tide", false).data.threadResolved).toEqual({});
+});
+
+test("recolour gives a thread a colour, or takes it back", () => {
+  const { threads } = new Story(story);
+  expect(threads.recolour("Letter", "#222222").data.threadColors).toEqual({
+    Tide: "#111111",
+    Letter: "#222222",
+  });
+  expect(threads.recolour("Tide", null).data.threadColors).toEqual({});
+});
+
+test("write keeps the notes on a thread", () => {
+  const { threads } = new Story(story);
+  expect(threads.write("Letter", "Who?").data.threadNotes).toEqual({
+    Tide: "note",
+    Letter: "Who?",
+  });
+});
+
+test("clearLinks takes the scenes out of every thread, and keeps the rest", () => {
+  const next = new Story(story).threads.clearLinks().data;
+  expect(next).toEqual({ ...story, cards: next.cards });
+  expect(next.cards[0].tags).toEqual([{ id: "m", type: "Mood", note: "Tide" }]);
+  expect(next.cards[1]).toBe(story.cards[1]);
+});
+
+test("clear takes the threads away too, with their notes", () => {
+  const next = new Story(story).threads.clear().data;
+  expect(next).toMatchObject({ threads: [], threadNotes: {} });
+  expect(next.cards[0].tags).toEqual([{ id: "m", type: "Mood", note: "Tide" }]);
 });

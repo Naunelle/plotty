@@ -26,6 +26,7 @@ import { ThreadBook } from "./story/threadBook.ts";
 import { WordBudget } from "./story/wordBudget.ts";
 import { CIRCLE_STAGES } from "./structure.ts";
 import { TAG_REF_MODES } from "./tag.ts";
+import { THREAD_ROLES } from "./thread.ts";
 import type { Card, StoryState } from "./types.ts";
 
 export class Story extends Entity<StoryState> {
@@ -50,7 +51,7 @@ export class Story extends Entity<StoryState> {
   readonly threads = new ThreadBook<Story>(this, {
     order: this.order,
     colours: THREAD_COLORS,
-    roles: { first: "setup", middle: "step", last: "payoff" },
+    roles: THREAD_ROLES,
   });
   readonly words = new WordBudget<Story>(this);
   readonly manuscript = new ManuscriptImport<Story>(this);

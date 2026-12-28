@@ -1,8 +1,8 @@
 import { RichField } from "../../editor/RichField.tsx";
+import { roleName } from "../../model/thread.ts";
 import type { Card, CardTag } from "../../model/types.ts";
 import { useProject } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
-import { ROLE_NAMES } from "../scene-fields/roleNames.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
 import styles from "./Notes.module.css";
 import type { NoteTools } from "./useNoteTools.ts";
@@ -19,8 +19,7 @@ export function ThreadLinkCard({ card, link, tools }: ThreadLinkCardProps) {
   const project = useProject();
   const { colours } = useWorkspace();
   const threadColours = useThreadColours();
-  const { note: name = "", role = "", comment = "" } = link;
-  const roleName = ROLE_NAMES.get(role);
+  const { note: name = "", role, comment = "" } = link;
   return (
     <article
       className={styles.link}
@@ -29,7 +28,7 @@ export function ThreadLinkCard({ card, link, tools }: ThreadLinkCardProps) {
     >
       <b>
         {name}
-        {roleName && ` · ${roleName}`}
+        {role && ` · ${roleName(role)}`}
       </b>
       <p className={styles.about}>Linked from the Wheel. No passage marked yet.</p>
       <RichField
