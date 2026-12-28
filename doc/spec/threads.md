@@ -16,9 +16,7 @@ With no threads the list says "None", and the page says "No threads yet — add 
 
 ## Swimlanes
 
-Unplaced scenes were cut from the story, so they show in neither layout. The window of a thread lists them after its other scenes, marked "Unplaced". The original treats them like the others.
-
-One row for each thread: its name, and its scenes in story order joined by short lines. A scene is a box in the thread's colour with "Start — title", "Step 1 — title", "Step 2 — title" or "End — title". Hovering shows the chapter. A thread without placed scenes says "No links yet". Long rows wrap or scroll inside the page.
+One row for each thread: its name, and its scenes in story order joined by short lines. A scene is a box in the thread's colour with "Start — title", "Step 1 — title", "Step 2 — title" or "End — title". Hovering shows the chapter. A thread without scenes says "No links yet". Long rows wrap or scroll inside the page.
 
 ## Web
 
@@ -53,9 +51,9 @@ From top to bottom:
 3. **"Show scene text"** opens the scene text panel with the texts of all the thread's scenes, in story order.
 4. **"Resolved (you decide when the story has settled this thread)".**
 5. **"Color":** the eight thread colours. "Reset to auto" shows when a colour was chosen.
-6. **"Scenes in this thread":** each with Start, Step N, End or "Unplaced", its title, and "×" to take it out of the thread. Clicking one shows its text in the scene text panel. `Cmd`+click and `Shift`+click show several. With none it says "None yet."
+6. **"Scenes in this thread":** each with Start, Step N or End, its title, and "×" to take it out of the thread. Clicking one shows its text in the scene text panel. `Cmd`+click and `Shift`+click show several. With none it says "None yet."
 7. **"Choose a scene…" and "+ Add scene":** adds a scene to the thread. The menu offers only scenes that aren't in it.
-8. **"+ New unplaced card":** asks for a title. `Return` or "Create" makes an unplaced scene with that title, in the last chapter of the story, and adds it to the thread. A line explains that the scene is outside the story until it is placed.
+8. **"+ New unplaced card":** asks for a title. `Return` or "Create" makes an unplaced scene with that title, in the last chapter of the story, and adds it to the thread. A line explains that unplaced scenes wait in Scenes until they are placed.
 9. **"Notes / commentary":** plain text, saved as it is typed. When empty it says "Paste a quote and citation, or write commentary about this thread..."
 10. **"Delete this thread":** needs a second click within 3 seconds. It says nothing about the scenes going, because they stay.
 

@@ -1,6 +1,6 @@
 # Wheel
 
-The whole story as a circle. Placed scenes are wedges in a ring, read clockwise from the top. Unplaced scenes, which were cut from the story, are kept in an outer track round the ring, from where they can be put back. The middle, called the hub, holds words that describe the shape of a story.
+The whole story as a circle. Placed scenes are wedges in a ring, read clockwise from the top. Unplaced scenes, which have no place yet, wait in an outer track round the ring. The middle, called the hub, holds words that describe the shape of a story.
 
 This is the view that opens first.
 
