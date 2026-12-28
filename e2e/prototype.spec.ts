@@ -1,5 +1,5 @@
 /* The same steps in the prototype and in this app, with the same result. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { cardsToMarkdown } from "../src/storage/markdown.ts";
 import { fullStory } from "../src/testing/stories.ts";
 import {
@@ -65,5 +65,71 @@ test("a full story, opened and changed", async ({ page }) => {
   await compare(page, async (p) => {
     await importStory(p, "full.md", cardsToMarkdown(fullStory));
     await p.getByPlaceholder("Untitled plot").fill("Changed");
+  });
+});
+
+async function openScenes(p: Page, ...modes: string[]) {
+  await importStory(p, "full.md", cardsToMarkdown(fullStory));
+  await p.getByRole("button", { name: "Scenes", exact: true }).click();
+  for (const mode of modes) await p.getByText(mode, { exact: true }).first().click();
+}
+
+/** Drags with the mouse, to just inside the top or the bottom of the target. */
+async function dragTo(from: Locator, to: Locator, edge: "top" | "bottom") {
+  const height = (await to.boundingBox())!.height;
+  const y = edge === "top" ? 3 : height - 3;
+  await from.dragTo(to, { targetPosition: { x: 5, y } });
+}
+
+test("scenes in the Overview: added, renamed and dragged", async ({ page }) => {
+  await compare(page, async (p) => {
+    await openScenes(p, "Overview");
+    const grips = p.getByText("⋮⋮");
+    await dragTo(grips.nth(2), grips.nth(0), "top");
+    await dragTo(grips.nth(3), p.getByText("No cards").last(), "top");
+    await p.getByText("ch3", { exact: true }).last().click();
+    await dragTo(grips.nth(1), p.getByTitle(/^ch3/).last(), "top");
+    await grips.nth(0).dblclick();
+  });
+});
+
+test("scene cards: every field, the arrows, threads, tags and new scenes", async ({ page }) => {
+  await compare(page, async (p) => {
+    await openScenes(p, "Detail", "Cards");
+    await p.getByRole("button", { name: "+ New Card" }).click();
+    await p.locator("input[type=number]").nth(1).fill("450");
+    await p.getByPlaceholder("thread name").nth(1).fill("Storm");
+    await p.getByRole("button", { name: "+ Add" }).nth(1).click();
+    await p.getByPlaceholder("thread name").nth(2).fill("Storm");
+    await p.getByRole("button", { name: "+ Add" }).nth(2).click();
+    await p.getByPlaceholder("+ tag").nth(1).fill("Brand new");
+    await p.keyboard.press("Enter");
+    await p.getByPlaceholder("Add tag…").fill("Loose tag");
+    await p.keyboard.press("Enter");
+    await p
+      .getByRole("button", { name: /^(↓|Move this scene later)$/ })
+      .first()
+      .click();
+    await p.locator('[contenteditable="true"]:visible').nth(1).click();
+    await p.keyboard.type("A line");
+    await p.keyboard.press("Enter");
+    await p.keyboard.type("and another");
+    await p.locator("select", { hasText: "Placed" }).first().selectOption("Unplaced");
+    await dragTo(p.getByText("⠿").last(), p.getByText("No placed scenes yet"), "top");
+  });
+});
+
+test("the scene list: keys, dragging and the menu", async ({ page }) => {
+  await compare(page, async (p) => {
+    await openScenes(p, "Detail", "List");
+    await p.getByText("Third", { exact: true }).click();
+    await p.keyboard.press("ControlOrMeta+ArrowLeft");
+    await p.keyboard.press("u");
+    const loose = p.getByText("Loose", { exact: true });
+    await dragTo(loose, p.getByText("Zoë arrives", { exact: true }), "bottom");
+    await loose.click({ button: "right" });
+    await p.getByText("Unplace", { exact: true }).click();
+    await p.getByText("No such chapter", { exact: true }).click();
+    await p.keyboard.press("Delete");
   });
 });

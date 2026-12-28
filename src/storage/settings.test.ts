@@ -1,6 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
-import { fullWidthSetting, lookSetting, tabsSetting, tipsSeenSetting } from "./settings.ts";
+import {
+  colourStripSetting,
+  coloursPlaceSetting,
+  fullWidthSetting,
+  lookSetting,
+  sceneWindowSetting,
+  tabsSetting,
+  tipsSeenSetting,
+} from "./settings.ts";
 
 beforeEach(() => localStorage.clear());
 afterEach(() => vi.restoreAllMocks());
@@ -44,4 +52,24 @@ test("a browser that blocks storage gives the defaults", () => {
   });
   expect(() => fullWidthSetting.save(false)).not.toThrow();
   expect(fullWidthSetting.load()).toBe(true);
+});
+
+test("a switch is off until it is turned on", () => {
+  expect(colourStripSetting.load()).toBe(false);
+  colourStripSetting.save(true);
+  expect(localStorage.getItem("storyshape:colourstrip")).toBe("1");
+  expect(colourStripSetting.load()).toBe(true);
+});
+
+test("a window's place is kept, and one that isn't whole counts as none", () => {
+  expect(coloursPlaceSetting.load()).toBeNull();
+  coloursPlaceSetting.save({ left: 5, top: 7 });
+  expect(localStorage.getItem("storyshape:palettefloatpos")).toBe('{"left":5,"top":7}');
+  expect(coloursPlaceSetting.load()).toEqual({ left: 5, top: 7 });
+  coloursPlaceSetting.save(null);
+  expect(localStorage.getItem("storyshape:palettefloatpos")).toBeNull();
+  for (const damaged of ['{"x":1,"y":2,"w":3}', '{"x":1,"y":2,"w":3,"h":"4"}', "{oops", "7"]) {
+    localStorage.setItem("storyshape:scenefloatgeom", damaged);
+    expect(sceneWindowSetting.load()).toBeNull();
+  }
 });

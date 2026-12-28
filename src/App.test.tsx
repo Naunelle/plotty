@@ -9,6 +9,14 @@ import { fullStory } from "./testing/stories.ts";
 
 test("shows a tab for every view, and the open story", () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  // jsdom has no layout, so it has no ResizeObserver either.
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
   const page = document.createElement("div");
   const root = createRoot(page);
   act(() => root.render(<App project={new Project(fullStory)} />));

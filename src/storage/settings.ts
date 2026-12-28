@@ -1,5 +1,5 @@
 /* Small view settings, each kept under its own key. A browser that blocks storage uses the defaults. */
-import { parseJson } from "./json.ts";
+import { isRecord, parseJson } from "./json.ts";
 import { loadTabPrefs, normaliseTabPrefs, TABS_KEY } from "./preferences.ts";
 
 interface SettingFormat<T> {
@@ -41,6 +41,29 @@ function readIds(saved: string | null): string[] {
   return Array.isArray(ids) ? ids.filter((id) => typeof id === "string") : [];
 }
 
+/** A switch that is off until it is turned on. */
+const switchFormat: SettingFormat<boolean> = {
+  read: (saved) => saved === "1",
+  write: (on) => (on ? "1" : "0"),
+};
+
+/** Numbers by name, or null when any is missing or none were kept. */
+function numbersFormat<K extends string>(
+  names: readonly K[],
+): SettingFormat<Record<K, number> | null> {
+  const isWhole = (kept: unknown): kept is Record<K, number> =>
+    isRecord(kept) && names.every((name) => Number.isFinite(kept[name]));
+  return {
+    read: (saved) => {
+      const kept = parseJson(saved ?? "null");
+      return isWhole(kept) ? kept : null;
+    },
+    write: (numbers) => numbers && JSON.stringify(numbers),
+  };
+}
+
+const CORNER = ["left", "top"] as const;
+
 export const fullWidthSetting = new Setting("storyshape:fullwidth", {
   read: (saved) => saved !== "0",
   write: (full) => (full ? "1" : "0"),
@@ -60,3 +83,18 @@ export const tabsSetting = new Setting(TABS_KEY, {
   read: () => loadTabPrefs(),
   write: (prefs) => JSON.stringify(normaliseTabPrefs(prefs)),
 });
+
+/** Whether the Colours window is open, and where it was left. */
+export const coloursOpenSetting = new Setting("storyshape:palettefloat", switchFormat);
+export const coloursPlaceSetting = new Setting("storyshape:palettefloatpos", numbersFormat(CORNER));
+
+/** Whether text toolbars keep a few colours on show. */
+export const colourStripSetting = new Setting("storyshape:colourstrip", switchFormat);
+
+export const stampsPlaceSetting = new Setting("storyshape:stampfloatpos", numbersFormat(CORNER));
+
+/** Where the Edit scene window was left, and its size. */
+export const sceneWindowSetting = new Setting(
+  "storyshape:scenefloatgeom",
+  numbersFormat(["x", "y", "w", "h"]),
+);

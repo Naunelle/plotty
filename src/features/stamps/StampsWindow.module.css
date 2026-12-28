@@ -1,0 +1,210 @@
+.window {
+  position: fixed;
+  z-index: 1000;
+  width: 296px;
+  filter: drop-shadow(0 6px 10px var(--stamps-shadow));
+  font-size: 12px;
+}
+
+/* A sheet of paper with holes along its edges, like a postage stamp. */
+.sheet {
+  --hole: #0000 3.6px, #000 4.1px;
+
+  max-height: 92vh;
+  padding: 9px;
+  overflow-y: auto;
+  background: var(--stamps-paper);
+  color: var(--stamps-ink);
+  mask:
+    radial-gradient(circle at 50% 0, var(--hole)) 0 0 / 11px 100% repeat-x,
+    radial-gradient(circle at 50% 100%, var(--hole)) 0 0 / 11px 100% repeat-x,
+    radial-gradient(circle at 0 50%, var(--hole)) 0 0 / 100% 11px repeat-y,
+    radial-gradient(circle at 100% 50%, var(--hole)) 0 0 / 100% 11px repeat-y;
+  mask-composite: intersect;
+}
+
+.frame {
+  padding: 0 10px 9px;
+  border: 1px solid var(--stamps-ink);
+  outline: 2px solid var(--stamps-ink);
+  outline-offset: 2px;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 5px, var(--stamps-hatch) 5px 6px),
+    repeating-linear-gradient(-45deg, transparent 0 5px, var(--stamps-hatch) 5px 6px);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -10px;
+  padding: 4px 9px;
+  background: var(--stamps-ink);
+  color: var(--stamps-paper);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.title h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.title button {
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.postage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.postage::before,
+.postage::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentcolor;
+  opacity: 0.6;
+}
+
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 4px;
+  justify-items: center;
+}
+
+.kinds button {
+  width: 50px;
+  height: 50px;
+  margin: 3px 0;
+  padding: 0;
+  border: 2px solid var(--stamp);
+  border-radius: 50%;
+  outline: 1px solid var(--stamp);
+  outline-offset: 2px;
+  background: var(--stamps-face);
+  color: var(--stamp);
+  cursor: pointer;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 700;
+  transform: rotate(-7deg);
+}
+
+.kinds button:nth-child(even) {
+  transform: rotate(5deg);
+}
+
+.kinds button:focus-visible {
+  outline-width: 3px;
+}
+
+.kinds button[aria-pressed="true"] {
+  background: var(--stamp);
+  color: var(--stamps-paper);
+  box-shadow:
+    0 0 0 3px var(--stamps-paper),
+    0 0 0 4px var(--stamp);
+}
+
+.words,
+.filter select {
+  border: 1px solid var(--stamps-edge);
+  border-radius: 3px;
+  background: var(--stamps-field);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.words {
+  width: 100%;
+  margin-top: 11px;
+  padding: 4px 7px;
+}
+
+.hint {
+  margin: 6px 0 7px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter select {
+  padding: 3px 6px;
+}
+
+.footer,
+.asking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer {
+  justify-content: space-between;
+  margin-top: 11px;
+}
+
+.asking {
+  color: var(--danger-strong-border);
+}
+
+.clear {
+  padding: 2px 8px;
+  border: 2px double var(--danger-strong-border);
+  background: transparent;
+  color: var(--danger-strong-border);
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.clear:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.total {
+  padding: 2px 9px 1px;
+  border: 1px solid var(--stamps-ink);
+  background: var(--stamps-paper);
+  font-size: 7.5px;
+  letter-spacing: 0.2em;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.total b {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  letter-spacing: 0;
+}

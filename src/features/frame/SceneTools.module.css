@@ -1,0 +1,49 @@
+.tools,
+.focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tools {
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+}
+
+.focus {
+  width: 170px;
+  overflow: hidden;
+}
+
+.focus b {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.tool {
+  padding: 3px 10px;
+  border: 1px solid var(--tool-edge);
+  border-radius: 6px;
+  background: var(--tool-bg);
+  color: var(--tool-ink);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.tool[aria-pressed="true"] {
+  border-color: var(--tool-on-edge);
+  background: var(--tool-on-bg);
+  color: var(--tool-on-ink);
+}
+
+.stamps {
+  --tool-bg: var(--stamps-tool-bg);
+  --tool-edge: var(--stamps-tool-edge);
+  --tool-ink: var(--stamps-tool-ink);
+  --tool-on-bg: var(--stamps-tool-on-bg);
+  --tool-on-edge: var(--stamps-tool-on-edge);
+  --tool-on-ink: var(--stamps-tool-on-ink);
+}

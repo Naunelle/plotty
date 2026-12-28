@@ -19,15 +19,45 @@ const layout = (page: Page) =>
     }),
   );
 
+/** Without the mouse, because on a small screen an open window can cover the button. */
+const press = (page: Page, name: string) =>
+  page.getByRole("button", { name, exact: true }).dispatchEvent("click");
+
+/** Everything there is to measure: each view as it opens, and what a view shows only on request. */
+const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void> }[] = [
+  ...VIEWS.map((view) => ({ name: view, view, steps: async () => {} })),
+  {
+    name: "Scenes, as cards with every window open,",
+    view: "Scenes",
+    steps: async (page) => {
+      await press(page, "Detail");
+      await page.getByLabel("Scene title").first().click();
+      await press(page, "Stamps");
+      await press(page, "Colours");
+      await press(page, "Edit scene");
+    },
+  },
+  {
+    name: "Scenes, as a list with a scene selected,",
+    view: "Scenes",
+    steps: async (page) => {
+      await press(page, "Detail");
+      await press(page, "List");
+      await page.locator("[data-scene]").first().click();
+    },
+  },
+];
+
 for (const width of [1280, 390]) {
-  for (const view of VIEWS) {
-    test(`${view} has the same layout in every look, ${width} pixels wide`, async ({ page }) => {
+  for (const { name, view, steps } of SCREENS) {
+    test(`${name} has the same layout in every look, ${width} pixels wide`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("");
       await importStory(page, "full.md", cardsToMarkdown(fullStory));
       await page.getByRole("button", { name: view, exact: true }).click();
-      await page.getByRole("button", { name: "? Help" }).click();
-      await page.getByRole("button", { name: "Autosave", exact: true }).click();
+      await steps(page);
+      await press(page, "? Help");
+      await press(page, "Autosave");
       const layouts = [];
       for (const { label } of LOOKS) {
         // Clicking would close the autosave panel, which should be measured too.

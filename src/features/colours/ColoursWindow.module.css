@@ -1,0 +1,97 @@
+.window {
+  position: fixed;
+  z-index: 1000;
+  min-width: 252px;
+  max-width: calc(100vw - 16px);
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  font-size: 11px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--ink-muted);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.title h2 {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.modes {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin-bottom: 8px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modes button {
+  margin-bottom: -1px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+  background: var(--surface-hover);
+  color: var(--ink-strong);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.modes button[aria-pressed="true"] {
+  border-bottom-color: var(--surface);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.target {
+  width: 0;
+  min-width: 100%;
+  margin-bottom: 8px;
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(12, 18px);
+  gap: 3px;
+  min-width: 0;
+  margin: 0 0 8px;
+  padding: 0;
+  border: none;
+}
+
+.palette:disabled {
+  opacity: 0.45;
+}
+
+.palette button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--swatch-edge);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.palette button[aria-pressed="true"] {
+  border: 2px solid var(--ink-strong);
+}
+
+.rule {
+  margin: 0 0 8px;
+  border: none;
+  border-top: 1px solid var(--border-soft);
+}

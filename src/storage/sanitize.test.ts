@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
-import { pasteHtml, sanitizeDraftHtml } from "./sanitize.ts";
+import { cleanNote, cleanPastedNote, pasteHtml, sanitizeDraftHtml } from "./sanitize.ts";
 
 describe("sanitizeDraftHtml", () => {
   test.each([
@@ -108,4 +108,15 @@ describe("pasteHtml", () => {
     });
     expect(pasteHtml('<p class="x">a</p>')).toBe('<p class="x">a</p>');
   });
+});
+
+test("a note keeps its formatting and colours, but no marks", () => {
+  expect(cleanNote('<p><mark data-n="n1">a</mark> <b>b</b><script>x</script></p>')).toBe(
+    "<p>a <b>b</b></p>",
+  );
+  expect(cleanNote('<p><span style="color:#fafafa">pale</span></p>')).toContain("#fafafa");
+});
+
+test("something pasted into a note loses colours that are hard to read", () => {
+  expect(cleanPastedNote('<p><span style="color:#fafafa">pale</span></p>')).toBe("<p>pale</p>");
 });

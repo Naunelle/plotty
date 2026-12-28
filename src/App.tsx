@@ -10,9 +10,13 @@ import { AutosaveNotice, RecoveryNotice } from "./features/frame/Notices.tsx";
 import { StartOver } from "./features/frame/StartOver.tsx";
 import { StoryRow } from "./features/frame/StoryRow.tsx";
 import { useDocumentTitle, useSaveOnLeaving, useUndoKeys } from "./features/frame/useAppEvents.ts";
+import { measuredHeader } from "./features/frame/measuredHeader.ts";
 import { ViewBar } from "./features/frame/ViewBar.tsx";
+import { WorkspaceButtons } from "./features/frame/WorkspaceButtons.tsx";
 import { ViewTabs } from "./features/frame/ViewTabs.tsx";
+import { Windows } from "./features/workspace/Windows.tsx";
 import { views } from "./features/views/views.ts";
+import { WorkspaceContext, useWorkspaceState } from "./features/workspace/workspace.ts";
 import type { ChapterScope } from "./model/types.ts";
 import type { Project } from "./state/project.ts";
 import { ProjectContext, useProject, useStory } from "./state/useProject.ts";
@@ -30,8 +34,16 @@ const WHOLE_BOOK = "all";
 export default function App({ project }: { project: Project }) {
   return (
     <ProjectContext value={project}>
-      <StoryShape />
+      <Workspace />
     </ProjectContext>
+  );
+}
+
+function Workspace() {
+  return (
+    <WorkspaceContext value={useWorkspaceState()}>
+      <StoryShape />
+    </WorkspaceContext>
   );
 }
 
@@ -69,7 +81,7 @@ function StoryShape() {
     <LookContext value={look}>
       <HelpContext value={hasHelp}>
         <div className={isFullWidth ? styles.app : `${styles.app} ${styles.standard}`}>
-          <header className={header.header}>
+          <header ref={measuredHeader} className={header.header}>
             <div className={header.top}>
               <ViewTabs tabs={tabs} current={viewId} onOpen={setViewId} />
               <span className={header.group}>
@@ -92,6 +104,7 @@ function StoryShape() {
               </span>
               <span className={header.group}>
                 <HistoryButtons />
+                <WorkspaceButtons />
                 <FileButtons
                   onImport={(name, md) => afterOpening(project.importFile(name, md))}
                   onExport={exportStory}
@@ -117,9 +130,10 @@ function StoryShape() {
             {views
               .filter((view) => view.id === viewId)
               .map(({ id, component: View }) => (
-                <View key={id} name={id} />
+                <View key={id} name={id} scope={scope} setScope={setScope} />
               ))}
           </main>
+          <Windows scope={scope} />
           <VersionLabel {...__BUILD__} />
           {isOldFile && (
             <Dialog

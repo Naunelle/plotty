@@ -1,0 +1,43 @@
+.gap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 9px;
+  transition: height 0.1s;
+}
+
+.gap:is(:hover, :focus-within) {
+  height: 23px;
+}
+
+.gap::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+}
+
+.gap:is(:hover, :focus-within)::before {
+  background: var(--border);
+}
+
+.gap button {
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--ink-disabled);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 18px;
+  opacity: 0;
+}
+
+.gap:is(:hover, :focus-within) button {
+  opacity: 1;
+}

@@ -1,0 +1,23 @@
+.delete {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.delete[data-armed="true"] {
+  box-shadow: 0 0 0 2px var(--danger-outline);
+}
+
+.delete circle {
+  fill: var(--danger-outline);
+}
+
+.delete path {
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}

@@ -1,0 +1,24 @@
+.view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 16px 14px;
+}
+
+/* Only the scenes take the space that is left. */
+.view > * {
+  flex-shrink: 0;
+}
+
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.switch {
+  display: inline-flex;
+}

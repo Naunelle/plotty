@@ -85,7 +85,15 @@ Line numbers are for `prototype/story-shape.html`, which never changes. Some lin
 - **The open story:** `useStory()` reads it, and `useProject().update((story) => story.moves.nudge(id, 1))` changes it. Undo, autosave and thread roles follow by themselves. See [project.ts](../../src/state/project.ts).
 - **Settings on this device:** a `Setting` in [settings.ts](../../src/storage/settings.ts) with the prototype's own key, and the `useSetting` hook.
 - **Story logic:** [story.ts](../../src/model/story.ts), [scene.ts](../../src/model/scene.ts) and the other classes list their traits. Look there before writing anything.
-- **Screens:** `Button`, `Dialog`, `NameInput`, `HelpNote`, `usePopup` and `downloadText` in `src/ui`. `useTabDrag` in `src/features/chapters` shows drag to reorder.
+- **Screens:** `Button`, `Dialog`, `NameInput`, `HelpNote`, `Segments`, `DeleteButton`, `ContextMenu`, `useSecondClick`, `isTyping`, `usePopup` and `downloadText` in `src/ui`. `useTabDrag` in `src/features/chapters` shows drag to reorder.
+- **What the page shares:** `useWorkspace()` in [workspace.ts](../../src/features/workspace/workspace.ts) has the scene in focus, the filters, and the windows. It keeps them from view to view. Put a view's own layout there too if it should be found as it was left.
+- **An element that shows a scene:** spread `useSceneTarget()(id)` on it. That makes clicks focus the scene, place a picked stamp and choose what Colours recolours. `useShownColours()(card)` gives its colours as `--own` and `--own-edge`, and `useWorkspace().filters.dims(card)` says whether to dim it.
+- **Opening things:** `sceneWindow.open(id)`, `colours.show("scene", id)`, and `scenesLayout.showInDetail(id, groupKey)`, which scrolls to a scene and rings it.
+- **Scene parts:** the fields in `src/features/scene-fields`, `SceneTags` and `TagFilterBar` in `tags`, `StampBadges` and `StampMenu` in `stamps`.
+- **Choosing and dragging scenes:** `useSceneSelection`, `useSceneDrag` and `InsertPoint` in `src/features/scenes`. Move them to a shared folder when a second view needs them.
+- **Rich text:** `RichField` in `src/editor` for notes. Everything that uses `execCommand` is in `commands.ts` there. A new field needs `richTextProps`, so that Colours can find it.
+- **Small windows:** `useCorner` for a window that only moves, `useDrag` and `windowBox.ts` for one that is resized too. Add the window to [Windows.tsx](../../src/features/workspace/Windows.tsx).
+- **A view with columns that scroll by themselves:** put `data-fill-window` on it, and the page stays as tall as the window. What sticks below the page's header uses `--header-height`.
 - **Looks:** the CSS variables in [theme.css](../../src/theme/theme.css). `useLook().shown(colour)` gives the version to show of a colour that the writer chose.
 - **Test stories:** `card()`, `emptyStory`, `fullStory` (uses every field and section) and `randomStory(seed)` in [stories.ts](../../src/testing/stories.ts).
 - **Browser tests:** `exported`, `importStory`, `withoutIds`, `withoutVersion` and `PROTOTYPE` in [helpers.ts](../../e2e/helpers.ts).
@@ -121,3 +129,13 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - Menus close on a click elsewhere or Escape, not two seconds after the pointer leaves.
 - Removing a part that has a note asks in a dialog of the app, not of the browser.
 - About doesn't show a date. The version is in the corner of the page.
+- Scene list and Overview: double-click in the list, Enter and "Open" show the Edit scene window, where the prototype had a separate popup.
+- Keys never act on the selected scenes while a formatted note is being typed in. In the prototype, Backspace in a note deleted them.
+- The arrows in the Edit scene window are always there, not only in some views.
+- Text and Highlight in Colours work in notes. In the prototype they worked only in the main text editor.
+- Dropping a scene on the "No chapter" header takes it out of its chapter at every width. In the prototype's narrow layout it kept its chapter.
+- In the Unplaced column, scenes are in the order of their chapters, also when the file lists them otherwise.
+- The words of an Aa stamp are asked in a dialog of the app, and Cancel adds no stamp.
+- Enter in the thread name field adds the thread.
+- Detail scrolls to a scene opened from the Overview once, not again each time Detail is opened.
+- Kept as it was: taking a scene out of a thread, or deleting it, doesn't change the Start and End roles of the other scenes.

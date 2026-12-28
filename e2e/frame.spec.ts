@@ -22,8 +22,8 @@ test.beforeEach(async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("every view has a tab, and says plainly that it hasn't moved yet", async ({ page }) => {
-  for (const view of ["Scenes", "Book", "Ideas", "Threads", "Staves", "Count", "Text", "Tags"]) {
+test("a view that hasn't moved yet says so plainly", async ({ page }) => {
+  for (const view of ["Book", "Ideas", "Threads", "Staves", "Count", "Text", "Tags"]) {
     await page.getByRole("button", { name: view, exact: true }).click();
     await expect(page.getByRole("heading", { name: `${view} isn’t here yet` })).toBeVisible();
   }

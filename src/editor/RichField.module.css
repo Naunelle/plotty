@@ -1,0 +1,132 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tools,
+.colours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+
+.tools {
+  margin-bottom: 3px;
+}
+
+.tools button {
+  flex-shrink: 0;
+  min-width: 22px;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  line-height: 13px;
+  border-bottom: 3px solid;
+}
+
+.tools .swatch {
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--swatch-edge);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.swatch[data-last="true"] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3px var(--ink-strong);
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.text {
+  min-height: 44px;
+  padding: 6px;
+  overflow-y: auto;
+  resize: vertical;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-strong);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.field[data-kind="tallBox"] .text {
+  min-height: 60px;
+}
+
+.text:focus {
+  outline: none;
+  border-color: var(--select);
+}
+
+.text p,
+.text div {
+  margin: 0 0 0.5em;
+}
+
+.text p:last-child {
+  margin: 0;
+}
+
+.text ul,
+.text ol {
+  margin: 2px 0 0.5em;
+  padding-left: 24px;
+}
+
+.placeholder {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  pointer-events: none;
+  color: var(--hint);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.field[data-kind="paper"],
+.field[data-kind="paper"] .page,
+.field[data-kind="paper"] .text {
+  flex: 1;
+}
+
+.field[data-kind="paper"] .text {
+  min-height: 72px;
+  padding: 0 7px;
+  resize: none;
+  border-color: var(--own-edge);
+  border-radius: 3px;
+  background: repeating-linear-gradient(to bottom, transparent 0 21px, var(--paper-line) 21px 22px);
+  background-color: var(--paper-bg);
+  background-attachment: local;
+  color: var(--paper-ink);
+  font-family: "Courier New", ui-monospace, monospace;
+  line-height: 22px;
+}
+
+.field[data-kind="paper"] .text :is(p, div, ul, ol) {
+  margin: 0;
+}
+
+.field[data-kind="paper"] .placeholder {
+  top: 1px;
+  left: 8px;
+  color: var(--paper-hint);
+  font-family: "Courier New", ui-monospace, monospace;
+  line-height: 22px;
+}

@@ -127,6 +127,60 @@
   --floor: 0;
   --placeholder: #757575;
   --control: auto;
+
+  /* Choosing and dragging */
+  --select: #378add;
+  --select-bg: #eef4ff;
+  --swatch-edge: rgba(0, 0, 0, 0.2);
+  --hint: #757575;
+  --shadow-window: 0 10px 26px rgba(0, 0, 0, 0.28);
+
+  /* Scenes under their chapters */
+  --head-bg: #dbeaf7;
+  --head-folded-bg: #eef4fa;
+  --head-edge: #a9c9e6;
+  --head-ink: #1d4a73;
+  --loose-bg: #f7f6f3;
+  --loose-head: #eceae4;
+  --loose-edge: #b5b1a8;
+  --column-head: #fbf6ea;
+  --column-edge: #e4dcc8;
+  --placed-bg: #eaf4f2;
+  --placed-edge: #a8d3cb;
+  --unplaced-bg: #efeeec;
+  --unplaced-edge: #c9c6c0;
+  --filter-ink: #1a4f8f;
+  --tag-edge: rgba(0, 0, 0, 0.18);
+
+  /* Buttons for the windows */
+  --stamps-tool-bg: #f6ecd0;
+  --stamps-tool-edge: #dbc9a0;
+  --stamps-tool-ink: #8a4a3a;
+  --stamps-tool-on-bg: #fbf4e0;
+  --stamps-tool-on-edge: #b3292e;
+  --stamps-tool-on-ink: #7a1d21;
+  --tool-bg: #f7eee2;
+  --tool-edge: #e6d0a8;
+  --tool-ink: #7a5c34;
+  --tool-on-bg: #ffeccb;
+  --tool-on-edge: #ef9f27;
+  --tool-on-ink: #633806;
+
+  /* Index card */
+  --paper-bg: #fdfcf6;
+  --paper-line: rgba(88, 140, 190, 0.32);
+  --paper-ink: #2b2b28;
+  --paper-hint: #75756c;
+  --paper-rule: #d9645a;
+
+  /* Sheet of stamps */
+  --stamps-ink: #b3292e;
+  --stamps-paper: #f6ecd0;
+  --stamps-field: #fffaf0;
+  --stamps-edge: #bfae8a;
+  --stamps-face: rgba(255, 250, 235, 0.6);
+  --stamps-hatch: rgba(120, 60, 40, 0.05);
+  --stamps-shadow: rgba(40, 30, 10, 0.35);
 }
 
 :root[data-look="neon"] {
@@ -231,4 +285,49 @@
   --shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.15);
   --shadow-dialog: 0 8px 30px rgba(0, 0, 0, 0.25);
   --backdrop: rgba(0, 0, 0, 0.35);
+
+  --select: #00e5ff;
+  --select-bg: #000c22;
+  --swatch-edge: rgba(255, 255, 255, 0.3);
+  --hint: #4aa8b8;
+  --shadow-window: 0 0 14px #00e5ff55;
+  --head-bg: #061c30;
+  --head-folded-bg: #040f1a;
+  --head-edge: #1f4f7a;
+  --head-ink: #a9d4f8;
+  --loose-bg: #0a0e1b;
+  --loose-head: #10162a;
+  --loose-edge: #3ca1b5;
+  --column-head: #1c1605;
+  --column-edge: #3a3013;
+  --placed-bg: #04191a;
+  --placed-edge: #14524f;
+  --unplaced-bg: #0a0e1b;
+  --unplaced-edge: #1f2b4d;
+  --filter-ink: #a7c8f5;
+  --tag-edge: rgba(255, 255, 255, 0.25);
+  --stamps-tool-bg: #0d0820;
+  --stamps-tool-edge: #4a329c;
+  --stamps-tool-ink: #b79cff;
+  --stamps-tool-on-bg: #2a1766;
+  --stamps-tool-on-edge: #8a5cff;
+  --stamps-tool-on-ink: #e5dbff;
+  --tool-bg: #1c1206;
+  --tool-edge: #5b3f0e;
+  --tool-ink: #e0b878;
+  --tool-on-bg: #3a2500;
+  --tool-on-edge: #ff9f1a;
+  --tool-on-ink: #ffe2b8;
+  --paper-bg: #050a14;
+  --paper-line: #1a4163;
+  --paper-ink: #cfffff;
+  --paper-hint: #4aa8b8;
+  --paper-rule: #f2503f;
+  --stamps-ink: #cfffff;
+  --stamps-paper: #0b1822;
+  --stamps-field: #050a14;
+  --stamps-edge: #3ca1b5;
+  --stamps-face: #0b1822;
+  --stamps-hatch: transparent;
+  --stamps-shadow: rgba(0, 229, 255, 0.35);
 }

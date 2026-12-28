@@ -151,3 +151,10 @@ export function sanitizeDraftHtml(
   const clean = walk(doc.body);
   return draftToText(clean).trim() ? clean : "";
 }
+
+/** Cleans a note. Notes hold no marks, because those belong to notes on the text. */
+export const cleanNote = (html: string): string => sanitizeDraftHtml(html, false);
+
+/** Cleans something pasted into a note. Colours that would be hard to read are left out. */
+export const cleanPastedNote = (html: string): string =>
+  sanitizeDraftHtml(pasteHtml(html), false, true, true);

@@ -3,6 +3,7 @@ import type { Card } from "../../model/types.ts";
 import { fmtWords } from "../../model/words.ts";
 import { useStory } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
+import { SceneTools } from "./SceneTools.tsx";
 import styles from "./WordMeter.module.css";
 
 const wordsIn = (cards: Card[]) => cards.reduce((n, card) => n + (card.words ?? 0), 0);
@@ -13,6 +14,7 @@ export function ViewBar({ view, onOpenCount }: { view: string; onOpenCount: () =
     <div className={styles.bar}>
       <span>This view</span>
       <b>{view}</b>
+      <SceneTools />
       <WordMeter onOpenCount={onOpenCount} />
     </div>
   );

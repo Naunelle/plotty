@@ -4,7 +4,7 @@ import { useProject, useProjectSnapshot } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
 import { usePopup } from "../../ui/usePopup.ts";
 import styles from "./SaveStatus.module.css";
-import { useSecondClick } from "./useSecondClick.ts";
+import { useSecondClick } from "../../ui/useSecondClick.ts";
 
 const timeOf = (at: number) =>
   new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });

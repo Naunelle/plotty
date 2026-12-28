@@ -1,0 +1,102 @@
+.tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: 4px 0 12px;
+}
+
+.new {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.only {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.place {
+  position: relative;
+  padding-left: 18px;
+  transition: opacity 0.15s;
+}
+
+.place[data-dimmed="true"] {
+  opacity: 0.3;
+}
+
+.place[data-drop]::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--select);
+}
+
+.place[data-drop="before"]::before {
+  top: -4px;
+}
+
+.place[data-drop="after"]::before {
+  bottom: -4px;
+}
+
+.grip {
+  position: absolute;
+  top: 8px;
+  left: 1px;
+  width: 14px;
+  color: var(--ink-disabled);
+  cursor: grab;
+  font-size: 15px;
+  line-height: 1;
+  text-align: center;
+  user-select: none;
+}
+
+.chapter {
+  margin: 0 0 2px 2px;
+  color: var(--ink-muted);
+  font-size: 10.5px;
+}
+
+.card {
+  --thread-bg: color-mix(in srgb, var(--own) 90%, black);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--own-edge);
+  border-radius: 10px;
+  background: var(--own);
+}
+
+.head,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row {
+  flex-wrap: wrap;
+}
+
+.stamps {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-left: auto;
+}

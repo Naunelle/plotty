@@ -1,10 +1,7 @@
 /* What the app does when something happens to the whole page. */
 import { useEffect } from "react";
 import type { Project } from "../../state/project.ts";
-
-const isTyping = (target: EventTarget | null): boolean =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable || target.matches("input, textarea, select"));
+import { isTyping } from "../../ui/isTyping.ts";
 
 /** Ctrl or Cmd with Z, Shift+Z or Y. Text fields keep their own undo. */
 export function useUndoKeys(project: Project): void {

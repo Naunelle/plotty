@@ -1,10 +1,15 @@
 import type { ComponentType } from "react";
 import { VIEWS } from "../../storage/preferences.ts";
+import type { ChapterScope } from "../../model/types.ts";
+import { ScenesView } from "../scenes/ScenesView.tsx";
 import { NotMovedYet } from "./NotMovedYet.tsx";
 
-interface ViewProps {
+export interface ViewProps {
   /** The view's own name. */
   name: string;
+  /** The chapters that are chosen. */
+  scope: ChapterScope;
+  setScope: (scope: ChapterScope) => void;
 }
 
 export interface View {
@@ -12,5 +17,9 @@ export interface View {
   component: ComponentType<ViewProps>;
 }
 
+const moved: Record<string, View["component"]> = {
+  Scenes: ScenesView,
+};
+
 /** Every view, by the name on its tab. A view replaces NotMovedYet when it moves over. */
-export const views: View[] = VIEWS.map((id) => ({ id, component: NotMovedYet }));
+export const views: View[] = VIEWS.map((id) => ({ id, component: moved[id] ?? NotMovedYet }));

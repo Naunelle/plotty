@@ -1,0 +1,157 @@
+.placed {
+  padding: 2px 6px;
+  border: 1px solid var(--unplaced-edge);
+  border-radius: 6px;
+  background: var(--unplaced-bg);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.placed[data-placed="true"] {
+  border-color: var(--placed-edge);
+  background: var(--placed-bg);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  padding: 1px 2px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.colour {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--swatch-edge);
+  border-radius: 3px;
+  background: var(--own);
+  cursor: pointer;
+}
+
+.colour[data-own="true"] {
+  border: 2px solid var(--ink-strong);
+}
+
+.moves {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.moves button:disabled {
+  opacity: 0.35;
+}
+
+.words {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.words input,
+.threads input {
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.words input {
+  width: 80px;
+}
+
+.threads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 4px;
+  font-size: 12px;
+}
+
+.threads form {
+  display: flex;
+  gap: 6px;
+}
+
+.threads input {
+  width: 110px;
+}
+
+.thread {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--thread-bg, var(--surface-hover));
+}
+
+.thread button {
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.more summary {
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.more[open] summary {
+  margin-bottom: 4px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.links a {
+  max-width: 100%;
+  padding: 1px 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--info-bg);
+  color: var(--accent);
+  font-size: 11px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.passages {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 12px;
+}
+
+.passages li {
+  margin: 5px 0;
+}
+
+.passages q {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.passageThread {
+  color: var(--saved-ink);
+}
+
+.none {
+  color: var(--ink-disabled);
+}

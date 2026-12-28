@@ -1,0 +1,144 @@
+.window {
+  position: fixed;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab {
+  align-self: flex-start;
+  height: 21px;
+  margin-left: 12px;
+  padding: 3px 10px;
+  border: 1px solid var(--own-edge);
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  background: color-mix(in srgb, var(--own) 93%, black);
+  color: var(--ink-soft);
+  cursor: move;
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  touch-action: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 30px;
+  border: 1px solid var(--own-edge);
+  border-radius: 3px;
+  background: var(--own);
+  box-shadow: var(--shadow-window);
+}
+
+.bar {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  padding: 5px 8px 0;
+  cursor: move;
+  touch-action: none;
+}
+
+.hint {
+  padding: 2px 12px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* The hole of an index card, in a wider strip that is easier to grab. */
+.hole {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 60px);
+  width: 120px;
+  height: 30px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.hole::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--page);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.corner {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-soft);
+  cursor: nwse-resize;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+}
+
+.editor {
+  --thread-bg: color-mix(in srgb, var(--own) 90%, black);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 2px 12px 4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--paper-rule);
+}
+
+.head input {
+  padding: 3px 7px;
+  border: 1px solid var(--own-edge);
+  border-radius: 3px;
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0 6px;
+}
+
+.delete {
+  margin-left: auto;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 6px;
+  max-height: 36%;
+  margin-top: 6px;
+  overflow-y: auto;
+}

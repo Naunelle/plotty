@@ -1,0 +1,31 @@
+/* What the parts of the page share besides the story: the scene in focus, filters and open windows. */
+import { createContext, useContext } from "react";
+import { useColours } from "./useColours.ts";
+import { useFilters } from "./useFilters.ts";
+import { useFocus } from "./useFocus.ts";
+import { useScenesLayout } from "./useScenesLayout.ts";
+import { useSceneWindow } from "./useSceneWindow.ts";
+import { useStamps } from "./useStamps.ts";
+
+/** Lives as long as the page, so that a view finds everything as it was left. */
+export function useWorkspaceState() {
+  const focus = useFocus();
+  return {
+    focus,
+    filters: useFilters(),
+    colours: useColours(),
+    stamps: useStamps(),
+    sceneWindow: useSceneWindow(focus),
+    scenesLayout: useScenesLayout(),
+  };
+}
+
+type Workspace = ReturnType<typeof useWorkspaceState>;
+
+export const WorkspaceContext = createContext<Workspace | null>(null);
+
+export function useWorkspace(): Workspace {
+  const workspace = useContext(WorkspaceContext);
+  if (!workspace) throw new Error("useWorkspace needs a WorkspaceContext above it");
+  return workspace;
+}

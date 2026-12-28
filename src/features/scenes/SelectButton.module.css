@@ -1,0 +1,14 @@
+/* Lies over the scene and lets the mouse through. Its click reaches the scene by bubbling. */
+.select {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  pointer-events: none;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--select);
+}
