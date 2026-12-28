@@ -1,0 +1,82 @@
+# Scenes
+
+Every scene of the story under its chapter, to plan and arrange. It has two forms: **Overview**, a board with a column for each chapter, and **Detail**, a page of scenes in full. Detail shows either **Cards** or a **List**. It opens on Overview.
+
+The [tag filter](shared-windows.md#tag-filter) is above Overview and Cards. The view follows the chapter bar. Clicking, selecting, keys and the menu are as in [Rules for every view](common-rules.md).
+
+## Overview
+
+Each chapter is a column, 280 pixels wide, in the order of the story. When only one chapter shows, its column may be up to 640 wide. The heading has the chapter's title, colour and number of scenes.
+
+A column has two parts, "Scenes" for the placed ones and "Unplaced", each in story order. An empty one says "No cards". A long column scrolls by itself.
+
+- A scene is a small card with its title, which can be edited there, a "⋮⋮" grip and its stamps.
+- Between any two scenes, and above the first, "+" shows when the pointer comes near or it gets the focus. It adds a scene named "New Card" there, placed or unplaced like that part.
+- Double-clicking a scene goes to it in Cards. "Open" in the menu and `Return` open Edit scene.
+
+### Folding and moving around
+
+With more than one chapter showing:
+
+- Clicking a heading folds the column into an upright strip 40 pixels wide, with its title and number of scenes. Clicking the strip unfolds it. At first every chapter is unfolded.
+- "Expand all" and "Collapse all" do it for every chapter.
+- "Jump to..." and a row of small squares, one for each chapter, unfold a chapter and scroll to it.
+
+The board scrolls sideways. With no scene field in use, `←` and `→` scroll it by 60 pixels.
+
+### Dragging
+
+A scene is dragged by its grip.
+
+- Onto the top or bottom half of a scene: before or after it, in that chapter, and placed or unplaced like it. A line shows where.
+- Onto the rest of a part: at the end of that part.
+- Onto a folded strip: placed, at the end of that chapter, which stays folded.
+- Near an edge of the board or a column, it scrolls: within 56 pixels of the sides, or 48 of the top and bottom.
+
+## Cards
+
+Scenes in full, under the headings of their chapters. Clicking a heading folds or unfolds its chapter. The heading stays at the top while its chapter scrolls. What is folded is remembered on this device, separately from Overview.
+
+### Wide and narrow
+
+- **Wide,** with at least 735 pixels free: two columns that scroll separately. At the left are the chapters with their placed scenes. A chapter without any says "No placed scenes yet. Drop a scene here." At the right is "Unplaced" with the number of scenes, each with the name of its chapter, or "No unplaced scenes."
+- **Narrow:** one column. Unplaced scenes are in a dashed block, "Unplaced (3)", at the end of their chapter. "Show only unplaced" hides the placed ones.
+
+Once wide, it goes back to narrow only below 685 pixels, so that it doesn't flicker. The scene text panel takes away from the free width.
+
+### A card
+
+It has the scene's colour, and holds:
+
+- "Placed" or "Unplaced", "★" for a major turning point, the title, the colour dot, and "↑" and "↓", which swap it with the scene before or after it in the same group.
+- The summary, as formatted text.
+- "Words", with the stamps and "+ Stamp" beside it. For a scene with text the count can't be typed in.
+- Its threads, as in [Edit scene](shared-windows.md#edit-scene).
+- "Jotter", folded: the scene's notes, which say "Jot ideas, quotes or citations here..." when empty, and the links in them.
+- "Passage notes (3)", folded, when there are any.
+- Delete, which needs a second click within 3 seconds.
+- "Tags": its tags, each with "×", and a field "+ tag". `Return` adds the tag with that name, and makes a new one if there is none. The field suggests the tags it doesn't have.
+
+Everything is saved as it is typed. Pressing a key inside a card never moves or deletes the scene.
+
+### Adding and moving
+
+- "+ New Card" adds an unplaced scene, "New Card", at the end of the first chapter that shows, and scrolls to it.
+- "+" between cards adds one there, as in Overview.
+- Cards are dragged by their grip, onto the top or bottom half of another card, onto "Unplaced", onto the empty strip of a chapter, or onto the heading of a folded chapter, which adds it at the end as placed.
+
+## List
+
+The same as Cards, with the same groups, folding and widths, but one line for each scene: a mark in its colour, its title, its stamps, and "Unplaced" or its chapter. Rows can be selected, dragged as a whole, and have the menu with stamps. With nothing to show it says "No scenes to show."
+
+## Going to a scene
+
+When another part of the app opens a scene here, its chapter is unfolded, the page scrolls to it, and a ring marks it for 1.5 seconds.
+
+## Checks
+
+- Dragging an unplaced scene between two placed ones in another chapter places it there, in that chapter.
+- Dropping a scene on a folded chapter puts it last, and the chapter stays folded.
+- Pressing `Delete` with two scenes selected in List removes both, and Undo brings both back to their places.
+- Typing "u" in a title doesn't unplace the scene.
+- Folding chapter 2 in Cards and reloading keeps it folded.

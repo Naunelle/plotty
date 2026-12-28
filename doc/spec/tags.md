@@ -1,0 +1,85 @@
+# Tags
+
+The library of every tag in the book: characters, places, objects or whatever the writer wants to follow. It finds their names in the text of the scenes and helps to tag them. What a tag is, how names are found, and what references and decisions are is in [Story model](story-model.md#tags).
+
+It is a view of its own, and also opens over any other view as "Tags library", with "Close" and `Escape`. It always covers the whole story, and says so when only some chapters are chosen.
+
+It has "Tag library", three tabs, "By tag", "By reference" and "Unassigned", which shows a number when there is something, and "Scan text…".
+
+## By tag
+
+### The list
+
+Tags grouped by type, each with its colour and the number of scenes that have it. Tags without a type come last, under "No type", or under "Tags" when no tag has a type. "Search tags…" looks in names and other names. If nothing fits it says "No tag matches." "+ New tag" opens a field "Tag name, then Enter".
+
+With no tags it says "No tags yet. Add one with + New tag, or tag a scene from the Scenes tab or by selecting a name in the Text tab."
+
+### One tag
+
+- **"Rename":** `Return` or leaving the field saves, and `Escape` cancels. The name of another tag is refused: "Another tag is already called “Mara”."
+- **"Type":** any word, with suggestions from the types in use. Empty means none.
+- **"Colour":** six colours, or any other.
+- **"Merge into…":** a menu of the other tags. Choosing one asks for a second click, and then gives all of this tag's scenes and names to that one. It says "Merged “A” into “B”. Its names are now aliases of “B”."
+- **"Delete":** becomes "Delete tag from 4 scenes?" for 3 seconds, and deletes on the second click.
+- **"Names & aliases":** the name and the other names, each with how often it is found in the text of all scenes. "+ alias" adds one and "×" removes one. If another tag has the same name, a line says that it is also a name of that tag, so that scans list it under By reference and don't tag with it.
+
+### Its scenes
+
+Below that, "Scenes — 4 tagged, 2 found in text but not tagged".
+
+- Each row shows the chapter with the scene's number in it, its title, and the form found most often with its count, such as "Miss Quill ×3". Clicking a row opens the scene in Edit scene.
+- **Tagged** scenes come first. Each shows the passage of its tag, which can be edited, and "×" to untag it. An empty passage means the whole scene.
+- **Found but not tagged** scenes stand out and have "Tag scene". "Tag all 2" does them all. The passage is the form found most often.
+- With none it says "No scene has this tag yet."
+
+## By reference
+
+Words that could mean more than one tag, such as "the girl" or "her". They are never tagged automatically.
+
+"Add a reference, e.g. the girl" and "Add" make one. Each shows the words, the number of scenes with it or "not found in text", and:
+
+- **"could mean":** the tags it could stand for. "+ tag" adds one and "×" removes one.
+- **What to do with it:**
+  - **"Ignore":** nothing.
+  - **"Review"** starts on: "5 scenes · 2 unresolved". "Review 5 scenes" lists them, each with the first place it occurs and 70 characters on both sides, a button for each tag, and "Neither". Choosing a tag records the decision and tags the scene. Without any tags it says "Add the tags it could mean first."
+  - **"Assign":** for a reference that always means one tag. "Tag 3 scenes as Mara" tags all scenes with it. When there is nothing left it says "Every scene with this reference already has the tag." With no tag or several it says "Assign needs exactly one tag under "could mean". Add or remove candidates."
+- "×" removes the reference and its decisions. Tags already given stay.
+
+Below them:
+
+- **"Names shared by more than one tag":** each with the number of scenes and its tags, which open on a click. "Not tagged automatically. Remove the duplicate alias to fix."
+- **"Dismissed words (3)",** folded, each with "Restore".
+
+With nothing at all it says "No references yet."
+
+## Unassigned
+
+"Capitalised words found in two or more scenes that belong to no tag. Nothing is tagged until you choose." Each has its number of scenes and:
+
+- **"New tag…":** asks for a type and makes the tag.
+- **"Add to existing…":** a menu of tags. The word becomes another name of the one chosen.
+- **"Dismiss":** hides it for good. It can be restored under By reference.
+
+Making a tag doesn't tag scenes. It then opens under By tag, where the scenes are listed as found but not tagged. With none it says "Nothing to suggest."
+
+How words are found, in the text of each scene:
+
+1. Take every run of words that begin with a capital letter, on the same line. An apostrophe may be part of a word. A final "'s" is left out.
+2. At the start of a sentence, take off a first word that is a common one, such as "The" or "When". Leave out a run that had only one word, because any word there has a capital.
+3. Leave out common words, runs of less than 2 characters, names and other names of tags, and references.
+4. Keep those in at least two scenes. Order them by the number of scenes, and then by name. Show at most 60.
+
+The common words are: the, a, an, and, but, so, she, he, it, they, then, when, as, if, in, on, at, of, to, i, we, you, his, her, their, this, that, there, what, why, how, who, after, before, while, with, for, not, no, yes, oh, now, just, one, all, my, me, our, your, its, them, him, us, or, by, from, is, was.
+
+## Scan text
+
+A preview of every scene that mentions a tag and doesn't have it: the tag, the scene and the form found. All are ticked. It says "12 of 14 selected", with "All" and "None". "Tag selected" tags the ticked ones, each with the form found most often as its passage, as one step of Undo. With none it says "Every scene that mentions a tag is already tagged."
+
+Only the text of scenes is searched, not titles, summaries or notes.
+
+## Checks
+
+- With tags "Mara" and "Mara Quill", the text "Mara Quill left" counts only for "Mara Quill".
+- Merging A into B, where a scene has both, leaves that scene with B once.
+- Giving two tags the other name "Ann" moves scenes with "Ann" to "Names shared by more than one tag".
+- A name such as "Tidewater" at the start of a sentence in two scenes, and nowhere else, isn't suggested. "Tidewater Inn" is.

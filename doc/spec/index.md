@@ -2,37 +2,41 @@
 
 This describes everything the app does, so that it can be built again from nothing by someone who has never seen the original or its code. It says what happens, not how to program it.
 
-**Status:** being written. Pages marked "soon" aren't here yet.
-
 ## What the app is
 
 Story Shape helps a writer plan and write a book. The writer makes scenes, arranges them in chapters, follows plot threads through them, tags people and places, and writes the text itself. The same story can be seen in nine views, such as a wheel, a list and an outline.
+
+It is meant as a new take on the architecture of stories. Its owner gives these reasons:
+
+- **The wheel** is there because many models of how stories work describe them as wheels or cycles. [Wheel](wheel.md#where-the-idea-comes-from) says which.
+- **The staves** are a chart of intensity by scene. The musical look is only one way to draw it.
+- **Chapters and beats differ in length,** as in any fiction. Nothing in the app may assume that they are equal, or suggest to the writer that they should be.
 
 It is a single web page that works without a server or an account. The story stays on the writer's device: it is autosaved in the browser, and saved for good by exporting it as a file.
 
 ## Pages
 
-| Page                                       | What it covers                                                 |      |
-| ------------------------------------------ | -------------------------------------------------------------- | ---- |
-| [Rules for every view](common-rules.md)    | Selection, keys, undo, touch, accessibility, requirements      | soon |
-| [Story model](story-model.md)              | Scenes, chapters, parts, threads, tags, words, and their rules |      |
-| [Story file format](story-file.md)         | The exact contents of a saved file                             |      |
-| [The page around the views](page-frame.md) | Tabs, title, files, autosave, chapter bar, Set up, tips        | soon |
-| [Shared windows](shared-windows.md)        | Edit scene, Colours, Stamps, filters, the scene menu           | soon |
-| [Writing text](writing-text.md)            | The rich text editor, notes on the text, the scene text panel  |      |
-| [Finding things](finding.md)               | All notes, Jotter, Find & replace                              |      |
-| [Importing a manuscript](import.md)        | Bringing in text from Scrivener or other programs              |      |
-| [Scenes](scenes.md)                        | Overview, Cards and List                                       | soon |
-| [Text](text.md)                            | The list of scenes beside a page for writing                   |      |
-| [Wheel](wheel.md)                          | The story as a circle, threads on the wheel, wheels by chapter |      |
-| [Book](book.md)                            | Parts and chapters as an outline                               |      |
-| [Threads](threads.md)                      | Rows, web, and the window for one thread                       |      |
-| [Tags](tags.md)                            | The tag library                                                | soon |
-| [Count](count.md)                          | Words, goals and targets                                       |      |
-| [Staves](staves.md)                        | Threads as music                                               |      |
-| [Ideas](ideas.md)                          | The board of quick notes and sketches                          |      |
-| [Appearance](appearance.md)                | The Paper and Neon looks, and every palette                    | soon |
-| [Open questions](open-questions.md)        | What was inferred, and what the owner may still decide         | soon |
+| Page                                       | What it covers                                                 |
+| ------------------------------------------ | -------------------------------------------------------------- |
+| [Rules for every view](common-rules.md)    | Selection, keys, undo, touch, accessibility, requirements      |
+| [Story model](story-model.md)              | Scenes, chapters, parts, threads, tags, words, and their rules |
+| [Story file format](story-file.md)         | The exact contents of a saved file                             |
+| [The page around the views](page-frame.md) | Tabs, title, files, autosave, chapter bar, Set up, tips        |
+| [Shared windows](shared-windows.md)        | Edit scene, Colours, Stamps, filters, the scene menu           |
+| [Writing text](writing-text.md)            | The rich text editor, notes on the text, the scene text panel  |
+| [Finding things](finding.md)               | All notes, Jotter, Find & replace                              |
+| [Importing a manuscript](import.md)        | Bringing in text from Scrivener or other programs              |
+| [Scenes](scenes.md)                        | Overview, Cards and List                                       |
+| [Text](text.md)                            | The list of scenes beside a page for writing                   |
+| [Wheel](wheel.md)                          | The story as a circle, threads on the wheel, wheels by chapter |
+| [Book](book.md)                            | Parts and chapters as an outline                               |
+| [Threads](threads.md)                      | Rows, web, and the window for one thread                       |
+| [Tags](tags.md)                            | The tag library                                                |
+| [Count](count.md)                          | Words, goals and targets                                       |
+| [Staves](staves.md)                        | Threads as music                                               |
+| [Ideas](ideas.md)                          | The board of quick notes and sketches                          |
+| [Appearance](appearance.md)                | The Paper and Neon looks, and every palette                    |
+| [Open questions](open-questions.md)        | What was inferred, and what the owner may still decide         |
 
 ## How to read it
 

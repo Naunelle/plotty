@@ -10,7 +10,7 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 | **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                               |
 | **Part**    | id, name, its chapters, notes                                                                                                                                                                              |
 | **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, threads, tags, place on the outer track, and a mark for a major turning point |
-| **Thread**  | name, colour, notes, whether it is resolved, and a row number that is only kept (see "Kept but not used")                                                                                                  |
+| **Thread**  | name, colour, notes, whether it is resolved, and a row number                                                                                                                                              |
 | **Tag**     | id, name, type, colour, other names                                                                                                                                                                        |
 | **Idea**    | id, type, words, drawing, place on the board, status, colour                                                                                                                                               |
 
@@ -93,6 +93,10 @@ When a passage note is given a thread, the scene joins that thread, and the link
 - **Deleting** removes the thread and all its links. Scenes stay. Passage notes stay, without a thread.
 - Two threads become one only through Find & replace, which is described in [Finding things](finding.md#replacing-thread-names).
 
+### Row number
+
+Each thread has a whole number from 0, saved with the story, which gives its level in Web. A new thread, or one without a number, takes the smallest one that is free.
+
 ### Colours
 
 A thread without a chosen colour gets one from its name, so that it is the same in every view and every time. Go through the name's UTF-16 code units with a running number that starts at 0: multiply by 31, add the code unit, and keep the lowest 32 bits as an unsigned number. The remainder after dividing by 8 picks from the thread palette in [Appearance](appearance.md#threads).
@@ -162,4 +166,4 @@ A placed scene without a colour of its own takes one of four colours in every vi
 
 ## Kept but not used
 
-The app keeps these in the file but never changes or shows them: a thread's row number, a scene's old position number, extra fields from newer versions, and the notes on an idea.
+The app keeps these in the file but never changes or shows them: a scene's old position number, extra fields from newer versions, and the notes on an idea.

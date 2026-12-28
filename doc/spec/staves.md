@@ -1,6 +1,8 @@
 # Staves
 
-The threads of the story as music. Each thread is a stave of five lines, each of its scenes is a note, and the height of a note is how strongly the thread is felt there.
+A chart of intensity by scene, drawn as music. It shows where each thread is strong or weak, and where the whole story rises and falls. The musical look is a choice of style and carries no meaning of its own.
+
+Each thread is a stave of five lines, each of its scenes is a note, and the height of a note is how strongly the thread is felt there.
 
 It is marked as an experiment in its help. With no threads that have scenes it says "No threads yet — add a thread to a scene to see it here."
 
