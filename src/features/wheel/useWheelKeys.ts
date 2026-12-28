@@ -37,16 +37,16 @@ export function useWheelKeys(placed: Card[], scenes: SceneSelection) {
     focusScene(id);
   };
 
-  // Escape clears the selection too, which draws the view again in the middle of the key press.
-  // This listener stays in place while that happens, so it isn't skipped.
+  // Escape clears the selection too. Each of the two draws the view again, which replaces the key
+  // listeners, and one replaced during its own phase is skipped. So this one uses the earlier phase.
   useEffect(() => {
     const closeOnEscape = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || isTyping(e.target)) return;
       setPinned([]);
       hover(null);
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("keydown", closeOnEscape, true);
+    return () => window.removeEventListener("keydown", closeOnEscape, true);
   }, []);
 
   useEffect(() => {
