@@ -1,6 +1,5 @@
 .window {
   position: fixed;
-  z-index: 400;
   display: flex;
   flex-direction: column;
 }

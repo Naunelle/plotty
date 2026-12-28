@@ -1,6 +1,7 @@
 /* Finding and replacing words anywhere in the story. */
 import { draftPieces, mapDraftText } from "./drafts.ts";
 import type { Story } from "./story.ts";
+import { bookNote, chapterNote, partNote, type StoryNote } from "./storyNotes.ts";
 import type { Card } from "./types.ts";
 import { wholeWords } from "./wholeWords.ts";
 
@@ -57,10 +58,13 @@ const replaced = (names: string[], from: string, to: string) => [
   ...new Set(names.map((name) => (name === from ? to : name))),
 ];
 
-/** A note that is kept by the id of what it belongs to. */
-const withNote = (notes: Record<string, string> | undefined, id: string, note: string) => ({
-  ...notes,
-  [id]: note,
+const noteText = (label: string, { name, value, write }: StoryNote): Text => ({
+  label,
+  of: name,
+  cardId: null,
+  value,
+  kind: formatted,
+  write,
 });
 
 const isLabel = ({ type }: { type: string }) => type !== "Thread" && type !== "TagLink";
@@ -200,32 +204,9 @@ export const SEARCH_PLACES: SearchPlace[] = [
     id: "bookNotes",
     label: "Chapter, part & book notes",
     texts: ({ data }) => [
-      ...data.chapters.map(({ id, title }) => ({
-        label: "Chapter note",
-        of: title,
-        cardId: null,
-        value: data.chapterNotes?.[id] ?? "",
-        kind: formatted,
-        write: (story: Story, value: string) =>
-          story.with({ chapterNotes: withNote(story.data.chapterNotes, id, value) }),
-      })),
-      ...(data.parts ?? []).map(({ id, name }) => ({
-        label: "Part note",
-        of: name,
-        cardId: null,
-        value: data.partNotes?.[id] ?? "",
-        kind: formatted,
-        write: (story: Story, value: string) =>
-          story.with({ partNotes: withNote(story.data.partNotes, id, value) }),
-      })),
-      {
-        label: "Book note",
-        of: "",
-        cardId: null,
-        value: data.bookNotes ?? "",
-        kind: formatted,
-        write: (story: Story, value: string) => story.with({ bookNotes: value }),
-      },
+      ...data.chapters.map((ch) => noteText("Chapter note", chapterNote(data, ch))),
+      ...(data.parts ?? []).map((part) => noteText("Part note", partNote(data, part))),
+      { ...noteText("Book note", bookNote(data)), of: "" },
     ],
   },
   {

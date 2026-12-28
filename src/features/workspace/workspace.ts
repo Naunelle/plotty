@@ -3,6 +3,8 @@ import { createContext, useContext } from "react";
 import { useColours } from "./useColours.ts";
 import { useFilters } from "./useFilters.ts";
 import { useFind } from "./useFind.ts";
+import { useJotter } from "./useJotter.ts";
+import { useLayers } from "./useLayers.ts";
 import { useFocus } from "./useFocus.ts";
 import { useNotes } from "./useNotes.ts";
 import { useScenesLayout } from "./useScenesLayout.ts";
@@ -22,6 +24,8 @@ export function useWorkspaceState() {
     notes: useNotes(),
     find: useFind(),
     sceneWindow: useSceneWindow(focus),
+    jotter: useJotter(),
+    layers: useLayers(),
     scenesLayout: useScenesLayout(),
   };
 }

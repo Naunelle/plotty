@@ -47,3 +47,12 @@
   --tool-on-edge: var(--stamps-tool-on-edge);
   --tool-on-ink: var(--stamps-tool-on-ink);
 }
+
+.jotter {
+  --tool-bg: var(--jotter-bg);
+  --tool-edge: var(--jotter-edge);
+  --tool-ink: var(--jotter-ink);
+  --tool-on-bg: var(--jotter-on-bg);
+  --tool-on-edge: var(--jotter-ink);
+  --tool-on-ink: var(--jotter-on-ink);
+}

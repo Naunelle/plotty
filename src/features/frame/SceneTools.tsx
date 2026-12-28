@@ -5,12 +5,25 @@ import styles from "./SceneTools.module.css";
 
 /** The scene in focus, and the windows that work on it. */
 export function SceneTools() {
-  const { focus, stamps, sceneWindow } = useWorkspace();
+  const { focus, stamps, sceneWindow, jotter, layers } = useWorkspace();
   const { scene } = focus;
+  const open = [
+    { id: "sceneWindow", ...sceneWindow },
+    { id: "jotter", ...jotter },
+  ].filter(({ isOpen }) => isOpen);
+  const bringBack = () => {
+    for (const each of open) {
+      each.bringBack();
+      layers.raise(each.id);
+    }
+  };
   return (
     <span className={styles.tools}>
-      {sceneWindow.isOpen && (
-        <Button title="Slide the Edit scene window fully into view" onClick={sceneWindow.bringBack}>
+      {open.length > 0 && (
+        <Button
+          title="Slide the Jotter and Edit scene windows fully into view and bring them to the front"
+          onClick={bringBack}
+        >
           Bring back
         </Button>
       )}
@@ -32,6 +45,15 @@ export function SceneTools() {
         onClick={stamps.toggle}
       >
         Stamps
+      </button>
+      <button
+        type="button"
+        className={`${styles.tool} ${styles.jotter}`}
+        aria-pressed={jotter.isOpen}
+        title="Show or hide the Jotter: notes on a scene, a chapter, a part or the whole book"
+        onClick={jotter.toggle}
+      >
+        Jotter
       </button>
       <button
         type="button"

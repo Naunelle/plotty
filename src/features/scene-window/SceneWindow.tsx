@@ -1,11 +1,8 @@
-import type { CSSProperties } from "react";
 import type { Card } from "../../model/types.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
 import { DeleteButton } from "../../ui/DeleteButton.tsx";
-import { useDrag } from "../../ui/useDrag.ts";
-import { screenSize, useScreenSize } from "../../ui/useScreenSize.ts";
-import { resizedBox, shownBox } from "../../ui/windowBox.ts";
+import { useBoxDrags } from "../../ui/useBoxDrags.ts";
 import { MoveButtons } from "../scene-fields/MoveButtons.tsx";
 import { ColourButton, MajorStar, PlacedSelect, TitleField } from "../scene-fields/SceneHead.tsx";
 import { PassageNoteList, SummaryField } from "../scene-fields/SceneNotes.tsx";
@@ -15,41 +12,18 @@ import { useShownColours } from "../workspace/useShownColours.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
 import styles from "./SceneWindow.module.css";
 
+const LIMITS = { w: { min: 320, max: 1000 }, h: { min: 160, max: 1000 } };
+
 /** The colours of the window while there is no scene in it. */
 const EMPTY = { "--own": "var(--tool-on-bg)", "--own-edge": "var(--tool-on-edge)" };
 
 /** Edits the scene in focus, in a window that looks like an index card. */
 export function SceneWindow() {
   const { sceneWindow, focus } = useWorkspace();
-  const screen = useScreenSize();
   const coloursOf = useShownColours();
   const { scene } = focus;
-  const shown = shownBox(sceneWindow.box, screen);
+  const { place, move, resize, resizeHeight } = useBoxDrags(sceneWindow, LIMITS);
 
-  const { setBox, keepBox } = sceneWindow;
-  const move = useDrag({
-    start: () => ({ ...sceneWindow.box, x: shown.x, y: shown.y }),
-    moved: (box, dx, dy) => {
-      const { x, y } = shownBox({ ...box, x: box.x + dx, y: box.y + dy }, screenSize());
-      return { ...box, x, y };
-    },
-    onMove: setBox,
-    onEnd: keepBox,
-  });
-  const resize = useDrag({
-    start: () => shown,
-    moved: (box, w, h) => resizedBox(box, { w, h }, screenSize()),
-    onMove: setBox,
-    onEnd: keepBox,
-  });
-  const resizeHeight = useDrag({
-    start: () => shown,
-    moved: (box, _across, h) => resizedBox(box, { w: 0, h }, screenSize()),
-    onMove: setBox,
-    onEnd: keepBox,
-  });
-
-  const place: CSSProperties = { left: shown.x, top: shown.y, width: shown.w, height: shown.h };
   return (
     <section
       className={styles.window}
