@@ -3,6 +3,7 @@ import { Trait } from "../entity.ts";
 import { readScene, type SceneText } from "../sceneText.ts";
 import { STOP_WORDS } from "../stopWords.ts";
 import { Tag, tagKey } from "../tag.ts";
+import { linkTo } from "../traits/taggable.ts";
 import type { Card, ProjectScan, ScanResult, StoryState, TagRef } from "../types.ts";
 import { wholeWords } from "../wholeWords.ts";
 
@@ -11,6 +12,11 @@ interface TagForm {
   form: string;
   tagIds: Set<string>;
   ref: TagRef | null;
+}
+
+interface FoundTag {
+  tagId: string;
+  forms: { form: string; count: number }[];
 }
 
 const CAPITALISED = /\p{Lu}[\p{L}'\u2019]*(?:[ \t]+\p{Lu}[\p{L}'\u2019]*)*/gu;
@@ -87,6 +93,17 @@ export class TagSearch<Self> extends Trait<Pick<StoryState, "cards" | "tagLib" |
 
   inScene(card: Card, texts?: SceneText[]): ScanResult {
     return this.inText(readScene(card, texts));
+  }
+
+  /** The tags named in a scene that it doesn't have yet, with their most used name first. */
+  newInScene(card: Card): FoundTag[] {
+    const { matches } = this.inScene(card);
+    return [...new Set(matches.map((m) => m.tagId))]
+      .filter((tagId) => !card.tags.some(linkTo(tagId)))
+      .map((tagId) => ({
+        tagId,
+        forms: matches.filter((m) => m.tagId === tagId).sort((a, b) => b.count - a.count),
+      }));
   }
 
   inStory(texts?: SceneText[]): ProjectScan {

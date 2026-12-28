@@ -50,6 +50,24 @@ export function mapDraftText(draft: string, fn: (text: string) => string): strin
     .join("");
 }
 
+const markTag = (noteId: string) => `<mark data-n="${noteId}">`;
+
+export const hasMark = (draft: string | null | undefined, noteId: string): boolean =>
+  !!draft?.includes(markTag(noteId));
+
+/** Takes a note's highlight off its words. A highlight inside another keeps its own end. */
+export function withoutMark(draft: string, noteId: string): string {
+  const open: string[] = [];
+  return draft
+    .split(/(<mark[^>]*>|<\/mark>)/)
+    .filter((part) => {
+      if (part.startsWith("<mark")) open.push(part);
+      const ownTag = part === "</mark>" ? open.pop() : part;
+      return ownTag !== markTag(noteId);
+    })
+    .join("");
+}
+
 export function orderNotesByText(
   notes: Critique[] | null | undefined,
   draft: string | null | undefined,

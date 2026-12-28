@@ -4,9 +4,9 @@ import { hashColorIndex } from "../colours.ts";
 import { Trait, type Host } from "../entity.ts";
 import { uid } from "../id.ts";
 import { filterKept, mapKept, renameKey, withoutKey, type Records } from "../lists.ts";
-import { changeScene, changeScenes } from "../scene.ts";
+import { Scene, changeScene, changeScenes } from "../scene.ts";
 import { inThread } from "../traits/taggable.ts";
-import type { Card, StoryState } from "../types.ts";
+import type { Card, CardTag, StoryState } from "../types.ts";
 import type { SceneOrder } from "./sceneOrder.ts";
 
 type HasThreads = Pick<
@@ -49,13 +49,12 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
     const name = to.trim();
     const { cards, threads } = this.data;
     if (!name || name === from || threads.includes(name)) return this.unchanged();
-    const { colours } = this.config;
     const records = this.records((record) => renameKey(record, from, name));
     return this.host.with({
       ...records,
       threads: mapKept(threads, (t) => (t === from ? name : t)),
       threadColors: {
-        [name]: colours[hashColorIndex(from) % colours.length],
+        [name]: this.defaultColour(from),
         ...records.threadColors,
       },
       cards: changeScenes(cards, (scene) =>
@@ -149,11 +148,9 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
     return this.host.with({ cards });
   }
 
-  /** Links a scene because one of its passage notes belongs to the thread. */
-  linkByNote(cardId: string, name: string): Self {
-    const { cards } = this.data;
-    if (!name || !cards.some((c) => c.id === cardId)) return this.unchanged();
-    const linked = changeScene(cards, cardId, (scene) =>
+  private linked(cards: Card[], cardId: string, name: string): Card[] {
+    if (!name || !cards.some((c) => c.id === cardId)) return cards;
+    const next = changeScene(cards, cardId, (scene) =>
       scene.tags.has(inThread(name))
         ? scene
         : scene.tags.add({
@@ -163,23 +160,71 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
             viaNote: true,
           }),
     );
-    return this.host.with({ cards: this.withRoles(linked, name) });
+    return this.withRoles(next, name);
+  }
+
+  private unlinked(cards: Card[], cardId: string, name: string): Card[] {
+    const byNote = (t: CardTag) => inThread(name)(t) && !!t.viaNote;
+    const card = cards.find((c) => c.id === cardId);
+    if (!name || !card?.tags.some(byNote)) return cards;
+    if (new Scene(card).passageNotes.mention(name)) return cards;
+    return changeScenes(cards, (scene) =>
+      scene.data.id === cardId
+        ? scene.tags.remove(byNote)
+        : scene.tags.change(inThread(name), (t) => ({ ...t, role: UNSETTLED })),
+    );
+  }
+
+  /** Links a scene because one of its passage notes belongs to the thread. */
+  linkByNote(cardId: string, name: string): Self {
+    return this.host.with({ cards: this.linked(this.data.cards, cardId, name) });
   }
 
   /** Removes such a link once no note needs it. Links made by hand stay. */
   unlinkByNote(cardId: string, name: string): Self {
-    const byNote = inThread(name);
-    const isNoteLink = (scene: { tags: Card["tags"] }) =>
-      scene.tags.some((t) => byNote(t) && t.viaNote);
+    return this.host.with({ cards: this.unlinked(this.data.cards, cardId, name) });
+  }
+
+  private threadOfNote(cardId: string, noteId: string): string {
     const card = this.data.cards.find((c) => c.id === cardId);
-    if (!name || !card || !isNoteLink(card)) return this.unchanged();
-    if (card.critique?.some((n) => n.thread === name)) return this.unchanged();
+    return card?.critique?.find((n) => n.id === noteId)?.thread ?? "";
+  }
+
+  /** Moves a passage note to another thread, or to none with "". The scene's links follow. */
+  moveNote(cardId: string, noteId: string, name: string): Self {
+    const moved = changeScene(this.data.cards, cardId, (scene) =>
+      scene.passageNotes.change(noteId, { thread: name }),
+    );
+    const left = this.unlinked(moved, cardId, this.threadOfNote(cardId, noteId));
+    return this.host.with({ cards: this.linked(left, cardId, name) });
+  }
+
+  /** Deletes a passage note with its highlight, and the link to a thread that it made. */
+  deleteNote(cardId: string, noteId: string): Self {
+    const cards = changeScene(this.data.cards, cardId, (scene) =>
+      scene.draft.unmark(noteId).passageNotes.remove(noteId),
+    );
     return this.host.with({
-      cards: changeScenes(this.data.cards, (scene) =>
-        scene.data.id === cardId
-          ? scene.tags.remove((t) => byNote(t) && !!t.viaNote)
-          : scene.tags.change(byNote, (t) => ({ ...t, role: UNSETTLED })),
+      cards: this.unlinked(cards, cardId, this.threadOfNote(cardId, noteId)),
+    });
+  }
+
+  /** Comments on a scene's place in a thread. */
+  comment(cardId: string, name: string, comment: string): Self {
+    return this.host.with({
+      cards: changeScene(this.data.cards, cardId, ({ tags }) =>
+        tags.change(inThread(name), (t) => ({ ...t, comment })),
       ),
     });
+  }
+
+  /** The colour a thread is shown in. */
+  colourOf(name: string): string {
+    return this.data.threadColors?.[name] || this.defaultColour(name);
+  }
+
+  private defaultColour(name: string): string {
+    const { colours } = this.config;
+    return colours[hashColorIndex(name) % colours.length];
   }
 }

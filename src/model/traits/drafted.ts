@@ -1,5 +1,5 @@
 /* Something with written text and a word count. */
-import { draftWords, mapDraftText } from "../drafts.ts";
+import { draftWords, mapDraftText, withoutMark } from "../drafts.ts";
 import { Trait } from "../entity.ts";
 
 interface HasDraft {
@@ -15,10 +15,19 @@ export class Drafted<Self> extends Trait<HasDraft, Self> {
     return this.host.with(draftWords(this.data.draft) > 0 ? { draft, words: null } : { draft });
   }
 
+  private rewrite(change: (draft: string) => string): Self {
+    const draft = this.data.draft ?? "";
+    const next = change(draft);
+    return next === draft ? this.unchanged() : this.write(next);
+  }
+
   /** Changes the words between the tags. */
   revise(change: (text: string) => string): Self {
-    const draft = this.data.draft ?? "";
-    const next = mapDraftText(draft, change);
-    return next === draft ? this.unchanged() : this.write(next);
+    return this.rewrite((draft) => mapDraftText(draft, change));
+  }
+
+  /** Takes a note's highlight off its words. */
+  unmark(noteId: string): Self {
+    return this.rewrite((draft) => withoutMark(draft, noteId));
   }
 }

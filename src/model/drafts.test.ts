@@ -4,9 +4,11 @@ import {
   draftToText,
   draftWords,
   escHtml,
+  hasMark,
   isHtmlDraft,
   mapDraftText,
   orderNotesByText,
+  withoutMark,
 } from "./drafts.ts";
 
 test("isHtmlDraft looks for the editor's own tags", () => {
@@ -53,4 +55,14 @@ test("orderNotesByText follows the marks in the text, with unmarked notes last",
   expect(orderNotesByText(notes, draft).map((n) => n.id)).toEqual(["b", "a", "lost 1", "lost 2"]);
   expect(orderNotesByText([note("a"), note("b")], null).map((n) => n.id)).toEqual(["a", "b"]);
   expect(orderNotesByText(null, draft)).toEqual([]);
+});
+
+test("withoutMark takes off one highlight, also around or inside another", () => {
+  const draft = 'a <mark data-n="n1">b <mark data-n="n2">c</mark> d</mark> e';
+  expect(withoutMark(draft, "n1")).toBe('a b <mark data-n="n2">c</mark> d e');
+  expect(withoutMark(draft, "n2")).toBe('a <mark data-n="n1">b c d</mark> e');
+  expect(withoutMark(draft, "n3")).toBe(draft);
+  expect(hasMark(draft, "n2")).toBe(true);
+  expect(hasMark(draft, "n3")).toBe(false);
+  expect(hasMark(undefined, "n1")).toBe(false);
 });

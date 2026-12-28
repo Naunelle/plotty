@@ -105,3 +105,12 @@ describe("the tag library", () => {
     expect(new Story(story).tags.merge("tom", "?").data).toBe(story);
   });
 });
+
+test("tags are found by any of their names, or a part of one", () => {
+  const { tags } = new Story(story);
+  expect(tags.known(" old tom")?.id).toBe("tom");
+  expect(tags.known("old")).toBeUndefined();
+  expect(tags.matching("Z").map((t) => t.id)).toEqual(["zoe"]);
+  expect(tags.matching("").map((t) => t.id)).toEqual(["zoe", "tom", "sea"]);
+  expect(new Story(emptyStory).tags.matching("a")).toEqual([]);
+});

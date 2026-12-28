@@ -116,3 +116,18 @@ test("suggestions are names used in at least two scenes", () => {
     { text: "Oslo", count: 2 },
   ]);
 });
+
+test("newInScene groups the names of each tag the scene doesn't have", () => {
+  const draft = "Tom, Old Tom and old tom by the Sea. Zoë.";
+  const scene = card({ draft, tags: [{ id: "l", type: "TagLink", tagId: "sea" }] });
+  expect(search.newInScene(scene)).toEqual([
+    { tagId: "zoe", forms: [{ tagId: "zoe", form: "Zoë", count: 1 }] },
+    {
+      tagId: "tom",
+      forms: [
+        { tagId: "tom", form: "Old Tom", count: 2 },
+        { tagId: "tom", form: "Tom", count: 1 },
+      ],
+    },
+  ]);
+});

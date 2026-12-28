@@ -20,3 +20,14 @@ test("remove removes one link from one scene", () => {
   expect(links(s, 0)).toEqual(["zoe"]);
   expect(links(s, 1)).toEqual(["tom", "Mood"]);
 });
+
+test("a link gets a comment and the name it stands for", () => {
+  const start = new Story(story);
+  expect(start.tagLinks.comment("1", "l-tom", "Why?").data.cards[0].tags[1].comment).toBe("Why?");
+  const named = start.tagLinks.anchor("1", "l-tom", " Old Tom ");
+  expect(named.data.cards[0].tags[1].anchor).toBe("Old Tom");
+  expect(named.tagLinks.anchor("1", "l-tom", " ").data.cards[0].tags[1]).not.toHaveProperty(
+    "anchor",
+  );
+  expect(start.tagLinks.comment("1", "?", "x")).toBe(start);
+});

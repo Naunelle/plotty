@@ -21,6 +21,7 @@ import { oldNames } from "./oldNames.ts";
 const { blankCard: _blankCard, isStarter: _isStarter, ...cardNames } = cards;
 const { hslToHex: _hslToHex, ...colourNames } = colours;
 const { cleanNote: _cleanNote, cleanPastedNote: _cleanPastedNote, ...sanitizeNames } = sanitize;
+const { hasMark: _hasMark, withoutMark: _withoutMark, ...draftNames } = drafts;
 const { linkLabel: _linkLabel, ...linkNames } = links;
 
 /** Everything ported so far, by the name it has in the prototype. */
@@ -28,7 +29,7 @@ export const port = {
   ...cardNames,
   ...colourNames,
   ...draftImport,
-  ...drafts,
+  ...draftNames,
   ...id,
   ...ideas,
   ...linkNames,

@@ -195,3 +195,52 @@ describe("link and unlink", () => {
     expect(start.threads.unlink("1", "?")).toBe(start);
   });
 });
+
+describe("passage notes and their threads", () => {
+  const passage = '<p><mark data-n="p">Waves</mark> rose</p>';
+  const start = new Story({
+    ...story,
+    cards: [
+      scene("1", { tags: [thread("Tide", "setup")] }),
+      scene("2", { draft: passage, critique: [{ id: "p", text: "", thread: "", quote: "Waves" }] }),
+    ],
+  });
+  const names = (s: Story) => s.data.cards[1].tags.map((t) => t.note);
+
+  test("moving a note links the scene to its new thread, and drops the link it no longer needs", () => {
+    const linked = start.threads.moveNote("2", "p", "Tide");
+    expect(linked.data.cards[1].critique?.[0].thread).toBe("Tide");
+    expect(roles(linked.data, "Tide")).toEqual(["setup", "payoff"]);
+    const moved = linked.threads.moveNote("2", "p", "Letter");
+    expect(names(moved)).toEqual(["Letter"]);
+    expect(names(moved.threads.moveNote("2", "p", ""))).toEqual([]);
+    expect(names(linked.threads.moveNote("2", "p", "Tide"))).toEqual(["Tide"]);
+  });
+
+  test("deleting a note takes its highlight and its link, but not a link made by hand", () => {
+    const linked = start.threads.moveNote("2", "p", "Tide");
+    const gone = linked.threads.deleteNote("2", "p");
+    expect(gone.data.cards[1]).toMatchObject({
+      draft: "<p>Waves rose</p>",
+      critique: [],
+      tags: [],
+    });
+    expect(names(linked.threads.link("2", "Letter").threads.deleteNote("2", "p"))).toEqual([
+      "Letter",
+    ]);
+    expect(start.threads.deleteNote("2", "?")).toBe(start);
+    expect(start.threads.deleteNote("?", "p")).toBe(start);
+  });
+
+  test("comment is kept with the link", () => {
+    expect(start.threads.comment("1", "Tide", "High").data.cards[0].tags[0].comment).toBe("High");
+    expect(start.threads.comment("2", "Tide", "High")).toBe(start);
+  });
+});
+
+test("a thread is shown in its own colour, or in one that goes with its name", () => {
+  const { threads } = new Story(story);
+  expect(threads.colourOf("Tide")).toBe("#111111");
+  const byName = THREAD_COLORS[hashColorIndex("Letter") % THREAD_COLORS.length];
+  expect(threads.colourOf("Letter")).toBe(byName);
+});

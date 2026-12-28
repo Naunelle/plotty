@@ -30,3 +30,9 @@ test("revise changes the words between tags and counts again", () => {
   const empty = new Scene(card());
   expect(empty.draft.revise(() => "x")).toBe(empty);
 });
+
+test("unmark takes a note's highlight off its words", () => {
+  const scene = new Scene(card({ draft: '<p>a <mark data-n="n1">b</mark></p>', words: 2 }));
+  expect(scene.draft.unmark("n1").data).toMatchObject({ draft: "<p>a b</p>", words: 2 });
+  expect(scene.draft.unmark("?")).toBe(scene);
+});

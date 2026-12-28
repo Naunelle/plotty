@@ -47,6 +47,18 @@ export class TagLibrary<Self> extends Trait<HasTagLibrary, Self> {
     return this.list.find((t) => tagKey(t.name) === tagKey(name));
   }
 
+  /** The tag that has this as its name or as one of its other names. */
+  known(name: string): TagData | undefined {
+    return this.list.find((t) => new Tag(t).names.all().some((n) => tagKey(n) === tagKey(name)));
+  }
+
+  /** The tags with this somewhere in one of their names. */
+  matching(part: string): TagData[] {
+    return this.list.filter((t) =>
+      new Tag(t).names.all().some((n) => tagKey(n).includes(tagKey(part))),
+    );
+  }
+
   /** Adds a tag. A name in use gives the tag that has it, and an empty name gives none. */
   add({ name, type = "", colour = "", aliases = [] }: NewTag): {
     story: Self;
