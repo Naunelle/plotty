@@ -1,6 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { draftToHtml, draftToText } from "../model/drafts.ts";
-import { cleanNote, cleanPastedNote } from "../storage/sanitize.ts";
+import { cleanNote, cleanPasted } from "../storage/sanitize.ts";
 import { Button } from "../ui/Button.tsx";
 import { MOD_NAME } from "../ui/keys.ts";
 import * as commands from "./commands.ts";
@@ -123,7 +123,7 @@ export function RichField({
           onPaste={(e) => {
             e.preventDefault();
             const html = e.clipboardData.getData("text/html");
-            if (html) commands.insertHtml(cleanPastedNote(html));
+            if (html) commands.insertHtml(cleanPasted(html));
             else commands.insertText(e.clipboardData.getData("text/plain"));
           }}
         />

@@ -1,14 +1,14 @@
 import { isHtmlDraft } from "../model/drafts.ts";
 import type { ParsedStory } from "../model/types.ts";
 import { hasOldActs, markdownToCards } from "./markdown.ts";
-import { sanitizeDraftHtml } from "./sanitize.ts";
+import { cleanDraft } from "./sanitize.ts";
 
 /**
  * Text that looks like HTML is put into the page as HTML, so anything read from a
  * file is first reduced to what the editor itself can produce. Plain text is left
  * alone because it is escaped when it is shown.
  */
-const clean = (text: string): string => (isHtmlDraft(text) ? sanitizeDraftHtml(text) : text);
+const clean = (text: string): string => (isHtmlDraft(text) ? cleanDraft(text) : text);
 
 const cleanAll = (notes: Record<string, string>): Record<string, string> =>
   Object.fromEntries(Object.entries(notes).map(([id, text]) => [id, clean(text)]));

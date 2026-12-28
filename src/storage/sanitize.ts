@@ -78,24 +78,35 @@ export function pasteHtml(html: string): string {
   }
 }
 
-export function sanitizeDraftHtml(
-  html: string | null | undefined,
-  keepMarks = true,
-  keepColour = true,
-  pasting = false,
-): string {
+/** What to keep besides the tags and text themselves. */
+export interface CleaningRules {
+  /** The highlight of a note on the text. */
+  mark: (noteId: string) => boolean;
+  /** A colour of the text, as #rrggbb. */
+  colour: (hex: string) => boolean;
+  /** A colour behind the text, as #rrggbb. */
+  highlight: (hex: string) => boolean;
+}
+
+export const all = () => true;
+export const none = () => false;
+
+/** Leaves out colours that are hard to read on light or dark paper. */
+export function readable(hex: string): boolean {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const lightness = (r * 299 + g * 587 + b * 114) / 1e3;
+  return lightness > 45 && lightness < 225;
+}
+
+const DRAFT: CleaningRules = { mark: all, colour: all, highlight: all };
+/** Notes hold no marks, because those belong to notes on the text. */
+const NOTE: CleaningRules = { mark: none, colour: all, highlight: all };
+const PASTED: CleaningRules = { mark: none, colour: readable, highlight: none };
+
+export function cleanHtml(html: string | null | undefined, rules: CleaningRules): string {
   const doc = new DOMParser().parseFromString("<body>" + (html || "") + "</body>", "text/html");
   const BLOCK = ["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "tr"];
   const SKIP = ["script", "style", "meta", "head", "title", "link"];
-  const keepCol = (col: string | null): col is string => {
-    if (!col || DEFAULT_TEXT_COLOURS.includes(col)) return false;
-    if (!pasting) return true;
-    const r = parseInt(col.slice(1, 3), 16),
-      g = parseInt(col.slice(3, 5), 16),
-      b = parseInt(col.slice(5, 7), 16);
-    const l = (r * 299 + g * 587 + b * 114) / 1e3;
-    return l > 45 && l < 225;
-  };
   const fmt = (n: Element, tag: string, r: string): string => {
     const st = (n.getAttribute("style") || "").toLowerCase();
     if (tag !== "b" && /font-weight:\s*(bold|[6-9]00)/.test(st)) r = "<b>" + r + "</b>";
@@ -105,12 +116,12 @@ export function sanitizeDraftHtml(
     const cm = st.match(/(?:^|;)\s*color:\s*([^;]+)/);
     if (cm) col = normColour(cm[1]);
     if (!col && n.tagName.toLowerCase() === "font") col = normColour(n.getAttribute("color"));
-    if (keepColour && keepCol(col)) r = '<span style="color:' + col + '">' + r + "</span>";
-    if (keepColour && !pasting) {
-      const hm = st.match(/(?:^|;)\s*background(?:-color)?:\s*([^;]+)/);
-      const hl = hm ? normColour(hm[1]) : null;
-      if (hl && hl !== "#ffffff") r = '<span style="background-color:' + hl + '">' + r + "</span>";
-    }
+    if (col && !DEFAULT_TEXT_COLOURS.includes(col) && rules.colour(col))
+      r = '<span style="color:' + col + '">' + r + "</span>";
+    const hm = st.match(/(?:^|;)\s*background(?:-color)?:\s*([^;]+)/);
+    const hl = hm ? normColour(hm[1]) : null;
+    if (hl && hl !== "#ffffff" && rules.highlight(hl))
+      r = '<span style="background-color:' + hl + '">' + r + "</span>";
     return r;
   };
   const walk = (node: Node): string => {
@@ -137,7 +148,7 @@ export function sanitizeDraftHtml(
       else if (t === "br") out += "<br>";
       else if (t === "mark") {
         const id = (n.getAttribute("data-n") || "").replace(/[^A-Za-z0-9_-]/g, "");
-        out += keepMarks && id ? '<mark data-n="' + id + '">' + inner + "</mark>" : inner;
+        out += id && rules.mark(id) ? '<mark data-n="' + id + '">' + inner + "</mark>" : inner;
       } else if (t === "ul" || t === "ol") out += "<" + t + ">" + inner + "</" + t + ">";
       else if (t === "li") out += "<li>" + fmt(n, "", inner.replace(/<\/?p>/g, "")) + "</li>";
       else if (BLOCK.includes(t)) {
@@ -152,9 +163,11 @@ export function sanitizeDraftHtml(
   return draftToText(clean).trim() ? clean : "";
 }
 
-/** Cleans a note. Notes hold no marks, because those belong to notes on the text. */
-export const cleanNote = (html: string): string => sanitizeDraftHtml(html, false);
+/** Cleans the text of a scene. */
+export const cleanDraft = (html: string): string => cleanHtml(html, DRAFT);
 
-/** Cleans something pasted into a note. Colours that would be hard to read are left out. */
-export const cleanPastedNote = (html: string): string =>
-  sanitizeDraftHtml(pasteHtml(html), false, true, true);
+/** Cleans a note. */
+export const cleanNote = (html: string): string => cleanHtml(html, NOTE);
+
+/** Cleans something that was pasted, into a scene's text or a note. */
+export const cleanPasted = (html: string): string => cleanHtml(pasteHtml(html), PASTED);

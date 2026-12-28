@@ -14,21 +14,25 @@ import * as words from "../model/words.ts";
 import * as autosave from "../storage/autosave.ts";
 import * as markdown from "../storage/markdown.ts";
 import * as preferences from "../storage/preferences.ts";
-import * as sanitize from "../storage/sanitize.ts";
+import { pasteHtml } from "../storage/sanitize.ts";
 import { oldNames } from "./oldNames.ts";
 
 // These are new.
 const { blankCard: _blankCard, isStarter: _isStarter, ...cardNames } = cards;
 const { hslToHex: _hslToHex, ...colourNames } = colours;
-const { cleanNote: _cleanNote, cleanPastedNote: _cleanPastedNote, ...sanitizeNames } = sanitize;
 const { hasMark: _hasMark, withoutMark: _withoutMark, ...draftNames } = drafts;
+const {
+  matchedScenes: _matchedScenes,
+  sectionsFromFiles: _sectionsFromFiles,
+  ...importNames
+} = draftImport;
 const { linkLabel: _linkLabel, ...linkNames } = links;
 
 /** Everything ported so far, by the name it has in the prototype. */
 export const port = {
   ...cardNames,
   ...colourNames,
-  ...draftImport,
+  ...importNames,
   ...draftNames,
   ...id,
   ...ideas,
@@ -40,7 +44,7 @@ export const port = {
   ...autosave,
   ...markdown,
   ...preferences,
-  ...sanitizeNames,
+  pasteHtml,
   ...oldNames,
 };
 

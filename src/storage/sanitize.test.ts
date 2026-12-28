@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
-import { cleanNote, cleanPastedNote, pasteHtml, sanitizeDraftHtml } from "./sanitize.ts";
+import { cleanDraft, cleanHtml, cleanNote, cleanPasted, none, pasteHtml } from "./sanitize.ts";
 
-describe("sanitizeDraftHtml", () => {
+describe("cleaning HTML", () => {
   test.each([
     ["keeps the editor's own tags", "<p>a <b>b</b> <i>c</i> <u>d</u><br>e</p>", null],
     ["renames strong and em", "<p><strong>a</strong><em>b</em></p>", "<p><b>a</b><i>b</i></p>"],
@@ -45,21 +45,20 @@ describe("sanitizeDraftHtml", () => {
     ["ignores comments", "a<!-- b -->c", "ac"],
     ["is empty when no text is left", "<p> <br></p>", ""],
   ])("%s", (_name, input, expected) => {
-    expect(sanitizeDraftHtml(input)).toBe(expected ?? input);
+    expect(cleanDraft(input)).toBe(expected ?? input);
   });
 
   test("takes nothing for an answer", () => {
-    expect(sanitizeDraftHtml(null)).toBe("");
+    expect(cleanHtml(null, { mark: none, colour: none, highlight: none })).toBe("");
   });
 
   test("can leave out note marks and colours", () => {
     const html = '<mark data-n="n1">x</mark><span style="color:#ff0000;background:#ff0">y</span>';
-    expect(sanitizeDraftHtml(html, false, false)).toBe("xy");
+    expect(cleanHtml(html, { mark: none, colour: none, highlight: none })).toBe("xy");
   });
 
   test("pasting drops highlights and colours too dark or too light to read", () => {
-    const colour = (c: string) =>
-      sanitizeDraftHtml(`<span style="color:${c};background:#ff0">x</span>`, true, true, true);
+    const colour = (c: string) => cleanPasted(`<span style="color:${c};background:#ff0">x</span>`);
     expect(colour("#cc3300")).toBe('<span style="color:#cc3300">x</span>');
     expect(colour("#111111")).toBe("x");
     expect(colour("#fafafa")).toBe("x");
@@ -78,7 +77,7 @@ describe("pasteHtml", () => {
     const html =
       "<style>.b{font-weight:700}.i{font-style:italic}.u{text-decoration:underline}.c{color:#ff0000}</style>" +
       '<p><span class="b">b</span><span class="i">i</span><span class="u">u</span><span class="c">c</span></p>';
-    const out = sanitizeDraftHtml(pasteHtml(html), true, true, true);
+    const out = cleanPasted(html);
     expect(out).toBe('<p><b>b</b><i>i</i><u>u</u><span style="color:#ff0000">c</span></p>');
     expect(document.querySelector("iframe")).toBeNull();
   });
@@ -86,7 +85,7 @@ describe("pasteHtml", () => {
   test("a class can switch a tag's own style off", () => {
     const html =
       '<style>.n{font-weight:400;font-style:normal}</style><p><b class="n">a</b><i class="n">b</i></p>';
-    expect(sanitizeDraftHtml(pasteHtml(html), true, true, true)).toBe("<p>ab</p>");
+    expect(cleanPasted(html)).toBe("<p>ab</p>");
   });
 
   test("never loads or runs anything from the pasted page", () => {
@@ -117,6 +116,6 @@ test("a note keeps its formatting and colours, but no marks", () => {
   expect(cleanNote('<p><span style="color:#fafafa">pale</span></p>')).toContain("#fafafa");
 });
 
-test("something pasted into a note loses colours that are hard to read", () => {
-  expect(cleanPastedNote('<p><span style="color:#fafafa">pale</span></p>')).toBe("<p>pale</p>");
+test("something pasted loses its marks", () => {
+  expect(cleanPasted('<p><mark data-n="n1">a</mark></p>')).toBe("<p>a</p>");
 });

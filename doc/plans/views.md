@@ -117,7 +117,6 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - **Looks never change the layout.** The prototype's neon look changes fonts, capitals and spacing. Leave that out.
 - **`document.execCommand`** is deprecated but does the rich text editing. Keep it behind one interface in `src/editor`. Test selection, paste and undo in the browser, not in jsdom.
 - **HTML in stories.** Drafts and notes may hold HTML. Everything read from a file is cleaned in `openStory`. Clean anything that is pasted or typed too, before showing it as HTML.
-- **Boolean options.** `sanitizeDraftHtml(keepMarks, keepColour, pasting)` still switches behaviour with booleans. Replace them with named sets of rules when the editor moves.
 - **The save format.** New files say `FormatVersion` 2, which escapes special characters fully. Files without it are read the old way. Don't change what a version means: add a new one, and keep reading the old ones.
 - **Data for views that aren't here yet.** Change only the fields that the view is about, through traits, so that everything else in the story is kept. `fullStory` in a browser test shows whether it is.
 - **Undo groups** changes that are less than 700 ms apart. A browser test that checks undo after quick steps has to wait between them.

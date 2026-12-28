@@ -25,6 +25,7 @@ import type {
   TagData,
   TagRef,
 } from "../model/types.ts";
+import { all, cleanHtml, none, readable } from "../storage/sanitize.ts";
 import { neonColour } from "../theme/neon.ts";
 import { card, emptyStory } from "./stories.ts";
 
@@ -167,6 +168,20 @@ export const oldNames = {
   threadUnlinkScene: (s: StoryState, cardId: string, name: string) =>
     new Story(s).threads.unlinkByNote(cardId, name).data,
 
+  sanitizeDraftHtml: (
+    html: string | null | undefined,
+    keepMarks = true,
+    keepColour = true,
+    pasting = false,
+  ) => {
+    const mark = keepMarks ? all : none;
+    if (!keepColour) return cleanHtml(html, { mark, colour: none, highlight: none });
+    return cleanHtml(html, {
+      mark,
+      colour: pasting ? readable : all,
+      highlight: pasting ? none : all,
+    });
+  },
   applyScrivenerImport: (
     s: StoryState,
     sections: DraftSection[],
