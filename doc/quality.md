@@ -1,0 +1,27 @@
+# Quality
+
+The rules are in [CLAUDE.md](../CLAUDE.md). This page says which tools check them and how to run each one.
+
+| What                                   | Command         |
+| -------------------------------------- | --------------- |
+| Formatting, linting and types together | `npm run check` |
+| Tests                                  | `npm test`      |
+| Production build                       | `npm run build` |
+
+All of these run on GitHub for every push to `main` and every pull request, in [.github/workflows/ci.yml](../.github/workflows/ci.yml). The site is published only from `main`, and only after they pass.
+
+## Tests
+
+- **Unit tests** sit beside the file they test, as `name.test.ts`. Each one states the expected result in full.
+- **Prototype comparison** ([src/testing/prototype.test.ts](../src/testing/prototype.test.ts)) runs the prototype's own script next to the new code, with the same input, and expects the same answer. It is an addition to unit tests, not a replacement for them.
+
+## Linting
+
+The rules are in [vite.config.ts](../vite.config.ts). Warnings fail the check.
+
+- **Types:** no `any`, no unsafe use of untyped values, no ignored promises.
+- **Layers:** `src/model` imports nothing from storage, state, screens or React. `src/storage` imports only the model. `src/state` imports no screens. Import cycles are errors.
+- **React:** the rules of hooks, including complete dependency lists.
+- **Accessibility:** labels, keyboard access and correct roles.
+
+A rule is switched off only for a single line, with the reason in a comment.

@@ -13,3 +13,12 @@
 - `./dev-server.sh` installs dependencies if needed and starts the development server at `/plotty/`.
 - Every push to `main` is checked, then published to GitHub Pages, by `.github/workflows/ci.yml`.
 - `prototype/story-shape.html` is the original app, kept as the reference for behaviour. Do not edit or reformat it.
+
+## Quality rules
+
+How to run the tools that check these is in [doc/quality.md](doc/quality.md).
+
+- A function moves out of the prototype only with its unit tests, in the same commit.
+- Match the prototype's behaviour first. Bug fixes go in separate commits, each with a test that would catch the bug coming back.
+- Every view has a browser test before it goes live.
+- Story logic never depends on screen code, and the linter enforces that.
