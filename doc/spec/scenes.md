@@ -51,7 +51,7 @@ Once wide, it goes back to narrow only below 685 pixels, so that it doesn't flic
 
 It has the scene's colour, and holds:
 
-- "Placed" or "Unplaced", "★" for a major turning point, the title, the colour dot, and "↑" and "↓", which swap it with the scene before or after it in the same group.
+- "Placed" or "Unplaced", the "★" button for a [major turning point](story-model.md#major-turning-point), as in Edit scene, the title, the colour dot, and "↑" and "↓", which swap it with the scene before or after it in the same group.
 - The summary, as formatted text.
 - "Words", with the stamps and "+ Stamp" beside it. For a scene with text the count can't be typed in.
 - Its threads, as in [Edit scene](shared-windows.md#edit-scene).
@@ -82,5 +82,6 @@ When another part of the app opens a scene here, its chapter is unfolded, the pa
 - In Overview, no chapter's column has an unplaced scene. Dragging a scene of chapter 2 to "Unplaced" shows it there with the name of chapter 2.
 - Dropping a scene on a folded chapter puts it last, and the chapter stays folded.
 - Pressing `Delete` with two scenes selected in List removes both, and Undo brings both back to their places.
+- Pressing "★" on a card shows "★" before the scene's title on the wheel, and pressing it again takes it away.
 - Typing "u" in a title doesn't unplace the scene.
 - Folding chapter 2 in Cards and reloading keeps it folded.

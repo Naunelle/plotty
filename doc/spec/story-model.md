@@ -58,6 +58,10 @@ It is used for "Spread evenly", for files without places, for the wheels by chap
 
 It has the title "New Card", the prompt "What change turns the plot?", no colour and nothing else. Where it goes depends on the view.
 
+### Major turning point
+
+The author can mark any scene as a **major turning point**, and take the mark off again. It shows as "★" before the scene's title. Any number of scenes can have it. It has no effect on order, colours or counts, and it isn't the same as the Star [stamp](shared-windows.md#stamps). It is set in [Edit scene](shared-windows.md#edit-scene), on a [card](scenes.md#a-card) or from the [scene menu](shared-windows.md#scene-menu). Each change is one step of Undo.
+
 ### Deleting a scene
 
 The scene goes, with its text and notes. Threads and tags stay in the story. The roles of its threads are [worked out again](#roles).

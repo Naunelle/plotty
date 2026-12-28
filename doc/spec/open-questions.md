@@ -7,8 +7,7 @@ What the owner may still decide, and what was inferred. Each has a default, whic
 These would change the most.
 
 1. **The width of a beat.** Should the author be able to drag the edge of a wedge, to make a beat longer or shorter? Default: no. Width comes from splitting and from the room there is.
-2. **Major turning point.** A scene can be marked as one in the file, and shows "★", but nothing in the app sets it. Default: keep and show it.
-3. **The scene text panel.** The original lays it over the view and lets it slide away. Making the view smaller instead keeps everything in sight. Default: either, as long as the view stays usable.
+2. **The scene text panel.** The original lays it over the view and lets it slide away. Making the view smaller instead keeps everything in sight. Default: either, as long as the view stays usable.
 
 ## Decisions with a default
 
@@ -16,7 +15,7 @@ These would change the most.
 | ------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------- |
 | Should keys for scenes work while typing?                                 | Never. In the original they sometimes delete scenes | As in the original                |
 | What should the `Delete` key do?                                          | Delete, with a message and Undo                     | Ask first, or delete silently     |
-| Should the wheel have a right-click menu?                                 | Yes: Open, Unplace, Delete                          | No                                |
+| Should the wheel have a right-click menu?                                 | Yes, as on that page                                | No                                |
 | Which threads does clicking a scene in the wheel's Threads mode pick out? | All of its threads                                  | Only the first                    |
 | Should Find & replace cover chapter and part titles, all notes and ideas? | Yes, each can be unticked                           | No                                |
 | Can a scene be in the same thread twice?                                  | No, and `Return` adds a thread                      | Yes                               |
@@ -38,6 +37,7 @@ Faults that this specification corrects:
 - Web drew scenes in an old order after chapters were moved.
 - Ideas could end up out of reach in a narrower window.
 - Neon changed fonts and some borders.
+- A major turning point showed "★", but nothing in the app could set it. The owner decided to keep it.
 - Overview showed unplaced scenes in a part of each chapter's column. The owner decided that they get a column of their own.
 - Moving or deleting scenes left a thread's Start and End where they were, so that a Start could come after its End. The owner decided that they always match the order of the story.
 - The wheel spread all scenes evenly after every change. The owner decided that a scene stays where the author puts it.
@@ -53,6 +53,7 @@ Added, because everything must work without a mouse:
 
 Nobody has confirmed these:
 
+- How to mark a [major turning point](story-model.md#major-turning-point): the "★" button and the item in the scene menu.
 - That the wheels [by chapter](wheel.md#by-chapter) stay, as a way of looking at one chapter, evenly spread. The owner decided that one circle represents the entire book.
 - That the beats of a new chapter squeeze in at the end of the circle, until the author moves them or presses "Spread evenly".
 - The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter. In Cards and List, when narrow, the unplaced scenes are together after the last chapter to match.
@@ -63,4 +64,4 @@ Nobody has confirmed these:
 
 ## Kept but without a use
 
-Files can hold characters, themes, kinds of tags and old labels that the app no longer shows. They are read and written back, so that nothing is lost. See [Story file format](story-file.md#old-data). Should they go, or come back as tags?
+Files can hold characters, themes, kinds of tags and old labels that the app no longer shows. They are read and written back, so that nothing is lost. See [Story file format](story-file.md#old-data). The owner's rule is to keep a feature when in doubt, so they stay.

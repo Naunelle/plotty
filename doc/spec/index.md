@@ -12,6 +12,7 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 - **The staves** are a chart of intensity by scene. The musical look is only one way to draw it.
 - **An unplaced scene has no place in the circle yet.** A scene can be made first and kept in the outer ring for the time being, until the author places it.
 - **Colours have no meaning of their own.** The author can give any beat any colour. The automatic colours are only a starting look.
+- **When in doubt, keep the feature.** Don't leave out something this specification describes because it seems small or rarely used.
 - **Chapters and beats differ in length,** as in any fiction. Nothing in the app may assume that they are equal, or suggest to the writer that they should be.
 
 It is a single web page that works without a server or an account. The story stays on the writer's device: it is autosaved in the browser, and saved for good by exporting it as a file.
