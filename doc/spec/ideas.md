@@ -1,6 +1,8 @@
 # Ideas
 
-A board for quick notes and sketches. An idea can later be turned into a scene, or added to one.
+A place to associate freely and come up with ideas, in the way of a mind map. An idea can later be **promoted** into a scene or a tag, and keeps a link to what it became.
+
+An idea can be of any size. It may be as major as a character or the main thrust of the story. It may be as small as a detail of a costume, or of a setting, such as the particular winter in which some historical event happened. So nothing has to be decided when an idea is written down, and the app never asks how important it is or where it belongs.
 
 The view has four areas: the tools at the top, the board, the Sketch panel that slides in from the right, and a column named "Turn into scenes".
 
@@ -53,18 +55,38 @@ Tidy up and Shuffle are each one step of Undo.
 Below the board:
 
 - **"Parked"**, "drag cards here to set them aside; tap one to bring it back". Clicking an idea there puts it back on the board where it was.
-- **"Used"**, "tap to bring an idea back to the board". It holds ideas that were made into scenes, added to one or merged. Hovering says what became of it. It shows only when there are any. Bringing one back doesn't change the scene it became.
+- **"Used"**, "tap to bring an idea back to the board". It holds ideas that were promoted, added to a scene or merged. Hovering says what became of it. It shows only when there are any. Bringing one back changes neither what it became nor the link to it.
 
-## Turning ideas into scenes
+## Promoting an idea
 
-The column has "+ New unplaced scene, drop an idea here", and below it the story's scenes: "Unplaced scenes" and then "Placed scenes". The place under a dragged card is marked.
+Right-clicking an idea opens its menu. A long press does the same by touch, and the menu key or `Shift`+`F10` from the keyboard.
 
-- **On "+ New unplaced scene":** makes an unplaced scene at the end of the last chapter. Its title is the idea's first line, cut at 80 characters, or "New idea". If the text is longer than 80 characters or has several lines, all of it becomes the summary. The idea goes to Used with the note "New scene: title", and a line says "New unplaced scene made: title".
-- **On a scene:** adds the idea's words as a new paragraph at the end of the summary, whose formatting stays. The idea goes to Used with the note "Added to title", and a line says so.
+| Item                   | What it does                                                           |
+| ---------------------- | ---------------------------------------------------------------------- |
+| **"Promote to scene"** | Makes a new unplaced scene from the idea                               |
+| **"Promote to tag"**   | Makes a new tag from the idea                                          |
+| **"Add to scene…"**    | Offers the story's scenes, and adds the idea's words to the chosen one |
+| **"Park"**             | Sets the idea aside                                                    |
 
-A sketch isn't copied, but stays with the used idea.
+Ideas may be promoted into other things later, so the menu, the links and the story file must have room for more kinds of target. There are none besides scenes and tags now.
 
-The same can be done without dragging, through a menu on the card with "New scene", "Add to scene…" and "Park".
+- **To a scene:** the scene goes at the end of the last chapter. Its title is the idea's first line, cut at 80 characters, or "New idea". If the text is longer than 80 characters or has several lines, all of it becomes the summary. The idea goes to Used with the note "New scene: title", and a line says "New unplaced scene made: title".
+- **To a tag:** the tag's name is the idea's first line, cut at 80 characters, or "New idea". If the text is longer than 80 characters or has several lines, all of it becomes the description. The tag isn't linked to any scene yet. The idea goes to Used with the note "New tag: name", and a line says "New tag made: name". If a tag with that name exists, no new one is made: the idea is linked to that tag, whose description stays as it is, and the line says "Linked to the tag: name".
+- **Added to a scene:** the words become a new paragraph at the end of the summary, whose formatting stays. The idea goes to Used with the note "Added to title", and a line says so.
+
+A sketch isn't copied. It stays with the idea, and can be reached through the link. Each of these is one step of Undo.
+
+### The link back
+
+- An idea is linked to every scene and tag that it was promoted into or added to. It can have several, because it can be brought back from Used and promoted again.
+- A used idea names what it became, and clicking that name opens the scene in Edit scene, or the tag in Tags.
+- Edit scene and the page of a tag show "From idea:" with the first words of each linked idea. Clicking it opens Ideas with that idea selected.
+- The words were copied, so changing one side doesn't change the other.
+- Deleting a scene, a tag or an idea ends its links, and leaves the other side as it is.
+
+### Dragging onto a scene
+
+The column "Turn into scenes" has "+ New unplaced scene, drop an idea here", and below it the story's scenes: "Unplaced scenes" and then "Placed scenes". Dropping an idea there does the same as "Promote to scene" or "Add to scene…". The place under a dragged card is marked.
 
 ## Sketch panel
 
@@ -114,6 +136,8 @@ Free or Grid, the number of columns, snapping, the open panel, the tool and the 
 
 ## Checks
 
+- Promoting the idea "Glass slippers" to a tag makes a tag with that name and no scenes. The tag shows "From idea: Glass slippers", and the used idea names the tag. After saving and opening the file, both still do.
+- Bringing that idea back and promoting it to a scene leaves it linked to both.
 - With an idea "Fog" on the board, dropping it on a scene whose summary is one bold paragraph gives that paragraph, still bold, and then "Fog".
 - An idea of 81 characters makes a scene whose title has 80, and whose summary has all 81.
 - Reading and writing the example drawing gives the same text.

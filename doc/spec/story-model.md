@@ -12,7 +12,7 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 | **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, threads, tags, place on the wheel or on the outer track, and a mark for a major turning point |
 | **Thread**  | name, colour, notes, whether it is resolved, and a row number                                                                                                                                                              |
 | **Tag**     | id, name, icon, description, kind, colour, other names                                                                                                                                                                     |
-| **Idea**    | id, type, words, drawing, place on the board, status, colour                                                                                                                                                               |
+| **Idea**    | id, type, words, drawing, place on the board, status, colour, and links to the scenes and tags it became                                                                                                                   |
 
 Ids are short, unique and never shown. A thread has no id: its name identifies it, so names of threads are unique. They are compared exactly, including capitals.
 
@@ -163,7 +163,7 @@ What is shown should matter in the end. This is known as Chekhov's gun. The app 
 - Names are compared without regard to capitals or spaces at the ends. Two tags can't have the same main name. Adding a tag whose name exists gives the existing tag.
 - A new tag takes the next of the six tag colours in [Appearance](appearance.md#tags), going round.
 - A tag's **other names** (aliases) are also searched for. Adding one that the tag already has changes nothing. The same alias may belong to two tags, and is then a shared name.
-- **Merging** tag A into tag B: A's name and other names become other names of B. Links to A become links to B, with their strengths, unless the scene already has B, in which case A's link goes. References and decisions that named A name B. Then A goes.
+- **Merging** tag A into tag B: A's name and other names become other names of B. Links to A become links to B, with their strengths, unless the scene already has B, in which case A's link goes. Ideas linked to A are linked to B. References and decisions that named A name B. Then A goes.
 - **Deleting** a tag removes its links, takes it out of every reference, and removes decisions that chose it. A reference set to Assign that has no tags left becomes Ignore.
 
 ### References and decisions

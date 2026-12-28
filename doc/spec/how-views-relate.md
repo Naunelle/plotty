@@ -6,11 +6,11 @@ One story has nine views. This page says what they share, what each is for, and 
 
 - **There is one story, and one list of scenes.** No view has a copy. A change made in one view is there in every other at once, and one Undo takes it back everywhere.
 - **Eight views show scenes.** Each asks something different about the same ones. Threads and Tags have their own things to manage, but those matter only through the scenes they are linked to.
-- **Ideas comes before scenes.** Its cards aren't part of the story until they are made into a scene, or added to one.
+- **Ideas comes before the rest.** Its cards aren't part of the story until they are promoted into a scene or a tag, or added to a scene. They stay linked to what they became.
 
 | View                  | What it asks                                             | What it changes                                                                                                                         |
 | --------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [Ideas](ideas.md)     | What could be in the story?                              | Ideas. Makes scenes, and adds to their summaries                                                                                        |
+| [Ideas](ideas.md)     | What could be in the story?                              | Ideas. Makes scenes and tags, and adds to the summaries of scenes                                                                       |
 | [Wheel](wheel.md)     | Where does each scene fall in the arc of the book?       | Where on the circle a scene is, and so its order and chapter. Placed or unplaced, which threads a scene is in, and the words in the hub |
 | [Scenes](scenes.md)   | What happens, scene by scene?                            | Order, chapter, placed or unplaced, and everything on a scene's card                                                                    |
 | [Book](book.md)       | How is the book divided?                                 | The order of chapters, and the parts they are in                                                                                        |
@@ -22,13 +22,13 @@ One story has nine views. This page says what they share, what each is for, and 
 
 ## Why each one is there
 
-The owner gave the reasons for the Wheel, Staves, Scenes and Tags. The others are inferred from the prototype.
+The owner gave the reasons for the Wheel, Staves, Scenes, Tags and Ideas. The others are inferred from the prototype.
 
 - **Wheel:** many models describe a story as a cycle, and one circle stands for the arc of the entire book.
 - **Staves:** to plot how strong the chosen tags are, over the story from beginning to end. The music is only a way to draw it.
 - **Scenes:** to read the story as a table. Chapters run from left to right, and time runs from top to bottom. The reader goes down one chapter and then on to the next.
 - **Tags:** the main way to say what a scene is about. A tag is one general idea, and a scene can have none, one or many. Characters and themes are kinds of tag, and not things of their own. Following one tag shows whether a person or an object has continuity, and a tag that is shown but never matters gives a warning.
-- **Ideas:** to catch something quickly, before knowing where it belongs.
+- **Ideas:** to associate freely, as in a mind map. An idea can be as major as a character or the main thrust of the story, or as small as a detail of a costume or a setting.
 - **Book:** to see the outline without the scenes in the way, and to move whole chapters and parts.
 - **Text:** to write without leaving the plan. What is written also feeds Count and Tags.
 - **Threads:** to follow one plot line from start to end, across chapters.
@@ -38,7 +38,7 @@ The owner gave the reasons for the Wheel, Staves, Scenes and Tags. The others ar
 
 This is a common way, and not a required one. A writer can start in any view and go back at any time.
 
-1. An idea in **Ideas** becomes an unplaced scene.
+1. An idea in **Ideas** is promoted into an unplaced scene, or into a tag.
 2. In the **Wheel** or **Scenes** it gets a place in the story. **Book** arranges the chapters around it.
 3. **Threads** and **Tags** link it to others. **Staves** shows how strong each is there.
 4. **Text** is where it is written, and **Count** shows how far the book has come.
@@ -57,7 +57,7 @@ This is a common way, and not a required one. A writer can start in any view and
 | **A strength is changed**                          | In Staves, on the scene's card, in its notes and in Tags. A warning about a tag that never matters may come or go. The intensity of a thread shows only in Staves                                                                                                                                                  |
 | **A tag is linked to a scene**                     | On its card, in its notes, in the tag filter and in Tags                                                                                                                                                                                                                                                           |
 | **A scene is deleted**                             | It goes from every view, with its text and notes. Its threads and tags stay in the story, also when no other scene has them                                                                                                                                                                                        |
-| **A used idea is brought back**                    | Only in Ideas. The scene it became stays as it is, because the words were copied and nothing links the two                                                                                                                                                                                                         |
+| **An idea is promoted**                            | The new scene shows wherever unplaced scenes do, and the new tag in Tags. Both show which idea they came from. Later changes to one side don't change the other, because the words are copied                                                                                                                      |
 
 ## Scenes without a place
 

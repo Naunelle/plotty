@@ -157,9 +157,10 @@ One line for each idea, in the order of the board's grid. Fields are separated b
 7. note (URL)
 8. drawing, encoded as described in [Ideas](ideas.md#how-a-drawing-is-saved)
 9. colour as `#rrggbb`, or nothing
-10. any extra fields
+10. links, separated by `,`. Each is `scene:` or `tag:` and an id, such as `tag:t2`. Keep a link of another kind as it is, and ignore one whose scene or tag doesn't exist
+11. any extra fields
 
-Fields 9 and later are written only if there is a colour or an extra field.
+Fields 9 and later are written only if one of them has a value.
 
 ```text
 ## Ideas
