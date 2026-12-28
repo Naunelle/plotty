@@ -30,9 +30,9 @@ The owner gave the reasons for the Wheel, Staves, Scenes, Tags, Threads and Idea
 - **Tags:** the main way to say what a scene is about. A tag is one general idea, and a scene can have none, one or many. Characters and themes are kinds of tag, and not things of their own. Following one tag shows whether a person or an object has continuity, and a tag that is shown but never matters gives a warning.
 - **Ideas:** to associate freely, as a labelled mind map in which ideas can be joined. An idea can be as major as a character or the main thrust of the story, or as small as a detail of a costume or a setting.
 - **Book:** to see the outline without the scenes in the way, and to move whole chapters and parts.
-- **Text:** to write without leaving the plan. What is written also feeds Count and Tags.
+- **Text:** ([in question](open-questions.md#still-open)) to write without leaving the plan. What is written also feeds Count and Tags.
 - **Threads:** to see the timeline of any character or object, and so to find a narrative that never ends. The genie of the ring in Aladdin helps him early on, and then just disappears from the story.
-- **Count:** to pace the writing against a goal. It also works for text that is written in another program, because counts can be typed.
+- **Count:** ([in question](open-questions.md#still-open)) to pace the writing against a goal. It also works for text that is written in another program, because counts can be typed.
 
 ## How a story moves through them
 

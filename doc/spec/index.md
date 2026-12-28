@@ -1,12 +1,14 @@
 # Story Shape: specification
 
+**Plotty is a tool for planning plots.** That is what it is for, in its owner's words, and it is the test for whether a feature belongs: does it help an author to plan a plot?
+
 This is the blueprint for a completely new app. It describes everything the app does and why, so that it can be built from nothing. It says what happens, not how to program it.
 
 An earlier prototype exists. It can be looked at as an example, but **none of its code is reused**. Where the two differ, this specification is right.
 
 ## What the app is
 
-Story Shape helps a writer plan and write a book. The writer makes scenes, arranges them in chapters, tags them with people, places and themes, follows each tag through the story, and writes the text itself. The same story can be seen in nine views, such as a wheel, a list and an outline. The scene ties them together: eight views show the same scenes in different ways, and the ninth, Ideas, holds what may become a scene or a tag. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
+It helps an author plan the plot of a story. The author makes scenes, arranges them in chapters, tags them with people, places and themes, and follows each tag through the story. The text of the scenes can be written in it too, but how much of that belongs in a planning tool is [in question](open-questions.md#still-open). The same story can be seen in nine views, such as a wheel, a list and an outline. The scene ties them together: eight views show the same scenes in different ways, and the ninth, Ideas, holds what may become a scene or a tag. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
 
 It is meant as a new take on the architecture of stories. Its owner gives these reasons:
 
@@ -19,7 +21,7 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 - **It is for experimenting creatively with stories.** A story is just a story, however it [began](starting-a-story.md). It is never marked as a draft or as trusted.
 - **The plan is useful outside the app.** A formal data structure is the record of the story, saved as TypeScript that holds no logic. A readable outline in Markdown is made from it, which a person or an AI can write the book from.
 - **Colours have no meaning of their own.** The author can give any beat any colour. The automatic colours are only a starting look.
-- **When in doubt, keep the feature.** Don't leave out something this specification describes because it seems small or rarely used.
+- **When in doubt, keep the feature.** The parts that are about writing more than planning are [in question](open-questions.md#still-open), and stay until the owner decides. Don't leave out something this specification describes because it seems small or rarely used.
 - **Chapters and beats differ in length,** as in any fiction. Nothing in the app may assume that they are equal, or suggest to the writer that they should be.
 
 It is a single web page that works without a server or an account. The story stays on the writer's device: it is autosaved in the browser, and saved for good as a file.

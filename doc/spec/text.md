@@ -1,5 +1,7 @@
 # Text
 
+> **In question.** Plotty is a tool for planning plots. Whether this view and its full editor belong in it is [open](open-questions.md#still-open). Ask the owner before building this page.
+
 Writing the story itself: a list of scenes at the left, and a page for the text of the chosen one at the right. The page, its tools and the notes beside it are described in [Writing text](writing-text.md).
 
 ## The bar

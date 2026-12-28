@@ -1,5 +1,7 @@
 # Writing text
 
+> **In question.** Plotty is a tool for planning plots. Whether the page for a scene's text, and the passage notes on it, belong in it is [open](open-questions.md#still-open). Ask the owner before building those. Note fields are needed either way, for summaries and notes.
+
 The editor for formatted text, the notes on a scene's text, and the panel that shows a scene's text beside other views.
 
 There are two sizes of the same editor:

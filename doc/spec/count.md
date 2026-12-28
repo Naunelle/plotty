@@ -1,5 +1,7 @@
 # Count
 
+> **In question.** Plotty is a tool for planning plots. Whether counting words and setting goals belong in it is [open](open-questions.md#still-open). Ask the owner before building this page.
+
 Words and targets, for the book and for each scene. How shares and totals are worked out is in [Story model](story-model.md#goals-and-targets).
 
 ## Totals

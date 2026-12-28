@@ -27,6 +27,12 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 19. **[Settings](page-frame.md#settings).** Story settings hold the kind of story, and System settings the skin. What else belongs in each? Which other buttons move from the top, and does Set up become a part of System settings?
 20. **[Skins](appearance.md#skins).** Which come first, and what does each look like? Do Paper and Neon keep the same layout as each other?
 21. **Several [verbs](story-model.md#the-verb) on one link.** Can a link have more than one, when more than one thing happens to a tag in a scene?
+22. **What belongs in a tool for planning plots.** The owner said that Plotty is one. Nothing has been removed because of it, but these parts are about writing more than planning, and are in question:
+    - The [Text](text.md) view, its [full editor](writing-text.md) and the scene text panel. Without them a scene would have a summary and notes, and the book would be written elsewhere from the Markdown outline.
+    - Passage notes, which need a text to stand on. Tagging from the text needs one too.
+    - [Count](count.md), with its goals and targets.
+    - [Find & replace](finding.md), which could still be of use for summaries, notes and names.
+    - [Importing a manuscript](import.md) with its text, as opposed to working out the plan of an existing story.
 
 ## Later ideas
 
