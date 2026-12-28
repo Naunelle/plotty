@@ -70,6 +70,10 @@ test("mdToDraftHtml turns bold, italics and paragraphs into editor HTML", () => 
   expect(mdToDraftHtml("")).toBe("");
 });
 
+test("mdToDraftHtml leaves escaped marks as they are", () => {
+  expect(mdToDraftHtml("\\*x\\* \\_y\\_ *\\*z*")).toBe("<p>*x* _y_ <i>*z</i></p>");
+});
+
 test("parseDraftSections splits at headings and ignores text before the first", () => {
   expect(parseDraftSections("intro\n# One\r\na\n\nb\n## Two ##\n#not a heading")).toEqual([
     { title: "One", text: "a\n\nb" },

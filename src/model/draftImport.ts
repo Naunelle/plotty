@@ -77,13 +77,19 @@ export function autoMatchSections(sections: { title: string }[], scenes: Card[])
   return result.map((r) => r || { target: "new", status: "new" });
 }
 
+/** Stand-ins, from Unicode's private range, that keep escaped marks from being read as styles. */
+const ESCAPED_STAR = "\ue000";
+const ESCAPED_UNDERSCORE = "\ue001";
+
 export function mdToDraftHtml(text: string): string {
   const inline = (s: string) =>
     escHtml(s)
-      .replace(/\\([*_])/g, "$1")
+      .replace(/\\([*_])/g, (_m, c: string) => (c === "*" ? ESCAPED_STAR : ESCAPED_UNDERSCORE))
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
       .replace(/(^|[^*])\*(?![\s*])(.+?)\*(?!\*)/g, "$1<i>$2</i>")
-      .replace(/(^|[\s(])_(?!\s)(.+?)_(?=[\s).,;:!?]|$)/g, "$1<i>$2</i>");
+      .replace(/(^|[\s(])_(?!\s)(.+?)_(?=[\s).,;:!?]|$)/g, "$1<i>$2</i>")
+      .replaceAll(ESCAPED_STAR, "*")
+      .replaceAll(ESCAPED_UNDERSCORE, "_");
   return (text || "")
     .replace(/\r\n?/g, "\n")
     .split(/\n{2,}/)
