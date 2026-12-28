@@ -24,6 +24,10 @@ export function sanitizeStory(story: ParsedStory): ParsedStory {
       text: clean(card.text),
       notes: clean(card.notes),
       ...(card.draft === undefined ? {} : { draft: clean(card.draft) }),
+      ...(card.critique && { critique: card.critique.map((n) => ({ ...n, text: clean(n.text) })) }),
+      tags: card.tags.map((tag) =>
+        tag.comment === undefined ? tag : { ...tag, comment: clean(tag.comment) },
+      ),
     })),
   };
 }

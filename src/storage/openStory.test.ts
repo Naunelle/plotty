@@ -87,7 +87,18 @@ describe("opening a file cleans its HTML", () => {
         bookNotes: bad,
         chapterNotes: { ch1: bad },
         partNotes: { p1: bad },
-        cards: [card({ text: bad, notes: bad, draft: bad })],
+        cards: [
+          card({
+            text: bad,
+            notes: bad,
+            draft: bad,
+            critique: [{ id: "n1", text: bad, thread: "", quote: "" }],
+            tags: [
+              { id: "a", type: "TagLink", tagId: "t1", comment: bad },
+              { id: "b", type: "Thread", role: "auto", note: "Tide", comment: bad },
+            ],
+          }),
+        ],
       }),
     );
     expect(s).toMatchObject({
@@ -95,7 +106,13 @@ describe("opening a file cleans its HTML", () => {
       chapterNotes: { ch1: good },
       partNotes: { p1: good },
     });
-    expect(s?.cards[0]).toMatchObject({ text: good, notes: good, draft: good });
+    expect(s?.cards[0]).toMatchObject({
+      text: good,
+      notes: good,
+      draft: good,
+      critique: [{ text: good }],
+      tags: [{ comment: good }, { comment: good }],
+    });
   });
 
   test("but keeps note marks, colours and plain text", () => {
