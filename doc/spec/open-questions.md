@@ -36,6 +36,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 21. **The overall band in [Intensity](intensity.md#overall).** The owner wants one single graph with a line for each tag. Is a sum of all lines still useful below it? It is hidden at first.
 22. **[Components to reuse](how-it-is-built.md#recommended).** The owner agreed to TypeScript with contracts, and asked for popular, well-designed components. The tools and components on that page are recommendations. Are they right?
 23. **The name of the app.** The owner calls it Plotty. The title on the page and in the browser's tab is [Story Shape](page-frame.md#buttons), as in the prototype. Which one does the new app have?
+24. **Details of a tag.** Is one free [description](story-model.md#what-a-tag-has) enough, or should a tag also have separate details, such as Cinderella's age and what she looks like? Until this is decided, there is one description.
 
 ## Later ideas
 
@@ -106,7 +107,8 @@ These were added, because everything must work without a mouse:
 
 Nobody has confirmed these:
 
-- That changes [merge by themselves](how-it-is-built.md#what-must-change-in-the-new-repository) once every test has passed, and arrive on branches. The owner said that the app is to be developed autonomously, and that it is published on every merge to main.
+- That changes [merge by themselves](how-it-is-built.md#what-must-change-in-the-new-repository) once every test has passed, and that `main` takes in only branches that are up to date. The owner said that the app is to be developed autonomously, with tickets, branches, worktrees and several agents at the same time, and that it is published on every merge to main.
+- That the descriptions of tags are part of the [outline in Markdown](data-and-markdown.md#the-markdown). The owner said that tags can have descriptions, and that some need none.
 - The [build order](build-order.md), apart from the three things that the owner fixed.
 - How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how dragging and splitting work, how places are saved, and that wheels [by chapter](wheel.md#by-chapter) are evenly spread. The owner decided that a story starts from a template, that beats can be split and inserted, that they needn't line up after one is deleted, that the author decides where each goes, and that one circle is the entire book.
 - How [templates](templates.md) work: the prompts, that beats share the circle equally at first, that only the two plays have several chapters, their icons, and that the story doesn't remember its template. The owner chose the nine structures and the six genres, and wants to lean into the anatomy of stories.

@@ -112,7 +112,7 @@ Tags are the main way to describe a scene. A tag is one general idea: a thing wi
 
 - **A name.**
 - **An icon:** a single Unicode symbol. A tag needn't have one.
-- **A description** of what it is or means.
+- **A description** of what it is or means. Any kind of tag can have one, and none needs one. Cinderella and Chekhov's gun deserve a description. "Cinderella's kindness rewarded" says enough in its name. So the app never asks for one, and never marks a tag without one as unfinished.
 - **A kind.** The obvious ones are Character, Emotion, Scene type, Setup, Payoff, Object and Theme. A theme and a concept are roughly the same thing, so Theme covers both, and there is no kind named Concept. Whether every tag needs one, and whether authors can add their own, is [open](open-questions.md#still-open).
 - **A colour** and **other names** (aliases).
 - **Notes,** in plain text, for commentary and quotations.
@@ -223,4 +223,5 @@ The author can give any scene any colour, and colours have no meaning of their o
 - "Mara" is found in a précis with "Mara's", and not in "Marathon".
 - Two changes 0.3 seconds apart are undone together, and two that are 2 seconds apart one by one.
 - After 101 changes, 100 can be undone.
+- A tag without a description works like any other, and nothing in the app remarks on it.
 - A chapter that is added has no scenes. A story always has at least one chapter.

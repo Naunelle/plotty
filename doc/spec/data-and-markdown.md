@@ -36,6 +36,7 @@ _High priority: saving and loading stories is built early, and depends on this._
 - It is ordinary Markdown, which can be read as it stands in any text editor.
 - Its headings follow the book, in [story order](story-model.md#scenes-and-their-order), so that they can be written under.
 - Under a heading is what the plan says about that part, in words and not in codes.
+- It includes the [description](story-model.md#what-a-tag-has) of each tag that has one, so that whoever writes from it, a person or an AI, knows who Cinderella is.
 - Making it never changes the story. The same story always gives the same Markdown.
 - Going the other way is an [import](starting-a-story.md#importing-an-existing-story), which works the structure out and isn't an exact reverse.
 

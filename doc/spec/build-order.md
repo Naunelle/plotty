@@ -4,7 +4,7 @@ A suggested order for building the app, the basic version first. It is written f
 
 ## How to turn this into tickets
 
-- **One ticket is one feature** that can be seen or tested by itself, usually one section of a page. A step below is several tickets.
+- **One ticket is one feature** that can be seen or tested by itself, usually one section of a page. A row in the tables below is several tickets.
 - **A ticket links to its section** and doesn't retell it. The specification stays the one place that says how the app works.
 - **A ticket is done when:**
   1. every item under "Checks" that concerns it is an automatic test, and passes,
@@ -16,35 +16,45 @@ A suggested order for building the app, the basic version first. It is written f
 - **What is [inferred](open-questions.md#inferred) can be built.** It is a reading of what the owner wants, and may change.
 - **When the specification is wrong or silent,** change it in the same piece of work as the code, and note under "Inferred" what was assumed.
 
-## The basic version
+## First: the foundations
 
-With these steps done, an author can start a story, plan it and keep it.
+Everything else stands on these, so they come one after another, and only a few agents can work on them at once.
 
-| Step | What to build                                                                                                                              | Pages                                                                                                                       | Done when, besides its checks                                                      |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| 1    | **The project.** The tooling, an empty page that is published, and the protection of main                                                  | [How it is built](how-it-is-built.md)                                                                                       | A merge publishes the page with a new version number. A failing test stops a merge |
-| 2    | **The story's data.** Scenes, chapters, tags, links, the order of scenes, places on the wheel, undo, and the rules as tests. No screen yet | [Story model](story-model.md)                                                                                               | The rules hold for stories made at random                                          |
-| 3    | **The story file.** Writing, reading, checking, and mistakes in a file                                                                     | [Story file](story-file.md), [Data and Markdown](data-and-markdown.md#the-data-structure)                                   | Any story that is made at random comes back the same                               |
-| 4    | **The page around the views.** Tabs, title, Save story, Load story, undo, and the browser remembering the story. The skin Paper            | [The page around the views](page-frame.md), [Rules for every view](common-rules.md), [Appearance](appearance.md)            | A story survives a refresh, and saving and loading                                 |
-| 5    | **Starting a story.** The New story screen, completely blank first and then the other templates                                            | [Starting a story](starting-a-story.md#the-new-story-screen), [Templates](templates.md)                                     |                                                                                    |
-| 6    | **Edit scene,** with the title, the précis, the tags and the main text, and the text editor with its cleaning                              | [Shared windows](shared-windows.md#edit-scene), [Writing text](writing-text.md) up to "Cleaning rich text"                  |                                                                                    |
-| 7    | **Scenes.** Overview first, then Cards and List. The chapter bar and the scene menu                                                        | [Scenes](scenes.md), [The page around the views](page-frame.md#chapter-bar), [Shared windows](shared-windows.md#scene-menu) |                                                                                    |
-| 8    | **Tags,** without references, unassigned words and scanning. The tag filter                                                                | [Tags](tags.md), [Shared windows](shared-windows.md#tag-filter)                                                             |                                                                                    |
-| 9    | **Wheel,** without Threads mode and wheels by chapter                                                                                      | [Wheel](wheel.md)                                                                                                           |                                                                                    |
+| Step | What to build                                                                                                                                                          | Pages                                                                                                                                    | Done when, besides its checks                                                                               |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 1    | **The project.** The tooling, the packages, an empty page that is published, and the protection of main                                                                | [How it is built](how-it-is-built.md)                                                                                                    | A merge publishes the page with a new version number. A failing test stops a merge                          |
+| 2    | **The story's data.** Scenes, chapters, tags, links, ideas, the order of scenes, places on the wheel, undo, and the rules as tests. No screen yet                      | [Story model](story-model.md)                                                                                                            | The rules hold for stories made at random                                                                   |
+| 3    | **The story file.** Writing, reading, checking, and mistakes in a file                                                                                                 | [Story file](story-file.md), [Data and Markdown](data-and-markdown.md#the-data-structure)                                                | Any story that is made at random comes back the same                                                        |
+| 4    | **The page around the views.** Tabs that find their views, title, Save story, Load story, undo, the chapter bar, and the browser remembering the story. The skin Paper | [The page around the views](page-frame.md), [Rules for every view](common-rules.md), [Appearance](appearance.md)                         | A story survives a refresh, and saving and loading. Adding an empty view changes no file outside its folder |
+| 5    | **Shared parts.** Selecting, dragging, the scene menu, a tag with its intensity and verb, and Edit scene with the text editor                                          | [Rules for every view](common-rules.md), [Shared windows](shared-windows.md), [Writing text](writing-text.md) up to "Cleaning rich text" | A trial view can use each of them without changing it                                                       |
 
-## After that
+Steps 2 and 4 can start together, if the types of the story are agreed first. The parts of step 5 can be built side by side.
 
-Each of these steps can be built without the ones below it.
+## Then: side by side
 
-| Step | What to build                                                                        | Pages                                                                                                        |
-| ---- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| 10   | **Threads,** and the wheel's Threads mode                                            | [Threads](threads.md), [Wheel](wheel.md#threads-mode)                                                        |
-| 11   | **Intensity**                                                                        | [Intensity](intensity.md)                                                                                    |
-| 12   | **Ideas:** the board, links between ideas and promoting. Then the Sketch panel       | [Ideas](ideas.md)                                                                                            |
-| 13   | **Text**                                                                             | [Text](text.md)                                                                                              |
-| 14   | **Notes on passages,** which need Ideas. Finding names, references and scanning      | [Writing text](writing-text.md#a-note-on-a-passage-becomes-an-idea), [Tags](tags.md#by-reference)            |
-| 15   | **The Jotter, All notes, Colours and Stamps.** A scene's colour can be needed sooner | [Finding things](finding.md), [Shared windows](shared-windows.md#colours)                                    |
-| 16   | **More looks and settings:** the skin Neon, Set up, tips and wheels by chapter       | [Appearance](appearance.md), [The page around the views](page-frame.md#set-up), [Wheel](wheel.md#by-chapter) |
+Each row can have an agent of its own. The first four make the basic version: with them, an author can start a story, plan it and keep it.
+
+| What to build                                                                  | Pages                                                                                   | Needs, besides the foundations          |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | --------------------------------------- |
+| **Starting a story,** completely blank first and then the other templates      | [Starting a story](starting-a-story.md#the-new-story-screen), [Templates](templates.md) |                                         |
+| **Scenes:** Overview first, then Cards and List                                | [Scenes](scenes.md)                                                                     |                                         |
+| **Tags** and the tag filter, without references, unassigned words and scanning | [Tags](tags.md), [Shared windows](shared-windows.md#tag-filter)                         |                                         |
+| **Wheel,** without Threads mode and wheels by chapter                          | [Wheel](wheel.md)                                                                       |                                         |
+| **Threads,** with the choice of tags that Intensity and the wheel share        | [Threads](threads.md)                                                                   |                                         |
+| **Intensity**                                                                  | [Intensity](intensity.md)                                                               | The shared choice of tags, from Threads |
+| **Ideas:** the board, links and promoting, then the Sketch panel               | [Ideas](ideas.md)                                                                       |                                         |
+| **Text**                                                                       | [Text](text.md)                                                                         |                                         |
+| **Colours and Stamps**                                                         | [Shared windows](shared-windows.md#colours)                                             |                                         |
+| **The Jotter**                                                                 | [Finding things](finding.md#jotter)                                                     |                                         |
+
+## After those
+
+| What to build                                                | Pages                                                                                                       | Needs          |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | -------------- |
+| **The wheel's Threads mode,** and wheels by chapter          | [Wheel](wheel.md#threads-mode)                                                                              | Wheel, Threads |
+| **Notes on passages,** then All notes                        | [Writing text](writing-text.md#a-note-on-a-passage-becomes-an-idea), [Finding things](finding.md#all-notes) | Ideas          |
+| **Finding names,** references, unassigned words and scanning | [Tags](tags.md#by-reference), [Writing text](writing-text.md#detect-tags)                                   | Tags           |
+| **The skin Neon,** Set up and tips                           | [Appearance](appearance.md), [The page around the views](page-frame.md#set-up)                              | The views      |
 
 ## Late, or waiting for an answer
 

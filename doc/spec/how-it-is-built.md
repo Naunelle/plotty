@@ -12,7 +12,7 @@ The owner agreed to these.
 - **TypeScript.** The [story file](story-file.md) is TypeScript too, so the app and the file share the same types.
 - **Contracts.** The rules of the story data are written down and checked by the computer, in the three ways below.
 
-- **Autonomous development.** The owner sets up the new repository. This documentation and a basic project structure go into it. Then AI agents take over, and work through tickets: mainly one that designs and writes the tickets, and one that implements them. [Build order](build-order.md) is written for them.
+- **Autonomous development.** The owner sets up the new repository. This documentation and a basic project structure go into it. Then AI agents take over. They work with tickets: one agent mainly designs and writes the tickets, and others implement them. Each piece of work has its own branch and worktree, and several agents work at the same time. [Build order](build-order.md) is written for them.
 
 ### The rules of the story
 
@@ -117,10 +117,10 @@ These help, and are worth copying too: `.github/dependabot.yml` for weekly updat
 
 ### What must change in the new repository
 
-"When you merge to main" suggests that changes arrive there on branches, unlike in the old repository. That is a reading of the owner's words, and the first three changes follow from it.
+In the old repository all work goes straight to `main`. In the new one it arrives there on branches, from [several agents at once](#several-agents-at-once).
 
-1. **Test every branch.** In `ci.yml`, `push` must cover all branches and not only `main`. Publishing stays limited to `main`. To test every single commit even when several are pushed together, the rule of one commit in each push stays, or the workflow goes through the commits one by one.
-2. **Protect main.** A ruleset on GitHub lets a change in only through a pull request whose `checks` job has passed. The change then merges by itself, for which "Allow auto-merge" must be on. The owner wants the app developed autonomously, and that nobody has to approve each change is a reading of that.
+1. **Test every branch.** In `ci.yml`, `push` must cover all branches and not only `main`. `pull_request` can then go, or every commit is tested twice. Publishing stays limited to `main`. To test every single commit even when several are pushed together, the rule of one commit in each push stays, or the workflow goes through the commits one by one.
+2. **Protect main.** A ruleset on GitHub lets a change in only through a pull request whose `checks` job has passed, and whose branch is up to date with `main`. The change then merges by itself, for which "Allow auto-merge" must be on. The owner wants the app developed autonomously, and that nobody has to approve each change is a reading of that.
 3. **Working rules.** `CLAUDE.md` says to work on `main` without branches, and to push without asking. The first changes. The second becomes: a change merges by itself once every test has passed.
 4. **The address path.** `/plotty/` is in `vite.config.ts` as `base`, and twice in `playwright.config.ts`. It becomes the name of the new repository between slashes. `README.md` and `CLAUDE.md` mention it too. With a web address of its own the path is `/`.
 5. **Pages.** Choose "GitHub Actions" as the source, under Settings and then Pages, before the first publish. Allow only `main` in the environment `github-pages`. On a free account, [Pages needs a public repository](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
@@ -128,6 +128,30 @@ These help, and are worth copying too: `.github/dependabot.yml` for weekly updat
 7. **Name and number.** Change `name` in `package.json`, the title in `index.html`, and the first two parts of the version. The last part starts again at 1.
 8. **Packages.** Take out what only the old app needs, add the [chosen components](#recommended), Zod and fast-check, and make a new `package-lock.json`.
 9. **Folders.** The coverage limits and the rules on which layer may use which, in `vite.config.ts`, name `src/model`, `src/storage`, `src/state` and others. Keep those names or change the rules with them.
+
+### Several agents at once
+
+A worktree is a second folder of the same repository, with a branch of its own. The tooling was tried with several of them in a throwaway copy. Most of it holds up, and these parts need a change:
+
+| Part                                               | What happens                                                                                                                                                                                           | What to do                                                                                                             |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Commit hook, one worktree for each agent**       | Safe. Two agents made ten commits each at the same time, with unfinished changes lying beside them, and nothing was lost or mixed up                                                                   | Nothing                                                                                                                |
+| **Commit hook, two agents in one folder**          | **Not safe.** The hook put the other agent's edits into the commit, three times out of three. When the check failed, it put the files back and lost 12 of the 40 lines that the other had just written | Never let two agents share a folder. Put this in `CLAUDE.md`                                                           |
+| **Commit hook in a new worktree**                  | It doesn't run at all, and says nothing, until packages are installed there                                                                                                                            | Run `npm ci` first in every new worktree, by a script that makes the worktree                                          |
+| **Packages**                                       | Every worktree needs its own, about 290 MB. After taking in changes from `main` they can be out of date, and the build then fails                                                                      | Run `npm ci` again when `package-lock.json` has changed, as `dev-server.sh` does                                       |
+| **Port of the browser tests**                      | It is fixed at 4179 in `playwright.config.ts`. The second worktree that runs them at the same time gets an error                                                                                       | Take the port from the environment, or let the system choose a free one                                                |
+| **Version numbers, merges close together**         | They hold up. Every run has a number of its own, publishing waits in line, and an older build never replaces a newer one. With every branch tested, more numbers are skipped                           | Nothing                                                                                                                |
+| **Two changes that pass alone and break together** | Nothing stops them today                                                                                                                                                                               | Let in only branches that are up to date with `main`. After each merge, the others take in `main` and are tested again |
+
+GitHub has a [merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) that does the last of these by itself, but only for repositories that belong to an organisation. The old one belongs to a personal account. On a free account GitHub runs [at most 20 jobs](https://docs.github.com/en/actions/reference/limits) at the same time, and the others wait.
+
+**Fewer files that everyone changes.** Agents get in each other's way where they edit the same file. So:
+
+- Each view has a folder of its own, with its screen, style sheet and tests.
+- Views are found by the app, for example one small file in each folder that says its name and tab, so that adding a view changes no shared list.
+- Views never use each other's code. What two of them need is a shared part, and has a ticket of its own that comes first.
+- Packages are added in the foundations, before work goes side by side, because `package-lock.json` is hard to merge.
+- Questions and assumptions go into the ticket at once. One agent, the designer, carries them into [Open questions](open-questions.md).
 
 ### What to leave behind
 

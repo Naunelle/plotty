@@ -18,7 +18,7 @@ With no tags it says "No tags yet. Add one with + New tag, or tag a scene from t
 
 - **"Rename":** `Return` or leaving the field saves, and `Escape` cancels. The name of another tag is refused: "Another tag is already called “Mara”."
 - **"Icon":** a single Unicode symbol, or none. It shows before the tag's name wherever the name shows.
-- **"Description":** what the tag is or means.
+- **"Description":** what the tag is or means, as formatted text. It is [optional](story-model.md#what-a-tag-has), and the field is simply empty without one.
 - **"Kind":** a word, with suggestions: Character, Emotion, Scene type, Setup, Payoff, Object, Theme and the kinds in use.
 - **"Colour":** the tag colours in [Appearance](appearance.md#tags), or any other.
 - **"Notes":** commentary and quotations.
