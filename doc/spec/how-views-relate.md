@@ -14,7 +14,7 @@ One story has nine views. This page says what they share, what each is for, and 
 | [Wheel](wheel.md)     | Where does each scene fall in the arc of the book?  | Where on the circle a scene is, and so its order and chapter. Placed or unplaced, which tags a scene has, and the words in the hub |
 | [Scenes](scenes.md)   | What happens, scene by scene?                       | Order, chapter, placed or unplaced, and everything on a scene's card                                                               |
 | [Book](book.md)       | How is the book divided?                            | The order of chapters, and the parts they are in                                                                                   |
-| [Text](text.md)       | How does it read, from beginning to end?            | The main text or summary of each scene, in place. Also order and chapter, from its contents                                        |
+| [Text](text.md)       | How does it read, from beginning to end?            | Order and chapter, from its contents. The words are changed in Edit scene                                                          |
 | [Threads](threads.md) | What becomes of each tag, from its introduction on? | Which scenes have a tag                                                                                                            |
 | [Staves](staves.md)   | How strong is each tag, from beginning to end?      | The strength of a tag in a scene. Can take a tag off a scene                                                                       |
 | [Tags](tags.md)       | Who and what is in which scene?                     | Tags, which scenes have them, and how strongly                                                                                     |
@@ -30,7 +30,7 @@ The owner gave the reasons for the Wheel, Staves, Scenes, Tags, Threads, Text an
 - **Tags:** the main way to say what a scene is about. A tag is one general idea, and a scene can have none, one or many. Characters and themes are kinds of tag, and not things of their own. Following one tag shows whether a person or an object has continuity, and a tag that is shown but never matters gives a warning.
 - **Ideas:** to associate freely, as a labelled mind map in which ideas can be joined. An idea can be as major as a character or the main thrust of the story, or as small as a detail of a costume or a setting.
 - **Book:** to see the outline without the scenes in the way, and to move whole chapters and parts.
-- **Text:** to see the same content as text, one scene after another, so that it looks continuous. What is written also feeds Count and Tags.
+- **Text:** to see the same content as text, one scene after another, as close as possible to reading a book. What is written also feeds Count and Tags.
 - **Threads:** to see the timeline of any character or object, and so to find a narrative that never ends. The genie of the ring in Aladdin helps him early on, and then just disappears from the story.
 - **Count:** ([in question](open-questions.md#still-open)) to pace the writing against a goal. It also works for text that is written in another program, because counts can be typed.
 
@@ -66,7 +66,7 @@ An unplaced scene belongs to a chapter, and can have text and tags like any othe
 | --------------- | ------------------------------------------------------------------------------- |
 | Wheel           | In the outer track                                                              |
 | Scenes          | In a column of their own                                                        |
-| Text            | Last in their chapter, marked                                                   |
+| Text            | Not in the reading. In its contents they come last in their chapter, marked     |
 | Book            | Last and lighter among a chapter's squares, and counted in its scenes and words |
 | Count           | Faded, and left out of the totals unless they are included                      |
 | Threads, Staves | Like the others, after all placed scenes                                        |

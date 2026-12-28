@@ -33,6 +33,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
     - [Count](count.md), with its goals and targets.
     - [Find & replace](finding.md), which could still be of use for summaries, notes and names.
     - [Importing a manuscript](import.md) with its text, as opposed to working out the plan of an existing story.
+23. **Writing in the [Text](text.md) view.** Is it only for reading, with changes made in Edit scene, or can the author also write in the page itself, if that doesn't spoil the reading?
 
 ## Later ideas
 
@@ -106,7 +107,7 @@ Nobody has confirmed these:
 - The names "Load story", "Save story" and "Export Markdown", and the messages about saving. The prototype said "Import .md" and "Export .md".
 - How [Threads](threads.md) works for tags: the names Introduced, Step and Last seen, the choice of tags that Threads, Staves and the wheel share, the words about how long a tag has been gone, and that notes and the window went from threads to tags. The owner decided that a thread is a view of a tag over time, and that it is there to see the timeline of anything in the story.
 - That a tag which falls to zero after it has mattered gets no warning.
-- How [Text](text.md) works: a summary in a lighter style where a scene has no main text, editing in place, small titles and chapter headings, and the contents at the side, which come from the prototype's list. The owner said that Text is a text-centred view of the same content, one scene after another, that looks continuous.
+- How [Text](text.md) works: a summary in a lighter style where a scene has no main text, scene breaks without titles, unplaced scenes left out, a bar that slides away, and the contents, which come from the prototype's list and start hidden. The owner said that Text is a text-centred view of the same content, one scene after another, that looks continuous and is as close as possible to reading a book.
 - That the main text is folded in Edit scene while it is empty, and how that looks. The owner said that a scene has a title, tags and a summary, and that its main text can be written too.
 - How Staves draws strengths of 0 and below, plain points and lines in place of a musical look, and that negative ones count by their size in the overall energy. The owner said what Staves is for, and gave the themes of Cinderella as an example.
 - Where the verb of a link shows and is changed, that it can be any words, and that the field suggests verbs already used in the story. The owner said that it is an optional label on the link.

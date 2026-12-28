@@ -16,7 +16,7 @@ All notes, the Jotter, and Find & replace. Each can be opened from any view.
 
 A row shows the scene's title, its chapter and "· unplaced"; the passage, or "Tagged for the whole scene"; the note as plain text; and "Tag: name".
 
-Clicking a row closes the list, opens the scene's text with the Notes column, and selects the note. If the scene's chapter isn't showing, every chapter is shown first. From Ideas and from the wheels by chapter, which can't show a scene's text, it goes to the Text view.
+Clicking a row closes the list, opens the scene in [Edit scene](shared-windows.md#edit-scene) with its main text and the Notes column, and selects the note. If the scene's chapter isn't showing, every chapter is shown first.
 
 With no notes it says "No notes yet. Select text in a scene and use + Add note." When nothing is left it says "No notes match." "Close", `Escape` or a click outside closes the list.
 

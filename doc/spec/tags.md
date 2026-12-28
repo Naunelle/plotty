@@ -12,7 +12,7 @@ It has "Tag library", three tabs, "By tag", "By reference" and "Unassigned", whi
 
 Tags grouped by kind, each with its icon, its colour and the number of scenes that have it. Tags without a kind come last, under "No kind", or under "Tags" when no tag has a kind. "Search tags…" looks in names and other names. If nothing fits it says "No tag matches." "+ New tag" opens a field "Tag name, then Enter".
 
-With no tags it says "No tags yet. Add one with + New tag, or tag a scene from the Scenes tab or by selecting a name in the Text tab."
+With no tags it says "No tags yet. Add one with + New tag, or tag a scene from the Scenes tab or in Edit scene."
 
 ### One tag
 
