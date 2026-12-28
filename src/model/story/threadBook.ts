@@ -85,15 +85,20 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
     });
   }
 
-  /** Links a scene to a thread, which is made if it is new. Its place in the story decides the role. */
+  /**
+   * Links a scene to a thread, which is made if it is new. Its place in the story
+   * decides the role. A scene that is in the thread already isn't added again.
+   */
   link(cardId: string, name: string): Self {
     const note = name.trim();
     const { cards, threads } = this.data;
     if (!note) return this.unchanged();
     return this.host.with({
       threads: threads.includes(note) ? threads : [...threads, note],
-      cards: changeScene(cards, cardId, ({ tags }) =>
-        tags.add({ type: "Thread", role: UNSETTLED, note }),
+      cards: changeScene(cards, cardId, (scene) =>
+        scene.tags.has(inThread(note))
+          ? scene
+          : scene.tags.add({ type: "Thread", role: UNSETTLED, note }),
       ),
     });
   }

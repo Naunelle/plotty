@@ -178,6 +178,15 @@ describe("link and unlink", () => {
     expect(start.threads.link("2", "  ")).toBe(start);
   });
 
+  test("link doesn't add a scene to the same thread twice", () => {
+    const start = new Story({
+      ...story,
+      threads: ["Tide"],
+      cards: [scene("1", { tags: [thread("Tide", "setup")] })],
+    });
+    expect(start.threads.link("1", " Tide ")).toBe(start);
+  });
+
   test("unlink removes one link, and only links to threads", () => {
     const tags = [
       thread("Tide", "setup", { id: "a" }),

@@ -136,7 +136,7 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - Dropping a scene on the "No chapter" header takes it out of its chapter at every width. In the prototype's narrow layout it kept its chapter.
 - In the Unplaced column, scenes are in the order of their chapters, also when the file lists them otherwise.
 - The words of an Aa stamp are asked in a dialog of the app, and Cancel adds no stamp.
-- Enter in the thread name field adds the thread.
+- Enter in the thread name field adds the thread, and a scene can't be added to the same thread twice.
 - Detail scrolls to a scene opened from the Overview once, not again each time Detail is opened.
 - Chapters folded in the Detail of Scenes stay folded after the page reloads.
 - A click on any empty space in Scenes clears the selection. In the prototype only the edge of the view did.

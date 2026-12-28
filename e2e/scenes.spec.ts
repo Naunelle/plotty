@@ -184,6 +184,16 @@ test.describe("Detail, as cards", () => {
     await expect(beta.locator("[data-stamp]")).toHaveCount(1);
   });
 
+  test("a scene is added to a thread once", async ({ page }) => {
+    const beta = scene(page, "b");
+    for (const _ of [1, 2]) {
+      await beta.getByLabel("Thread name").fill("Tide");
+      await page.keyboard.press("Enter");
+      await expect(beta.getByLabel("Thread name")).toHaveValue("");
+    }
+    await expect(beta.getByText(/^Thread: Tide/)).toHaveCount(1);
+  });
+
   test("scenes move between the chapters and the Unplaced column", async ({ page }) => {
     await expect(region(page, "Unplaced").locator("[data-scene]")).toHaveCount(1);
     await drag(page, "c", page.getByText("No placed scenes yet"));
