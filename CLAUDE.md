@@ -33,4 +33,5 @@ How these apply to each layer is under "Traits" in [doc/plans/architecture.md](d
 - Don't replace special cases with feature flags or boolean options that switch behaviour. Compose different traits instead.
 - If a special case can't be avoided, name it, test it and keep it in one place.
 - A look, such as paper or neon, changes only colours and effects. It never changes sizes, spacing, border widths or fonts.
+- Reuse before building. Don't re-implement a general-purpose component that is easy to get for free. How to choose one is under "Reusing components" in [doc/plans/architecture.md](doc/plans/architecture.md).
 - Make a trait once a pattern has appeared two or three times, not before.

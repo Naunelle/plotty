@@ -13,13 +13,25 @@ Each layer uses only the ones below it.
 
 ## Decisions
 
-- **Libraries:** React is the only runtime library. It was chosen because the prototype is already built on it, so its behaviour carries over. Screens use standard HTML elements, with SVG for the wheel and staves.
+- **Libraries:** the app is built on React, because the prototype already is, so its behaviour carries over. Free, maintained components are added where they save writing our own, as described under "Reusing components". So far React is the only one. Screens use standard HTML elements, with SVG for the wheel and staves.
 - **Styling:** CSS stylesheets (CSS Modules) sit beside their components. The paper and neon looks are two sets of CSS variables. Nothing patches React.
 - **State:** one store holds the open story, with undo and redo. Screens change the story only through it.
 - **Story files:** Markdown. New files carry a format version. Existing files must keep opening.
 - **Rich text editor:** it sits behind its own interface, because it relies on the deprecated `document.execCommand`.
 - **Tests:** model and storage are compared with the prototype. Each view gets a browser test before it goes live.
 - **Hosting:** static files on GitHub Pages, with no back end.
+
+## Reusing components
+
+We don't re-implement components that are easy to get for free. This covers general-purpose parts, such as a text editor. Code that is specific to Plotty stays ours.
+
+Before building a general-purpose component:
+
+1. Use what the browser provides, if that is enough.
+2. Otherwise look for a free component that is maintained. Check its licence, size, accessibility, and fit with React and strict TypeScript. It must also keep the layout the same in every look, and open and save existing stories without losing anything.
+3. Write our own only when nothing fits, and note why in the file.
+
+Parts that already work aren't replaced just to follow this rule.
 
 ## Order of work
 
