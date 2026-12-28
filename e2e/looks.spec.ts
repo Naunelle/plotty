@@ -51,6 +51,15 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
     view: "Text",
     steps: (page) => press(page, "Import text"),
   },
+  {
+    name: "Text, with notes of every kind,",
+    view: "Text",
+    steps: async (page) => {
+      await page.getByRole("button", { name: /^Notes/ }).dispatchEvent("click");
+      await press(page, "+ Add note");
+      await press(page, "Tag note");
+    },
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

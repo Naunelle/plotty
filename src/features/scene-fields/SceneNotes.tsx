@@ -1,9 +1,9 @@
 import { RichField } from "../../editor/RichField.tsx";
 import { GENERIC_PLACEHOLDER } from "../../model/cards.ts";
 import { draftToText } from "../../model/drafts.ts";
-import { extractLinks, linkLabel } from "../../model/links.ts";
 import type { Card } from "../../model/types.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
+import { NoteLinks } from "./NoteLinks.tsx";
 import styles from "./SceneFields.module.css";
 import { useSceneChange } from "./useSceneChange.ts";
 
@@ -28,7 +28,6 @@ export function SummaryField({ card, kind }: { card: Card; kind: "box" | "paper"
 export function JotterField({ card }: { card: Card }) {
   const change = useSceneChange(card.id);
   const { colours } = useWorkspace();
-  const links = extractLinks(draftToText(card.notes));
   return (
     <>
       <details className={styles.more}>
@@ -42,21 +41,7 @@ export function JotterField({ card }: { card: Card }) {
           onMoreColours={() => colours.show("text")}
         />
       </details>
-      {links.length > 0 && (
-        <div className={styles.links}>
-          {links.map((address) => (
-            <a
-              key={address}
-              href={address}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={address}
-            >
-              ↗ {linkLabel(address)}
-            </a>
-          ))}
-        </div>
-      )}
+      <NoteLinks html={card.notes} />
     </>
   );
 }

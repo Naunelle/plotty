@@ -2,13 +2,8 @@ import { useId, useState } from "react";
 import type { Card } from "../../model/types.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
+import { ROLE_NAMES } from "./roleNames.ts";
 import styles from "./SceneFields.module.css";
-
-const ROLE_NAMES = new Map([
-  ["setup", "Start"],
-  ["step", "Step"],
-  ["payoff", "End"],
-]);
 
 /** The threads that run through a scene. */
 export function SceneThreads({ card }: { card: Card }) {

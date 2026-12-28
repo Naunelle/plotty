@@ -45,8 +45,10 @@ export function TextView({ name, scope }: ViewProps) {
         as the Wheel. The text is saved with your project and stays on this device. Click a scene's
         title, in the list or above its text, to rename it. Drag the divider to change the width of
         the list. A thin Stamps strip under the scene's title shows its stamps; + Stamp adds one.
-        Colours shows or hides the floating Colours window: drag it anywhere, and click a colour to
-        apply it to the selected text (or switch it to Scene to recolour scenes).
+        Highlight a passage and press + Add note to comment on it, link it to a thread or tag the
+        scene; the notes are listed beside the text, numbered to match. Colours shows or hides the
+        floating Colours window: drag it anywhere, and click a colour to apply it to the selected
+        text (or switch it to Scene to recolour scenes).
       </HelpNote>
       <div className={styles.bar}>
         <span>

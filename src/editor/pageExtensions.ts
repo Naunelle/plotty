@@ -10,10 +10,11 @@ import { Text } from "@tiptap/extension-text";
 import { BackgroundColor, Color, TextStyle } from "@tiptap/extension-text-style";
 import { Underline } from "@tiptap/extension-underline";
 import { UndoRedo } from "@tiptap/extensions";
+import { PASSAGE_MARK } from "./passages.ts";
 
 /** The words that a note is about. It goes around all other formatting, which would split it otherwise. */
 const PassageNote = Mark.create({
-  name: "passageNote",
+  name: PASSAGE_MARK,
   priority: 1000,
   inclusive: false,
   excludes: "",

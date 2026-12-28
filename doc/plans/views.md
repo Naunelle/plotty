@@ -147,4 +147,6 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - "Import text" leaves a scene alone when its heading has nothing under it, where the prototype emptied the scene. Imported and typed text always keeps its paragraphs.
 - Undo from the keyboard while writing undoes what was written on the page. The Undo button undoes the story, as before.
 - The edge of the list in Text also moves with the arrow keys.
+- One highlight can be inside or across another. Deleting a note takes off only its own.
+- A click on a note also scrolls to its passage. In the prototype it only marked it.
 - Kept as it was: deleting a scene doesn't change the Start and End roles of the other scenes.

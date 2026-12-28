@@ -182,12 +182,18 @@
   --page-hint: #757575;
   --page-glow: none;
   --mark: #fff1b8;
+  --mark-on: #ffd966;
+  /* Lies over highlights in a thread's colour, to keep them visible. */
+  --thread-lift: #00000000;
+  --mark-ink: #a05a00;
   --frame-edge: #ef9f27;
   --frame-glow: none;
   --frame-head: #faeeda;
   --frame-line: #f0d9a8;
   --frame-ink: #412402;
   --frame-soft: #8a5a14;
+  --notes-bg: #fff8ec;
+  --note-edge: #e0b040;
 
   /* Sheet of stamps */
   --stamps-ink: #b3292e;
@@ -347,12 +353,17 @@
   --page-hint: #4aa8b8;
   --page-glow: 0 0 5px #00e5ff55;
   --mark: #4a3c00;
+  --mark-on: #806700;
+  --thread-lift: #cfffff40;
+  --mark-ink: #ffb84d;
   --frame-edge: #00e5ff;
   --frame-glow: 0 0 12px #00e5ff55, inset 0 0 14px #00e5ff22;
   --frame-head: #02030a;
   --frame-line: #1f3a55;
   --frame-ink: #ff8a00;
   --frame-soft: #ff8a00;
+  --notes-bg: #02030a;
+  --note-edge: #ffb84d;
   --stamps-ink: #cfffff;
   --stamps-paper: #0b1822;
   --stamps-field: #050a14;

@@ -59,11 +59,11 @@ const switchFormat: SettingFormat<boolean> = {
   write: (on) => (on ? "1" : "0"),
 };
 
-/** A switch that is on until it is turned off. */
-const onOffFormat: SettingFormat<boolean> = {
-  read: (saved) => saved !== "off",
+/** A switch that starts on or off, and is kept as a word. */
+const onOffFormat = (start: "on" | "off"): SettingFormat<boolean> => ({
+  read: (saved) => (saved ?? start) === "on",
   write: (on) => (on ? "on" : "off"),
-};
+});
 
 /** A whole number within limits. Anything else gives the number to start with. */
 const numberFormat = ({ min, max, start }: Limits): SettingFormat<number> => ({
@@ -110,7 +110,15 @@ export const textListWidthSetting = new Setting(
 );
 
 /** Whether typed quotes and dashes become curly quotes and long dashes. */
-export const smartQuotesSetting = new Setting("storyshape:smartquotes", onOffFormat);
+export const smartQuotesSetting = new Setting("storyshape:smartquotes", onOffFormat("on"));
+
+/** Whether the notes beside a scene's text are open, and which of them show. */
+export const notesOpenSetting = new Setting("storyshape:critiqueopen", onOffFormat("off"));
+export const notesFilterSetting = new Setting("storyshape:notesfilter", {
+  read: (saved) => saved ?? "all",
+  write: (id) => id,
+});
+export const noteTagsSetting = new Setting("storyshape:notetags", idsFormat);
 
 export const lookSetting = new Setting("storyshape:look", {
   read: (saved) => saved ?? "",

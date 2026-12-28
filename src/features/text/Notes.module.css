@@ -1,0 +1,253 @@
+.menuPlace {
+  position: relative;
+  display: inline-block;
+}
+
+.menu {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  z-index: 20;
+  width: 220px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 11px;
+  border: none;
+  border-bottom: 1px solid var(--border-soft);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+}
+
+.menu button:is(:hover, :focus-visible) {
+  background: var(--surface-hover);
+}
+
+.menu small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.column {
+  display: flex;
+  box-sizing: border-box;
+  flex: 0 0 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 0;
+  padding: 8px;
+  border-left: 1px solid var(--frame-line);
+  border-radius: 0 0 8px;
+  background: var(--notes-bg);
+}
+
+.column h3 {
+  margin: 0;
+  color: var(--frame-soft);
+  font-size: 11px;
+}
+
+.chips {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-height: 76px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: none;
+}
+
+.chip {
+  padding: 1px 9px;
+  border: none;
+  border-radius: 999px;
+  background: var(--tag);
+  box-shadow: inset 0 0 0 1px var(--tag-edge);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+button.chip {
+  cursor: pointer;
+}
+
+.chips .chip {
+  background: var(--surface);
+}
+
+.chips .chip[aria-pressed="true"] {
+  background: var(--tag);
+  box-shadow: inset 0 0 0 2px var(--filter-ink);
+}
+
+.cards {
+  display: flex;
+  box-sizing: border-box;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-height: 0;
+  padding: 2px;
+  overflow: hidden auto;
+}
+
+.cards > * {
+  flex-shrink: 0;
+}
+
+.note,
+.link,
+.adding {
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  border-left: 3px solid var(--thread, var(--note-edge));
+}
+
+.note[data-detached="true"] {
+  border-style: dashed;
+  border-left-color: var(--loose-edge);
+}
+
+.note[data-selected="true"] {
+  border-color: var(--select);
+  background: var(--select-bg);
+  box-shadow: 0 0 6px 1px var(--select);
+}
+
+.link {
+  border: 1px dashed var(--thread, var(--tag));
+  border-left: 4px solid var(--thread, var(--tag));
+}
+
+.link[data-anchored="true"] {
+  border-style: solid;
+}
+
+.link > button {
+  margin-top: 6px;
+}
+
+.adding {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-color: var(--frame-edge);
+  border-radius: 6px;
+}
+
+.adding > button {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.adding > input,
+.form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.adding label {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.form {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.head b {
+  white-space: nowrap;
+}
+
+.head small {
+  color: var(--ink-muted);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.buttons select {
+  max-width: 110px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--thread, var(--border));
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.quote {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 4px;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-style: italic;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.about,
+.none {
+  margin: 0 0 4px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.none {
+  padding: 10px;
+  border: 1px dashed var(--loose-edge);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}

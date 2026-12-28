@@ -5,6 +5,7 @@ import type { SmartText } from "../model/smartText.ts";
 import { forPage, fromPage, pastedForPage } from "../storage/pageHtml.ts";
 import { richTextProps } from "./commands.ts";
 import { PAGE_EXTENSIONS } from "./pageExtensions.ts";
+import { passageDecorations, type PassageLooks } from "./passages.ts";
 
 /** What to write in place of a typed character, after the text before it. Null writes it as it is. */
 export type TypingRule = (before: string, typed: string) => SmartText | null;
@@ -14,6 +15,7 @@ interface PageOptions {
   value: string;
   onChange: (html: string) => void;
   onType: TypingRule;
+  passages: PassageLooks;
 }
 
 const PARSING = { preserveWhitespace: "full" } as const;
@@ -41,7 +43,7 @@ function show(editor: Editor, html: string): void {
 }
 
 /** The editor for a scene's text. Give the component that uses it the scene's id as its key. */
-export function usePage({ label, value, onChange, onType }: PageOptions): Editor {
+export function usePage({ label, value, onChange, onType, passages }: PageOptions): Editor {
   const [content] = useState(() => forPage(value));
   /** What the page holds, so that its own changes don't come back and move the cursor. */
   const held = useRef(value);
@@ -54,6 +56,7 @@ export function usePage({ label, value, onChange, onType }: PageOptions): Editor
         "aria-multiline": "true",
         spellcheck: "true",
       },
+      decorations: ({ doc }) => passageDecorations(doc, passages),
       transformPastedHTML: pastedForPage,
       handleTextInput: (view, from, to, typed) => {
         const { parent, parentOffset } = view.state.doc.resolve(from);
@@ -63,7 +66,7 @@ export function usePage({ label, value, onChange, onType }: PageOptions): Editor
         return true;
       },
     }),
-    [label, onType],
+    [label, onType, passages],
   );
 
   const editor = useEditor({

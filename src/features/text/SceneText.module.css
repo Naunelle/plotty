@@ -46,10 +46,26 @@
   font-size: 11px;
 }
 
+.frame[data-with-notes] {
+  min-width: 592px;
+}
+
+.hint {
+  color: var(--unsaved-ink);
+  font-size: 12px;
+}
+
 .body {
   display: flex;
   flex: 1;
+  min-height: 0;
+}
+
+.text {
+  display: flex;
+  flex: 1;
   flex-direction: column;
+  min-width: 0;
   gap: 3px;
   min-height: 0;
   padding: 8px;

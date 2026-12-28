@@ -57,10 +57,46 @@
   padding-left: 26px;
 }
 
+/* Each piece of a highlight, inside the mark that is saved with the text. */
 .sheet mark {
-  border-radius: 3px;
-  background: var(--mark);
+  background: none;
   color: inherit;
+}
+
+.sheet [data-passage] {
+  background: var(--mark);
+  cursor: pointer;
+}
+
+.sheet [data-passage][style] {
+  border-bottom: 2px solid var(--thread);
+  background:
+    linear-gradient(var(--thread-lift), var(--thread-lift)),
+    color-mix(in srgb, var(--thread) 30%, transparent);
+}
+
+.sheet [data-passage][data-selected] {
+  background: var(--mark-on);
+}
+
+.sheet [data-number]::after {
+  content: attr(data-number);
+  margin-left: 2px;
+  color: var(--mark-ink);
+  font:
+    500 11px system-ui,
+    sans-serif;
+  vertical-align: super;
+}
+
+.sheet [data-passage][data-dimmed] {
+  border-bottom: none;
+  background: none;
+  cursor: text;
+}
+
+.sheet [data-dimmed]::after {
+  display: none;
 }
 
 .placeholder {

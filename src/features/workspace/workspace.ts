@@ -3,6 +3,7 @@ import { createContext, useContext } from "react";
 import { useColours } from "./useColours.ts";
 import { useFilters } from "./useFilters.ts";
 import { useFocus } from "./useFocus.ts";
+import { useNotes } from "./useNotes.ts";
 import { useScenesLayout } from "./useScenesLayout.ts";
 import { useSceneWindow } from "./useSceneWindow.ts";
 import { useSelection } from "./useSelection.ts";
@@ -17,6 +18,7 @@ export function useWorkspaceState() {
     filters: useFilters(),
     colours: useColours(),
     stamps: useStamps(),
+    notes: useNotes(),
     sceneWindow: useSceneWindow(focus),
     scenesLayout: useScenesLayout(),
   };
