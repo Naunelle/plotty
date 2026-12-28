@@ -29,11 +29,11 @@ The top bar stays at the top of the window while the page scrolls.
 | **New story**          | [Begins a new story](#new-story)                                                                                                |
 | **Story settings**     | Opens the [settings of this story](#story-settings)                                                                             |
 | **System settings**    | Opens the [settings of the app](#system-settings)                                                                               |
-| **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                  |
+| **About**              | A small window with "Plotty", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                       |
 
 The second row has the title, the state of saving, "Autosave", "All notes", and "Clear unused beats (N)".
 
-- The **title** field says "Untitled plot" when empty. The browser's tab says "Title — Story Shape", or "Story Shape" without a title.
+- The **title** field says "Untitled plot" when empty. The browser's tab says "Title — Plotty", or "Plotty" without a title.
 - **"Clear unused beats (N)"** removes the beats of a template that weren't touched, as defined in [Story model](story-model.md#beats-of-a-template). It shows only when there are any. Undo brings them back.
 - A small label in the bottom right corner names the version of the app.
 

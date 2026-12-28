@@ -1,4 +1,4 @@
-# Story Shape: specification
+# Plotty: specification
 
 **Plotty is a tool for planning plots.** That is what it is for, in its owner's words, and it is the test for whether a feature belongs: does it help an author to plan a plot?
 

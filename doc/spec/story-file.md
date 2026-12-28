@@ -7,7 +7,7 @@ The owner decided three things. A story file is written in **TypeScript** and de
 ## What a file looks like
 
 ```ts
-import type { Chapter, Idea, Scene, Story, Tag } from "story-shape";
+import type { Chapter, Idea, Scene, Story, Tag } from "plotty";
 
 const chapter_a1: Chapter = {
   title: "The Ball",
