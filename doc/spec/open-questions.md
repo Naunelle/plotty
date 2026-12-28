@@ -6,10 +6,9 @@ What the owner may still decide, and what was inferred. Each has a default, whic
 
 These would change the most.
 
-1. **Several chapters on one wheel.** The owner decided that the author chooses where on the circle a beat goes. But every new chapter brings seven beats of its own, and the circle is shared by the whole book. Should each chapter have its own circle instead, with its own places? Default: one circle for the book, where a new chapter's beats squeeze in at the end until the author moves them or presses "Spread evenly". The wheels by chapter stay evenly spread.
-2. **The width of a beat.** Should the author be able to drag the edge of a wedge, to make a beat longer or shorter? Default: no. Width comes from splitting and from the room there is.
-3. **Major turning point.** A scene can be marked as one in the file, and shows "★", but nothing in the app sets it. Default: keep and show it.
-4. **The scene text panel.** The original lays it over the view and lets it slide away. Making the view smaller instead keeps everything in sight. Default: either, as long as the view stays usable.
+1. **The width of a beat.** Should the author be able to drag the edge of a wedge, to make a beat longer or shorter? Default: no. Width comes from splitting and from the room there is.
+2. **Major turning point.** A scene can be marked as one in the file, and shows "★", but nothing in the app sets it. Default: keep and show it.
+3. **The scene text panel.** The original lays it over the view and lets it slide away. Making the view smaller instead keeps everything in sight. Default: either, as long as the view stays usable.
 
 ## Decisions with a default
 
@@ -54,6 +53,8 @@ Added, because everything must work without a mouse:
 
 Nobody has confirmed these:
 
+- That the wheels [by chapter](wheel.md#by-chapter) stay, as a way of looking at one chapter, evenly spread. The owner decided that one circle represents the entire book.
+- That the beats of a new chapter squeeze in at the end of the circle, until the author moves them or presses "Spread evenly".
 - The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter. In Cards and List, when narrow, the unplaced scenes are together after the last chapter to match.
 - How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how it is saved, "Spread evenly", and the keys for moving it. The owner decided only that a story starts with the standard beats, that beats can be split and inserted, that they needn't line up after one is deleted, and that the author decides where each goes.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).

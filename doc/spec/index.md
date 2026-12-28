@@ -8,7 +8,7 @@ Story Shape helps a writer plan and write a book. The writer makes scenes, arran
 
 It is meant as a new take on the architecture of stories. Its owner gives these reasons:
 
-- **The wheel** stands for the arc of the story. An author can put a beat in any part of it, because the parts of a story may be added in any order. It is a wheel because many models of how stories work describe them as wheels or cycles. [Wheel](wheel.md#where-the-idea-comes-from) says which.
+- **The wheel** stands for the arc of the story. One circle represents the entire book. An author can put a beat in any part of it, because the parts of a story may be added in any order. It is a wheel because many models of how stories work describe them as wheels or cycles. [Wheel](wheel.md#where-the-idea-comes-from) says which.
 - **The staves** are a chart of intensity by scene. The musical look is only one way to draw it.
 - **An unplaced scene has no place in the circle yet.** A scene can be made first and kept in the outer ring for the time being, until the author places it.
 - **Colours have no meaning of their own.** The author can give any beat any colour. The automatic colours are only a starting look.

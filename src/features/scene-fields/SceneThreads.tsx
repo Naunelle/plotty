@@ -1,8 +1,8 @@
 import { useId, useState } from "react";
+import { roleName } from "../../model/thread.ts";
 import type { Card } from "../../model/types.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
-import { ROLE_NAMES } from "./roleNames.ts";
 import styles from "./SceneFields.module.css";
 
 /** The threads that run through a scene. */
@@ -15,9 +15,9 @@ export function SceneThreads({ card }: { card: Card }) {
     <div className={styles.threads}>
       {card.tags
         .filter((t) => t.type === "Thread")
-        .map(({ id, note, role = "" }) => (
+        .map(({ id, note, role }) => (
           <span key={id} className={styles.thread}>
-            Thread: {note} ({ROLE_NAMES.get(role) ?? "…"})
+            Thread: {note} ({roleName(role)})
             <button
               type="button"
               aria-label={`Remove from thread ${note}`}
