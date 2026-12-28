@@ -27,7 +27,7 @@ How to run the tools that check these is in [doc/quality.md](doc/quality.md).
 
 How these apply to each layer is under "Traits" in [doc/plans/architecture.md](doc/plans/architecture.md).
 
-- Build behaviour by composing small traits, each with its own tests. Types and views are mostly traits put together with configuration.
+- Classes exist only to compose traits and to configure them. Behaviour lives in the traits, each with its own tests.
 - Avoid special cases, above all in pages and the main page.
 - Don't replace special cases with feature flags or boolean options that switch behaviour. Compose different traits instead.
 - If a special case can't be avoided, name it, test it and keep it in one place.

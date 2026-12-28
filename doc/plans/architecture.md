@@ -31,11 +31,14 @@ Until a view has moved, the app says so plainly. Opening and saving a story neve
 
 ## Traits
 
-Behaviour is built by composing small traits instead of special cases or feature flags. What a trait is depends on the layer:
+Classes exist only to compose traits and to configure them. Behaviour lives in the traits. There are no special cases or feature flags: configuration supplies values and strategies, such as limits, labels, palettes and comparison functions, never booleans that switch behaviour.
 
-- **Model:** a small structural interface, such as "has tags", "has an order" or "has a word count", plus pure functions that work on anything matching it. Story data stays plain and immutable, because undo and saving depend on that, so the story holds no class instances.
+- **Entity:** the base of every domain class. It holds plain, read-only `data`, and `with(patch)` returns a new instance. Nothing changes in place.
+- **Trait:** a small class that declares only the fields it needs and works on any entity that has them. Its configuration is passed to its constructor.
+- **Domain class:** lists its traits, as named fields, with their configuration. `scene.title.rename("Storm")` returns a new `Scene`. Behaviour that spans several items, such as moving a scene or merging tags, belongs to traits of `Story`.
+- **Plain data at the edges:** the undo history, autosave and story files hold only `data`, never class instances. Items that didn't change keep the same data object, so React doesn't redraw them.
 - **Storage:** each section of the story file is a codec with a name, a read and a write. The reader and writer loop over a list of codecs. Kinds of tag work the same way.
-- **Screens:** hooks and small shared components, such as selection, drag to reorder, reveal a scene and filter by tag. Each view is an entry in one typed list, giving its id, label, component and the panels it composes. The main page only loops over that list and never checks which view is open.
+- **Screens:** React components stay functions, because hooks need that, and hooks are their traits: selection, drag to reorder, reveal a scene, filter by tag. Each view is an entry in one typed list, giving its id, label, component and the panels it composes. The main page only loops over that list and never checks which view is open.
 - **Looks:** paper and neon are two sets of CSS values, not branches in components.
 
 This doesn't cover ordinary conditions on story data, such as whether a scene is placed, or early returns when data is missing.
