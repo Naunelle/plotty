@@ -7,12 +7,12 @@ Everything needed to move one view from the prototype into the app. Each view is
 1. **Read** the view's part of the prototype, using the map below. List what it shows, what can be done in it, which settings it remembers, and which panels it opens.
 2. **Move the logic** that isn't about the screen into `src/model`: a trait if it is behaviour of a story, scene, thread or idea, or a plain function if it is a calculation. Its unit tests go in the same commit.
 3. **Build the screen** in `src/features/<view>/`, as small components with a CSS Module beside them.
-4. **Switch it on:** give the view its own component in [views.ts](../../src/features/views/views.ts), in place of `NotMovedYet`. Nothing else should need to know which view is open. If the view needs something from the page, such as the chosen chapters, add it to `ViewProps` for every view.
-5. **Test it** in the browser: its own `e2e/<view>.spec.ts`, and the same steps in both apps in `e2e/prototype.spec.ts`. Remove the view from the "hasn't moved yet" test in `e2e/frame.spec.ts`.
+4. **Switch it on:** give the view its own component in [views.ts](../../src/features/views/views.ts). Nothing else should need to know which view is open. If the view needs something from the page, such as the chosen chapters, add it to `ViewProps` for every view.
+5. **Test it** in the browser: its own `e2e/<view>.spec.ts`, and the same steps in both apps in `e2e/prototype.spec.ts`.
 6. **Compare by eye** with the prototype: screenshots of both apps with the same story, in both looks, wide and narrow.
 7. **Update** `progress.md`, then commit and push. Wait for the run to pass, then check that the live site shows that run's version number and that the view works there.
 
-Large views take several commits, each of which passes on its own. The view stays on `NotMovedYet` until it is complete enough to use. Anything still missing is listed in `progress.md`.
+Large views take several commits, each of which passes on its own. Anything still missing is listed in `progress.md`.
 
 ## Done means
 
@@ -188,3 +188,11 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - The tip in Staves about dragging notes comes with the other tips, in Set up.
 - In Staves, names and chapter titles that are too long end in dots. In the prototype chapter titles ran into each other, and long names were cut off at the left.
 - In Staves, muting a thread works at once, also while it plays, and the music stops when other scenes show. In the prototype a thread played on until the next Play, and the moving line was at the wrong scenes.
+- In Ideas, a card that is dragged stays visible outside the board, and the Sketch panel hides the scenes that are under it, so that nothing can be dropped on them by accident.
+- In Ideas, right-click, press-and-hold and "Use" in the Sketch panel open a menu that makes a scene of an idea, adds it to one, or parks it. The prototype could only do that by dragging.
+- In Ideas, scenes are listed in story order. The prototype used the order of the file.
+- In Ideas, what happened, such as "2 ideas merged", is said above the board. In the prototype the Sketch panel covered it.
+- Tidy up and Shuffle always use the whole free board. When pressed in Grid, the prototype used only its left half.
+- An idea's words go into a scene's summary as plain words, in a paragraph of their own when the summary has formatting.
+- A full sketch says "Undo or clear some of it". The prototype also said "erase", but erasing adds to a sketch.
+- While a pencil draws on a sketch, a finger or hand on the screen adds nothing to its stroke.

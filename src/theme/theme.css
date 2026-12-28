@@ -220,6 +220,21 @@
   --stamps-face: rgba(255, 250, 235, 0.6);
   --stamps-hatch: rgba(120, 60, 40, 0.05);
   --stamps-shadow: rgba(40, 30, 10, 0.35);
+
+  /* Board of ideas */
+  --board-bg: #f3f1ea;
+  --board-dot: #d6d1c0;
+  --board-edge: #cfcab9;
+  --map-bg: rgba(253, 253, 252, 0.9);
+  --map-seen: rgba(55, 138, 221, 0.13);
+  --drop-bg: #faf8f2;
+  --drop-edge: #aaaaaa;
+  --drop-on-bg: #fff3c4;
+  --drop-on-edge: #b58900;
+  --sketch-bg: #fffdf6;
+  --sketch-tab: #e3dcc3;
+  --sketch-tab-ink: #5c4a00;
+  --shadow-sketch: -4px 0 10px rgba(0, 0, 0, 0.08);
 }
 
 :root[data-look="neon"] {
@@ -400,4 +415,17 @@
   --stamps-face: #0b1822;
   --stamps-hatch: transparent;
   --stamps-shadow: rgba(0, 229, 255, 0.35);
+  --board-bg: #06080f;
+  --board-dot: #1f3a55;
+  --board-edge: #1f3a55;
+  --map-bg: rgba(2, 3, 10, 0.9);
+  --map-seen: rgba(0, 229, 255, 0.13);
+  --drop-bg: #0a0e1b;
+  --drop-edge: #3ca1b5;
+  --drop-on-bg: #3a2f00;
+  --drop-on-edge: #ffe600;
+  --sketch-bg: #050a14;
+  --sketch-tab: #1c1605;
+  --sketch-tab-ink: #ffeeb5;
+  --shadow-sketch: 0 0 14px #00e5ff55;
 }

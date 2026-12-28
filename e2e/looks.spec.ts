@@ -156,6 +156,15 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
       await note.focus();
     },
   },
+  {
+    name: "Ideas, in a grid with a sketch and Colours open,",
+    view: "Ideas",
+    steps: async (page) => {
+      await press(page, "Grid");
+      await page.locator("[data-idea]").first().dispatchEvent("click");
+      await press(page, "Colours");
+    },
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 
@@ -177,6 +186,15 @@ for (const width of [1280, 390]) {
         // What is measured on the page, such as the height of its header, is used a frame later.
         await page.evaluate(
           () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+        // Nothing is measured while it is still moving to its place, such as a card in Ideas.
+        await page.evaluate(() =>
+          Promise.allSettled(
+            document
+              .getAnimations()
+              .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+              .map((animation) => animation.finished),
+          ).then(() => undefined),
         );
         layouts.push(await layout(page));
       }

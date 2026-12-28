@@ -10,7 +10,7 @@ export interface Size {
   h: number;
 }
 
-const CARD: Size = { w: 132, h: 84 };
+export const CARD: Size = { w: 132, h: 84 };
 const GAP = 14;
 const EDGE = 14;
 /** From one place on the grid to the next. */

@@ -1,13 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ComponentType } from "react";
 import { hasSelectedText } from "../../editor/commands.ts";
 import { NO_HIGHLIGHT, toolsAtSelection } from "../../editor/textTools.ts";
 import { inScope, scopeIds } from "../../model/cards.ts";
-import {
-  HILITE_PALETTE,
-  PASTEL_PALETTE,
-  TEXT_COLOURS,
-  WIDE_PALETTE,
-} from "../../model/palettes.ts";
+import { HILITE_PALETTE, TEXT_COLOURS, WIDE_PALETTE } from "../../model/palettes.ts";
 import type { Card, ChapterScope } from "../../model/types.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
 import { coloursPlaceSetting } from "../../storage/settings.ts";
@@ -17,22 +12,36 @@ import type { ColourMode } from "../workspace/useColours.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
 import styles from "./ColoursWindow.module.css";
 import { Palette } from "./Palette.tsx";
+import { Recolour } from "./Recolour.tsx";
 
 interface ModeProps {
   scope: ChapterScope;
 }
 
+interface Mode {
+  id: ColourMode;
+  label: string;
+  component: ComponentType<ModeProps>;
+}
+
 const START = () => ({ left: Math.max(8, window.innerWidth - 300), top: 150 });
 
-const MODES = [
-  { id: "scene", label: "Scene", component: SceneColours },
+const SCENE: Mode = { id: "scene", label: "Scene", component: SceneColours };
+
+/** Views that show something else than scenes, and what the first tab colours there. */
+const INSTEAD_OF_SCENES: Record<string, Mode> = {
+  Ideas: { id: "scene", label: "Idea", component: IdeaColours },
+};
+
+const OTHER_MODES: Mode[] = [
   { id: "chapter", label: "Chapter", component: ChapterColours },
   { id: "text", label: "Text", component: TextColours },
   { id: "highlight", label: "Highlight", component: HighlightColours },
-] as const satisfies { id: ColourMode; label: string; component: unknown }[];
+];
 
-/** Colours scenes, chapters and selected text. */
-export function ColoursWindow({ scope }: ModeProps) {
+/** Colours scenes or ideas, chapters and selected text. */
+export function ColoursWindow({ scope, view }: ModeProps & { view: string }) {
+  const modes = [INSTEAD_OF_SCENES[view] ?? SCENE, ...OTHER_MODES];
   const { colours } = useWorkspace();
   const place = useCorner(coloursPlaceSetting, START);
   const { mode, setMode, unpinChapter } = colours;
@@ -70,15 +79,17 @@ export function ColoursWindow({ scope }: ModeProps) {
         </Button>
       </header>
       <div className={styles.modes}>
-        {MODES.map(({ id, label }) => (
+        {modes.map(({ id, label }) => (
           <button key={id} type="button" aria-pressed={id === mode} onClick={() => setMode(id)}>
             {label}
           </button>
         ))}
       </div>
-      {MODES.filter(({ id }) => id === mode).map(({ id, component: Mode }) => (
-        <Mode key={id} scope={scope} />
-      ))}
+      {modes
+        .filter(({ id }) => id === mode)
+        .map(({ id, component: Chosen }) => (
+          <Chosen key={id} scope={scope} />
+        ))}
     </section>
   );
 }
@@ -94,43 +105,42 @@ function useScenesToColour(scope: ChapterScope): Card[] {
   return focus.scene ? [focus.scene] : [];
 }
 
-/** The colour that all of them have, or null. */
-const sharedColour = ([first, ...others]: (string | null | undefined)[]): string | null =>
-  others.every((colour) => colour === first) ? (first ?? null) : null;
-
 function SceneColours({ scope }: ModeProps) {
   const project = useProject();
   const scenes = useScenesToColour(scope);
-  const [first] = scenes;
-  const shared = sharedColour(scenes.map((c) => c.customColor));
-  const recolour = (customColor: string | null) =>
-    project.update((s) =>
-      s.scenes.change(
-        scenes.map((c) => c.id),
-        (scene) => scene.with({ customColor }),
-      ),
-    );
+  const ids = scenes.map((c) => c.id);
   return (
-    <>
-      <p className={styles.target}>
-        {scenes.length === 0
-          ? "Click a scene to choose what to recolour"
-          : `Recolouring: ${scenes.length === 1 ? first.title || "Untitled" : `${scenes.length} scenes`}`}
-      </p>
-      <Palette
-        rows={PASTEL_PALETTE}
-        current={shared}
-        disabled={scenes.length === 0}
-        onChoose={(hex) => recolour(hex === shared ? null : hex)}
-      />
-      <Button
-        disabled={!scenes.some((c) => c.customColor)}
-        title="Go back to the colour from the scene's place in its chapter"
-        onClick={() => recolour(null)}
-      >
-        Automatic colour
-      </Button>
-    </>
+    <Recolour
+      names={scenes.map((c) => c.title || "Untitled")}
+      kind="scenes"
+      hint="Click a scene to choose what to recolour"
+      colours={scenes.map((c) => c.customColor)}
+      without="Automatic colour"
+      withoutTitle="Go back to the colour from the scene's place in its chapter"
+      onChoose={(customColor) =>
+        project.update((s) => s.scenes.change(ids, (scene) => scene.with({ customColor })))
+      }
+    />
+  );
+}
+
+function IdeaColours() {
+  const project = useProject();
+  const { ideas = [] } = useStory();
+  const { ids } = useWorkspace().ideas;
+  const chosen = ideas.filter((idea) => ids.includes(idea.id));
+  return (
+    <Recolour
+      names={chosen.map((idea) => (idea.text || "Idea").slice(0, 40))}
+      kind="ideas"
+      hint="Click an idea to choose what to recolour"
+      colours={chosen.map((idea) => idea.colour)}
+      without="Automatic colour"
+      withoutTitle="Go back to the colour of the idea’s type"
+      onChoose={(hex) =>
+        project.update((s) => s.ideas.change(ids, (idea) => idea.with({ colour: hex ?? "" })))
+      }
+    />
   );
 }
 
@@ -140,36 +150,17 @@ function ChapterColours({ scope }: ModeProps) {
   const { chapters, chapterColors = {} } = useStory();
   const pinned = chapters.filter((ch) => ch.id === colours.pinnedFor("chapter"));
   const chosen = pinned.length ? pinned : chapters.filter((ch) => scopeIds(scope)?.includes(ch.id));
-  const [first] = chosen;
-  const shared = sharedColour(chosen.map((ch) => chapterColors[ch.id]));
-  const recolour = (colour: string | null) =>
-    project.update((s) =>
-      s.chapters.recolour(
-        chosen.map((ch) => ch.id),
-        colour,
-      ),
-    );
+  const ids = chosen.map((ch) => ch.id);
   return (
-    <>
-      <p className={styles.target}>
-        {chosen.length === 0
-          ? "Choose a chapter tab, or press a chapter’s colour square in the Book view"
-          : `Recolouring: ${chosen.length === 1 ? first.title || "Untitled chapter" : `${chosen.length} chapters`}`}
-      </p>
-      <Palette
-        rows={PASTEL_PALETTE}
-        current={shared}
-        disabled={chosen.length === 0}
-        onChoose={(hex) => recolour(hex === shared ? null : hex)}
-      />
-      <Button
-        disabled={!chosen.some((ch) => chapterColors[ch.id])}
-        title="Take the colour off the chapter"
-        onClick={() => recolour(null)}
-      >
-        No colour
-      </Button>
-    </>
+    <Recolour
+      names={chosen.map((ch) => ch.title || "Untitled chapter")}
+      kind="chapters"
+      hint="Choose a chapter tab, or press a chapter’s colour square in the Book view"
+      colours={ids.map((id) => chapterColors[id])}
+      without="No colour"
+      withoutTitle="Take the colour off the chapter"
+      onChoose={(hex) => project.update((s) => s.chapters.recolour(ids, hex))}
+    />
   );
 }
 

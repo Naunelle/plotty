@@ -4,6 +4,7 @@ import { useChosenTag } from "./useChosenTag.ts";
 import { useColours } from "./useColours.ts";
 import { useFilters } from "./useFilters.ts";
 import { useFind } from "./useFind.ts";
+import { useIdeaSelection } from "./useIdeaSelection.ts";
 import { useJotter } from "./useJotter.ts";
 import { useLayers } from "./useLayers.ts";
 import { useFocus } from "./useFocus.ts";
@@ -21,6 +22,7 @@ export function useWorkspaceState() {
   return {
     focus,
     selection: useSelection(),
+    ideas: useIdeaSelection(),
     filters: useFilters(),
     chosenTag: useChosenTag(),
     colours: useColours(),

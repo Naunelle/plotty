@@ -23,6 +23,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 - **Tags view**, live since 0.1.89: the library by tag, by reference and by names without a tag, scanning the text, and the same library over other views from the tag filter, with browser tests that also compare its exports with the prototype's
 - **Count view**, live since 0.1.92: totals, the goal, words and targets for each scene and for all at once, and a chart of the pace, with browser tests that also compare its exports with the prototype's
 - **Staves view**, live since 0.1.95: threads as staves with their notes, intensity by dragging and with the keys, the overall energy, and playing it, with browser tests that also compare its export with the prototype's
+- **Ideas view**: the board in Free and Grid, merging, pairing and the burst, parked and used ideas, turning ideas into scenes, and the Sketch panel, with browser tests that also compare its export with the prototype's
 - Shared panels, for every view: scene fields, Edit scene window, Colours window, Stamps window, tags on a scene, tag filter, Clear filters, context menu, small rich note field
 - A version number that goes up with every published build, shown in the bottom right corner of the page
 
@@ -30,12 +31,11 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 What each view has to do is in [acceptance.md](acceptance.md).
 
-In progress: Wheel. Its first group is done, and what comes next is under "Wheel is being built".
+Every view is live. In progress: Wheel. Its first group is done, and what comes next is under "Wheel is being built".
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
-1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Ideas
-2. Classes that come with the view that needs their behaviour: Idea with Ideas
+1. Views, each as a task of its own, following [views.md](views.md), one after the other: only the rest of Wheel is left
 
 ## Ready for Wheel
 
@@ -56,6 +56,10 @@ The first group is live: seeing, selecting and opening scenes, with their detail
 ## Threads is built
 
 What is left is trying Web by hand, and checking that a resolved thread moves to Resolved in the Wheel's panel when that is built, as noted in [acceptance.md](acceptance.md). `threadWeb.ts` places the lines and dots of Web, and `ThreadBook` has every change to threads.
+
+## Ideas is built
+
+`IdeaBoard` has every change to ideas, `ideaPlaces.ts` and `ideaLayouts.ts` say where cards lie, and `Sketched` keeps the drawing. A new way to lay out the board is one more `BoardLayout`. What is left is trying it by hand, above all drawing with a pencil on a tablet, as noted in [acceptance.md](acceptance.md).
 
 ## Text is built
 
@@ -78,7 +82,6 @@ These buttons of the original arrive with the first view that needs them: Set up
 ## Not in the shared panels yet
 
 - **Tag filter:** it is complete. A new view that dims scenes shows `TagFilterNote` above them, which says that a tag filter is on.
-- **Colours:** recolouring ideas comes with Ideas.
 - **Reset layout** comes with Set up.
 
 ## Open questions

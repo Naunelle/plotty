@@ -150,7 +150,7 @@ function StoryShape() {
             <TextPanel view={viewId} />
             <FindDock />
           </div>
-          <Windows scope={scope} />
+          <Windows scope={scope} view={viewId} />
           <VersionLabel {...__BUILD__} />
           {isOldFile && (
             <Dialog

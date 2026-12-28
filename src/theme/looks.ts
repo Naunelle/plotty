@@ -11,6 +11,8 @@ export interface Look {
   shown: (colour: string) => string;
   /** How a chapter tab shows the colour that the writer gave it. */
   chapterTab: (colour: string) => CSSProperties;
+  /** The four inks of a sketch, which keeps only their numbers. */
+  inks: string[];
 }
 
 const paper: Look = {
@@ -18,6 +20,7 @@ const paper: Look = {
   label: "Paper",
   shown: (colour) => colour,
   chapterTab: (colour) => ({ "--own": colour, "--own-dark": darkenHex(colour, 0.2) }),
+  inks: ["#222222", "#aa3333", "#23406e", "#2d4f27"],
 };
 
 /** Neon tabs are all alike: the open one glows. */
@@ -26,6 +29,7 @@ const neon: Look = {
   label: "Neon",
   shown: neonColour,
   chapterTab: () => ({}),
+  inks: ["#cfffff", "#ff2bd6", "#00e5ff", "#39ff14"],
 };
 
 export const LOOKS = [paper, neon];

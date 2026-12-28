@@ -1,5 +1,7 @@
 /* The same steps in the prototype and in this app, with the same result. */
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { blankIdea } from "../src/model/idea.ts";
+import { PASTEL_PALETTE } from "../src/model/palettes.ts";
 import { cardsToMarkdown } from "../src/storage/markdown.ts";
 import { fullStory } from "../src/testing/stories.ts";
 import {
@@ -361,5 +363,45 @@ test("staves: a note dragged, and others removed with the key and the menu", asy
     await p.getByText("Remove from thread", { exact: true }).click();
     await p.getByText("Click again to confirm").click();
     await expect(notes).toHaveCount(1);
+  });
+});
+
+test("ideas: put in order, set aside, changed, coloured and turned into scenes", async ({
+  page,
+}) => {
+  const names = ["one", "two", "three", "four", "five", "six"];
+  const ideas = names.map((id, i) => blankIdea({ id, text: `Idea ${id}`, x: i * 140, y: 20 }));
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown({ ...fullStory, ideas }));
+    await p.getByRole("button", { name: "Ideas", exact: true }).click();
+    const idea = (id: string) => p.locator(`[data-idea="${id}"]`);
+    const drop = (place: string) => p.locator(`[data-idea-drop="${place}"]`);
+    const drag = async (from: Locator, to: Locator) => {
+      const [a, b] = [(await from.boundingBox())!, (await to.boundingBox())!];
+      await p.mouse.move(a.x + 20, a.y + 20);
+      await p.mouse.down();
+      await p.mouse.move(b.x + 20, b.y + 20, { steps: 5 });
+      await p.mouse.up();
+    };
+    await p.getByRole("button", { name: "Grid", exact: true }).click();
+    await p.waitForTimeout(400);
+    await drag(idea("one"), idea("three"));
+    await p.waitForTimeout(400);
+    await drag(idea("two"), drop("new"));
+    await p.waitForTimeout(400);
+    await drag(idea("three"), drop("scene:c1"));
+    await p.waitForTimeout(400);
+    await idea("one").click();
+    await p.locator("textarea").fill("Changed\nwords");
+    await p.getByRole("button", { name: "Theme", exact: true }).last().click();
+    await idea("four").click({ modifiers: ["Shift"] });
+    await p.getByRole("button", { name: "Colours", exact: true }).click();
+    await p.getByTitle(PASTEL_PALETTE[0][0], { exact: true }).click();
+    // The window would lie over the Sketch panel.
+    await p.getByRole("button", { name: "Colours", exact: true }).click();
+    await p.getByRole("button", { name: "Merge 2 cards" }).click();
+    await idea("five").click();
+    await p.getByRole("button", { name: "Park", exact: true }).click();
+    await expect(p.locator("[data-idea]")).toHaveCount(2);
   });
 });

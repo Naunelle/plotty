@@ -14,11 +14,11 @@ const WINDOWS = [
 ] as const;
 
 /** The floating windows that are open. They stay open from view to view. */
-export function Windows({ scope }: { scope: ChapterScope }) {
+export function Windows({ scope, view }: { scope: ChapterScope; view: string }) {
   const workspace = useWorkspace();
   return WINDOWS.filter(({ id }) => workspace[id].isOpen).map(({ id, Window }) => (
     <Layer key={id} id={id}>
-      <Window scope={scope} />
+      <Window scope={scope} view={view} />
     </Layer>
   ));
 }

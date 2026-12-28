@@ -1,0 +1,145 @@
+.tab {
+  position: absolute;
+  top: 120px;
+  z-index: 40;
+  display: grid;
+  width: 24px;
+  height: 96px;
+  padding: 0;
+  border: 1px solid var(--board-edge);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  background: var(--sketch-tab);
+  color: var(--sketch-tab-ink);
+  cursor: ew-resize;
+  font-size: 11px;
+  letter-spacing: 1px;
+  place-items: center;
+  touch-action: none;
+  writing-mode: vertical-rl;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  overflow: hidden;
+  border-left: 1px solid var(--board-edge);
+  background: var(--sketch-bg);
+  box-shadow: var(--shadow-sketch);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 300px;
+  height: 100%;
+  padding: 8px 10px;
+  overflow-y: auto;
+}
+
+.content > * {
+  flex: none;
+}
+
+.none {
+  padding: 8px;
+  color: var(--hint);
+  font-size: 13px;
+}
+
+.head,
+.tools,
+.actions,
+.inks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.actions {
+  margin-left: auto;
+}
+
+.content button {
+  min-height: 24px;
+}
+
+.content textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  resize: vertical;
+}
+
+.inks {
+  min-width: 0;
+  margin: 0 auto 0 4px;
+  padding: 0;
+  border: none;
+}
+
+.inks button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 3px solid var(--sketch-bg);
+  border-radius: 50%;
+  background: var(--own);
+  cursor: pointer;
+}
+
+.inks button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--ink-faint);
+}
+
+.pad {
+  display: block;
+  width: 100%;
+  aspect-ratio: 620 / 520;
+  border: 1px solid var(--board-edge);
+  border-radius: 6px;
+  background: var(--page-bg);
+  box-shadow: var(--page-glow);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.pad[data-finger-draws="true"] {
+  touch-action: none;
+}
+
+.room {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.room[data-nearly-full="true"] {
+  color: var(--danger-strong-border);
+}
+
+.room label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+}
+
+.room p {
+  min-height: 16px;
+  margin-top: 3px;
+  font-weight: 600;
+}

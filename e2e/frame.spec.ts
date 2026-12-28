@@ -23,13 +23,6 @@ test.beforeEach(async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("a view that hasn't moved yet says so plainly", async ({ page }) => {
-  for (const view of ["Ideas"]) {
-    await page.getByRole("button", { name: view, exact: true }).click();
-    await expect(page.getByRole("heading", { name: `${view} isn’t here yet` })).toBeVisible();
-  }
-});
-
 test("the title can be changed, undone and redone, and names the page", async ({ page }) => {
   await title(page).fill("Tide");
   await expect(page).toHaveTitle("Tide — Story Shape");
