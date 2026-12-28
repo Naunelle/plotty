@@ -250,3 +250,65 @@ test("threads: every link cleared", async ({ page }) => {
     await p.getByRole("button", { name: "Clear links only" }).click();
   });
 });
+
+test("tags: made, renamed, typed, coloured, named, merged and deleted", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Tags", exact: true }).click();
+    const add = async (name: string) => {
+      await p.getByRole("button", { name: "+ New tag" }).click();
+      await p.keyboard.type(name);
+      await p.keyboard.press("Enter");
+      // The prototype shows the new tag a moment later. A tag can't be merged into itself.
+      await expect(p.getByText(name, { exact: true }).first()).toBeVisible();
+      await expect(p.getByRole("option", { name, exact: true })).toHaveCount(0);
+    };
+    await add("Rose garden");
+    await p.getByRole("button", { name: "Rename" }).click();
+    await p.keyboard.press("ControlOrMeta+a");
+    await p.keyboard.type("Garden");
+    await p.keyboard.press("Enter");
+    await p.getByPlaceholder("none").fill("Place");
+    await p.keyboard.press("Enter");
+    await p.getByRole("button", { name: /^Colour(?!s)/ }).click();
+    await p.locator('input[type="color"]').fill("#123456");
+    await p.getByRole("button", { name: "+ alias" }).click();
+    await p.keyboard.type("Orchard");
+    await p.keyboard.press("Enter");
+    await add("Quay");
+    await p.locator("select").filter({ hasText: "Merge into" }).selectOption("Harbour");
+    // Only here does merging ask for a second click.
+    const sure = p.getByRole("button", { name: "Merge into Harbour?" });
+    if (await sure.isVisible()) await sure.click();
+    await add("Mistake");
+    await p.getByRole("button", { name: "Delete", exact: true }).click();
+    await p.getByRole("button", { name: "Delete tag from 0 scenes?" }).click();
+  });
+});
+
+test("tags: scanned, untagged, and references decided", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Tags", exact: true }).click();
+    await p
+      .getByRole("button", { name: "Add anchor" })
+      .or(p.getByText(/^Anchor:/))
+      .first()
+      .click();
+    await p.getByPlaceholder(/^Name in the text/).fill("Zoë met");
+    await p.keyboard.press("Enter");
+    await p.getByTitle("Remove this tag from the scene").first().click();
+    await p.getByRole("button", { name: "Scan text…" }).click();
+    await p.getByRole("checkbox", { name: /Tom/ }).uncheck();
+    await p.getByRole("button", { name: "Tag selected" }).click();
+    await p.getByRole("button", { name: "By reference" }).click();
+    await p.getByRole("button", { name: "Review 1 scene" }).click();
+    await p.getByRole("button", { name: "Tom", exact: true }).last().click();
+    await p.getByPlaceholder(/^Add a reference/).fill("lines");
+    await p.keyboard.press("Enter");
+    await p.getByText("Assign", { exact: true }).last().click();
+    await p.locator("select").filter({ hasText: "+ tag" }).last().selectOption("Harbour");
+    await p.getByText("Dismissed words").click();
+    await p.getByRole("button", { name: /^Restore/ }).click();
+  });
+});

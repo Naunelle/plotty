@@ -3,8 +3,8 @@ import { Scene } from "../../model/scene.ts";
 import { linkTo } from "../../model/traits/taggable.ts";
 import type { Card } from "../../model/types.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
+import { RemoveFromChip, TagChip } from "./TagChip.tsx";
 import styles from "./Tags.module.css";
-import { useTagColour } from "./useTagColour.ts";
 
 /** The tags of one scene. Typing the name of a tag that doesn't exist makes it. */
 export function SceneTags({ card }: { card: Card }) {
@@ -12,7 +12,6 @@ export function SceneTags({ card }: { card: Card }) {
   const { tagLib = [] } = useStory();
   const [name, setName] = useState("");
   const listId = useId();
-  const colourOf = useTagColour();
   const links = card.tags.flatMap(({ id, type, tagId }) => {
     const tag = type === "TagLink" && tagLib.find((t) => t.id === tagId);
     return tag ? [{ id, tag }] : [];
@@ -29,18 +28,13 @@ export function SceneTags({ card }: { card: Card }) {
     <div className={styles.sceneTags}>
       <b className={styles.label}>Tags</b>
       {links.map(({ id, tag }) => (
-        <span key={id} className={styles.chip} style={colourOf(tag)}>
-          {tag.name}
-          <button
-            type="button"
-            className={styles.remove}
-            aria-label={`Remove tag ${tag.name}`}
+        <TagChip key={id} tag={tag}>
+          <RemoveFromChip
+            label={`Remove tag ${tag.name}`}
             title="Remove this tag from the scene"
-            onClick={() => project.update((s) => s.tagLinks.remove(card.id, id))}
-          >
-            ×
-          </button>
-        </span>
+            onRemove={() => project.update((s) => s.tagLinks.remove(card.id, id))}
+          />
+        </TagChip>
       ))}
       <input
         className={styles.newLink}

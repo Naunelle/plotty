@@ -7,6 +7,7 @@ import { useProject, useStory } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
 import { HelpNote } from "../../ui/HelpNote.tsx";
 import { useSecondClick } from "../../ui/useSecondClick.ts";
+import { TagLibraryDialog } from "../tag-library/TagLibraryDialog.tsx";
 import { useWorkspace } from "../workspace/workspace.ts";
 import styles from "./Tags.module.css";
 import { useTagColour } from "./useTagColour.ts";
@@ -61,6 +62,7 @@ export function TagFilterBar({ scope }: { scope: ChapterScope }) {
           ))}
         </select>
       )}
+      <LibraryButtons />
       {current && (
         <p className={styles.filtering}>
           <span>
@@ -73,10 +75,40 @@ export function TagFilterBar({ scope }: { scope: ChapterScope }) {
       <div className={styles.help}>
         <HelpNote>
           Click a tag to show only its scenes; the others dim. × on a tag deletes it from every
-          scene (click twice).
+          scene (click twice). <b>Library…</b> opens the tags library over this view;{" "}
+          <b>Scan text for tags…</b> opens it with a preview of scenes that mention a tag but are
+          not tagged yet.
         </HelpNote>
       </div>
     </div>
+  );
+}
+
+function LibraryButtons() {
+  const [isOpen, setOpen] = useState(false);
+  const [startsScanning, setStartsScanning] = useState(false);
+  const open = (scans: boolean) => {
+    setStartsScanning(scans);
+    setOpen(true);
+  };
+  return (
+    <>
+      <Button
+        title="Open the tags library: rename, merge, aliases, types and colours"
+        onClick={() => open(false)}
+      >
+        Library…
+      </Button>
+      <Button
+        title="Find tag names in the scene text that are not tagged yet"
+        onClick={() => open(true)}
+      >
+        Scan text for tags…
+      </Button>
+      {isOpen && (
+        <TagLibraryDialog startsScanning={startsScanning} onClose={() => setOpen(false)} />
+      )}
+    </>
   );
 }
 

@@ -93,6 +93,8 @@ Line numbers are for `prototype/story-shape.html`, which never changes. Some lin
 - **Scene parts:** the fields in `src/features/scene-fields`, `SceneTags` and `TagFilterBar` in `tags`, `StampBadges` and `StampMenu` in `stamps`.
 - **Choosing and dragging scenes:** `useSceneSelection`, `useSceneDrag` and `InsertPoint` in `src/features/scenes`. Move them to a shared folder when a second view needs them.
 - **Threads:** `story.threads.all()` gives each `Thread` with its scenes in order. `useThreadColours()` gives their colours, and `ThreadWindow` in `src/features/thread-window` edits one thread.
+- **Tags:** `TagChip` shows a tag in its colour, and `AnchorField` edits the passage it stands on. `tagScan.ts` reads what `story.tagSearch.inStory()` found. `TagLibraryDialog` opens the library over any view.
+- **Fields inside a dialog:** Escape in a field or popup must call `preventDefault`, or the dialog closes too. `NameInput`, `AnchorField` and `usePopup` do. Keys on `window` that act on scenes check `isDialogOpen`.
 - **A view that always shows the whole story:** `WholeBookNote` in `src/features/chapters` says so when some chapters are chosen.
 - **Rich text:** in `src/editor`, `usePage`, `Page` and `PageToolbar` for a scene's text (Tiptap), and `RichField` for notes. Everything that uses `execCommand` is in `commands.ts` there. `toolsFor` gives the toolbar and Colours the same tools for both. A new field needs `richTextProps`, so that Colours can find it.
 - **Dragging:** `useDragged` and `useDropPlace` in `src/features/book` use Pragmatic drag and drop. Move them to a shared folder when a second view needs them. `MoveButton` there gives the same moves to the keyboard and to touch.
@@ -171,3 +173,7 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - A tag filter dims scenes in Threads too, and says that it is on.
 - A thread's window also opens from the ✎ button in the list, and with Return on the thread's name in a row or in Web. A name that is taken is refused with a message in the window or dialog.
 - "Clear Threads…" says that Undo brings threads back. Clearing hubs and links also clears the threads' colours, rows and resolved marks, and notes on passages no longer name a thread.
+- In Tags, scenes are listed and numbered in story order, with unplaced scenes last. The prototype used the order of the file.
+- Merging a tag asks for a second click (D-8).
+- A scene opened from the library over another view closes the library, so that Edit scene can be seen. In the prototype it opened behind the library. The library opens again at the same tag.
+- Kept as it was: changing what a reference means in a scene doesn't take away the tag that an earlier choice gave it.

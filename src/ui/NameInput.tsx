@@ -29,6 +29,8 @@ export function NameInput({ label, initial = "", placeholder, onName, onDone }: 
       onChange={(e) => setValue(e.target.value)}
       onKeyDown={(e) => {
         cancelled.current = e.key === "Escape";
+        // Or it would close the dialog around the field too.
+        if (cancelled.current) e.preventDefault();
         if (e.key === "Escape" || e.key === "Enter") e.currentTarget.blur();
       }}
       onBlur={() => {

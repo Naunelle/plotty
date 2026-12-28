@@ -19,7 +19,10 @@ export function usePopup<E extends HTMLElement>(): Popup<E> {
       if (e.target instanceof Node && !ref.current?.contains(e.target)) setOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      // Or it would close the dialog around the popup too.
+      e.preventDefault();
+      setOpen(false);
     };
     document.addEventListener("mousedown", onMouseDown);
     document.addEventListener("keydown", onKeyDown);

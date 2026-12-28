@@ -15,6 +15,10 @@
   width: 640px;
 }
 
+.dialog:has([data-widest-dialog]) {
+  width: 1040px;
+}
+
 .dialog::backdrop {
   background: var(--backdrop);
 }

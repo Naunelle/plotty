@@ -126,3 +126,21 @@
 .help:empty {
   display: none;
 }
+
+.anchor {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.anchor input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}

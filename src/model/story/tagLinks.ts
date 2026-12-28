@@ -1,6 +1,7 @@
 /* Which tags are attached to which scenes. */
 import { Trait } from "../entity.ts";
-import { changeScene } from "../scene.ts";
+import { changeScene, changeScenes } from "../scene.ts";
+import type { UntaggedScene } from "../tagScan.ts";
 import { linkTo } from "../traits/taggable.ts";
 import type { CardTag, StoryState } from "../types.ts";
 
@@ -17,6 +18,22 @@ export class TagLinks<Self> extends Trait<Pick<StoryState, "cards" | "tagLib">, 
         scene.tags.has(linkTo(tagId))
           ? scene
           : scene.tags.add({ type: "TagLink", tagId, ...details }),
+      ),
+    });
+  }
+
+  /** Tags the scenes that a scan found, each on the name of the tag that it uses most. */
+  addFound(found: UntaggedScene[]): Self {
+    return this.host.with({
+      cards: changeScenes(this.data.cards, (scene) =>
+        found
+          .filter(
+            ({ sceneId, tagId }) => sceneId === scene.data.id && !scene.tags.has(linkTo(tagId)),
+          )
+          .reduce(
+            (tagged, { tagId, form }) => tagged.tags.add({ type: "TagLink", tagId, anchor: form }),
+            scene,
+          ),
       ),
     });
   }

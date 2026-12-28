@@ -31,3 +31,15 @@ test("a link gets a comment and the name it stands for", () => {
   );
   expect(start.tagLinks.comment("1", "?", "x")).toBe(start);
 });
+
+test("addFound tags each scene on the name it uses, and leaves the others alone", () => {
+  const s = new Story(story).tagLinks.addFound([
+    { tagId: "sea", sceneId: "1", form: "Sea", count: 1 },
+    { tagId: "zoe", sceneId: "1", form: "Z", count: 1 },
+    { tagId: "sea", sceneId: "2", form: "sea", count: 2 },
+  ]).data;
+  expect(links(s, 0)).toEqual(["zoe", "tom", "sea"]);
+  expect(s.cards[0].tags[2].anchor).toBe("Sea");
+  expect(s.cards[1].tags[2]).toEqual({ id: anyText, type: "TagLink", tagId: "sea", anchor: "sea" });
+  expect(s.cards[2]).toBe(story.cards[2]);
+});

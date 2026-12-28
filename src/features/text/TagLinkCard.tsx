@@ -3,6 +3,7 @@ import { RichField } from "../../editor/RichField.tsx";
 import type { Card, CardTag, TagData } from "../../model/types.ts";
 import { useProject } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
+import { AnchorField } from "../tags/AnchorField.tsx";
 import { useTagColour } from "../tags/useTagColour.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
 import styles from "./Notes.module.css";
@@ -70,37 +71,5 @@ export function TagLinkCard({ card, link, tag }: TagLinkCardProps) {
         onMoreColours={() => colours.show("text")}
       />
     </article>
-  );
-}
-
-interface AnchorFieldProps {
-  anchor: string;
-  onSave: (name: string) => void;
-  onClose: () => void;
-}
-
-function AnchorField({ anchor, onSave, onClose }: AnchorFieldProps) {
-  const [name, setName] = useState(anchor);
-  return (
-    <form
-      className={styles.form}
-      onSubmit={(e) => {
-        e.preventDefault();
-        onSave(name);
-        onClose();
-      }}
-    >
-      <input
-        // oxlint-disable-next-line jsx-a11y/no-autofocus -- it opens in place of the button that was pressed
-        autoFocus
-        aria-label="Name in the text"
-        placeholder="Name in the text (empty = whole scene)"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        onKeyDown={(e) => e.key === "Escape" && onClose()}
-      />
-      <Button onClick={(e) => e.currentTarget.form?.requestSubmit()}>Save</Button>
-      <Button onClick={onClose}>Cancel</Button>
-    </form>
   );
 }

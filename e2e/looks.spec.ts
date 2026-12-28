@@ -125,6 +125,27 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
     view: "Threads",
     steps: (page) => press(page, "Clear Threads…"),
   },
+  {
+    name: "Tags, with a scan and the colours,",
+    view: "Tags",
+    steps: async (page) => {
+      await press(page, "Scan text…");
+      await press(page, "Colour ▾");
+    },
+  },
+  {
+    name: "Tags, with a reference under review,",
+    view: "Tags",
+    steps: async (page) => {
+      await press(page, "By reference");
+      await press(page, "Review 1 scene");
+    },
+  },
+  {
+    name: "Scenes, with the tags library over it,",
+    view: "Scenes",
+    steps: (page) => press(page, "Library…"),
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

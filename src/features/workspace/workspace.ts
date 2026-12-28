@@ -1,5 +1,6 @@
 /* What the parts of the page share besides the story: the scene in focus, the selection, filters and open windows. */
 import { createContext, useContext } from "react";
+import { useChosenTag } from "./useChosenTag.ts";
 import { useColours } from "./useColours.ts";
 import { useFilters } from "./useFilters.ts";
 import { useFind } from "./useFind.ts";
@@ -20,6 +21,7 @@ export function useWorkspaceState() {
     focus,
     selection: useSelection(),
     filters: useFilters(),
+    chosenTag: useChosenTag(),
     colours: useColours(),
     stamps: useStamps(),
     notes: useNotes(),
