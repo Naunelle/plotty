@@ -90,13 +90,13 @@ export interface TagRef {
   candidateTagIds: string[];
 }
 
-export interface TagResolution {
+interface TagResolution {
   sceneId: string;
   ref: string;
   tagId: string;
 }
 
-export interface Idea {
+interface Idea {
   id: string;
   type: string;
   x: number;
