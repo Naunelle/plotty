@@ -25,15 +25,16 @@ const chart = chartOf(
   [],
   [link("Tide", "payoff", 5)],
 );
-const playing = { scale: major, tempo: 120, isMuted: () => false };
+const playing = { scale: major, tempo: 120 };
 
 test("each scene is a beat, and the end of a thread is louder and longer", () => {
   expect(staveScore(chart, playing)).toEqual({
     beat: 0.5,
     beats: 4,
     tones: [
-      { wave: "triangle", frequency: 261.63, volume: 0.12, start: 0, length: 0.45 },
+      { thread: "Tide", wave: "triangle", frequency: 261.63, volume: 0.12, start: 0, length: 0.45 },
       {
+        thread: "Tide",
         wave: "triangle",
         frequency: 261.63 * 2 ** (14 / 12),
         volume: 0.2,
@@ -41,7 +42,14 @@ test("each scene is a beat, and the end of a thread is louder and longer", () =>
         length: 1,
       },
       // Never set, so it sounds like a 3.
-      { wave: "sine", frequency: 261.63 * 2 ** (7 / 12), volume: 0.12, start: 0, length: 0.45 },
+      {
+        thread: "Letter",
+        wave: "sine",
+        frequency: 261.63 * 2 ** (7 / 12),
+        volume: 0.12,
+        start: 0,
+        length: 0.45,
+      },
     ],
   });
 });
@@ -56,11 +64,6 @@ test("a scale changes the notes, and has one for each intensity", () => {
     );
   expect(semitones(major)).toEqual([0, 2, 4, 5, 7, 9, 11, 12, 14]);
   expect(semitones(minor)).toEqual([0, 2, 3, 5, 7, 8, 10, 12, 14]);
-});
-
-test("a muted thread is silent, and the others keep their own sound", () => {
-  const { tones } = staveScore(chart, { ...playing, isMuted: (name) => name === "Tide" });
-  expect(tones.map((t) => t.wave)).toEqual(["sine"]);
 });
 
 test("the rougher sounds are quieter, and the fifth thread starts over", () => {

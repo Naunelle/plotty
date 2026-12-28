@@ -24,7 +24,7 @@ export function StavesView({ scope }: ViewProps) {
   const [scaleId, setScaleId] = useState(SCALES[0].id);
   const [tempo, setTempo] = useState(TEMPO.start);
   const [muted, setMuted] = useState<string[]>([]);
-  const [playing, play] = useState<Music | null>(null);
+  const [playing, play] = useState<{ music: Music; order: string } | null>(null);
   const [pointed, point] = useState<ThreadPlace | null>(null);
   const stop = useCallback(() => play(null), [play]);
 
@@ -36,6 +36,9 @@ export function StavesView({ scope }: ViewProps) {
     dragged ? story.intensities.set([dragged.place], dragged.value) : story,
     scope,
   );
+  // The line that moves along would be at the wrong scenes, once there are others.
+  const order = chart.columns.map((c) => c.card.id).join();
+  if (playing && playing.order !== order) play(null);
   const all = chart.staves.flatMap((s) => s.notes);
   const notes = useNoteSelection(all);
   const isMuted = (thread: string) => muted.includes(thread);
@@ -65,7 +68,7 @@ export function StavesView({ scope }: ViewProps) {
           <>
             <StavesTools
               isPlaying={playing !== null}
-              onPlay={() => play(staveScore(chart, { scale, tempo, isMuted }))}
+              onPlay={() => play({ music: staveScore(chart, { scale, tempo }), order })}
               onStop={stop}
               scaleId={scaleId}
               onScale={setScaleId}
@@ -85,7 +88,9 @@ export function StavesView({ scope }: ViewProps) {
               pointed={all.find((n) => pointed && isSameNote(n, pointed))}
               onPoint={point}
             >
-              {playing && <Playhead score={playing} chart={chart} onEnd={stop} />}
+              {playing && (
+                <Playhead score={playing.music} chart={chart} muted={muted} onEnd={stop} />
+              )}
             </Score>
           </>
         )}

@@ -33,6 +33,7 @@ const END = { beats: 2, volume: 0.2 };
 const OTHER = { beats: 0.9, volume: 0.12 };
 
 export interface Tone {
+  thread: string;
   wave: (typeof VOICES)[number]["wave"];
   /** In hertz. */
   frequency: number;
@@ -53,12 +54,11 @@ interface Playing {
   scale: Scale;
   /** Beats in a minute. */
   tempo: number;
-  isMuted: (thread: string) => boolean;
 }
 
 export function staveScore(
   { staves, columns }: Pick<StaveChart, "staves" | "columns">,
-  { scale, tempo, isMuted }: Playing,
+  { scale, tempo }: Playing,
 ): Score {
   const beat = 60 / tempo;
   const { lowest, step, unset } = INTENSITY;
@@ -66,12 +66,12 @@ export function staveScore(
     beat,
     beats: columns.length + 1,
     tones: staves.flatMap(({ name, notes }, i) => {
-      if (isMuted(name)) return [];
       const { wave, loudness } = VOICES[i % VOICES.length];
       return notes.map(({ intensity, role, column }) => {
         const { beats, volume } = role === THREAD_ROLES.last ? END : OTHER;
         const semitones = scale.semitones[((intensity ?? unset) - lowest) / step];
         return {
+          thread: name,
           wave,
           frequency: MIDDLE_C * 2 ** (semitones / 12),
           volume: volume * loudness,

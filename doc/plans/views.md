@@ -187,3 +187,4 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - In Staves, a note's details say Start, Step or End, as everywhere else, where the prototype said "setup", "step" or "payoff". They also show while the note has the keyboard focus. A tag filter dims notes.
 - The tip in Staves about dragging notes comes with the other tips, in Set up.
 - In Staves, names and chapter titles that are too long end in dots. In the prototype chapter titles ran into each other, and long names were cut off at the left.
+- In Staves, muting a thread works at once, also while it plays, and the music stops when other scenes show. In the prototype a thread played on until the next Play, and the moving line was at the wrong scenes.

@@ -70,6 +70,7 @@ declare global {
   interface Window {
     heard: HeardTone[];
     contexts: AudioContext[];
+    outputs: GainNode[];
   }
 }
 
@@ -77,6 +78,15 @@ declare global {
 const listen = () => {
   window.heard = [];
   window.contexts = [];
+  window.outputs = [];
+  window.GainNode = class extends GainNode {
+    override connect(to: AudioNode | AudioParam): AudioNode {
+      if (to instanceof AudioDestinationNode) window.outputs.push(this);
+      if (to instanceof AudioNode) return super.connect(to);
+      super.connect(to);
+      return this;
+    }
+  };
   window.AudioContext = class extends AudioContext {
     constructor() {
       super();
@@ -116,6 +126,11 @@ const heard = (page: Page) =>
       Math.round((t.start - first) * 1000),
     ]);
   });
+/** How loud each thread is, in the music that was started last. */
+const loudness = (page: Page) =>
+  page.evaluate(() =>
+    window.outputs.filter((o) => o.context === window.contexts.at(-1)).map((o) => o.gain.value),
+  );
 const isQuiet = (page: Page) =>
   page.evaluate(() => window.contexts.every((audio) => audio.state === "closed"));
 
@@ -395,12 +410,31 @@ test("a muted thread is silent and faded until it is back", async ({ page }) => 
   await expect(tide).toHaveAttribute("aria-pressed", "true");
   await expect(stave(page, "Tide")).toHaveCSS("opacity", "0.3");
   await button(view(page), "Play").click();
-  expect((await heard(page)).map((t) => t[0])).toEqual(["sine", "sine"]);
+  expect(await loudness(page)).toEqual([0, 1]);
   await button(view(page), "Stop").click();
   await tide.click();
   await expect(stave(page, "Tide")).toHaveCSS("opacity", "1");
   await button(view(page), "Play").click();
-  expect(await heard(page)).toHaveLength(6);
+  expect(await loudness(page)).toEqual([1, 1]);
+});
+
+test("a thread can be silenced and brought back while it plays", async ({ page }) => {
+  await button(view(page), "Play").click();
+  await button(view(page), "Mute Letter").click();
+  await expect.poll(() => loudness(page)).toEqual([1, 0]);
+  await button(view(page), "Mute Letter").click();
+  await expect.poll(() => loudness(page)).toEqual([1, 1]);
+  await expect(button(view(page), "Stop")).toBeVisible();
+});
+
+test("the music stops for good when other chapters are chosen", async ({ page }) => {
+  await button(view(page), "Play").click();
+  await chapterTab(page, "Two").click();
+  await expect(button(view(page), "Play")).toBeVisible();
+  await expect.poll(() => isQuiet(page)).toBe(true);
+  await chapterTab(page, "All").click();
+  await expect(notes(page)).toHaveCount(6);
+  await expect(playhead(page)).toHaveCount(0);
 });
 
 test("only the chosen chapters show and play, and keys leave the rest alone", async ({ page }) => {
