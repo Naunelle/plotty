@@ -49,7 +49,7 @@ This is more than the [tag filter](shared-windows.md#tag-filter), which only fad
 
 ### Tags that never matter
 
-The app warns about each tag that is linked at zero and never matters in a later scene, as described in [Story model](story-model.md#a-gun-that-never-fires). A tag that matters and then disappears gets no warning, because that may be meant. [Threads](threads.md#reading-a-timeline) shows it.
+The app warns about each tag that stays at zero in every scene that has it, as described in [Story model](story-model.md#a-gun-that-never-fires). A tag that matters and then disappears gets no warning, because that may be meant. [Threads](threads.md#reading-a-timeline) shows it.
 
 ## By reference
 
@@ -99,6 +99,7 @@ Only the text of scenes is searched, not titles, summaries or notes.
 ## Checks
 
 - A tag linked to scene 2 with a strength of 0 and to nothing after it gives a warning. Linking it to scene 5 with a strength of 2 ends the warning.
+- A tag at 5 in scene 1 and 0 in the last scene gives no warning.
 - A scene linked at 0 looks different from a scene that isn't linked.
 - Showing only the scenes of a tag that is in scenes 2, 5 and 9 shows those three in that order.
 - With tags "Mara" and "Mara Quill", the text "Mara Quill left" counts only for "Mara Quill".

@@ -159,7 +159,9 @@ Beside its strength, a link can have a **verb**: what happens to the tag in that
 
 ### A gun that never fires
 
-What is shown should matter in the end. This is known as Chekhov's gun. The app **warns** about a tag that is linked at zero and never matters in a later scene, because from the point of view of the narrative that is a sort of bug.
+What is shown should matter in the end. This is known as Chekhov's gun. The app **warns** about a tag that stays at zero, which means that its strength is zero in every scene that has it. From the point of view of the narrative that is a sort of bug.
+
+A tag that falls to zero after it has mattered gets no warning. Cinderella's loneliness is strong at the beginning and zero at the end, and that is the point of the story.
 
 A gun that works is introduced passively, perhaps with a reminder on the way, and then pays off in a pivotal scene. [Staves](staves.md#examples) shows what that looks like. A tag that does matter and then disappears from the story is another matter, and gets no warning. [Threads](threads.md#reading-a-timeline) says why.
 

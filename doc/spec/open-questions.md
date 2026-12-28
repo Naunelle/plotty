@@ -10,7 +10,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 2. **The range of strengths.** How high and how low can one go, and in what steps? Staves shows -5 to 5 in halves.
 3. **Setup and Payoff.** They are kinds of tag. Are a setup and its payoff joined in some way, so that the app can tell when a setup is never paid off?
 4. **Kinds.** Must every tag have one? Can the author add kinds? Can a kind carry more than its name, as a "kind of a kind"?
-5. **The warning about a tag that never matters.** Where does it show? Does a later strength below zero count as mattering? Can the author dismiss it?
+5. **The warning about a tag that never matters.** Where does it show? Can the author dismiss it?
 6. **Staves as music.** Does the new app play the graph as music, or is it only a graph? If it plays, do strengths below zero have a sound?
 7. **Tagging from the text.** Tags found in the text get a strength of 1. Is that right for a name that is only mentioned?
 8. **Major turning points.** A scene can [have the mark](story-model.md#major-turning-point), but nothing sets it. How does the author do that, or is a turning point a kind of tag?
@@ -97,6 +97,7 @@ Nobody has confirmed these:
 - The details of the [story file](story-file.md): one definition for each thing, the names of types and fields, the ending `.story.ts`, that the app reads a file without running it, that a file with anything besides definitions is refused, and what happens with each kind of mistake. The owner decided that it is TypeScript and holds no logic.
 - The names "Load story", "Save story" and "Export Markdown", and the messages about saving. The prototype said "Import .md" and "Export .md".
 - How [Threads](threads.md) works for tags: the names Introduced, Step and Last seen, the choice of tags that Threads, Staves and the wheel share, the words about how long a tag has been gone, and that notes and the window went from threads to tags. The owner decided that a thread is a view of a tag over time, and that it is there to see the timeline of anything in the story.
+- That a tag which falls to zero after it has mattered gets no warning.
 - How Staves draws and plays strengths of 0 and below, and that negative ones count by their size in the overall energy. The owner said what Staves is for, and gave the themes of Cinderella as an example.
 - Where the verb of a link shows and is changed. The owner said that a link could have a verb beside its strength.
 - How icons, descriptions and strengths are saved, and where a strength can be changed.
