@@ -4,7 +4,7 @@ This describes everything the app does, so that it can be built again from nothi
 
 ## What the app is
 
-Story Shape helps a writer plan and write a book. The writer makes scenes, arranges them in chapters, follows plot threads through them, tags people and places, and writes the text itself. The same story can be seen in nine views, such as a wheel, a list and an outline.
+Story Shape helps a writer plan and write a book. The writer makes scenes, arranges them in chapters, follows plot threads through them, tags people and places, and writes the text itself. The same story can be seen in nine views, such as a wheel, a list and an outline. The scene ties them together: eight views show the same scenes in different ways, and the ninth, Ideas, holds what may become one. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
 
 It is meant as a new take on the architecture of stories. Its owner gives these reasons:
 
@@ -19,28 +19,29 @@ It is a single web page that works without a server or an account. The story sta
 
 ## Pages
 
-| Page                                         | What it covers                                                 |
-| -------------------------------------------- | -------------------------------------------------------------- |
-| [Rules for every view](common-rules.md)      | Selection, keys, undo, touch, accessibility, requirements      |
-| [Story model](story-model.md)                | Scenes, chapters, parts, threads, tags, words, and their rules |
-| [Story file format](story-file.md)           | The exact contents of a saved file                             |
-| [The page around the views](page-frame.md)   | Tabs, title, files, autosave, chapter bar, Set up, tips        |
-| [Shared windows](shared-windows.md)          | Edit scene, Colours, Stamps, filters, the scene menu           |
-| [Writing text](writing-text.md)              | The rich text editor, notes on the text, the scene text panel  |
-| [Finding things](finding.md)                 | All notes, Jotter, Find & replace                              |
-| [Importing a manuscript](import.md)          | Bringing in text from Scrivener or other programs              |
-| [Scenes](scenes.md)                          | Overview, Cards and List                                       |
-| [Text](text.md)                              | The list of scenes beside a page for writing                   |
-| [Wheel](wheel.md)                            | The story as a circle, threads on the wheel, wheels by chapter |
-| [Book](book.md)                              | Parts and chapters as an outline                               |
-| [Threads](threads.md)                        | Rows, web, and the window for one thread                       |
-| [Tags](tags.md)                              | The tag library                                                |
-| [Count](count.md)                            | Words, goals and targets                                       |
-| [Staves](staves.md)                          | Threads as music                                               |
-| [Ideas](ideas.md)                            | The board of quick notes and sketches                          |
-| [Appearance](appearance.md)                  | The Paper and Neon looks, and every palette                    |
-| [Wanted changes](wanted-changes.md)          | What the owner wants to work differently from the original     |
-| [Sources and differences](open-questions.md) | Where this differs from the original, and what was inferred    |
+| Page                                         | What it covers                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------- |
+| [How the views relate](how-views-relate.md)  | What the views share, what each is for, and what a change shows elsewhere |
+| [Rules for every view](common-rules.md)      | Selection, keys, undo, touch, accessibility, requirements                 |
+| [Story model](story-model.md)                | Scenes, chapters, parts, threads, tags, words, and their rules            |
+| [Story file format](story-file.md)           | The exact contents of a saved file                                        |
+| [The page around the views](page-frame.md)   | Tabs, title, files, autosave, chapter bar, Set up, tips                   |
+| [Shared windows](shared-windows.md)          | Edit scene, Colours, Stamps, filters, the scene menu                      |
+| [Writing text](writing-text.md)              | The rich text editor, notes on the text, the scene text panel             |
+| [Finding things](finding.md)                 | All notes, Jotter, Find & replace                                         |
+| [Importing a manuscript](import.md)          | Bringing in text from Scrivener or other programs                         |
+| [Scenes](scenes.md)                          | Overview, Cards and List                                                  |
+| [Text](text.md)                              | The list of scenes beside a page for writing                              |
+| [Wheel](wheel.md)                            | The story as a circle, threads on the wheel, wheels by chapter            |
+| [Book](book.md)                              | Parts and chapters as an outline                                          |
+| [Threads](threads.md)                        | Rows, web, and the window for one thread                                  |
+| [Tags](tags.md)                              | The tag library                                                           |
+| [Count](count.md)                            | Words, goals and targets                                                  |
+| [Staves](staves.md)                          | Threads as music                                                          |
+| [Ideas](ideas.md)                            | The board of quick notes and sketches                                     |
+| [Appearance](appearance.md)                  | The Paper and Neon looks, and every palette                               |
+| [Wanted changes](wanted-changes.md)          | What the owner wants to work differently from the original                |
+| [Sources and differences](open-questions.md) | Where this differs from the original, and what was inferred               |
 
 ## How to read it
 

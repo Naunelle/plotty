@@ -41,6 +41,7 @@ These were added, because everything must work without a mouse:
 
 Nobody has confirmed these:
 
+- [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel and Staves.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
 - That `Escape` closes one thing at a time.
 - How to show story colours in [Neon](appearance.md#story-colours-in-neon). The original has a rule for changing any colour, which isn't repeated here.

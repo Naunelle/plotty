@@ -1,0 +1,102 @@
+# How the views relate
+
+One story has nine views. This page says what they share, what each is for, and what a change in one shows in the others. The page of each view has the details. The order of the tabs has no meaning, and the writer can change it.
+
+## The scene ties them together
+
+- **There is one story, and one list of scenes.** No view has a copy. A change made in one view is there in every other at once, and one Undo takes it back everywhere.
+- **Eight views show scenes.** Each asks something different about the same ones. Threads and Tags have their own things to manage, but those matter only through the scenes they are linked to.
+- **Ideas comes before scenes.** Its cards aren't part of the story until they are made into a scene, or added to one.
+
+| View                  | What it asks                                       | What it changes                                                                           |
+| --------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Ideas](ideas.md)     | What could be in the story?                        | Ideas. Makes scenes, and adds to their summaries                                          |
+| [Wheel](wheel.md)     | Where does each scene fall in the arc of the book? | Order, chapter, placed or unplaced, which threads a scene is in, and the words in the hub |
+| [Scenes](scenes.md)   | What happens, scene by scene?                      | Order, chapter, placed or unplaced, and everything on a scene's card                      |
+| [Book](book.md)       | How is the book divided?                           | The order of chapters, and the parts they are in                                          |
+| [Text](text.md)       | How does it read?                                  | The text, and notes on it. Also order and chapter, from its list                          |
+| [Threads](threads.md) | Which plot lines run through which scenes?         | Threads, their names, colours and notes, and which scenes are in them                     |
+| [Staves](staves.md)   | How strong is each thread in each scene?           | The intensity of a thread in a scene. Can take a scene off a thread                       |
+| [Tags](tags.md)       | Who and what is in which scene?                    | Tags, their names, and which scenes have them                                             |
+| [Count](count.md)     | How long is it, and how much is left to write?     | The goal, targets, and the word counts of scenes without text                             |
+
+## Why each one is there
+
+The owner gave the reasons for the Wheel and Staves. The others are inferred from what the views do and from the original's own help.
+
+- **Wheel:** many models describe a story as a cycle, and one circle stands for the arc of the entire book.
+- **Staves:** a chart of intensity by scene. The music is only a way to draw it.
+- **Ideas:** to catch something quickly, before knowing where it belongs.
+- **Scenes:** to plan. It is the only view with everything about a scene in one place, and where many can be rearranged at once.
+- **Book:** to see the outline without the scenes in the way, and to move whole chapters and parts.
+- **Text:** to write without leaving the plan. What is written also feeds Count and Tags.
+- **Threads:** to follow one plot line from start to end, across chapters.
+- **Tags:** to follow a person, place or object, and to find scenes where they are named but not tagged.
+- **Count:** to pace the writing against a goal. It also works for text that is written in another program, because counts can be typed.
+
+## How a story moves through them
+
+This is a common way, and not a required one. A writer can start in any view and go back at any time.
+
+1. An idea in **Ideas** becomes an unplaced scene.
+2. In the **Wheel** or **Scenes** it gets a place in the story. **Book** arranges the chapters around it.
+3. **Threads** and **Tags** link it to others. **Staves** says how strong each thread is there.
+4. **Text** is where it is written, and **Count** shows how far the book has come.
+
+## What a change shows elsewhere
+
+| Change                                             | Where else it shows                                                                                                                                                                                                                                         |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A scene is moved**                               | Everywhere, because all views follow [story order](story-model.md#scenes-and-their-order): its wedge, its row, its column in Web and Staves, and the line in Count. If it has no colour of its own, its [automatic one](story-model.md#quarters) may change |
+| **A chapter is moved,** in Book or the chapter bar | All its scenes move with it, in every view                                                                                                                                                                                                                  |
+| **A scene is placed or unplaced**                  | It moves between the ring and the outer track. The word total gains or loses its words, unless unplaced scenes are included                                                                                                                                 |
+| **Text is written**                                | The scene's word count changes in Text, Scenes, Count, Book and the word meter. Shares of the goal change. Names in the text can be found by Tags, which never tags by itself                                                                               |
+| **A scene joins a thread,** in any view            | It shows in Threads, Staves, the wheel's Threads mode, its card and Edit scene. Start, Step and End are given again. In Staves it is drawn at 3 until its intensity is set                                                                                  |
+| **A thread is renamed or recoloured**              | In every view, and on the passage notes that name it                                                                                                                                                                                                        |
+| **A passage note is given a thread**               | The scene joins that thread, and shows in Threads and Staves too. [Story model](story-model.md#links-that-come-from-notes) says when it leaves again                                                                                                        |
+| **An intensity is set in Staves**                  | Only in Staves. It doesn't change the thread, its colour or its lines elsewhere                                                                                                                                                                             |
+| **A tag is linked to a scene**                     | On its card, in its notes, in the tag filter and in Tags                                                                                                                                                                                                    |
+| **A scene is deleted**                             | It goes from every view, with its text and notes. Its threads and tags stay in the story, also when no other scene has them                                                                                                                                 |
+| **A used idea is brought back**                    | Only in Ideas. The scene it became stays as it is, because the words were copied and nothing links the two                                                                                                                                                  |
+
+After scenes are moved or deleted, Start and End stay where they were. The owner wants that to [change](wanted-changes.md#start-and-end-follow-the-story).
+
+## Scenes without a place
+
+An unplaced scene belongs to a chapter, and can have text, threads and tags like any other. The views treat it differently:
+
+| View            | Unplaced scenes                                                                 |
+| --------------- | ------------------------------------------------------------------------------- |
+| Wheel           | In the outer track                                                              |
+| Scenes          | Apart from the placed ones                                                      |
+| Text            | Last in their chapter, marked                                                   |
+| Book            | Last and lighter among a chapter's squares, and counted in its scenes and words |
+| Count           | Faded, and left out of the totals unless they are included                      |
+| Threads, Staves | Like the others, after all placed scenes                                        |
+| Tags            | Like the others                                                                 |
+| Ideas           | Listed first among the scenes that an idea can be added to                      |
+
+So the words of a chapter in Book can be more than what it adds to the total in Count.
+
+## What goes along from view to view
+
+| What                                    | How far it reaches                                                                                                          |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **The scene last clicked**              | Every view. Edit scene, the Jotter and the scene text panel follow it, and Text opens on it                                 |
+| **The chosen chapters**                 | Wheel, Scenes, Text, Staves and the table in Count. Book, Threads, Tags and the totals in Count always cover the whole book |
+| **The tag filter and dimming by stamp** | Every view that shows scenes, where they fade the others. In Book the tag filter fades chapters                             |
+| **The selection**                       | Only its own view. It goes when the view changes                                                                            |
+| **A thread that is picked out**         | Only its own view                                                                                                           |
+
+These never change the story.
+
+## Two pairs that are easy to mix up
+
+- **Threads and tags** both link scenes. A thread is a plot line: it has an order, with a Start and an End, a strength in each scene, and can be resolved. A tag only says that someone or something is in the scene. It has no order, and its names can be found in the text.
+- **Chapters and the wheel's quarters** both divide the book. Chapters are the book's real divisions, and a scene always belongs to one. The quarters are only where a scene falls on the circle, and no chapter has to match them.
+
+## Checks
+
+- Making a scene from an idea, placing it on the wheel, giving it a thread and writing three words shows it in the ring, in Threads and Staves, and adds three to the total in Count.
+- Moving the first chapter to the end in Book moves its scenes to the end in Text, Web, Staves and Count.
+- Choosing one chapter leaves Threads and Book whole, and shows only its scenes on the wheel.
