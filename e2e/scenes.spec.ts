@@ -373,6 +373,30 @@ test.describe("The windows", () => {
     expect(await region(page, "Edit scene").boundingBox()).toEqual(after);
   });
 
+  test("Colours recolours every selected scene, in one step", async ({ page }) => {
+    await button(page, "Colours").click();
+    const colours = region(page, "Colours");
+    const corner = { position: { x: 4, y: 4 } };
+    await scene(page, "a").click(corner);
+    await scene(page, "d").click({ ...corner, modifiers: ["ControlOrMeta"] });
+    await expect(colours).toContainText("Recolouring: 2 scenes");
+    const swatch = colours.getByRole("group").getByRole("button").nth(20);
+    const hex = (await swatch.getAttribute("title"))!;
+    const coloured = async () =>
+      (await exported(page)).md.toLowerCase().split(hex.toLowerCase()).length - 1;
+    await apart(page);
+    await swatch.click();
+    await expect(swatch).toHaveAttribute("aria-pressed", "true");
+    expect(await coloured()).toBe(2);
+    await undo(page);
+    expect(await coloured()).toBe(0);
+    await chapterTab(page, "Two").click();
+    await expect(colours).toContainText("Recolouring: Delta");
+    await chapterTab(page, "All").click();
+    await scene(page, "b").click(corner);
+    await expect(colours).toContainText("Recolouring: Beta");
+  });
+
   test("Colours recolours a scene, a chapter and selected text", async ({ page }) => {
     await button(page, "Colours").click();
     const colours = region(page, "Colours");
@@ -422,6 +446,28 @@ test.describe("The windows", () => {
     await button(stamps, "Yes, remove all").click();
     await expect(page.locator("[data-stamp]")).toHaveCount(0);
   });
+});
+
+test("the selection is kept from view to view, and keys leave hidden scenes alone", async ({
+  page,
+}) => {
+  await scene(page, "a").click({ position: { x: 4, y: 4 } });
+  await button(page, "Wheel").click();
+  await button(page, "Scenes").click();
+  await button(page, "Detail").click();
+  await button(page, "List").click();
+  await expect(scene(page, "a")).toHaveAttribute("data-selected", "true");
+  await button(page, "Overview").click();
+  await expect(scene(page, "a")).toHaveAttribute("data-selected", "true");
+  await chapterTab(page, "Two").click();
+  await page.keyboard.press("Delete");
+  await chapterTab(page, "All").click();
+  await expect(page.locator("[data-scene]")).toHaveCount(4);
+  await button(page, "Detail").click();
+  await button(page, "Cards").click();
+  await scene(page, "b").getByLabel("Scene title").click();
+  await button(page, "List").click();
+  await expect(page.locator('[data-selected="true"]')).toHaveCount(0);
 });
 
 test("other views say that a tag filter is on, and can end it", async ({ page }) => {

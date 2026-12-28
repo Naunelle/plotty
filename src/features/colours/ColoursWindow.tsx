@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { colourText, hasSelectedText, highlightText, isInRichText } from "../../editor/commands.ts";
-import { scopeIds } from "../../model/cards.ts";
+import { inScope, scopeIds } from "../../model/cards.ts";
 import {
   HILITE_PALETTE,
   PASTEL_PALETTE,
   TEXT_COLOURS,
   WIDE_PALETTE,
 } from "../../model/palettes.ts";
-import type { ChapterScope } from "../../model/types.ts";
+import type { Card, ChapterScope } from "../../model/types.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
 import { coloursPlaceSetting } from "../../storage/settings.ts";
 import { Button } from "../../ui/Button.tsx";
@@ -75,30 +75,48 @@ export function ColoursWindow({ scope }: ModeProps) {
   );
 }
 
-function SceneColours() {
-  const project = useProject();
+/** One scene that was pointed out, or every selected one if it is among them. */
+function useScenesToColour(scope: ChapterScope): Card[] {
   const { cards } = useStory();
-  const { colours, focus } = useWorkspace();
-  const scene = cards.find((c) => c.id === colours.pinned) ?? focus.scene;
-  const recolour = (customColor: string | null) => {
-    if (scene)
-      project.update((s) => s.scenes.change([scene.id], (card) => card.with({ customColor })));
-  };
+  const { colours, focus, selection } = useWorkspace();
+  const selected = cards.filter((c) => selection.ids.includes(c.id) && inScope(scope, c.chapterId));
+  const single = cards.find((c) => c.id === colours.pinned);
+  if (single && !selected.includes(single)) return [single];
+  if (selected.length) return selected;
+  return focus.scene ? [focus.scene] : [];
+}
+
+/** The colour that all of them have, or null. */
+const sharedColour = ([first, ...others]: (string | null | undefined)[]): string | null =>
+  others.every((colour) => colour === first) ? (first ?? null) : null;
+
+function SceneColours({ scope }: ModeProps) {
+  const project = useProject();
+  const scenes = useScenesToColour(scope);
+  const [first] = scenes;
+  const shared = sharedColour(scenes.map((c) => c.customColor));
+  const recolour = (customColor: string | null) =>
+    project.update((s) =>
+      s.scenes.change(
+        scenes.map((c) => c.id),
+        (scene) => scene.with({ customColor }),
+      ),
+    );
   return (
     <>
       <p className={styles.target}>
-        {scene
-          ? `Recolouring: ${scene.title || "Untitled"}`
-          : "Click a scene to choose what to recolour"}
+        {scenes.length === 0
+          ? "Click a scene to choose what to recolour"
+          : `Recolouring: ${scenes.length === 1 ? first.title || "Untitled" : `${scenes.length} scenes`}`}
       </p>
       <Palette
         rows={PASTEL_PALETTE}
-        current={scene?.customColor ?? null}
-        disabled={!scene}
-        onChoose={(hex) => recolour(hex === scene?.customColor ? null : hex)}
+        current={shared}
+        disabled={scenes.length === 0}
+        onChoose={(hex) => recolour(hex === shared ? null : hex)}
       />
       <Button
-        disabled={!scene?.customColor}
+        disabled={!scenes.some((c) => c.customColor)}
         title="Go back to the colour from the scene's place in its chapter"
         onClick={() => recolour(null)}
       >
@@ -113,9 +131,7 @@ function ChapterColours({ scope }: ModeProps) {
   const { chapters, chapterColors = {} } = useStory();
   const chosen = chapters.filter((ch) => scopeIds(scope)?.includes(ch.id));
   const [first] = chosen;
-  const shared = chosen.every((ch) => chapterColors[ch.id] === chapterColors[first.id])
-    ? (chapterColors[first?.id] ?? null)
-    : null;
+  const shared = sharedColour(chosen.map((ch) => chapterColors[ch.id]));
   const recolour = (colour: string | null) =>
     project.update((s) =>
       s.chapters.recolour(

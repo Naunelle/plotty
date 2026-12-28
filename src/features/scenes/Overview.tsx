@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { inScope } from "../../model/cards.ts";
+import { filterByChapter, inScope } from "../../model/cards.ts";
 import { sceneGroups } from "../../model/sceneGroups.ts";
 import { Story } from "../../model/story.ts";
 import { useStory } from "../../state/useProject.ts";
@@ -30,7 +30,12 @@ export function Overview({ scope, setScope, modeSwitch }: ViewProps & { modeSwit
   const row = useRef<HTMLDivElement>(null);
   const drag = useSceneDrag();
   const order = new Story(story).order.positions();
-  const selection = useSceneSelection(cards.toSorted((a, b) => order[a.id] - order[b.id]));
+  const selection = useSceneSelection(
+    filterByChapter(
+      cards.toSorted((a, b) => order[a.id] - order[b.id]),
+      scope,
+    ),
+  );
   const colourOf = useChapterColour();
 
   const groups = sceneGroups(cards, chapters);

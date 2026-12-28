@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NOTHING_SELECTED, clickSelection, type ClickKeys } from "../../model/selection.ts";
+import { clickSelection, type ClickKeys } from "../../model/selection.ts";
 import type { Card } from "../../model/types.ts";
 import { useProject } from "../../state/useProject.ts";
 import type { MenuItem, MenuPlace } from "../../ui/ContextMenu.tsx";
@@ -10,17 +10,15 @@ import { useWorkspace } from "../workspace/workspace.ts";
 /** What does something else on Enter. A scene that is already selected doesn't. */
 const ANSWERS_ENTER = 'button:not([data-selects][aria-pressed="true"]), a, summary';
 
-/** Choosing scenes, and what the keys and the menu do with the chosen ones. */
+/** Choosing scenes, and what the keys and the menu do with the chosen ones that this view shows. */
 export function useSceneSelection(ordered: Card[]) {
   const project = useProject();
-  const { sceneWindow } = useWorkspace();
-  const [selection, setSelection] = useState(NOTHING_SELECTED);
+  const { sceneWindow, selection } = useWorkspace();
+  const { select, clear } = selection;
   const [menu, setMenu] = useState<MenuPlace | null>(null);
   const order = ordered.map((c) => c.id);
-  // Undo can take a chosen scene away.
   const ids = selection.ids.filter((id) => order.includes(id));
 
-  const clear = () => setSelection(NOTHING_SELECTED);
   const remove = () => {
     project.update((s) => s.scenes.delete(ids));
     clear();
@@ -57,7 +55,7 @@ export function useSceneSelection(ordered: Card[]) {
   });
 
   const openMenu = (id: string, place: MenuPlace) => {
-    if (!ids.includes(id)) setSelection({ ids: [id], anchor: id });
+    if (!ids.includes(id)) select({ ids: [id], anchor: id });
     setMenu(place);
   };
 
@@ -78,7 +76,7 @@ export function useSceneSelection(ordered: Card[]) {
     /** Goes on the element that shows a scene. */
     propsFor: (id: string) => ({
       "data-selected": ids.includes(id),
-      onClick: (e: ClickKeys) => setSelection(clickSelection({ ...selection, ids }, id, e, order)),
+      onClick: (e: ClickKeys) => select(clickSelection({ ...selection, ids }, id, e, order)),
       onContextMenu: (e: React.MouseEvent) => {
         e.preventDefault();
         openMenu(id, { x: e.clientX, y: e.clientY });

@@ -8,10 +8,14 @@ import { useWorkspace } from "./workspace.ts";
  */
 export function useSceneTarget() {
   const project = useProject();
-  const { focus, stamps, colours } = useWorkspace();
+  const { focus, selection, stamps, colours } = useWorkspace();
   return (id: string) => ({
     "data-scene": id,
     onPointerDownCapture: colours.follow,
+    /** Ends a selection made in another view. A view that selects scenes puts its own click here. */
+    onClick: () => {
+      if (!selection.ids.includes(id)) selection.clear();
+    },
     onClickCapture: (e: MouseEvent) => {
       const { picked, label } = stamps;
       if (!picked) {

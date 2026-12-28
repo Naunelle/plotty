@@ -1,10 +1,11 @@
-/* What the parts of the page share besides the story: the scene in focus, filters and open windows. */
+/* What the parts of the page share besides the story: the scene in focus, the selection, filters and open windows. */
 import { createContext, useContext } from "react";
 import { useColours } from "./useColours.ts";
 import { useFilters } from "./useFilters.ts";
 import { useFocus } from "./useFocus.ts";
 import { useScenesLayout } from "./useScenesLayout.ts";
 import { useSceneWindow } from "./useSceneWindow.ts";
+import { useSelection } from "./useSelection.ts";
 import { useStamps } from "./useStamps.ts";
 
 /** Lives as long as the page, so that a view finds everything as it was left. */
@@ -12,6 +13,7 @@ export function useWorkspaceState() {
   const focus = useFocus();
   return {
     focus,
+    selection: useSelection(),
     filters: useFilters(),
     colours: useColours(),
     stamps: useStamps(),

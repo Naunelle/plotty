@@ -24,16 +24,25 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 What each view has to do is in [acceptance.md](acceptance.md).
 
-In progress: Text
+In progress: Wheel. Text is set aside until Wheel is live.
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
-1. Views, each as a task of its own, following [views.md](views.md), in this order: Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas
+1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Text, Book, Threads, Tags, Count, Staves, Ideas
 2. Classes that come with the view that needs their behaviour: Thread with Threads, Idea with Ideas
 
-## Text is being built
+## Ready for Wheel
 
-Its editor waits for the choice of a free component. The parts that don't need the editor are built first. The view still says that it hasn't moved yet.
+- **Selected scenes** are kept from view to view, in `useWorkspace().selection`. `useSceneSelection` adds the clicks, keys and menu.
+- **Colours** recolours every selected scene.
+- **`TagFilterNote`** says above a view that a tag filter is on.
+- **`useClearable`** holds a filter of the view's own, such as locked threads, which "Clear filters" resets.
+
+## Text is set aside
+
+The view still says that it hasn't moved yet. Its editor will use Tiptap 3.35.3, which passed its tests.
+
+The start of the editor is in a Git stash in the main checkout, named "Text: Tiptap editor, set aside for the Wheel". It isn't on GitHub. It holds the packages, curly quotes and dashes, turning saved text into HTML for the page, and `src/editor/NOTES.md` with what was decided and what is left. Bring it back with `git stash apply`, then run `npm install`.
 
 - **Done, with unit tests but no screens:** adding, changing and deleting notes on the text, moving them between threads, taking a note's highlight out of a draft, comments on thread and tag links, the kinds of notes and their filters, finding a scene's new tags, and finding tags by part of a name.
 - **Left, and doesn't need the editor:** Find & replace, Jotter, and the view's scene list and layout.
@@ -50,7 +59,7 @@ These buttons of the original arrive with the first view that needs them: Set up
 ## Not in the shared panels yet
 
 - **Tag filter:** "Library…" and "Scan text for tags…" come with Tags. A new view that dims scenes shows `TagFilterNote` above them, which says that a tag filter is on.
-- **Colours:** recolouring ideas comes with Ideas, choosing a chapter by its place in the book with Book, and recolouring several scenes at once with Text or Wheel, which share a selection.
+- **Colours:** recolouring ideas comes with Ideas, and choosing a chapter by its place in the book with Book.
 - **Windows:** a click doesn't bring a window to the front. That comes with the Jotter, when there are more of them.
 - **Reset layout** comes with Set up.
 
