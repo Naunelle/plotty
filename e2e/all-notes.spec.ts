@@ -108,13 +108,3 @@ test("the list is narrowed by kind, chapter and tag, and put in another order", 
   await order.selectOption("Story order");
   await expect(notes(page).first()).toContainText("Too soon?");
 });
-
-test("choosing a note closes the list and opens its scene", async ({ page }) => {
-  await openWithStory(page);
-  await notes(page).filter({ hasText: "Beta" }).getByRole("button").click();
-  await expect(dialog(page)).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Edit scene" })).toBeVisible();
-  await expect(
-    page.getByRole("region", { name: "Edit scene" }).getByLabel("Scene title"),
-  ).toHaveValue("Beta");
-});

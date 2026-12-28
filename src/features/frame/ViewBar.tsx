@@ -14,7 +14,7 @@ export function ViewBar({ view, onOpenCount }: { view: string; onOpenCount: () =
     <div className={styles.bar}>
       <span>This view</span>
       <b>{view}</b>
-      <SceneTools />
+      <SceneTools view={view} />
       <WordMeter onOpenCount={onOpenCount} />
     </div>
   );

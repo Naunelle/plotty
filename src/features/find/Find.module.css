@@ -1,63 +1,8 @@
-.dock {
-  display: flex;
-  box-sizing: border-box;
-  flex-direction: column;
-}
-
-.dock[data-side="right"] {
-  position: sticky;
-  top: var(--header-height);
-  align-self: flex-start;
-  flex: 0 0 340px;
-  max-height: calc(100vh - var(--header-height));
-  padding: 12px 12px 12px 0;
-  overflow-y: auto;
-}
-
-.dock[data-side="bottom"] {
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
-  flex-shrink: 0;
-  max-height: 75vh;
-  border-top: 1px solid var(--border);
-  background: var(--surface-soft);
-  box-shadow: var(--shadow-pop);
-}
-
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px;
-}
-
-.dock[data-side="right"] .panel {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-}
-
-.dock[data-side="bottom"] .panel {
-  flex: 1;
-  min-height: 0;
-  padding-top: 2px;
-  overflow-y: auto;
-}
-
 .row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-
-.row h2 {
-  flex: 1;
-  margin: 0;
-  color: var(--ink-strong);
-  font-size: 15px;
-  white-space: nowrap;
 }
 
 .field {

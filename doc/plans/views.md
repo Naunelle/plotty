@@ -151,6 +151,9 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - Find & replace also searches chapter and part titles, the notes of chapters, parts and the book, and ideas (D-5). It says "Scene summaries" and "Scene text" where the prototype said "Scene text" and "Scene drafts".
 - When Find & replace makes two threads one, the thread that stays also keeps a colour that was worked out from its name.
 - Every floating window comes to the front when it is clicked, and also when it gets the focus with the keyboard. In the prototype only the Jotter and Edit scene did.
+- Find & replace and the scene text panel never lie over the view. The view gets narrower or shorter, and in a window less than 800 pixels wide both go below it.
+- Find & replace can be made wider at the right too. The sizes of the scene text panel are kept in pixels, under names of their own, so the sizes from the prototype don't carry over.
+- The scene text panel has no Layout menu. Its Lock and Move buttons do the same, and unlocking every view comes with Reset layout in Set up. Pressing Scene text brings back a panel that was slid out.
 - Find & replace at the bottom of the screen has no Collapse button. It can be made smaller, moved or closed.
 - A click on a note also scrolls to its passage. In the prototype it only marked it.
 - Kept as it was: deleting a scene doesn't change the Start and End roles of the other scenes.

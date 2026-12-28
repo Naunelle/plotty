@@ -8,6 +8,7 @@ const KEY_STEP = 20;
 /** Which way to drag for more. */
 const DIRECTIONS = {
   right: { of: "vertical", more: "ArrowRight", less: "ArrowLeft", by: (dx: number) => dx },
+  left: { of: "vertical", more: "ArrowLeft", less: "ArrowRight", by: (dx: number) => -dx },
   up: { of: "horizontal", more: "ArrowUp", less: "ArrowDown", by: (_: number, dy: number) => -dy },
 } as const;
 

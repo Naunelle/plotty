@@ -2,7 +2,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  min-width: 330px;
+  min-width: 310px;
   min-height: 0;
   border: 1px solid var(--frame-edge);
   border-radius: 8px;
@@ -47,7 +47,7 @@
 }
 
 .frame[data-with-notes] {
-  min-width: 592px;
+  min-width: 582px;
 }
 
 .hint {

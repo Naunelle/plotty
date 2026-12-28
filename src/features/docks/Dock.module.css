@@ -1,0 +1,129 @@
+/* The view, with columns for docks at its right and rows for docks below it. */
+.work {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) var(--text-column, 0) var(--find-column, 0);
+  grid-template-rows: minmax(0, 1fr) var(--text-row, 0) var(--find-row, 0);
+}
+
+.dock {
+  display: flex;
+  box-sizing: border-box;
+  overflow: clip;
+}
+
+.dock[data-side="right"] {
+  position: sticky;
+  top: var(--header-height);
+  grid-row: 1;
+  align-self: start;
+  height: max(
+    160px,
+    calc(100vh - var(--work-top, 0px) - var(--text-row, 0px) - var(--find-row, 0px))
+  );
+  padding: 8px 8px 8px 0;
+}
+
+.dock[data-side="right"][data-slot="text"] {
+  grid-column: 2;
+}
+
+.dock[data-side="right"][data-slot="find"] {
+  grid-column: 3;
+}
+
+/* Its area starts at the top of the view, so that it stays in sight while the page scrolls. */
+.dock[data-side="bottom"] {
+  position: sticky;
+  z-index: 10;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-self: end;
+  border-top: 1px solid var(--border);
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-pop);
+}
+
+.dock[data-side="bottom"][data-slot="text"] {
+  bottom: var(--find-row, 0);
+  grid-row: 1 / 3;
+  height: var(--text-row);
+}
+
+.dock[data-side="bottom"][data-slot="find"] {
+  bottom: 0;
+  grid-row: 1 / -1;
+  height: var(--find-row);
+}
+
+.dock[data-side="centre"] {
+  position: fixed;
+  z-index: 301;
+  inset: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* The page around a dock in the centre. A click on it goes back. */
+.backdrop {
+  position: fixed;
+  z-index: 300;
+  inset: 0;
+  border: none;
+  background: var(--veil);
+  cursor: pointer;
+}
+
+.panel {
+  display: flex;
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  width: 0;
+  min-width: 250px;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.dock:not([data-side="bottom"]) .panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.dock[data-side="bottom"] .panel {
+  flex-basis: 0;
+  width: 100%;
+  padding-top: 2px;
+}
+
+/* A panel for text needs more room. Less than this slides it out of the window. */
+.dock[data-slot="text"] .panel {
+  min-width: 330px;
+  padding: 8px;
+}
+
+.dock[data-slot="text"]:has([data-with-notes]) .panel {
+  min-width: 602px;
+}
+
+.dock[data-slot="text"][data-side="bottom"] .panel {
+  min-height: 250px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.head h2 {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-strong);
+  font-size: 15px;
+  white-space: nowrap;
+}

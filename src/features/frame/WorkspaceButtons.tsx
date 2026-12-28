@@ -1,8 +1,8 @@
 import { Button } from "../../ui/Button.tsx";
-import { AllNotesButton } from "../all-notes/AllNotesButton.tsx";
+import { AllNotesButton, type OpenNoteProps } from "../all-notes/AllNotesButton.tsx";
 import { useWorkspace } from "../workspace/workspace.ts";
 
-export function WorkspaceButtons() {
+export function WorkspaceButtons(props: OpenNoteProps) {
   const { colours, filters, find } = useWorkspace();
   return (
     <>
@@ -21,7 +21,7 @@ export function WorkspaceButtons() {
       >
         Colours
       </Button>
-      <AllNotesButton />
+      <AllNotesButton {...props} />
       <Button
         kind="bar"
         aria-pressed={find.isOpen}

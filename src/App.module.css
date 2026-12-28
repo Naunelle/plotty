@@ -9,27 +9,16 @@
   background: var(--page);
 }
 
-.work {
-  display: flex;
-  flex: 1;
-  align-items: stretch;
-}
-
-/* A panel at the bottom goes below the view. */
-.work:has(> [data-side="bottom"]) {
-  flex-direction: column;
-}
-
 .app main {
   display: flex;
-  flex: 1;
+  grid-row: 1;
+  grid-column: 1;
   flex-direction: column;
   min-width: 0;
 }
 
 /* A view with columns that scroll by themselves keeps the page as tall as the window. */
-.app:has([data-fill-window]) .work,
-.app:has([data-fill-window]) main {
+.app:has([data-fill-window]) > :has(> main) {
   flex-basis: 0;
 }
 
