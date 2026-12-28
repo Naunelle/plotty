@@ -1,6 +1,6 @@
 # Importing a manuscript
 
-Brings in text written in Scrivener or another program, and matches its sections to scenes. It opens with "Import from Scrivener" in Text, and with "Scenes imported from Scrivener" in [Start Over](page-frame.md#start-over). Nothing in the story changes until the last step.
+Brings in text written in Scrivener or another program, and matches its sections to scenes. It opens with "Import from Scrivener" in Text, and with "Scenes imported from Scrivener" in [Start Over](page-frame.md#start-over). Nothing in the story changes until the last step. Working out the structure of a whole story is something else, described in [Starting a story](starting-a-story.md#importing-an-existing-story).
 
 ## Choosing the text
 

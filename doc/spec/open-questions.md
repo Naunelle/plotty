@@ -21,9 +21,11 @@ Nobody has decided these. Ask the owner before building the parts that depend on
     - **The owner's leading idea,** not decided: the saved file is a TypeScript program that defines the story, and the Markdown is its compiled version.
     - **A trade-off to weigh,** which is this specification's view and not the owner's: if the file is run as a program, opening someone else's story runs their code, which goes against the rule that [nothing from a file is run](common-rules.md#speed-and-safety). The app also couldn't reliably save changes back into a file with logic of its own. A file in the syntax of TypeScript that holds only typed declarations, and is read without being run, would avoid both. Which of the two is meant?
 13. **The outline in Markdown.** Which parts of the plan does it show: summaries, tags and strengths, threads, notes, text that is written already? What are its headings: parts, chapters, scenes?
-14. **Reading the outline back.** When someone fills in or changes the Markdown, can the app read that back into the right scenes?
-15. **Drafting with an AI.** Does it happen in the app, or outside it with the exported Markdown? Drafting in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
+14. **Importing into an open story.** Reading Markdown back in is an [import](starting-a-story.md#importing-an-existing-story) that works out the structure, not an exact reverse. When a story is already open, does the import match its scenes, for example after someone filled in the outline, or does it always start a new story?
+15. **Writing with an AI.** Does it happen in the app, or outside it with the exported Markdown? Writing in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
 16. **Stories saved so far.** Must the new app open them? The version before it had to.
+17. **Working out the structure of an existing story.** What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. How much does it work out: only the scenes in order, or also characters, objects, links, strengths and places on the wheel? Which kinds of file can it read?
+18. **A blank canvas.** Is it entirely empty, or does it have the standard beats? The owner said both that a story starts with the standard beats and that one can start from a blank canvas. Until this is decided, [Start Over](page-frame.md#start-over) offers both.
 
 ## Differences from the prototype
 
@@ -34,6 +36,7 @@ The owner asked for these:
 - **Start and End of a thread** always follow the order of the story. In the prototype they could end up the wrong way round.
 - **Ideas** can become tags, and stay linked to what they became. In the prototype they could only become scenes, or be added to one, and nothing joined the two afterwards. Ideas can also be linked to each other, with labels.
 - **A formal data structure** is the record, and the Markdown is an outline made from it. In the prototype, one file in the style of Markdown was both.
+- **Any existing story** can be imported, and the app works out its structure. The prototype could only bring in text that had a heading for each scene.
 - **Unplaced scenes** have a column of their own in Overview. In the prototype they were in a part of each chapter's column.
 
 ### Faults that aren't repeated

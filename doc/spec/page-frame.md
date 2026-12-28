@@ -126,7 +126,7 @@ What Book, Threads and Tags do with the choice: they show the whole story and sa
 
 A dialog "Delete “title”?" says what goes with it:
 
-- "This chapter has no scenes.", or "This will permanently remove 5 scenes, 3,200 words of draft text, and 4 notes (jotter entries and notes on the text)."
+- "This chapter has no scenes.", or "This will permanently remove 5 scenes, 3,200 words of text, and 4 notes (jotter entries and notes on the text)."
 - "Threads that run through it: Debt, Weather. Their continuity may break.", if there are any.
 - "Undo brings the chapter back straight afterwards, but not once you close or reload this page."
 - "Download a copy of the story first", which exports it and then says "Copy downloaded".

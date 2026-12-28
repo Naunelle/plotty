@@ -15,6 +15,7 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 - **An unplaced scene has no place in the circle yet.** A scene can be made first and kept in the wheel's outer track for the time being, until the author places it.
 - **Tags are the main way to describe a scene.** A tag is one general idea. Characters and themes are kinds of tag, and not things of their own. Each link between a tag and a scene has a strength, so tags can be followed through the story, and what is shown but never matters can be found.
 - **Ideas are for free association.** They are a labelled mind map: ideas can be linked, and each link can say what it means. An idea can be as large as a character or as small as a costume. It can be promoted into a scene or a tag, and stays linked to it.
+- **It is for experimenting creatively with stories.** A story is just a story, however it [began](starting-a-story.md). It is never marked as a draft or as trusted.
 - **The plan is useful outside the app.** A formal data structure is the record of the story. A readable outline in Markdown is made from it, which a person or an AI can write the book from.
 - **Colours have no meaning of their own.** The author can give any beat any colour. The automatic colours are only a starting look.
 - **When in doubt, keep the feature.** Don't leave out something this specification describes because it seems small or rarely used.
@@ -29,6 +30,7 @@ It is a single web page that works without a server or an account. The story sta
 | [How the views relate](how-views-relate.md) | What the views share, what each is for, and what a change shows elsewhere               |
 | [Rules for every view](common-rules.md)     | Selection, keys, undo, touch, accessibility, requirements                               |
 | [Story model](story-model.md)               | Scenes, chapters, parts, threads, tags, words, and their rules                          |
+| [Starting a story](starting-a-story.md)     | A blank canvas, a saved story, or one imported from elsewhere                           |
 | [Data and Markdown](data-and-markdown.md)   | The formal record of a story, and the readable outline that is made from it             |
 | [Story file format](story-file.md)          | The exact contents of the files that were saved so far                                  |
 | [The page around the views](page-frame.md)  | Tabs, title, files, autosave, chapter bar, Set up, tips                                 |

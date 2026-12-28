@@ -1,0 +1,26 @@
+# Starting a story
+
+The app is for experimenting creatively with stories. There are three ways to start:
+
+1. **A blank canvas.** Begin with nothing and make it up.
+2. **A saved story.** Open a story file that the app saved.
+3. **An existing story.** Import one that was written elsewhere, and the app works out its structure.
+
+**A story is just a story.** However it began, it is the same kind of thing and can be changed in the same ways. It has no state such as draft, trusted, checked or finished, and an imported story carries no mark that sets it apart.
+
+How the first two work on the screen is in [The page around the views](page-frame.md#files). Whether a blank canvas has the standard beats on its wheel is [open](open-questions.md#still-open).
+
+## Importing an existing story
+
+The app reads any story, in Markdown or any other form, and works out how it is built. The owner's example is to put in the screenplay of Star Wars and get its narrative structure.
+
+**Why:** to look at how a story works, and to play with it in every view, without entering it scene by scene.
+
+- **It is the reverse of compiling, but looser.** The [outline](data-and-markdown.md#the-markdown) is compiled from the data structure by fixed rules. Going back means working the structure out, because Markdown isn't as formal a language, and other texts are less formal still. The owner calls it decompiling, or reverse engineering.
+- **So it isn't an exact reverse.** Compiling a story and importing the result needn't give the same story back. To keep a story exactly, save it.
+- **The result is an ordinary story,** which the author can change like any other.
+- **It is one step of Undo,** like every other import.
+
+What does the reading, how much it works out, and what happens when a story is already open are [open](open-questions.md#still-open).
+
+[Importing a manuscript](import.md) is a different tool, and stays. It brings text into the scenes of a story by its headings, and doesn't work out any structure.

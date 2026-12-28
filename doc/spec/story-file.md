@@ -206,25 +206,25 @@ Fields 9 and later are written only if one of them has a value.
 
 The heading holds the scene's title (line). After the last field come an empty line, `---` and an empty line. An empty value still has the space after the colon.
 
-| Field         | Value                                                                                                                         | When reading                                                 |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `id`          | the scene's id                                                                                                                | make a new id if it is missing                               |
-| `chapterId`   | id of its chapter                                                                                                             | if empty, use the first chapter                              |
-| `act`         | `1` if the scene is placed, nothing if it is unplaced                                                                         | any number other than 0 means placed                         |
-| `gapIndex`    | nothing. Not used any more                                                                                                    | keep a whole number if there is one                          |
-| `major`       | `true` or `false`: a major turning point                                                                                      | only `true` is true                                          |
-| `color`       | chosen colour, or nothing                                                                                                     | nothing means automatic                                      |
-| `words`       | number of words, or nothing                                                                                                   | keep only digits. If empty and there is text, count the text |
-| `wordTarget`  | target number of words, or nothing                                                                                            | keep only digits                                             |
-| `stickers`    | stamps, separated by `,`. Omit the field if there are none                                                                    | ignore unknown stamps                                        |
-| `trackAngle`  | place on the wheel's outer track, in degrees, or nothing                                                                      | nothing if it isn't a number                                 |
-| `wheelPlace`  | a placed scene's start and width on the wheel, in degrees from the top, separated by a space. Omit the field if there is none | see below                                                    |
-| `placeholder` | the scene's own prompt (line)                                                                                                 | if empty, use "What change turns the plot?"                  |
-| `text`        | the summary (line), as rich text                                                                                              |                                                              |
-| `notes`       | the scene's Jotter notes (line), as rich text                                                                                 |                                                              |
-| `draft`       | the scene's text (line), as rich text. Omit the field if it is empty                                                          |                                                              |
-| `critique`    | passage notes, one JSON object per line. Omit the field if none                                                               | skip a line that isn't valid JSON or has no `id`             |
-| `tags`        | threads and tags, one per line. Always written                                                                                |                                                              |
+| Field         | Value                                                                                                                                | When reading                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| `id`          | the scene's id                                                                                                                       | make a new id if it is missing                               |
+| `chapterId`   | id of its chapter                                                                                                                    | if empty, use the first chapter                              |
+| `act`         | `1` if the scene is placed, nothing if it is unplaced                                                                                | any number other than 0 means placed                         |
+| `gapIndex`    | nothing. Not used any more                                                                                                           | keep a whole number if there is one                          |
+| `major`       | `true` or `false`: a major turning point                                                                                             | only `true` is true                                          |
+| `color`       | chosen colour, or nothing                                                                                                            | nothing means automatic                                      |
+| `words`       | number of words, or nothing                                                                                                          | keep only digits. If empty and there is text, count the text |
+| `wordTarget`  | target number of words, or nothing                                                                                                   | keep only digits                                             |
+| `stickers`    | stamps, separated by `,`. Omit the field if there are none                                                                           | ignore unknown stamps                                        |
+| `trackAngle`  | place on the wheel's outer track, in degrees, or nothing                                                                             | nothing if it isn't a number                                 |
+| `wheelPlace`  | a placed scene's start and width on the wheel, in degrees from the top, separated by a space. Omit the field if there is none        | see below                                                    |
+| `placeholder` | the scene's own prompt (line)                                                                                                        | if empty, use "What change turns the plot?"                  |
+| `text`        | the summary (line), as rich text                                                                                                     |                                                              |
+| `notes`       | the scene's Jotter notes (line), as rich text                                                                                        |                                                              |
+| `draft`       | the scene's text (line), as rich text. The name of the field says nothing about the state of the text. Omit the field if it is empty |                                                              |
+| `critique`    | passage notes, one JSON object per line. Omit the field if none                                                                      | skip a line that isn't valid JSON or has no `id`             |
+| `tags`        | threads and tags, one per line. Always written                                                                                       |                                                              |
 
 Fields may be read in any order. Ignore fields with other names. Items of a list are indented by two spaces and start with `- `.
 
@@ -271,7 +271,7 @@ Only these forms are ever written:
 
 `&`, `<` and `>` in text are written as `&amp;`, `&lt;` and `&gt;`.
 
-**A file is not trusted.** Before HTML from a file is used, reduce it to the forms above. The rules are in [Writing text](writing-text.md#cleaning-rich-text). HTML that has no text in it becomes empty.
+**Clean the HTML in a file.** Before it is used, reduce it to the forms above. The rules are in [Writing text](writing-text.md#cleaning-rich-text). HTML that has no text in it becomes empty.
 
 ## Finishing a file that was read
 
