@@ -69,8 +69,8 @@ test("a note that was never set sits on the middle line", () => {
 
 test("chapters have a title over their scenes, and a line where they start", () => {
   expect(chartOf().chapters).toEqual([
-    { title: "One", start: 128, middle: 172 },
-    { title: "Two", start: 216, middle: 238 },
+    { title: "One", start: 128, width: 88 },
+    { title: "Two", start: 216, width: 44 },
   ]);
 });
 

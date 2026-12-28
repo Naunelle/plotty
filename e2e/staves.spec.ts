@@ -161,6 +161,27 @@ test("each thread with scenes is a stave, in story order, with chapters between 
   expect(kinds).toEqual(["first", "step", "step", "last"]);
 });
 
+test("long names and chapter titles end in dots, and don't run into each other", async ({
+  page,
+}) => {
+  const thread = "WWWWWWWWWWWWWWWWWWWWWWWWW";
+  await open(page, {
+    ...story,
+    chapters: ["one", "two"].map((id) => ({ id, title: `A long title for chapter ${id}` })),
+    threads: [thread],
+    cards: ["one", "two"].map((id) => scene(id, id, [link(thread)])),
+  });
+  const labels = view(page).locator("foreignObject > div");
+  await expect(labels).toHaveCount(3);
+  for (const label of await labels.all())
+    expect(await label.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  const boxes = await labels.evaluateAll((all) => all.map((el) => el.getBoundingClientRect()));
+  const drawing = (await view(page).locator("svg").boundingBox())!;
+  expect(boxes[1].left).toBeGreaterThanOrEqual(boxes[0].right);
+  expect(boxes[2].left).toBeGreaterThanOrEqual(drawing.x);
+  await expect(labels.first()).toHaveAttribute("title", "A long title for chapter one");
+});
+
 test("without threads it says how to get one", async ({ page }) => {
   await open(page, { ...story, threads: [], cards: [scene("a", "one")] });
   await expect(

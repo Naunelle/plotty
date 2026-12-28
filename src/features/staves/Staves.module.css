@@ -75,10 +75,24 @@
   stroke-width: 1.5;
 }
 
-.chapter text {
-  fill: var(--ink-muted);
+.label {
+  overflow: hidden;
+  padding: 0 4px;
   font-size: 12px;
-  text-anchor: middle;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapter .label {
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.name .label {
+  padding-right: 0;
+  color: var(--ink-strong);
+  text-align: right;
 }
 
 .name {

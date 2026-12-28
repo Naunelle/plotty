@@ -7,13 +7,21 @@ import type { NoteDrag } from "./useNoteDrag.ts";
 import type { NoteSelection } from "./useNoteSelection.ts";
 import { useStaveColours } from "./useStaveColours.ts";
 
-/** The right edge of the names, and the left edge of the lines. */
+/** The names end here, and the lines start. */
 const NAMES = 124;
 const LINES = 132;
-const LONGEST_NAME = 22;
+const LABEL_HEIGHT = 18;
 
-const shortened = (name: string) =>
-  name.length > LONGEST_NAME ? `${name.slice(0, LONGEST_NAME - 1)}…` : name;
+/** A line of text that ends in dots when it doesn't fit. SVG text can't do that. */
+function Label({ text, ...box }: { text: string; x: number; y: number; width: number }) {
+  return (
+    <foreignObject {...box} height={LABEL_HEIGHT}>
+      <div className={styles.label} title={text}>
+        {text}
+      </div>
+    </foreignObject>
+  );
+}
 
 interface ScoreProps {
   chart: StaveChart;
@@ -69,12 +77,10 @@ export function Score({ chart, notes, drag, isMuted, pointed, onPoint, children 
 
 function Chapters({ chart: { chapters, staves } }: { chart: StaveChart }) {
   const bottom = (staves.at(-1)?.lines.at(-1) ?? 0) + 16;
-  return chapters.map(({ title, start, middle }, i) => (
+  return chapters.map(({ title, start, width }, i) => (
     <g key={start} className={styles.chapter}>
       {i > 0 && <line data-bar x1={start} y1="34" x2={start} y2={bottom} />}
-      <text x={middle} y="26">
-        {title}
-      </text>
+      <Label text={title} x={start} y={13} width={width} />
     </g>
   ));
 }
@@ -85,10 +91,9 @@ function StaveLines({ stave: { name, lines, notes }, end }: { stave: Stave; end:
       {lines.map((y) => (
         <line key={y} className={styles.line} x1={LINES} y1={y} x2={end} y2={y} />
       ))}
-      <text className={styles.name} x={NAMES} y={lines[2] + 4}>
-        <title>{name}</title>
-        {shortened(name)}
-      </text>
+      <g className={styles.name}>
+        <Label text={name} x={0} y={lines[2] - 9} width={NAMES} />
+      </g>
       <polyline className={styles.thread} points={notes.map(({ x, y }) => `${x},${y}`).join(" ")} />
     </>
   );

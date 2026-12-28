@@ -46,9 +46,9 @@ interface Column {
 
 interface ChapterSpan {
   title: string;
-  /** Its left edge and its middle. */
+  /** Its left edge, and the room for its title. */
   start: number;
-  middle: number;
+  width: number;
 }
 
 export interface StaveChart {
@@ -85,7 +85,7 @@ function chapterSpans(columns: Column[], titleOf: (card: Card) => string): Chapt
   return spans.map(({ card, first, last }) => ({
     title: titleOf(card),
     start: first - COLUMN / 2,
-    middle: (first + last) / 2,
+    width: last - first + COLUMN,
   }));
 }
 
