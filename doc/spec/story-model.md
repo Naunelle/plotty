@@ -6,9 +6,8 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 
 | Thing       | What it has                                                                                                                                                                                               |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, parts, tags, ideas and the links between them, notes on the whole book, and the words in the hub of the wheel                                   |
+| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, tags, ideas and the links between them, notes on the whole book, and the words in the hub of the wheel                                          |
 | **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                              |
-| **Part**    | id, name, its chapters, notes                                                                                                                                                                             |
 | **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, colour, stamps, tags, place on the wheel or on the outer track, and a mark for a major turning point |
 | **Tag**     | id, name, icon, description, kind, colour, other names, notes                                                                                                                                             |
 | **Idea**    | id, type, words, drawing, place on the board, status, colour, and links to the scenes and tags it became                                                                                                  |
@@ -92,13 +91,8 @@ A chapter and an act are the same concept: a play has acts, and a book has chapt
 
 - A story always has at least one chapter. The last one can't be deleted.
 - A new chapter goes at the end and gets the seven starter scenes.
-- Deleting a chapter deletes its scenes, notes and colour, and takes it out of its part. A part with no chapters left goes too, with its notes.
+- Deleting a chapter deletes its scenes, notes and colour.
 - An empty title shows as "Untitled chapter".
-
-## Parts
-
-- A part is a named group of chapters. A chapter is in one part at most. A part always has at least one chapter.
-- Removing a part removes its name and notes. Its chapters and scenes stay.
 
 ## Starter scenes
 

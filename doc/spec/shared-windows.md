@@ -29,16 +29,16 @@ It starts at 560 by 480 pixels, 24 from the left and 240 from the top. It can be
 
 ## Colours
 
-One window for every colour in the story. It is opened by "Colours" in the top bar, a scene's colour dot, a chapter's square in Book, or A in the text tools. Whether it is open and where it is are remembered on this device. It starts near the top right.
+One window for every colour in the story. It is opened by "Colours" in the top bar, a scene's colour dot, a chapter's square in [Scenes](scenes.md#overview), or A in the text tools. Whether it is open and where it is are remembered on this device. It starts near the top right.
 
 It has four tabs. The heading says what a click will change.
 
-| Tab           | What it colours                                                                              | Heading                                                                                                                | To go back         |
-| ------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| **Scene**     | The scene whose dot was clicked, or else the selected scenes, or else the scene last clicked | "Recolouring: The storm" or "Recolouring: 3 scenes", or "Click a scene to choose what to recolour"                     | "Automatic colour" |
-| **Chapter**   | The chapter whose square was pressed, or else the chosen chapters                            | "Recolouring: Arrival" or "2 chapters", or "Choose a chapter tab, or press a chapter’s colour square in the Book view" | "No colour"        |
-| **Text**      | The selected words                                                                           | "Recolouring: selected text"                                                                                           | "Default"          |
-| **Highlight** | The background of the selected words, in the text of a scene                                 | "Highlighting: selected text"                                                                                          | "No highlight"     |
+| Tab           | What it colours                                                                              | Heading                                                                                                         | To go back         |
+| ------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------ |
+| **Scene**     | The scene whose dot was clicked, or else the selected scenes, or else the scene last clicked | "Recolouring: The storm" or "Recolouring: 3 scenes", or "Click a scene to choose what to recolour"              | "Automatic colour" |
+| **Chapter**   | The chapter whose square was pressed, or else the chosen chapters                            | "Recolouring: Arrival" or "2 chapters", or "Choose a chapter tab, or press a chapter’s colour square in Scenes" | "No colour"        |
+| **Text**      | The selected words                                                                           | "Recolouring: selected text"                                                                                    | "Default"          |
+| **Highlight** | The background of the selected words, in the text of a scene                                 | "Highlighting: selected text"                                                                                   | "No highlight"     |
 
 - In Ideas the first tab is "Idea": "Recolouring: 2 ideas", or "Click an idea to choose what to recolour".
 - If the scene whose dot was clicked is one of several that are selected, all of them change.
@@ -71,7 +71,7 @@ They show on the wheel, in Overview, on cards, in both lists and in the scene te
 
 ## Tag filter
 
-A row above Scenes and Book: "Tags", a chip for each tag with the number of scenes that have it, "Add tag…", a menu of kinds, "Library…" and "Scan text for tags…".
+A row above Overview and Cards in Scenes: "Tags", a chip for each tag with the number of scenes that have it, "Add tag…", a menu of kinds, "Library…" and "Scan text for tags…".
 
 - **Clicking a chip** filters by that tag: scenes without it fade to 30%. Clicking it again ends that. One tag at a time. A line says "Filtering: scenes tagged Mara — 4 of 20 shown, others dimmed" with "Clear filter". Faded scenes can still be used.
 - With a stamp chosen as well, a scene must have both.

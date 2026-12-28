@@ -8,7 +8,7 @@ An earlier prototype exists. It can be looked at as an example, but **none of it
 
 ## What the app is
 
-It helps an author plan the plot of a story. The author makes scenes, arranges them in chapters, tags them with people, places and themes, and follows each tag through the story. Once it is clear what happens in a scene, the author writes a rough précis of it, to write the novel from later. The entire scene can be written in it too, but needn't be. The same story can be seen in eight views, such as a wheel, a list and an outline. The scene ties them together: seven views show the same scenes in different ways, and the eighth, Ideas, holds what may become a scene or a tag. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
+It helps an author plan the plot of a story. The author makes scenes, arranges them in chapters, tags them with people, places and themes, and follows each tag through the story. Once it is clear what happens in a scene, the author writes a rough précis of it, to write the novel from later. The entire scene can be written in it too, but needn't be. The same story can be seen in seven views, such as a wheel, a board and a text to read. The scene ties them together: six views show the same scenes in different ways, and the seventh, Ideas, holds what may become a scene or a tag. [How the views relate](how-views-relate.md) explains this, and is the page to read first.
 
 It is meant as a new take on the architecture of stories. Its owner gives these reasons:
 
@@ -32,7 +32,7 @@ It is a single web page that works without a server or an account. The story sta
 | ------------------------------------------- | --------------------------------------------------------------------------------------- |
 | [How the views relate](how-views-relate.md) | What the views share, what each is for, and what a change shows elsewhere               |
 | [Rules for every view](common-rules.md)     | Selection, keys, undo, touch, accessibility, requirements                               |
-| [Story model](story-model.md)               | Scenes, chapters, parts, tags, words, and their rules                                   |
+| [Story model](story-model.md)               | Scenes, chapters, tags, words, and their rules                                          |
 | [Starting a story](starting-a-story.md)     | A blank canvas, a saved story, or one imported from elsewhere                           |
 | [Data and Markdown](data-and-markdown.md)   | The formal record of a story, and the readable outline that is made from it             |
 | [Story file](story-file.md)                 | How a story is saved as TypeScript, and loaded                                          |
@@ -44,7 +44,6 @@ It is a single web page that works without a server or an account. The story sta
 | [Scenes](scenes.md)                         | Overview, Cards and List                                                                |
 | [Text](text.md)                             | The story as one continuous text, to be read like a book                                |
 | [Wheel](wheel.md)                           | The story as a circle, threads on the wheel, wheels by chapter                          |
-| [Book](book.md)                             | Parts and chapters as an outline                                                        |
 | [Threads](threads.md)                       | Each tag over time, as rows and as a web, and the window of a tag                       |
 | [Tags](tags.md)                             | The tag library                                                                         |
 | [Staves](staves.md)                         | A graph of the strength of tags over time                                               |

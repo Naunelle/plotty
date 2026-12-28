@@ -96,7 +96,6 @@ interface Story {
   kind?: StoryKind;
   /** At least one. */
   chapters: Chapter[];
-  parts?: Part[];
   tags?: Tag[];
   references?: Reference[];
   /** The list of all scenes, in its order. */
@@ -111,13 +110,6 @@ interface Story {
 interface Chapter {
   title: string;
   color?: Color;
-  notes?: RichText;
-}
-
-interface Part {
-  name: string;
-  /** At least one. A chapter is in one part at most. */
-  chapters: Chapter[];
   notes?: RichText;
 }
 
@@ -225,7 +217,7 @@ About some of them:
 
 - The file is UTF-8, with line feeds, and its name ends in `.story.ts`.
 - Definitions come in this order: chapters, tags, scenes, ideas, `story`. Within each group they follow the story. A name is always defined before it is used.
-- References, parts and links stand in the lists of `story` as objects, because nothing refers to them.
+- References and links stand in the lists of `story` as objects, because nothing refers to them.
 - Fields come in the order of the types. A field that is empty, or has the value that it would have anyway, is left out.
 - Text is in double quotation marks, with `\"`, `\\`, `\n` and the other escapes of JSON. So every text comes back exactly as it was.
 - Numbers for places on the wheel have at most 6 decimals.

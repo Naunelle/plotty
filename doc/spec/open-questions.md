@@ -18,7 +18,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 10. **Links between ideas.** Does the explanation of a label belong to one [link](ideas.md#linking-ideas), or to every link with that label? Has a link a direction, as in "A creates B"? A link carries over when both ideas are promoted. Does it then show between the tags or scenes, or stay in the background?
 11. **Types of ideas and kinds of tags.** Ideas are Place, Person, Event, Object or Theme. Tags have [kinds](story-model.md#what-a-tag-has), such as Character, Object and Theme. Are they the same list, and does a promoted idea give its type to the tag? Until this is decided, the new tag has no kind.
 12. **Editing a story file by hand.** A [story file](story-file.md) can be read and changed in an editor. Does the author want to do that? Then comments might have to be kept when the app saves.
-13. **The outline in Markdown.** Which parts of the plan does it show: summaries, tags and strengths, notes, text that is written already? What are its headings: parts, chapters, scenes?
+13. **The outline in Markdown.** Which parts of the plan does it show: summaries, tags and strengths, notes, text that is written already? What are its headings: chapters, scenes?
 14. **Importing into an open story.** Reading Markdown back in is an [import](starting-a-story.md#importing-an-existing-story) that works out the structure, not an exact reverse. When a story is already open, does the import match its scenes, for example after someone filled in the outline, or does it always start a new story?
 15. **Writing with an AI.** Does it happen in the app, or outside it with the exported Markdown? Writing in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
 16. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
@@ -40,6 +40,7 @@ These are for a future version. Don't design or build them now.
 
 - **Judging loose ends.** The app could tell a thread that is finished from one that just disappears, perhaps with a mark that the author sets. The owner sees this as a system to design later, because an early end can be right: a character can die in an early scene. Nor is a death the end, because a dead character [can return](threads.md#presence-not-life) or go on shaping the story. The simple warning about a [gun that never fires](story-model.md#a-gun-that-never-fires) is part of the app now.
 - **Count.** The prototype has a view for words. It sets a word goal for the book, shares it out over the scenes that aren't written yet, lets each scene have a target of its own, and draws a chart of how the words add up against an even pace. The owner took it out for now. Plain word counts stay.
+- **Book and parts.** The prototype has a view with the chapters as cards and without their scenes. The cards can be dragged into another order, and grouped into named parts, such as "Part One", which have notes of their own. The owner took the view out for now. Chapters are moved in [Scenes](scenes.md#moving-chapters) instead. That parts go with it is a reading of this, and still to be confirmed.
 
 ## Differences from the prototype
 
@@ -47,6 +48,7 @@ The owner asked for these:
 
 - **Tags** have an icon, a description, and a strength and a verb in each scene. There is a warning for what never matters, Staves plots any tags, and one tag can be followed. In the prototype a tag was only on a scene or not.
 - **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
+- **There is no Book view,** and chapters aren't grouped into parts, [for now](#later-ideas).
 - **There is no Count view,** and there are no word goals or targets, [for now](#later-ideas).
 - **[Text](text.md) is one continuous column.** The prototype had a list of scenes beside a page for one of them.
 - **[Staves](staves.md) is only a graph.** The prototype could also play it as music. The owner dropped that, because it was an experiment without real value.
@@ -80,14 +82,14 @@ Here the prototype does something surprising, and this specification has a safer
 | Find & replace                                | Misses chapter titles, some notes and ideas | Covers them, and each can be unticked          |
 | A hidden outer track                          | Still takes clicks                          | Takes none                                     |
 | Merging tags                                  | Happens at once                             | Needs a second click                           |
-| Book, Threads and Tags with chapters chosen   | Show the whole story without saying so      | Show the whole story and say so                |
+| Threads and Tags with chapters chosen         | Show the whole story without saying so      | Show the whole story and say so                |
 | Folded chapters in Cards                      | Forgotten                                   | Remembered on this device                      |
 | New scenes from a manuscript                  | Go in the last chapter without a word       | Go in the last chapter, which the window names |
 | Typing a word count for a scene that has text | Possible, but the next edit replaces it     | Not possible                                   |
 
 These were added, because everything must work without a mouse:
 
-- Moving chapters in Book, and turning ideas into scenes, from the keyboard.
+- Moving chapters in Scenes, and turning ideas into scenes, from the keyboard.
 - Changing the strength in Staves with keys.
 - Dragging by touch on every device.
 - Matching a section to a scene from a menu on the wheel.
@@ -108,11 +110,11 @@ Nobody has confirmed these:
 - How [Threads](threads.md) works for tags: the names Introduced, Step and Last seen, the choice of tags that Threads, Staves and the wheel share, the words about how long a tag has been gone, and that notes and the window went from threads to tags. The owner decided that a thread is a view of a tag over time, and that it is there to see the timeline of anything in the story.
 - That a tag which falls to zero after it has mattered gets no warning.
 - How [Text](text.md) works: a summary in a lighter style where a scene has no main text, scene breaks without titles, unplaced scenes left out, a bar that slides away, and the contents, which come from the prototype's list and start hidden. The owner said that Text is a text-centred view of the same content, one scene after another, that looks continuous and is as close as possible to reading a book.
+- Moving chapters by their headings in [Scenes](scenes.md#moving-chapters).
 - That the main text is folded in Edit scene while it is empty, and how that looks. The owner said that a scene has a title, tags and a summary, and that its main text can be written too.
 - How Staves draws strengths of 0 and below, plain points and lines in place of a musical look, and that negative ones count by their size in the overall energy. The owner said what Staves is for, and gave the themes of Cinderella as an example.
 - Where the verb of a link shows and is changed, that it can be any words, and that the field suggests verbs already used in the story. The owner said that it is an optional label on the link.
 - How icons, descriptions and strengths are saved, and where a strength can be changed.
-- [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes, Tags, Threads, Text and Ideas.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
 - That `Escape` closes one thing at a time.
 - How to show story colours in [Neon](appearance.md#story-colours-in-neon). The prototype has a rule for changing any colour, which isn't repeated here.

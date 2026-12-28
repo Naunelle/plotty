@@ -8,7 +8,7 @@ The [tag filter](shared-windows.md#tag-filter) is above Overview and Cards. The 
 
 The board reads down one column and then on to the next at its right. Chapters run from left to right, and time runs from top to bottom in each.
 
-Each chapter is a column, 280 pixels wide, in the order of the story. When only one chapter shows, its column may be up to 640 wide. The heading has the chapter's title, colour and number of placed scenes. The column holds the chapter's placed scenes in story order.
+Each chapter is a column, 280 pixels wide, in the order of the story. When only one chapter shows, its column may be up to 640 wide. The heading has a "⋮⋮" grip, the chapter's title, a square button for its colour, which opens [Colours](shared-windows.md#colours) on that chapter, and the number of placed scenes. The column holds the chapter's placed scenes in story order.
 
 **Unplaced scenes have a column of their own,** "Unplaced", with their number. They are the scenes in the outer ring of the [wheel](wheel.md). The column holds those of every chapter that shows, in story order, each with the name of its chapter. It is the last column, and stays in sight at the right edge while the chapters scroll sideways, so that a scene can always be dragged from it or to it. It shows even when it is empty.
 
@@ -37,6 +37,12 @@ A scene is dragged by its grip.
 - Onto the rest of "Unplaced": unplaced, at the end. It keeps its chapter.
 - Onto a folded strip: the same, and the column stays folded.
 - Near an edge of the board or a column, it scrolls: within 56 pixels of the sides, or 48 of the top and bottom.
+
+### Moving chapters
+
+A chapter is moved by dragging its heading, or its folded strip, by the grip. A line between the columns shows where it would land. All its scenes go with it, and it becomes the order of the story in every view. With a heading focused, `Cmd`+`←` and `Cmd`+`→` do the same. Each move is one step of Undo. With only some chapters showing, it goes next to the one it is dropped beside. "Unplaced" can't be moved.
+
+Folding every chapter with "Collapse all" makes a long story easy to rearrange. Chapters can also be moved in the [chapter bar](page-frame.md#chapter-bar).
 
 ## Cards
 
@@ -79,6 +85,7 @@ When another part of the app opens a scene here, its chapter is unfolded, the pa
 
 ## Checks
 
+- Dragging the first chapter's heading to the end moves its scenes to the end in Text, Web and Staves.
 - Dragging an unplaced scene between two placed ones in another chapter places it there, in that chapter.
 - In Overview, no chapter's column has an unplaced scene. Dragging a scene of chapter 2 to "Unplaced" shows it there with the name of chapter 2.
 - Dropping a scene on a folded chapter puts it last, and the chapter stays folded.

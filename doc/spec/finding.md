@@ -22,16 +22,15 @@ With no notes it says "No notes yet. Select text in a scene and use + Add note."
 
 ## Jotter
 
-A floating notepad for notes on a scene, a chapter, a part or the whole book. "Jotter" in the bar above the view shows or hides it. Whether it is open is remembered on this device.
+A floating notepad for notes on a scene, a chapter or the whole book. "Jotter" in the bar above the view shows or hides it. Whether it is open is remembered on this device.
 
 ### Whose notes it shows
 
-It has four tabs: Scene, Chapter, Part and Book. It chooses one itself:
+It has three tabs: Scene, Chapter and Book. It chooses one itself:
 
 1. If a scene was clicked, that scene.
-2. Otherwise, if the chosen chapters are exactly those of a part, that part.
-3. Otherwise, if a single chapter is chosen, that chapter.
-4. Otherwise, the whole book.
+2. Otherwise, if a single chapter is chosen, that chapter.
+3. Otherwise, the whole book.
 
 It follows each click on another scene. Choosing a tab by hand holds until another scene is clicked or other chapters are chosen. With a scene clicked, the Chapter tab is that scene's chapter.
 
@@ -41,9 +40,8 @@ A tab that doesn't apply is off and says why:
 | ------- | --------------------------------------------- |
 | Scene   | "Click a scene first"                         |
 | Chapter | "Select a chapter tab or click a scene first" |
-| Part    | "Pick a Part in the Parts row first"          |
 
-Below the tabs is the name of the scene, chapter or part, or the story's title or "Whole book". The rest is a [note field](writing-text.md) that says "Jot something down..." and is saved as it is typed.
+Below the tabs is the name of the scene or chapter, or the story's title or "Whole book". The rest is a [note field](writing-text.md) that says "Jot something down..." and is saved as it is typed.
 
 ### The window
 
@@ -68,17 +66,17 @@ It always covers the whole story, whichever chapters show. It has two modes, "Te
 - **"Match case"** starts off. **"Whole word"** starts on: the characters beside a match may not be letters, digits or `_`, in any script. What is typed is always taken literally.
 - **Places,** all ticked at first, each with the number of matches in it:
 
-| Place                      | What it covers         |
-| -------------------------- | ---------------------- |
-| Scene titles               |                        |
-| Scene summaries            |                        |
-| Scene text                 |                        |
-| Jotter                     | The notes of scenes    |
-| Notes on text              | Passage notes          |
-| Tag names                  | Names and other names  |
-| Chapter and part titles    |                        |
-| Chapter, part & book notes | The rest of the Jotter |
-| Ideas                      | Their words            |
+| Place                | What it covers         |
+| -------------------- | ---------------------- |
+| Scene titles         |                        |
+| Scene summaries      |                        |
+| Scene text           |                        |
+| Jotter               | The notes of scenes    |
+| Notes on text        | Passage notes          |
+| Tag names            | Names and other names  |
+| Chapter titles       |                        |
+| Chapter & book notes | The rest of the Jotter |
+| Ideas                | Their words            |
 
 Moving through the matches, which are in story order, place by place within a scene, and then the names and everything else:
 

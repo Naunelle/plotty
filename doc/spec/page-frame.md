@@ -6,7 +6,7 @@ From top to bottom: the top bar with tabs and buttons, the row with the title an
 
 ## Tabs
 
-One tab for each view. At first they are in this order: Scenes, Book, Wheel, Ideas, Threads, Staves, Text, Tags. The app opens on Wheel. Which tabs show, their order and the one that opens first can be changed in [Set up](#set-up).
+One tab for each view. At first they are in this order: Scenes, Wheel, Ideas, Threads, Staves, Text, Tags. The app opens on Wheel. Which tabs show, their order and the one that opens first can be changed in [Set up](#set-up).
 
 A hidden view is in the menu "More ▾". While it is open, it shows as a tab too. On a device whose main input is touch, only Wheel and Ideas show at first.
 
@@ -141,7 +141,7 @@ Chooses which chapters the views show. It has "All", a tab for each chapter in i
 - **Deleting:** "×" shows when the pointer is over a tab. It isn't there when only one chapter is left.
 - The choice isn't saved. A chapter that is deleted leaves the choice.
 
-What Book, Threads and Tags do with the choice: they show the whole story and say so. Wheels By chapter, Overview and the rest follow it.
+What Threads and Tags do with the choice: they show the whole story and say so. Wheels By chapter, Overview and the rest follow it.
 
 ### Deleting a chapter
 
@@ -154,16 +154,6 @@ A dialog "Delete “title”?" says what goes with it:
 - For a chapter with scenes, "Type the chapter name to confirm" and a field. "Delete chapter" works only once the name is there. Capitals and spaces at the ends don't matter. An empty chapter needs neither the name nor the download.
 
 "Cancel" has the focus at first.
-
-### Parts
-
-Below the chapters: "Parts:", "Whole book", a pill for each part, and "+ Part".
-
-- Clicking a part shows its chapters, and "Whole book" shows them all. The tooltip says "Chapters 1, 2. Click to show them. Double-click to rename."
-- "+ Part" makes a part of the chosen chapters, and asks for its name in a field "Part name...". It is off, with the reason, when "Select some chapters first (Shift-click a second tab for a range)" or "Some of these chapters are already in a Part".
-- "×" removes a part and keeps its chapters. If it has Jotter notes it first asks "Remove this Part and its Jotter note? The chapters and scenes are kept."
-
-Chapters can also be moved between parts by dragging in [Book](book.md).
 
 ## The bar of the view
 
