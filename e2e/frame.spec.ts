@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { VIEWS } from "../src/storage/preferences.ts";
 import { fullStory } from "../src/testing/stories.ts";
 import { cardsToMarkdown } from "../src/storage/markdown.ts";
 import { chapterTab, exported, importStory } from "./helpers.ts";
@@ -168,6 +169,16 @@ test("starting over can leave out the starter scenes", async ({ page }) => {
   await page.getByRole("dialog").getByRole("button", { name: "Start Over" }).click();
   await expect(title(page)).toHaveValue("");
   await expect(page.getByRole("button", { name: /Clear starter scenes/ })).toBeHidden();
+});
+
+test("on a small screen no view makes the page scroll sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await importStory(page, "full.md", cardsToMarkdown(fullStory));
+  for (const view of VIEWS) {
+    await page.getByRole("button", { name: view, exact: true }).click();
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width, view).toBe(390);
+  }
 });
 
 test("the look and the width are remembered", async ({ page }) => {
