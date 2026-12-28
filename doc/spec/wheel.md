@@ -188,3 +188,4 @@ The width of the wheel is at most 1100 pixels and at least 300 at 100%, and neve
 - Splitting You gives two wedges of 22.5° in the first section, and no other wedge moves.
 - After Change is deleted, dragging Return to the empty eighth section moves only that wedge.
 - After saving and loading, every wedge is where it was.
+- In Threads mode, dragging a tag's dot onto a scene links them, and doing it again changes nothing.

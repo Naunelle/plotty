@@ -176,3 +176,5 @@ A scene's main text beside any other view: Scenes, Wheel (not by chapter), Threa
 - Adding a note before note 1 makes the old one number 2.
 - Deleting a note whose highlight has another inside it leaves the inner one whole.
 - With a scene of 10,000 words, letters appear without a delay that can be seen.
+- Detect tags finds a name that is only in the précis. With "Mara" once in the précis and "Miss Quill" three times in the main text, the passage is "Mara".
+- Highlighting words in a précis and adding a note makes one idea, and one Undo takes away both the highlight and the idea.

@@ -8,9 +8,11 @@ Nothing here has been installed or tried in the new app yet. The facts about eac
 
 The owner agreed to these.
 
-- **A new repository,** with the [build tooling](#build-tooling) of this one.
+- **A new repository,** with the [build tooling](#build-tooling) of the old one.
 - **TypeScript.** The [story file](story-file.md) is TypeScript too, so the app and the file share the same types.
 - **Contracts.** The rules of the story data are written down and checked by the computer, in the three ways below.
+
+- **Autonomous development.** The owner sets up the new repository. This documentation and a basic project structure go into it. Then AI agents take over, and work through tickets: mainly one that designs and writes the tickets, and one that implements them. [Build order](build-order.md) is written for them.
 
 ### The rules of the story
 
@@ -46,16 +48,16 @@ The owner asked for popular, well-designed components to reuse, so that the app 
 | Job                                     | Use                                   | Why                                                                                                                                                                                                          |
 | --------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Building the screen                     | [React](https://react.dev/)           | Most of the components below are made for it                                                                                                                                                                 |
-| Building, checking and testing the code | [Vite+](https://viteplus.dev/)        | One tool for all three. The current app uses it                                                                                                                                                              |
+| Building, checking and testing the code | [Vite+](https://viteplus.dev/)        | One tool for all three. The old app uses it                                                                                                                                                                  |
 | Skins                                   | Plain style sheets                    | A skin is only a style sheet, so nothing more is needed                                                                                                                                                      |
 | Remembering the story                   | The browser's own database, IndexedDB | The simpler store, `localStorage`, holds [at most 5 MiB](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria), which a long story with older copies could pass |
-| Testing in real browsers                | [Playwright](https://playwright.dev/) | Drives each screen as an author would. The current app uses it                                                                                                                                               |
+| Testing in real browsers                | [Playwright](https://playwright.dev/) | Drives each screen as an author would. The old app uses it                                                                                                                                                   |
 
 ### Components
 
 | Job                                                                            | Use                                                                                                                                     | Licence    | Last release  | Why this one                                                                                                                                                                                                                                                                                                        |
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Writing the précis and the main text                                           | [Tiptap](https://tiptap.dev/docs/editor/getting-started/overview) 3.35                                                                  | MIT        | December 2026 | It has no look of its own, and the current app already uses it. Its paid extensions aren't needed                                                                                                                                                                                                                   |
+| Writing the précis and the main text                                           | [Tiptap](https://tiptap.dev/docs/editor/getting-started/overview) 3.35                                                                  | MIT        | December 2026 | It has no look of its own, and the old app already uses it. Its paid extensions aren't needed                                                                                                                                                                                                                       |
 | The [Ideas](ideas.md) map                                                      | [React Flow](https://reactflow.dev/) 13.1                                                                                               | MIT        | December 2026 | Cards that can be dragged, links with labels, a small map and snapping to a grid are all there. Cards can be [moved with the arrow keys](https://reactflow.dev/learn/advanced-use/accessibility), and [linked by two taps](https://reactflow.dev/examples/interaction/touch-device) on a touch screen               |
 | Dragging scenes and chapters in lists and columns                              | [dnd kit](https://dndkit.com/react/quickstart), the package `@dnd-kit/react` 0.5                                                        | MIT        | December 2026 | It doesn't use the browser's own dragging, which [isn't reliable by touch](common-rules.md#touch). A finger drags [after a short hold](https://dndkit.com/extend/sensors/pointer-sensor), and [keys](https://dndkit.com/extend/sensors/keyboard-sensor) work from the start                                         |
 | Menus, dialogs, lists to choose from, fields and the colour picker             | [React Aria Components](https://react-aria.adobe.com/) 1.23, by Adobe                                                                   | Apache 2.0 | December 2026 | A [menu](https://react-aria.adobe.com/Menu) opens by right click, long press or keys, as the [scene menu](shared-windows.md#scene-menu) must. It has a [colour picker](https://react-aria.adobe.com/ColorPicker), and is [tested with screen readers](https://react-aria.adobe.com/quality) on computers and phones |
@@ -66,7 +68,7 @@ The owner asked for popular, well-designed components to reuse, so that the app 
 
 - **[visx](https://github.com/airbnb/visx)** for drawing. It is good, free and works with React 19, but it wraps the same d3 mathematics, and nothing has been added to it since June 2026. Using d3 directly leaves one thing less to depend on.
 - **[Base UI](https://base-ui.com/react/overview/about)** for menus and dialogs. It is a close second, also free, without a look, and well maintained. React Aria was chosen for its colour picker.
-- **[Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/about)** by Atlassian, which the current app uses. It is smaller and says that it works on phones too, but it builds on the browser's own dragging. It is the one to fall back on.
+- **[Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/about)** by Atlassian, which the old app uses. It is smaller and says that it works on phones too, but it builds on the browser's own dragging. It is the one to fall back on.
 
 ### Doubts
 
@@ -90,9 +92,9 @@ No ready-made component fits these, because they are particular to this app:
 
 ## Build tooling
 
-The owner is making a new repository for the new app, and wants the build tooling of this one copied across: it builds by itself, numbers its versions, tests every commit in full, and publishes to GitHub Pages on every merge to main. **This is the one exception to the rule that no code of the old app is reused.** It covers only the files below. Nothing has been copied yet.
+The owner is making a new repository for the new app, and wants the build tooling of the [old one](https://github.com/naunelle/plotty) copied across: it builds by itself, numbers its versions, tests every commit in full, and publishes to GitHub Pages on every merge to main. **This is the one exception to the rule that no code of the old app is reused.** It covers only the files below. This section is a list for the move, as things were on 28 December 2026. Every file named in it is in the old repository. Once the move is done, only [the four jobs](#what-does-each-job) matter.
 
-### What does each job here
+### What does each job
 
 Everything runs on GitHub, from one file: `.github/workflows/ci.yml`, "Check and publish".
 
@@ -107,7 +109,7 @@ These help, and are worth copying too: `.github/dependabot.yml` for weekly updat
 
 ### What doesn't fully work
 
-- **Not every commit is tested.** GitHub starts one run for each push, and it tests only the last commit in it. Here that is solved by a rule to push each commit on its own, which nothing enforces. A commit on another branch isn't tested at all until it has a pull request.
+- **Not every commit is tested.** GitHub starts one run for each push, and it tests only the last commit in it. The old repository solves that with a rule to push each commit on its own, which nothing enforces. A commit on another branch isn't tested at all until it has a pull request.
 - **Failed work can get into main.** The branch isn't protected. A failed commit isn't published, but it is in main.
 - **Only the last part of the version number goes up by itself.** It is the number of the run, so 0.1.148 is followed by 0.1.149. Runs that fail or belong to a pull request use up a number too, so some are skipped. The first two parts are changed by hand in `package.json`. No tags or releases are made, so an old version can only be found by the commit that its label names.
 - **Browser tests use only Chromium,** the base of Chrome. Safari, Firefox and touch screens aren't covered.
@@ -115,11 +117,11 @@ These help, and are worth copying too: `.github/dependabot.yml` for weekly updat
 
 ### What must change in the new repository
 
-"When you merge to main" suggests that changes arrive there on branches, unlike here. That is a reading of the owner's words, and the first three changes follow from it.
+"When you merge to main" suggests that changes arrive there on branches, unlike in the old repository. That is a reading of the owner's words, and the first three changes follow from it.
 
 1. **Test every branch.** In `ci.yml`, `push` must cover all branches and not only `main`. Publishing stays limited to `main`. To test every single commit even when several are pushed together, the rule of one commit in each push stays, or the workflow goes through the commits one by one.
-2. **Protect main.** A ruleset on GitHub lets a change in only through a pull request whose `checks` job has passed. Whether the owner approves each one, or it merges by itself after that, is [open](open-questions.md#still-open).
-3. **Working rules.** `CLAUDE.md` says to work on `main` without branches, and to push without asking. Both change.
+2. **Protect main.** A ruleset on GitHub lets a change in only through a pull request whose `checks` job has passed. The change then merges by itself, for which "Allow auto-merge" must be on. The owner wants the app developed autonomously, and that nobody has to approve each change is a reading of that.
+3. **Working rules.** `CLAUDE.md` says to work on `main` without branches, and to push without asking. The first changes. The second becomes: a change merges by itself once every test has passed.
 4. **The address path.** `/plotty/` is in `vite.config.ts` as `base`, and twice in `playwright.config.ts`. It becomes the name of the new repository between slashes. `README.md` and `CLAUDE.md` mention it too. With a web address of its own the path is `/`.
 5. **Pages.** Choose "GitHub Actions" as the source, under Settings and then Pages, before the first publish. Allow only `main` in the environment `github-pages`. On a free account, [Pages needs a public repository](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 6. **Other settings.** Files don't carry over the settings for Dependabot, secret scanning and push protection. Turn them on again.

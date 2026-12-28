@@ -65,7 +65,7 @@ It has the title "New Card", the prompt "What change turns the plot?", no colour
 
 ### Major turning point
 
-A scene can be marked as a major turning point. It then shows "★" with its title. How the author sets the mark is [open](open-questions.md#still-open). In the prototype it could only come from a file. It isn't the same as the Star [stamp](shared-windows.md#stamps).
+A scene can be marked as a major turning point. It then shows "★" with its title. How the author sets the mark is [open](open-questions.md#still-open). It isn't the same as the Star [stamp](shared-windows.md#stamps).
 
 ### Deleting a scene
 
@@ -212,3 +212,15 @@ The author can give any scene any colour, and colours have no meaning of their o
 - A new change after Undo clears what could be redone.
 - The last 100 steps can be undone.
 - Selection, filters, open windows and settings aren't part of the story and aren't undone.
+
+## Checks
+
+- With scenes A and B in chapter 1 and C in chapter 2, moving chapter 2 to the front gives the story order C, A, B.
+- A tag at 0 in a scene and a tag that isn't on it are told apart, also after saving and loading.
+- An intensity of 7 can't be set. It becomes 5. One of 1.3 becomes 1.5.
+- Merging tag A into B keeps every scene of both, and an old name of A finds B.
+- Deleting a tag leaves every scene, and Undo brings back the tag with all its links.
+- "Mara" is found in a précis with "Mara's", and not in "Marathon".
+- Two changes 0.3 seconds apart are undone together, and two that are 2 seconds apart one by one.
+- After 101 changes, 100 can be undone.
+- A chapter that is added has no scenes. A story always has at least one chapter.

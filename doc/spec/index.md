@@ -4,7 +4,13 @@
 
 This is the blueprint for a completely new app. It describes everything the app does and why, so that it can be built from nothing. It says what happens, not how to program it.
 
-An earlier prototype exists. It can be looked at as an example, but **none of its code is reused**, apart from the [build tooling](how-it-is-built.md#build-tooling). Where the two differ, this specification is right.
+**These pages are complete by themselves.** Nobody needs the old app, or a conversation with its owner, to understand them. They only link to each other and to public web pages, so the whole folder can be copied anywhere.
+
+Some words that they use:
+
+- **The owner** is the person whose app this is, and who decides how it works.
+- **The author** is anyone who plans a story with it.
+- **The prototype** is an earlier app, a single web page, and **the old app** is a version that was later built from it. Both are in the [old repository](https://github.com/naunelle/plotty). They can be looked at as examples, but **none of their code is reused**, apart from the [build tooling](how-it-is-built.md#build-tooling). Where they differ from this specification, the specification is right.
 
 ## What the app is
 
@@ -50,6 +56,7 @@ It is a single web page that works without a server or an account. The story sta
 | [Intensity](intensity.md)                   | One graph of how the intensity of tags changes over time                                |
 | [Ideas](ideas.md)                           | Free association: notes and sketches, and promoting them to scenes and tags             |
 | [Appearance](appearance.md)                 | The skins, such as Paper and Neon, and every palette                                    |
+| [Build order](build-order.md)               | What to build first, how to turn it into tickets, and when a ticket is done             |
 | [How it is built](how-it-is-built.md)       | The language, the contracts, and the components to reuse                                |
 | [Open questions](open-questions.md)         | What is still to be decided, what was inferred, and how this differs from the prototype |
 
@@ -66,7 +73,7 @@ It is a single web page that works without a server or an account. The story sta
 
 ## What to build first
 
-The owner has set one priority so far: **saving and loading stories comes early, with the browser [remembering the story](page-frame.md#coming-back), and [importing an existing story](starting-a-story.md#importing-an-existing-story) comes late.** How a story is saved is in [Story file](story-file.md).
+The owner has set one priority so far: **saving and loading stories comes early, with the browser [remembering the story](page-frame.md#coming-back), and [importing an existing story](starting-a-story.md#importing-an-existing-story) comes late.** How a story is saved is in [Story file](story-file.md). [Build order](build-order.md) suggests an order for everything, and says when a piece of work is done.
 
 ## What is free to choose
 

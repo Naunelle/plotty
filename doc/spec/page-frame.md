@@ -207,3 +207,6 @@ If the browser gives nothing back, or something that makes no sense, use the sta
 - With autosave off, changing something and closing the page makes the browser ask.
 - Loading a file and pressing Undo brings back the story from before.
 - Creating a new story and then Undo brings everything back.
+- Adding a chapter gives an empty one at the end, and the chapters that show stay as they were.
+- Deleting a chapter needs its name typed, and Undo brings it back with its scenes.
+- A tab that is unticked in Set up is in the More menu, also after a refresh.

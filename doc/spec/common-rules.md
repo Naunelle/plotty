@@ -90,3 +90,13 @@ From 390 pixels wide, every control can be reached, and the page itself doesn't 
 4. After a refresh, the same story is open, with the last change.
 5. "? Help" shows an explanation of the view, and hides it.
 6. Using the view from start to finish gives no errors.
+
+## Checks
+
+- Every view passes the six requirements above, in every skin.
+- In every view, a scene can be opened, moved and deleted with the keyboard alone, and by touch alone, where the view allows it at all.
+- Pressing `Delete` or `U` while typing in any field changes only the text.
+- With a menu open in a window, `Escape` closes the menu, and the window stays open.
+- At a width of 390 pixels the page doesn't scroll sideways, and every control can be reached.
+- With the network off, everything works but links to other pages.
+- When one view is made to fail, the others and Save story still work.

@@ -13,8 +13,6 @@ How a story is represented: a formal record, saved as TypeScript, and a readable
 
 **Why:** a plan should be useful outside the app. With the outline in hand, a writer can fill in the book under its headings. An AI could also write chapters from it, which are then rewritten to match the author's plan. For that, the outline must be easy to read. The record has another task, which is to lose nothing. One file can't do both well.
 
-In the prototype, and in the version built from it, one file does both. It looks like Markdown, but it is the only record, and is full of ids and codes that mean nothing to a reader.
-
 ## The data structure
 
 _High priority: saving and loading stories is built early, and depends on this._
@@ -31,7 +29,7 @@ _High priority: saving and loading stories is built early, and depends on this._
 - A mistake in a file doesn't make the rest unreadable, and the author is told what was wrong. See [Loading](story-file.md#loading).
 - What follows from other data, such as [threads](story-model.md#threads), is worked out again when loading.
 
-**The new app doesn't open stories saved by the prototype, or by the version built from it.** The owner decided this, because it is a new system. So the old format isn't described here, and nothing in the new one has to fit it.
+**The new app doesn't open stories saved by the prototype or the old app.** The owner decided this, because it is a new system. So the old format isn't described here, and nothing in the new one has to fit it.
 
 ## The Markdown
 
@@ -44,3 +42,9 @@ _High priority: saving and loading stories is built early, and depends on this._
 ## What isn't decided
 
 No AI service has been chosen. Which parts of the plan the outline shows, and how importing it works, are open too. They are all in [Open questions](open-questions.md#still-open).
+
+## Checks
+
+- Saving and loading a story that uses every field gives the same story.
+- Exporting the outline doesn't change the story, and doing it twice gives the same text.
+- The outline has no ids in it, and its headings are in story order.

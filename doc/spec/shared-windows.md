@@ -109,3 +109,6 @@ Overview, List and Wheel have this menu. In [Intensity](intensity.md) it has oth
 - With scenes A and B selected, clicking A's colour dot and a colour changes both. Clicking C's dot instead changes only C.
 - With a stamp picked, clicking a scene in List stamps it and leaves the selection as it was.
 - Filtering by a tag, going to Wheel and pressing "Clear filters" shows every scene in full again.
+- With Edit scene open, clicking another scene shows that one, and what was typed in the first is kept.
+- A scene without a main text shows it folded, and nothing says that it is unfinished.
+- With three scenes selected, right-clicking one of them opens a menu for all three. Right-clicking another scene opens it for that one only.
