@@ -23,6 +23,9 @@ export default defineConfig({
           allowConstantExport: true,
         },
       ],
+      // Project rule: everything is typed. See CLAUDE.md.
+      "typescript/no-explicit-any": "error",
+      "typescript/ban-ts-comment": "error",
       "vite-plus/prefer-vite-plus-imports": "error",
       "vite-plus/vitest-matcher-types": "error",
     },
