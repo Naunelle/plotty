@@ -113,6 +113,23 @@ test.describe("Overview", () => {
     await expect(button(page, "Detail")).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("a click on empty space in a column, or beside it, clears the selection", async ({
+    page,
+  }) => {
+    const alpha = scene(page, "a");
+    const spaces = [
+      region(page, "Three").getByText("No cards").first(),
+      page.locator("main h1 ~ section"),
+    ];
+    for (const space of spaces) {
+      await alpha.click({ position: { x: 4, y: 4 } });
+      await expect(alpha).toHaveAttribute("data-selected", "true");
+      const { width = 0, height = 0 } = (await space.boundingBox()) ?? {};
+      await space.click({ position: { x: width - 4, y: height - 4 } });
+      await expect(alpha).toHaveAttribute("data-selected", "false");
+    }
+  });
+
   test("keys act on the selection, but not while typing", async ({ page }) => {
     await scene(page, "a").click({ position: { x: 4, y: 4 } });
     await page.keyboard.press("ControlOrMeta+ArrowRight");
@@ -245,6 +262,15 @@ test.describe("Detail, as a list", () => {
   test.beforeEach(async ({ page }) => {
     await button(page, "Detail").click();
     await button(page, "List").click();
+  });
+
+  test("a click on empty space in a column clears the selection", async ({ page }) => {
+    await scene(page, "a").click();
+    await expect(scene(page, "a")).toHaveAttribute("data-selected", "true");
+    const column = region(page, "Unplaced");
+    const { height = 0 } = (await column.boundingBox()) ?? {};
+    await column.click({ position: { x: 40, y: height - 10 } });
+    await expect(scene(page, "a")).toHaveAttribute("data-selected", "false");
   });
 
   test("a range is chosen and unplaced from the menu", async ({ page }) => {

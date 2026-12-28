@@ -139,5 +139,6 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - Enter in the thread name field adds the thread.
 - Detail scrolls to a scene opened from the Overview once, not again each time Detail is opened.
 - Chapters folded in the Detail of Scenes stay folded after the page reloads.
+- A click on any empty space in Scenes clears the selection. In the prototype only the edge of the view did.
 - Deleting a note whose highlight has another inside it leaves the inner highlight whole. The prototype left a stray end tag.
 - Kept as it was: taking a scene out of a thread, or deleting it, doesn't change the Start and End roles of the other scenes.
