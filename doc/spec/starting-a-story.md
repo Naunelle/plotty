@@ -30,6 +30,7 @@ It probably also gives each scene its place on the wheel, but the owner hasn't s
 
 About the import as a whole:
 
+- **The [kind of story](story-model.md#kind-of-story) may guide it,** because a play is built and written down in another way than a novel. How is still open.
 - **It is the reverse of compiling, but looser.** The [outline](data-and-markdown.md#the-markdown) is compiled from the data structure by fixed rules. Going back means working the structure out, because Markdown isn't as formal a language, and other texts are less formal still. The owner calls it decompiling, or reverse engineering.
 - **So it isn't an exact reverse.** Compiling a story and importing the result needn't give the same story back. To keep a story exactly, save it.
 - **The result is an ordinary story,** which the author can change like any other.

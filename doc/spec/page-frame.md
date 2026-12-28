@@ -1,6 +1,6 @@
 # The page around the views
 
-Everything that stays the same while the views change: the tabs, the story's title, files, autosave, the chapter bar, Set up, help and tips.
+Everything that stays the same while the views change: the tabs, the story's title, files, autosave, the chapter bar, settings, Set up, help and tips.
 
 From top to bottom: the top bar with tabs and buttons, the row with the title and tools for the story, the chapter bar, the bar of the view, and the view.
 
@@ -27,7 +27,7 @@ The top bar stays at the top of the window while the page scrolls.
 | **Save story**         | [Saves the story as a file](#save)                                                                                                                     |
 | **Export Markdown**    | [Makes the readable outline](#export-markdown)                                                                                                         |
 | **Start Over**         | [Begins a new story](#start-over)                                                                                                                      |
-| **Paper**, **Neon**    | Changes the [look](appearance.md). Remembered on this device                                                                                           |
+| **Settings**           | Opens the [settings page](#settings)                                                                                                                   |
 | **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                                         |
 
 The second row has the title, the state of saving, "Autosave", "All notes", "Find & replace", and "Clear starter scenes (N)".
@@ -36,9 +36,14 @@ The second row has the title, the state of saving, "Autosave", "All notes", "Fin
 - **"Clear starter scenes (N)"** removes the starter scenes that weren't touched, as defined in [Story model](story-model.md#starter-scenes). It shows only when there are any. Undo brings them back.
 - A small label in the bottom right corner names the version of the app.
 
-## Kind of story
+## Settings
 
-A setting for the whole story says what [kind of story](story-model.md#kind-of-story) it is. It is separate from Set up, which arranges the app on this device and isn't part of the story. Changing it is one step of Undo. Where it stands on the page is free to choose.
+A page for choices that are made once in a while. **Why:** too many buttons stood at the top, so what isn't needed all the time moves here. It has two groups, so that the author can see which choices travel with the story:
+
+- **This story:** the [kind of story](story-model.md#kind-of-story), such as a novel or a play. It is saved in the story, and changing it is one step of Undo.
+- **This device:** the [look](appearance.md), "Paper" or "Neon". It is remembered on this device, applies to every story and isn't undone.
+
+The look has no button at the top. Which other buttons move here is [open](open-questions.md#still-open), and so is whether [Set up](#set-up) becomes a part of this page. Until that is decided, they stay where this page describes them.
 
 ## Files
 

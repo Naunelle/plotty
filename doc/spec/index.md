@@ -32,7 +32,7 @@ It is a single web page that works without a server or an account. The story sta
 | [Story model](story-model.md)               | Scenes, chapters, parts, threads, tags, words, and their rules                          |
 | [Starting a story](starting-a-story.md)     | A blank canvas, a saved story, or one imported from elsewhere                           |
 | [Data and Markdown](data-and-markdown.md)   | The formal record of a story, and the readable outline that is made from it             |
-| [The page around the views](page-frame.md)  | Tabs, title, files, autosave, chapter bar, Set up, tips                                 |
+| [The page around the views](page-frame.md)  | Tabs, title, settings, files, autosave, chapter bar, Set up, tips                       |
 | [Shared windows](shared-windows.md)         | Edit scene, Colours, Stamps, filters, the scene menu                                    |
 | [Writing text](writing-text.md)             | The rich text editor, notes on the text, the scene text panel                           |
 | [Finding things](finding.md)                | All notes, Jotter, Find & replace                                                       |
