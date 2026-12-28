@@ -51,7 +51,7 @@ Rules for reading:
 
 ## Versions
 
-`FormatVersion` says which escaping rules the file uses. New files say `2`. A file with no `FormatVersion` section is version 1 and must be read by the version 1 rules. Because the version affects everything after it, it is always the first section.
+`FormatVersion` says which escaping rules the file uses. Files from the original app have no such section, and are version 1. Version 2 was added later, because version 1 can't keep some characters apart. New files say `2`. A file with no `FormatVersion` section is version 1 and must be read by the version 1 rules. Because the version affects everything after it, it is always the first section.
 
 If the rules ever have to change, add a new version number and keep reading the older ones. A file from a version that is newer than 2 is read by the version 2 rules.
 

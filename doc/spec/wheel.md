@@ -29,7 +29,7 @@ The ring has eight **sections** of 45°, starting at the top. Two sections make 
 
 Example: with 10 scenes, sections 1 and 2 hold two scenes each and the others one. Scenes 1 to 4 are in quarter 1, 5 and 6 in quarter 2, 7 and 8 in quarter 3, and 9 and 10 in quarter 4.
 
-A wedge has the scene's own colour, or else the colour of its quarter. That quarter is always worked out from the wheel of the whole story, so that a scene keeps its colour when only one chapter shows. The palette is in [Appearance](appearance.md#quarters).
+A wedge has the scene's own colour, or else the automatic colour from its place in its chapter, as in [Story model](story-model.md#quarters). With several chapters on the wheel, the four colours therefore repeat for each chapter and don't line up with the quarters of the wheel.
 
 An unplaced scene sits on the track at its own saved angle. One without a saved angle takes the next free slot from the top: slots are 14° wide, or 340° divided by the number of unplaced scenes if that is less. The scene in slot _i_, counting from 0, has its middle at -90° plus the width times (_i_ + 0.5).
 
@@ -43,7 +43,7 @@ An unplaced scene sits on the track at its own saved angle. One without a saved 
 
 ## Tools
 
-In the bar above the view: "Story" and "Threads", "Whole book" or "By chapter", "Rotate" with "Reset", and "Hub".
+In the bar above the view: "Story" and "Threads", "Book" or "By chapter", "Rotate" with "Reset", and "Hub".
 
 ### Turning
 
@@ -136,7 +136,7 @@ A smaller wheel for each chapter that shows, with that chapter's scenes only. Th
 - Double-clicking the title renames the chapter. `Return` or leaving the field saves, and `Escape` cancels. An empty title is ignored.
 - "Jotter" opens the Jotter on that chapter. "●" before the word means that the chapter has notes.
 - "Wrap" puts the wheels in rows. "Continuum" puts them in one line that scrolls sideways.
-- The scenes of a chapter are dealt over eight sections as on the big wheel. Their colours still come from the wheel of the whole story.
+- The scenes of a chapter are dealt over eight sections as on the big wheel. Here the colours do line up with the quarters.
 - Keys act only on the wheel where scenes were last selected.
 
 ## Matching on the wheel

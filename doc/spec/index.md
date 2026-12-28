@@ -25,18 +25,18 @@ It is a single web page that works without a server or an account. The story sta
 | [Scenes](scenes.md)                        | Overview, Cards and List                                       | soon |
 | [Text](text.md)                            | The list of scenes beside a page for writing                   | soon |
 | [Wheel](wheel.md)                          | The story as a circle, threads on the wheel, wheels by chapter |      |
-| [Book](book.md)                            | Parts and chapters as an outline                               | soon |
-| [Threads](threads.md)                      | Rows, web, and the window for one thread                       | soon |
+| [Book](book.md)                            | Parts and chapters as an outline                               |      |
+| [Threads](threads.md)                      | Rows, web, and the window for one thread                       |      |
 | [Tags](tags.md)                            | The tag library                                                | soon |
 | [Count](count.md)                          | Words, goals and targets                                       |      |
 | [Staves](staves.md)                        | Threads as music                                               |      |
-| [Ideas](ideas.md)                          | The board of quick notes and sketches                          | soon |
+| [Ideas](ideas.md)                          | The board of quick notes and sketches                          |      |
 | [Appearance](appearance.md)                | The Paper and Neon looks, and every palette                    | soon |
 | [Open questions](open-questions.md)        | What was inferred, and what the owner may still decide         | soon |
 
 ## How to read it
 
-- **It describes the intended behaviour.** Where the original has a known fault, this gives the right behaviour. Where the owner hasn't decided something, it gives the default to build, and [Open questions](open-questions.md) lists it.
+- **It comes from the original app,** which was read from start to finish. It describes the intended behaviour. Where the original has a known fault, this gives the right behaviour. Where the owner hasn't decided something, it gives the default to build, and [Open questions](open-questions.md) lists it.
 - **Words in quotation marks** are the exact words on the screen. The app is in British English.
 - **Numbers** such as sizes, limits and times are meant exactly, unless they say "about". Sizes are in CSS pixels.
 - **"Cmd"** means the Command key on a Mac and Ctrl elsewhere.

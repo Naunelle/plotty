@@ -28,7 +28,7 @@ Ids are short, unique and never shown. A thread has no id: its name identifies i
 
 ### Moving a scene
 
-- **Before or after another scene:** it takes that scene's chapter and moves next to it in the list. It also takes that scene's placing, unless the view says otherwise. In the list of Text, a placed scene stays placed.
+- **Before or after another scene:** it takes that scene's chapter and moves next to it in the list. It also takes that scene's placing. A placed scene dropped next to an unplaced one becomes unplaced, and the other way round.
 - **To a chapter's end:** it takes that chapter and goes after the chapter's last scene.
 - **Becoming placed** clears its place on the outer track.
 - Dropping a scene on itself changes nothing.
@@ -150,7 +150,7 @@ With a goal for the book, and a set of counted scenes:
 
 ## Quarters
 
-The wheel is divided into four quarters, and a placed scene without a colour of its own takes the colour of its quarter in every view. How scenes are spread over the wheel, and so which quarter each is in, is in [Wheel](wheel.md#where-scenes-go). For colours, always use the wheel of the whole story, also when only one chapter is shown.
+A placed scene without a colour of its own takes one of four colours in every view, from its place in its chapter. Deal the chapter's placed scenes, in story order, over eight sections, in the way described in [Wheel](wheel.md#where-scenes-go). Sections 1 and 2 give the first colour, 3 and 4 the second, 5 and 6 the third, and 7 and 8 the fourth. The colours are in [Appearance](appearance.md#quarters). So every chapter starts with the first colour, and a scene's colour doesn't depend on which chapters show.
 
 ## Undo
 
