@@ -21,8 +21,6 @@
   border-radius: 6px;
   background: var(--meter-bg);
   color: var(--meter-ink);
-  letter-spacing: var(--spacing);
-  text-transform: var(--caps);
 }
 
 .total {

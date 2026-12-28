@@ -39,6 +39,6 @@ Classes exist only to compose traits and to configure them. Behaviour lives in t
 - **Plain data at the edges:** the undo history, autosave and story files hold only `data`, never class instances. Items that didn't change keep the same data object, so React doesn't redraw them.
 - **Storage:** each section of the story file is a codec with a name, a read and a write. The reader and writer loop over a list of codecs. Kinds of tag work the same way.
 - **Screens:** React components stay functions, because hooks need that, and hooks are their traits: selection, drag to reorder, reveal a scene, filter by tag. Each view is an entry in one typed list, giving its id, label, component and the panels it composes. The main page only loops over that list and never checks which view is open.
-- **Looks:** paper and neon are two sets of CSS values, not branches in components.
+- **Looks:** paper and neon are two sets of CSS values, not branches in components. A look sets only colours and effects such as shadows, so changing it never moves anything. This differs from the prototype on purpose: its neon look also changed the font, letter spacing and capitals, which shifted the whole page.
 
 This doesn't cover ordinary conditions on story data, such as whether a scene is placed, or early returns when data is missing.

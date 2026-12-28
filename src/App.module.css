@@ -13,7 +13,7 @@
 /* The glowing grid behind the neon look. */
 .app::before {
   content: "";
-  display: var(--floor);
+  opacity: var(--floor);
   position: fixed;
   right: -10%;
   bottom: 0;

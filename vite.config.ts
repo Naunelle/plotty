@@ -175,6 +175,8 @@ export default defineConfig({
   },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
+    // Without this, tests see every stylesheet as empty.
+    css: true,
     coverage: {
       provider: "v8",
       include: ["src/model/**", "src/storage/**", "src/state/**"],

@@ -31,4 +31,5 @@ How these apply to each layer is under "Traits" in [doc/plans/architecture.md](d
 - Avoid special cases, above all in pages and the main page.
 - Don't replace special cases with feature flags or boolean options that switch behaviour. Compose different traits instead.
 - If a special case can't be avoided, name it, test it and keep it in one place.
+- A look, such as paper or neon, changes only colours and effects. It never changes sizes, spacing, border widths or fonts.
 - Make a trait once a pattern has appeared two or three times, not before.

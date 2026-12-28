@@ -25,10 +25,8 @@
   background: var(--tab-bg);
   color: var(--tab-ink);
   cursor: pointer;
-  font-size: var(--tab-size);
-  font-weight: var(--tab-weight);
-  letter-spacing: var(--spacing);
-  text-transform: var(--caps);
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .tab[aria-current="page"] {
@@ -36,7 +34,7 @@
   border-color: var(--tab-on-edge);
   background: var(--tab-on-bg);
   color: var(--tab-on-ink);
-  font-weight: var(--tab-on-weight);
+  font-weight: 600;
   box-shadow: var(--tab-glow);
 }
 
@@ -60,10 +58,8 @@
   color: var(--history-ink);
   box-shadow: var(--history-glow);
   cursor: pointer;
-  font-size: var(--history-size);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: var(--spacing);
-  text-transform: var(--caps);
 }
 
 .history:disabled {

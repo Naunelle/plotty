@@ -1,10 +1,13 @@
 /*
- * The two looks. A component's stylesheet uses these variables, never a fixed colour.
- * The look is chosen by data-look on the root element. See look.ts.
+ * The looks. A look only sets colours and effects, such as shadows and glows, so
+ * changing it can't move anything. Sizes, spacing and fonts are the same in every
+ * look and don't belong here. theme.test.ts checks this.
+ *
+ * A component's stylesheet uses these variables and never asks which look is on.
+ * The look is chosen by data-look on the root element. See looks.ts.
  */
 :root {
   color-scheme: light;
-  --font: system-ui, sans-serif;
   --tab-on-bg: #f0f5e9;
   --shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.15);
   --shadow-dialog: 0 8px 30px rgba(0, 0, 0, 0.25);
@@ -103,21 +106,12 @@
   --about-bg: #f1efe8;
   --about-border: #d3d1c7;
 
-  /* Shapes that differ between the looks */
-  --caps: none;
-  --spacing: normal;
-  --tab-size: 12px;
-  --tab-weight: 400;
-  --tab-on-weight: 600;
+  /* Edges and glows */
   --tab-glow: none;
   --tab-edge: var(--bar-border);
   --tab-on-edge: var(--bar-border);
-  --history-size: 12px;
   --history-glow: none;
   --history-off-opacity: 1;
-  --chapter-radius: 8px 8px 0 0;
-  --chapter-gap: 0;
-  --chapter-foot: none;
   --chapter-on-edge: var(--chapter-border);
   --chapter-on-foot: var(--chapter-on-bg);
   --chapter-glow: none;
@@ -130,12 +124,13 @@
   --count-glow: none;
   --look-on-bg: #44593a;
   --look-on-ink: #ffffff;
-  --floor: none;
+  --floor: 0;
+  --placeholder: #757575;
+  --control: auto;
 }
 
 :root[data-look="neon"] {
   color-scheme: dark;
-  --font: "Courier New", ui-monospace, monospace;
   --tab-on-bg: #00e5ff;
   --ink: #cfffff;
   --ink-strong: #bbf6fb;
@@ -213,20 +208,11 @@
   --about-bg: #1e1b0e;
   --about-border: #1a2546;
 
-  --caps: uppercase;
-  --spacing: 0.06em;
-  --tab-size: 10.5px;
-  --tab-weight: 400;
-  --tab-on-weight: 700;
   --tab-glow: 0 0 12px #00e5ff, 0 0 3px #00e5ff;
   --tab-edge: #14284a;
   --tab-on-edge: #00e5ff;
-  --history-size: 11px;
   --history-glow: 0 0 8px #ff2bd666;
   --history-off-opacity: 0.35;
-  --chapter-radius: 4px;
-  --chapter-gap: 6px;
-  --chapter-foot: 1px solid var(--chapter-border);
   --chapter-on-edge: #ffe600;
   --chapter-on-foot: #ffe600;
   --chapter-glow: 0 0 8px #ffe600aa, inset 0 0 6px #ffe60033;
@@ -239,5 +225,10 @@
   --count-glow: 0 0 6px #ff4a1a;
   --look-on-bg: #c3d9bb;
   --look-on-ink: #06080f;
-  --floor: block;
+  --floor: 1;
+  --placeholder: #4aa8b8;
+  --control: #00e5ff;
+  --shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.15);
+  --shadow-dialog: 0 8px 30px rgba(0, 0, 0, 0.25);
+  --backdrop: rgba(0, 0, 0, 0.35);
 }
