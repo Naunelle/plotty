@@ -22,3 +22,13 @@ How to run the tools that check these is in [doc/quality.md](doc/quality.md).
 - Match the prototype's behaviour first. Bug fixes go in separate commits, each with a test that would catch the bug coming back.
 - Every view has a browser test before it goes live.
 - Story logic never depends on screen code, and the linter enforces that.
+
+## Design rules
+
+How these apply to each layer is under "Traits" in [doc/plans/architecture.md](doc/plans/architecture.md).
+
+- Build behaviour by composing small traits, each with its own tests. Types and views are mostly traits put together with configuration.
+- Avoid special cases, above all in pages and the main page.
+- Don't replace special cases with feature flags or boolean options that switch behaviour. Compose different traits instead.
+- If a special case can't be avoided, name it, test it and keep it in one place.
+- Make a trait once a pattern has appeared two or three times, not before.

@@ -28,3 +28,14 @@ Each layer uses only the ones below it.
 3. The views, one at a time: Scenes, Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas. Shared panels arrive with the first view that needs them.
 
 Until a view has moved, the app says so plainly. Opening and saving a story never loses data that belongs to a view that hasn't moved yet.
+
+## Traits
+
+Behaviour is built by composing small traits instead of special cases or feature flags. What a trait is depends on the layer:
+
+- **Model:** a small structural interface, such as "has tags", "has an order" or "has a word count", plus pure functions that work on anything matching it. Story data stays plain and immutable, because undo and saving depend on that, so the story holds no class instances.
+- **Storage:** each section of the story file is a codec with a name, a read and a write. The reader and writer loop over a list of codecs. Kinds of tag work the same way.
+- **Screens:** hooks and small shared components, such as selection, drag to reorder, reveal a scene and filter by tag. Each view is an entry in one typed list, giving its id, label, component and the panels it composes. The main page only loops over that list and never checks which view is open.
+- **Looks:** paper and neon are two sets of CSS values, not branches in components.
+
+This doesn't cover ordinary conditions on story data, such as whether a scene is placed, or early returns when data is missing.
