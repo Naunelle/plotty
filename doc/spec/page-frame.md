@@ -93,7 +93,7 @@ A copy of the story is kept in the browser, so that work isn't lost when the pag
 | **This tab only**        | "Kept only while this tab stays open. It survives a refresh, and is gone when you close the tab. Best on a shared computer." |
 | **Off**                  | "Nothing is stored. Export a .md file to keep your work."                                                                    |
 
-It starts on the first, and the choice is remembered on this device. Going to "This tab only" or "Off" takes this story's copy out of the browser's lasting storage. Below the choices is a short paragraph on privacy, which says that the copies stay on this device and nothing is sent anywhere, and "Delete autosaved copies". That becomes "Click again to delete" for 3 seconds, and then deletes all of them.
+It starts on the first, and the choice is remembered on this device. Changing it doesn't delete copies that were saved before. Below the choices is a paragraph "Privacy.": saved copies stay on this device, inside this browser, and nothing is sent anywhere; anyone who can open this browser can read them; private windows don't keep them; and switching to another choice doesn't delete them. Then comes "Delete autosaved copies". That becomes "Click again to delete" for 3 seconds, and then deletes all of them.
 
 The first time a copy is saved, a notice says: "Autosave is on: a copy of your work is now kept in this browser, on this device only. Using a shared computer? Keep it to this tab only, or turn it off." It has "This tab only", "Turn autosave off" and "Got it", and doesn't come back after one of them.
 
@@ -114,7 +114,7 @@ The browser asks before the page is closed if there are changes that aren't expo
 Chooses which chapters the views show. It has "All", a tab for each chapter in its colour, and "+".
 
 - Clicking a tab shows that chapter only. `Cmd`+click adds or removes one. `Shift`+click takes all from the last one clicked to this one. Removing the last one chosen goes back to All.
-- **Adding:** "+" becomes a field "Chapter title...". `Return` or leaving the field adds the chapter at the end and shows it. `Escape` cancels, and so does an empty title.
+- **Adding:** "+" becomes a field "Chapter title...". `Return` or leaving the field adds the chapter at the end, with the starter scenes. The chapters that show stay as they were. `Escape` cancels, and so does an empty title.
 - **Renaming:** double-click the tab. `Return` or leaving the field saves, and `Escape` cancels.
 - **Reordering:** drag a tab. A line shows where it would land. It becomes the order of the story everywhere.
 - **Deleting:** "×" shows when the pointer is over a tab. It isn't there when only one chapter is left.
@@ -130,7 +130,7 @@ A dialog "Delete “title”?" says what goes with it:
 - "Threads that run through it: Debt, Weather. Their continuity may break.", if there are any.
 - "Undo brings the chapter back straight afterwards, but not once you close or reload this page."
 - "Download a copy of the story first", which exports it and then says "Copy downloaded".
-- "Type the chapter name to confirm" and a field. "Delete chapter" works only once the name is there. Capitals and spaces at the ends don't matter.
+- For a chapter with scenes, "Type the chapter name to confirm" and a field. "Delete chapter" works only once the name is there. Capitals and spaces at the ends don't matter. An empty chapter needs neither the name nor the download.
 
 "Cancel" has the focus at first.
 
@@ -168,7 +168,7 @@ The scene that was last clicked is shared by all views. Changing the view keeps 
 
 A bar for arranging the app. Everything in it is remembered on this device. While it is open:
 
-- **"⚙ Tabs"** opens a list of the views: "Drag a row or use the arrows to reorder. Untick to move a tab into the More menu. The dot marks the tab that opens first. Saved in this browser." It has "Reset to default" and "Done". At least one tab stays ticked, and the one that opens first always is.
+- **"⚙ Tabs"** opens a list of the views: "Drag a row or use the arrows to reorder. Untick to move a tab into the More menu. The dot marks the tab that opens first. Saved in this browser." It has "Reset to default" and "Done". A view in the More menu can still be the one that opens first.
 - **Wheel:** "Left", "Centre", "Right" and a size from 40% to 160%. While Set up is open the wheel can also be dragged on the Wheel tab, as described in [Wheel](wheel.md#place-and-size).
 - **Scene text panel:** "Side" or "Drawer", and how much of the view it "starts covering", from 10% to 100%.
 - **Show:** "Hub button", "Outer track" and "Word meter". Hiding a part of the page never changes the story.

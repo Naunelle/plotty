@@ -35,7 +35,7 @@ The bright colours of Neon are cyan `#00e5ff`, pink `#ff2bd6`, green `#39ff14`, 
 
 ### Story colours in Neon
 
-Colours that writers chose, and the palettes below, are pale and made for paper. In Neon, show each as a dark colour of the same hue with a bright outline of that hue, and light text on it. The small squares that one clicks to choose a colour show the real one. Coloured text stays readable: shift its lightness, keep its hue.
+The colours of scenes, chapters and ideas are pale and made for paper. In Neon, show each as a dark colour of the same hue with a bright outline of that hue, and light text on it. The small squares that one clicks to choose a colour show the real one. Coloured text stays readable: shift its lightness, keep its hue.
 
 ## Fonts
 
@@ -58,23 +58,17 @@ An unplaced scene is `#f0eeec` with the border `#c9c4bd`. A scene with a colour 
 
 ### Scenes, ideas and chapters
 
-| Group | Colours                                                                                                                                                                                                 |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bold  | Blue `#86a6e4`, Yellow `#e4cb74`, Orange `#e4ab71`, Red `#de8484`, Purple `#b692e4`                                                                                                                     |
-| Soft  | Sage `#9fd1a3`, Aqua `#82d1c9`, Rose `#eea6c3`, Lime `#cbdc8f`, Stone `#cdc5b8`                                                                                                                         |
-| Pale  | Blue `#dbe7fa`, Sky `#d6eef7`, Aqua `#d3f0ea`, Mint `#dcf1dc`, Lime `#eaf3cf`, Yellow `#fbf2c4`, Peach `#fbe4cf`, Coral `#f9d9d4`, Rose `#f8dbe8`, Lilac `#e8dcf6`, Lavender `#e2e3f7`, Stone `#e6e4df` |
-
-Below them is a wide palette: a column for each hue of 0, 22, 42, 65, 120, 165, 195, 215, 255, 285 and 325, with saturation 72% and lightness 93, 89, 85, 81 and 77%. A column of greys has lightness 97, 93, 89, 85 and 81%.
+A table of pale colours: a column for each hue of 0, 22, 42, 65, 120, 165, 195, 215, 255, 285 and 325, with saturation 72%, and rows of lightness 93, 89, 85, 81 and 77%. A last column has greys with lightness 97, 93, 89, 85 and 81%.
 
 ### Text
 
 Default `#333333`, Red `#b3261e`, Orange `#c2570c`, Green `#2e7d32`, Teal `#00796b`, Blue `#1565c0`, Purple `#6a1b9a`, Grey `#8a8a8a`.
 
-The wide palette has the same hues, with saturation 68% and lightness 28, 38, 48, 58 and 68%, and greys of 10, 28, 45, 62 and 78%. "Default" takes the colour off.
+Below these is a table with the same hues, with saturation 68% and lightness 28, 38, 48, 58 and 68%, and greys of 10, 28, 45, 62 and 78%. "Default" takes the colour off.
 
 ### Highlights
 
-The same hues, with saturation 92% and lightness 90, 83 and 76%, and greys of 94, 86 and 78%.
+A table with the same hues, with saturation 92% and lightness 90, 83 and 76%, and greys of 94, 86 and 78%.
 
 ### Threads
 

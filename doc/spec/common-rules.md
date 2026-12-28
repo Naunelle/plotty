@@ -45,7 +45,7 @@ No message may say that something can't be undone when Undo brings it back.
 
 ## Filters
 
-A filter fades scenes and never hides them. Faded scenes are at 30% and can still be used. The chapter bar does hide. Filters and chosen chapters never change the story, and aren't saved in it.
+A filter fades scenes and never hides them. Faded scenes are at 30%, or 15% on the wheel, and can still be used. The chapter bar does hide. Filters and chosen chapters never change the story, and aren't saved in it.
 
 ## Touch
 
