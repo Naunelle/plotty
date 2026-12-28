@@ -17,6 +17,15 @@ Ids are short, unique and never shown.
 
 "Rich text" below means text with the formatting that [Writing text](writing-text.md) allows.
 
+## A scene's summary and main text
+
+A scene has two pieces of writing, and either can be empty.
+
+- **The summary** is the one that matters most. Once the author knows roughly what happens in the scene, they write a rough précis of it here. Later they can use it to write the novel. It is what the views show, and what the plan takes along.
+- **The main text** is optional. An author can write the entire scene in the app, and needn't. This specification often calls it just the text.
+
+No view or message treats a scene without a main text as unfinished. Both are written in [Edit scene](shared-windows.md#edit-scene).
+
 ## Scenes and their order
 
 - A scene is **placed** when it has a place in the story, and **unplaced** when it doesn't have one yet. A writer can make a scene first and keep it unplaced for the time being, in the outer track of the wheel. An unplaced scene still belongs to a chapter.

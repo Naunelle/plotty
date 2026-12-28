@@ -27,9 +27,9 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 19. **[Settings](page-frame.md#settings).** Story settings hold the kind of story, and System settings the skin. What else belongs in each? Which other buttons move from the top, and does Set up become a part of System settings?
 20. **[Skins](appearance.md#skins).** Which come first, and what does each look like? Do Paper and Neon keep the same layout as each other?
 21. **Several [verbs](story-model.md#the-verb) on one link.** Can a link have more than one, when more than one thing happens to a tag in a scene?
-22. **What belongs in a tool for planning plots.** The owner said that Plotty is one. Nothing has been removed because of it, but these parts are about writing more than planning, and are in question:
-    - The [Text](text.md) view, its [full editor](writing-text.md) and the scene text panel. Without them a scene would have a summary and notes, and the book would be written elsewhere from the Markdown outline.
-    - Passage notes, which need a text to stand on. Tagging from the text needs one too.
+22. **What belongs in a tool for planning plots.** The owner said that Plotty is one. A scene has a summary and an optional [main text](story-model.md#a-scenes-summary-and-main-text), and both are written in [Edit scene](shared-windows.md#edit-scene). Nothing has been removed, but these parts are in question:
+    - A separate [Text](text.md) view, and the scene text panel beside other views. Is Edit scene enough, or is it useful to read the story from start to finish?
+    - Passage notes on the main text.
     - [Count](count.md), with its goals and targets.
     - [Find & replace](finding.md), which could still be of use for summaries, notes and names.
     - [Importing a manuscript](import.md) with its text, as opposed to working out the plan of an existing story.
@@ -105,6 +105,7 @@ Nobody has confirmed these:
 - The names "Load story", "Save story" and "Export Markdown", and the messages about saving. The prototype said "Import .md" and "Export .md".
 - How [Threads](threads.md) works for tags: the names Introduced, Step and Last seen, the choice of tags that Threads, Staves and the wheel share, the words about how long a tag has been gone, and that notes and the window went from threads to tags. The owner decided that a thread is a view of a tag over time, and that it is there to see the timeline of anything in the story.
 - That a tag which falls to zero after it has mattered gets no warning.
+- That the main text is folded in Edit scene while it is empty, and how that looks. The owner said that a scene has a title, tags and a summary, and that its main text can be written too.
 - How Staves draws strengths of 0 and below, plain points and lines in place of a musical look, and that negative ones count by their size in the overall energy. The owner said what Staves is for, and gave the themes of Cinderella as an example.
 - Where the verb of a link shows and is changed, that it can be any words, and that the field suggests verbs already used in the story. The owner said that it is an optional label on the link.
 - How icons, descriptions and strengths are saved, and where a strength can be changed.

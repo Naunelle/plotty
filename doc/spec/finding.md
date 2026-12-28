@@ -1,6 +1,6 @@
 # Finding things
 
-> **In question.** Plotty is a tool for planning plots. Find & replace, and the notes on passages in All notes, depend on whether the text of the scenes is [written in the app](open-questions.md#still-open). Ask the owner before building those.
+> **In question.** Plotty is a tool for planning plots. Whether Find & replace, and the passage notes in All notes, belong in it is [open](open-questions.md#still-open). Ask the owner before building those.
 
 All notes, the Jotter, and Find & replace. Each can be opened from any view.
 

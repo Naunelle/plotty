@@ -10,15 +10,18 @@ Shows the scene that was last clicked and follows each click on another. With no
 
 Its heading says "SCENE / CH 3", or "UNPLACED / CH 3", with the number of the chapter in the book. The window has the scene's colour.
 
-It holds:
+This is where an author works on a scene: its title, its tags, a rough [summary](story-model.md#a-scenes-summary-and-main-text) of what happens, and, if they like, the main text.
+
+It holds, from top to bottom:
 
 - The title, "★" if the scene is a major turning point, and its colour dot, which opens Colours.
 - A menu "Placed" or "Unplaced".
 - "Words". For a scene with text this shows the count and can't be typed in.
 - "↑" and "↓", which move the scene one place earlier or later, as `Cmd`+arrow keys do.
 - Delete, which needs a second click within 3 seconds and closes the window.
-- The summary, a [note field](writing-text.md) on ruled paper. When empty it shows the scene's own prompt, or a general one.
 - Its tags, each with its icon, its strength and its [verb](story-model.md#the-verb), which can be changed, and "×", and a field "+ tag", as on [a card](scenes.md#a-card). A tag the scene already has isn't added twice.
+- The summary, a [note field](writing-text.md) on ruled paper. When empty it shows the scene's own prompt, or a general one.
+- "Main text", which can be folded. Unfolded, it is a [page](writing-text.md) for the whole text of the scene, with its tools. It is folded when it is empty, and then says "Write the main text, if you like". Folding never loses anything. Whether it is folded is remembered on this device for scenes that have a text.
 - "From idea:" with the ideas it [came from](ideas.md#the-link-back), if any.
 - "Passage notes (3)", folded: each with its number, the first 60 characters of its passage, its tag and its words, or "No note text yet".
 
