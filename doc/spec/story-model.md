@@ -4,24 +4,24 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 
 ## What a story holds
 
-| Thing       | What it has                                                                                                                                                                                               |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, tags, ideas and the links between them, notes on the whole book, and the words in the hub of the wheel                                          |
-| **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                              |
-| **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, colour, stamps, tags, place on the wheel or on the outer track, and a mark for a major turning point |
-| **Tag**     | id, name, icon, description, kind, colour, other names, notes                                                                                                                                             |
-| **Idea**    | id, type, words, drawing, place on the board, status, colour, and links to the scenes and tags it became                                                                                                  |
+| Thing       | What it has                                                                                                                                                                               |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, tags, ideas and the links between them, notes on the whole book, and the words in the hub of the wheel                          |
+| **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                              |
+| **Scene**   | id, chapter, whether it is placed, title, prompt, précis, text, Jotter notes, words, colour, stamps, tags, place on the wheel or on the outer track, and a mark for a major turning point |
+| **Tag**     | id, name, icon, description, kind, colour, other names, notes                                                                                                                             |
+| **Idea**    | id, type, words, drawing, place on the board, status, colour, the passage it is about, and links to the scenes and tags it became                                                         |
 
 Ids are short, unique and never shown.
 
 "Rich text" below means text with the formatting that [Writing text](writing-text.md) allows.
 
-## A scene's summary and main text
+## A scene's précis and main text
 
 A scene has two pieces of writing, and either can be empty.
 
-- **The summary** is the one that matters most. Once the author knows roughly what happens in the scene, they write a rough précis of it here. Later they can use it to write the novel. It is what the views show, and what the plan takes along.
-- **The main text** is optional. An author can write the entire scene in the app, and needn't. This specification often calls it just the text.
+- **The précis** is the one that matters most. Once the author knows roughly what happens in the scene, they write a rough précis of it here. **It is the source of the scene:** the main text usually follows from it, whether it is written here or elsewhere. It is what the views show, what the plan takes along, and where the app looks first for the names of tags.
+- **The main text** is optional, and usually derived from the précis. An author can write the entire scene in the app, and needn't. The two are kept apart: changing one never changes the other. This specification often calls it just the text.
 
 A scene without a main text isn't unfinished, and no view or message says so. Both are written in [Edit scene](shared-windows.md#edit-scene).
 
@@ -49,7 +49,7 @@ Each placed scene has a **place** on the circle of the [wheel](wheel.md#where-sc
 - **Deleting or unplacing** a scene leaves its stretch empty. No other scene moves.
 - **Reordering** scenes in any view, or chapters, keeps the places on the circle as they are. The scenes take them in the new order.
 - **A scene that becomes placed without a chosen place,** such as in Scenes, takes the empty stretch between its neighbours in story order, at most 45° of it, from the start. If there is none, the wedge of the scene before it is split in half, and it takes the second half. If it is the first, it takes the first half of the scene after it.
-- **Several at once,** such as the starter scenes of a new chapter or an import, share such a stretch equally, each at most 45° wide.
+- **Several at once,** such as those of an import, share such a stretch equally, each at most 45° wide.
 
 ### Even spread
 
@@ -90,27 +90,15 @@ The full list of kinds, and what each calls its divisions, are [open](open-quest
 A chapter and an act are the same concept: a play has acts, and a book has chapters. The app has one such thing, and this specification calls it a chapter. Which word the app shows follows from the [kind of story](#kind-of-story).
 
 - A story always has at least one chapter. The last one can't be deleted.
-- A new chapter goes at the end and gets the seven starter scenes.
+- A new chapter goes at the end and starts empty. The structure of a story comes from its [template](templates.md).
 - Deleting a chapter deletes its scenes, notes and colour.
 - An empty title shows as "Untitled chapter".
 
-## Starter scenes
+## Beats of a template
 
-A new story starts from a [template](templates.md), which gives it its first beats, or none. A chapter that is added later gets these scenes, all placed, each with its own prompt. Whether it still should is [open](open-questions.md#still-open).
+A new story gets the chapters and beats of its [template](templates.md), or none. It has the title that the author gave it, or "". A completely blank one has one chapter, named "Chapter 1", and no scenes.
 
-| Title             | Prompt                                                           |
-| ----------------- | ---------------------------------------------------------------- |
-| Beginning         | What is the status quo before the story begins?                  |
-| Inciting Incident | What event disrupts the status quo and sets the story in motion? |
-| Rising Action     | What complications escalate the conflict?                        |
-| Climax            | What is the peak confrontation or decision?                      |
-| Falling Action    | What are the immediate consequences of the climax?               |
-| Resolution        | How does the story settle?                                       |
-| Loose Ends        | What threads resolve or remain deliberately open?                |
-
-A starter scene is one of these or a beat of a template. It is **untouched** when it still has such a title with its own prompt, is placed, and has no summary, text, notes, passage notes, tags, colour, words, stamps or major mark. Its chapter doesn't matter. "Clear starter scenes" and the manuscript import remove only untouched ones.
-
-A new story has the title "", and the chapters and beats of its template. A completely blank one has one chapter, named "Chapter 1", and no scenes.
+A beat of a template is **untouched** when it still has the title and the prompt that the template gave it, is placed, and has no précis, text, notes, ideas about a passage, tags, colour, words, stamps or major mark. Its chapter doesn't matter. "Clear unused beats" and the manuscript import remove only untouched ones.
 
 ## Threads
 
@@ -131,9 +119,9 @@ Tags are the main way to describe a scene. A tag is one general idea: a thing wi
 
 ### Linking a tag to a scene
 
-A new tag isn't linked to any scene. A scene can have any number of tags, or none, and is linked to a tag at most once. A **tag link** can have a **passage**, which is the name as it stands in the text, and a rich text **comment**.
+A new tag isn't linked to any scene. A scene can have any number of tags, or none, and is linked to a tag at most once. A **tag link** can have a **passage**, which is the name as it stands in the précis or the main text, and a rich text **comment**.
 
-Each link has a **strength**, which is 1 until the author changes it:
+Each link has an **intensity**, which says how strongly the tag is at work in the scene. It is 1 until the author changes it:
 
 | Link           | What it says                                                                 | Example                                                                                      |
 | -------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -146,9 +134,15 @@ A link means that the tag is present in the story there, which needn't be in per
 
 So zero isn't the same as no link, and every view that shows links must make the difference clear.
 
-### Links that come from notes
+### Whose feeling it is
 
-When a passage note is given a tag, the scene gets that tag, and the link remembers that a note made it. When the scene's last note with that tag is deleted or given another tag, the scene loses the tag, but only if a note had made the link. A link made any other way stays.
+A feeling is a tag like any other, and a tag belongs to nobody by itself. **When two characters have the same feeling, that is two tags.** Cinderella's loneliness is one, and the prince's loneliness is another. Each has its own [thread](threads.md) and its own line in [Intensity](intensity.md#examples). So there is no link between a feeling and a character to fill in.
+
+### The range of an intensity
+
+An intensity goes **from -5 to 5, in steps of 0.5**. Five is an arbitrary number. So the range and the step are defined in one place in the app, and every view, field and check takes them from there. Changing them there is enough.
+
+**Why it can be negative:** stories often defy expectations on purpose. A tag can be at work in a scene by being turned against, such as kindness that is punished. That isn't the same as the tag being weak or missing.
 
 ### The verb
 
@@ -157,7 +151,7 @@ A link can have a **verb**, which is an optional label that says what happens to
 - **Without a verb,** the link simply says that the tag is there. Chekhov's gun can be linked to every scene where the gun is visible.
 - **With a verb,** it says what happens. The gun is **revealed** in Act One, Scene One, but only **fired** in Act Three, Scene Three.
 
-The strength says how much the tag matters there, and the verb says what becomes of it. Read along the [thread](threads.md), the verbs tell the tag's own story.
+The intensity says how much the tag matters there, and the verb says what becomes of it. Read along the [thread](threads.md), the verbs tell the tag's own story.
 
 The author types any word or words, such as "revealed" or "taken down". There is no set list. The field suggests verbs that are already used in the story. The app draws no conclusions from a verb.
 
@@ -165,19 +159,19 @@ The author types any word or words, such as "revealed" or "taken down". There is
 
 ### A gun that never fires
 
-What is shown should matter in the end. This is known as Chekhov's gun. The app **warns** about a tag that stays at zero, which means that its strength is zero in every scene that has it. From the point of view of the narrative that is a sort of bug.
+What is shown should matter in the end. This is known as Chekhov's gun. The app **warns** about a tag that stays at zero, which means that its intensity is zero in every scene that has it. From the point of view of the narrative that is a sort of bug.
 
 A tag that falls to zero after it has mattered gets no warning. Cinderella's loneliness is strong at the beginning and zero at the end, and that is the point of the story.
 
-A gun that works is introduced passively, perhaps with a reminder on the way, and then pays off in a pivotal scene. [Staves](staves.md#examples) shows what that looks like. A tag that does matter and then disappears from the story is another matter, and gets no warning. [Threads](threads.md#reading-a-timeline) says why.
+A gun that works is introduced passively, perhaps with a reminder on the way, and then pays off in a pivotal scene. [Intensity](intensity.md#examples) shows what that looks like. A tag that does matter and then disappears from the story is another matter, and gets no warning. [Threads](threads.md#reading-a-timeline) says why.
 
 ### Names, merging and deleting
 
 - Names are compared without regard to capitals or spaces at the ends. Two tags can't have the same main name. Adding a tag whose name exists gives the existing tag.
 - A new tag takes the next of the six tag colours in [Appearance](appearance.md#tags), going round.
 - A tag's **other names** (aliases) are also searched for. Adding one that the tag already has changes nothing. The same alias may belong to two tags, and is then a shared name.
-- **Merging** tag A into tag B: A's name and other names become other names of B. Links to A become links to B, with their strengths and verbs, unless the scene already has B, in which case A's link goes. Ideas linked to A are linked to B. Passage notes with A get B. References and decisions that named A name B. B keeps its own colour, description and notes. Then A goes.
-- **Deleting** a tag removes its links, takes it off passage notes, which stay, takes it out of every reference, and removes decisions that chose it. A reference set to Assign that has no tags left becomes Ignore.
+- **Merging** tag A into tag B: A's name and other names become other names of B. Links to A become links to B, with their intensities and verbs, unless the scene already has B, in which case A's link goes. Ideas linked to A are linked to B. References and decisions that named A name B. B keeps its own colour, description and notes. Then A goes.
+- **Deleting** a tag removes its links, takes it out of every reference, and removes decisions that chose it. A reference set to Assign that has no tags left becomes Ignore.
 
 ### References and decisions
 
@@ -189,9 +183,9 @@ A **reference** is a word or phrase, such as "the keeper", that could mean more 
 
 There is one reference for each word, compared as names are.
 
-### Finding names in text
+### Finding names
 
-The text of a scene is searched for all names, other names and references at once:
+A scene is searched for all names, other names and references at once. **The précis comes first, and then the main text.** The précis matters more, because the main text is usually derived from it, and many scenes have only a précis. Titles and notes aren't searched.
 
 - Only whole words count. The characters next to a match may not be letters, digits or `_`, in any script.
 - Capitals don't matter.

@@ -49,7 +49,7 @@ A genre template goes into the **anatomy of a story:** what makes that kind of s
 ## What a template fills in
 
 - **Chapters,** with their titles. Where the table says 1, it is "Chapter 1". An act is a [chapter](story-model.md#chapters).
-- **Beats,** which are ordinary placed scenes, each with a title and a prompt. They have no summary, tags or colour of their own.
+- **Beats,** which are ordinary placed scenes, each with a title and a prompt. They have no précis, tags or colour of their own.
 - **Places on the wheel.** The beats stand in order from the top and share the circle equally. That is only a neutral start. It doesn't say that beats should be of equal length, and the author can move them.
 
 Nothing else follows from a template. The story doesn't remember which one it came from, no view treats it differently, and no message says that a beat is missing or in the wrong place.
@@ -297,7 +297,7 @@ A genre template could also bring [tags](story-model.md#tags) to begin with, suc
 ## Checks
 
 - Each template gives exactly the chapters and beats listed here, in that order, all placed and without gaps or overlaps on the wheel. Completely blank gives one empty chapter.
-- Starting from Three-act play gives three chapters with three scenes each, in Scenes, Text and Staves too.
+- Starting from Three-act play gives three chapters with three scenes each, in Scenes, Text and Intensity too.
 - Every template has an icon and a description. Every link opens a page about that structure.
 - Choosing a template and pressing Undo brings back the story from before.
 - Adding another template in a test needs a file of definitions, and no change to any view.

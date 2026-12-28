@@ -22,7 +22,7 @@ Each section gets a scene, or becomes a new one. No scene is matched twice.
 **Titles are compared** after this preparation: make them lower case; take off a number at the start, with "chapter", "scene", "part" or "section" before it and one of `. : ) - – —` after it; turn everything that isn't a letter, digit or space into a space; and make runs of spaces one.
 
 1. **The same title:** the first scene in story order that isn't taken. The section says "Matched".
-2. **A similar title:** for the rest, work out the likeness of every section with every free scene, and take pairs from the most alike down while the likeness is at least 0.6. The section says "Check". Untouched starter scenes are left out of this step.
+2. **A similar title:** for the rest, work out the likeness of every section with every free scene, and take pairs from the most alike down while the likeness is at least 0.6. The section says "Check". Untouched beats of a template are left out of this step.
 3. Everything else says "New scene".
 
 The likeness is the highest of these three:
@@ -41,17 +41,17 @@ Options:
 
 - **"Place the N new scenes on the wheel:"** "Place them, in order" or "Leave them unplaced". It starts on placing them, and shows only when there are new scenes. The window names the chapter they go in, which is the last one.
 - **"Rename matched scenes to the Scrivener titles"** starts off.
-- **"Remove N untouched starter scenes"** that nothing is matched to starts on. It shows only when there are any.
+- **"Remove N unused beats"** that nothing is matched to starts on. It shows only when there are any.
 - **A warning,** when it applies: "3 scenes already have text; importing replaces it. Undo restores it."
 
 "Import N sections" does it and closes the window. "Match on the wheel" goes to the wheel instead, and shows only when there are placed scenes. "Cancel", "Close", `Escape` and a click outside change nothing.
 
 ## What the import does
 
-- A matched scene gets the section's text in place of its own, and its word count. Its notes, tags, summary and place stay. Passage notes whose highlight is gone become detached.
+- A matched scene gets the section's text in place of its own, and its word count. Its notes, tags, précis and place stay. Ideas about a passage of the old text stay, linked to the scene.
 - New scenes take the section's title and text. They go in the last chapter, after its other scenes, in the order of the sections, and are placed or unplaced as chosen.
 - Skipped sections leave no trace.
-- Starter scenes are removed if that was chosen.
+- Untouched beats of a template are removed if that was chosen.
 - All of it is one step of Undo.
 
 ## Matching on the wheel

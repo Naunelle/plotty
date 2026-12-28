@@ -13,9 +13,9 @@ It helps an author plan the plot of a story. The author makes scenes, arranges t
 It is meant as a new take on the architecture of stories. Its owner gives these reasons:
 
 - **The wheel** stands for the arc of the story. One circle represents the entire book. An author can put a beat in any part of it, because the parts of a story may be added in any order. A scene stays where the author puts it. It is a wheel because many models of how stories work describe them as wheels or cycles. [Wheel](wheel.md#where-the-idea-comes-from) says which.
-- **The staves** are a horizontal graph of how strong the chosen tags are, scene by scene, from beginning to end.
+- **Intensity** is one graph of how the intensity of tags changes over time. The author picks a kind of tag, such as emotions, and sees a line for each.
 - **An unplaced scene has no place in the circle yet.** A scene can be made first and kept in the wheel's outer track for the time being, until the author places it.
-- **Tags are the main way to describe a scene.** A tag is one general idea. Characters and themes are kinds of tag, and not things of their own. Each link between a tag and a scene has a strength, and can have a verb that says what happens to the tag there. So tags can be followed through the story, and what is shown but never matters can be found.
+- **Tags are the main way to describe a scene.** A tag is one general idea. Characters and themes are kinds of tag, and not things of their own. Each link between a tag and a scene has an intensity, and can have a verb that says what happens to the tag there. So tags can be followed through the story, and what is shown but never matters can be found.
 - **A thread is a view of a tag over time.** The author can see the timeline of any character or object, and judge it. It can show someone who helps the hero and then just disappears from the story.
 - **Ideas are for free association.** They are a labelled mind map: ideas can be linked, and each link can say what it means. An idea can be as large as a character or as small as a costume. It can be promoted into a scene or a tag, and stays linked to it.
 - **It is for experimenting creatively with stories.** A story is just a story, however it [began](starting-a-story.md). It is never marked as a draft or as trusted.
@@ -39,15 +39,15 @@ It is a single web page that works without a server or an account. The story sta
 | [Story file](story-file.md)                 | How a story is saved as TypeScript, and loaded                                          |
 | [The page around the views](page-frame.md)  | Tabs, title, both settings, files, autosave, chapter bar, Set up, tips                  |
 | [Shared windows](shared-windows.md)         | Edit scene, Colours, Stamps, filters, the scene menu                                    |
-| [Writing text](writing-text.md)             | The rich text editor, notes on the text, the scene text panel                           |
-| [Finding things](finding.md)                | All notes, Jotter, Find & replace                                                       |
+| [Writing text](writing-text.md)             | The rich text editor, notes on passages, tags in the editor, the scene text panel       |
+| [Finding things](finding.md)                | All notes and the Jotter                                                                |
 | [Importing a manuscript](import.md)         | Bringing in text from Scrivener or other programs                                       |
 | [Scenes](scenes.md)                         | Overview, Cards and List                                                                |
 | [Text](text.md)                             | The story as one continuous text, to be read like a book                                |
 | [Wheel](wheel.md)                           | The story as a circle, threads on the wheel, wheels by chapter                          |
 | [Threads](threads.md)                       | Each tag over time, as rows and as a web, and the window of a tag                       |
 | [Tags](tags.md)                             | The tag library                                                                         |
-| [Staves](staves.md)                         | A graph of the strength of tags over time                                               |
+| [Intensity](intensity.md)                   | One graph of how the intensity of tags changes over time                                |
 | [Ideas](ideas.md)                           | Free association: notes and sketches, and promoting them to scenes and tags             |
 | [Appearance](appearance.md)                 | The skins, such as Paper and Neon, and every palette                                    |
 | [Open questions](open-questions.md)         | What is still to be decided, what was inferred, and how this differs from the prototype |

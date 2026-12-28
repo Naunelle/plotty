@@ -6,7 +6,7 @@ From top to bottom: the top bar with tabs and buttons, the row with the title an
 
 ## Tabs
 
-One tab for each view. At first they are in this order: Scenes, Wheel, Ideas, Threads, Staves, Text, Tags. A story opens on Wheel. Which tabs show, their order and the one that opens first can be changed in [Set up](#set-up).
+One tab for each view. At first they are in this order: Scenes, Wheel, Ideas, Threads, Intensity, Text, Tags. A story opens on Wheel. Which tabs show, their order and the one that opens first can be changed in [Set up](#set-up).
 
 A hidden view is in the menu "More ▾". While it is open, it shows as a tab too. On a device whose main input is touch, only Wheel and Ideas show at first.
 
@@ -14,27 +14,27 @@ The top bar stays at the top of the window while the page scrolls.
 
 ## Buttons
 
-| Button                 | What it does                                                                                                                                        |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **? Help**             | Shows or hides an explanation in every view and window. Starts off                                                                                  |
-| **Reset tips**         | Shows the [tips](#tips) again. Only there while help is on                                                                                          |
-| **↔ Full width**       | The page uses the whole window. Off, it is at most 1400 pixels wide, in the middle. Starts on, and is remembered on this device                     |
-| **Colours**            | Opens or closes the [Colours window](shared-windows.md#colours)                                                                                     |
-| **Set up**             | Opens or closes [Set up](#set-up). Says "Set-up on" while open                                                                                      |
-| **↶ Undo**, **↷ Redo** | See [Rules for every view](common-rules.md#undo). Off when there is nothing to undo or redo                                                         |
-| **Clear filters**      | Ends every way of narrowing down: the tag filter, dimming by stamp, "Show only unplaced", the tags chosen in Notes, and the picked-out tag or scene |
-| **Load story**         | [Opens a story file](#load)                                                                                                                         |
-| **Save story**         | [Saves the story as a file](#save)                                                                                                                  |
-| **Export Markdown**    | [Makes the readable outline](#export-markdown)                                                                                                      |
-| **New story**          | [Begins a new story](#new-story)                                                                                                                    |
-| **Story settings**     | Opens the [settings of this story](#story-settings)                                                                                                 |
-| **System settings**    | Opens the [settings of the app](#system-settings)                                                                                                   |
-| **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                                      |
+| Button                 | What it does                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **? Help**             | Shows or hides an explanation in every view and window. Starts off                                                              |
+| **Reset tips**         | Shows the [tips](#tips) again. Only there while help is on                                                                      |
+| **↔ Full width**       | The page uses the whole window. Off, it is at most 1400 pixels wide, in the middle. Starts on, and is remembered on this device |
+| **Colours**            | Opens or closes the [Colours window](shared-windows.md#colours)                                                                 |
+| **Set up**             | Opens or closes [Set up](#set-up). Says "Set-up on" while open                                                                  |
+| **↶ Undo**, **↷ Redo** | See [Rules for every view](common-rules.md#undo). Off when there is nothing to undo or redo                                     |
+| **Clear filters**      | Ends every way of narrowing down: the tag filter, dimming by stamp, "Show only unplaced", and the picked-out tag or scene       |
+| **Load story**         | [Opens a story file](#load)                                                                                                     |
+| **Save story**         | [Saves the story as a file](#save)                                                                                              |
+| **Export Markdown**    | [Makes the readable outline](#export-markdown)                                                                                  |
+| **New story**          | [Begins a new story](#new-story)                                                                                                |
+| **Story settings**     | Opens the [settings of this story](#story-settings)                                                                             |
+| **System settings**    | Opens the [settings of the app](#system-settings)                                                                               |
+| **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                  |
 
-The second row has the title, the state of saving, "Autosave", "All notes", "Find & replace", and "Clear starter scenes (N)".
+The second row has the title, the state of saving, "Autosave", "All notes", and "Clear unused beats (N)".
 
 - The **title** field says "Untitled plot" when empty. The browser's tab says "Title — Story Shape", or "Story Shape" without a title.
-- **"Clear starter scenes (N)"** removes the starter scenes that weren't touched, as defined in [Story model](story-model.md#starter-scenes). It shows only when there are any. Undo brings them back.
+- **"Clear unused beats (N)"** removes the beats of a template that weren't touched, as defined in [Story model](story-model.md#beats-of-a-template). It shows only when there are any. Undo brings them back.
 - A small label in the bottom right corner names the version of the app.
 
 ## Settings
@@ -129,7 +129,7 @@ The browser asks before the page is closed if there are changes that aren't save
 Chooses which chapters the views show. It has "All", a tab for each chapter in its colour, and "+".
 
 - Clicking a tab shows that chapter only. `Cmd`+click adds or removes one. `Shift`+click takes all from the last one clicked to this one. Removing the last one chosen goes back to All.
-- **Adding:** "+" becomes a field "Chapter title...". `Return` or leaving the field adds the chapter at the end, with the starter scenes. The chapters that show stay as they were. `Escape` cancels, and so does an empty title.
+- **Adding:** "+" becomes a field "Chapter title...". `Return` or leaving the field adds the chapter at the end, without scenes. The chapters that show stay as they were. `Escape` cancels, and so does an empty title.
 - **Renaming:** double-click the tab. `Return` or leaving the field saves, and `Escape` cancels.
 - **Reordering:** drag a tab. A line shows where it would land. It becomes the order of the story everywhere.
 - **Deleting:** "×" shows when the pointer is over a tab. It isn't there when only one chapter is left.
@@ -141,7 +141,7 @@ What Threads and Tags do with the choice: they show the whole story and say so. 
 
 A dialog "Delete “title”?" says what goes with it:
 
-- "This chapter has no scenes.", or "This will permanently remove 5 scenes, 3,200 words of text, and 4 notes (jotter entries and notes on the text)."
+- "This chapter has no scenes.", or "This will permanently remove 5 scenes, 3,200 words of text, and 4 notes (jotter entries and notes on passages)." Notes on passages are ideas: the dialog adds that they stay in Ideas.
 - "Tags that are also in other chapters: Mara, The storm. Their threads may break.", if there are any.
 - "Undo brings the chapter back straight afterwards, but not once you close or reload this page."
 - "Download a copy of the story first", which saves it and then says "Copy downloaded".
@@ -182,16 +182,16 @@ A bar for arranging the app. Everything in it is remembered on this device. Whil
 
 ## Tips
 
-Small bubbles that explain something once, in five places: the wheel's outer track, the dots in its Threads mode, the points in Staves, the notes on a text, and autosave. "Got it" closes one for good on this device. "Reset tips" brings them all back.
+Small bubbles that explain something once, in five places: the wheel's outer track, the dots in its Threads mode, the points in Intensity, the notes on a passage, and autosave. "Got it" closes one for good on this device. "Reset tips" brings them all back.
 
 ## Remembered on this device
 
 - **The page:** the skin, full width, tabs, hidden parts, tips that were seen, how autosave works, and the copies.
-- **Windows and panels:** place and size of the Jotter, Edit scene, Colours, Stamps, the window of a tag, Find & replace and the scene text panel, and which of them are open. All notes and dialogs always start closed.
+- **Windows and panels:** place and size of the Jotter, Edit scene, Colours, Stamps, the window of a tag and the scene text panel, and which of them are open. All notes and dialogs always start closed.
 - **Scenes:** folded chapters in Cards and List.
 - **Edit scene:** whether the main text is folded.
 - **Text:** folded chapters in the contents, their width and whether they show.
-- **Writing text:** smart quotes, the strip of quick colours, whether Notes is open and its filter.
+- **Writing text:** smart quotes, the strip of quick colours, whether Notes is open.
 - **Wheel:** its place and size.
 
 Everything else starts afresh: the selection, filters, chosen chapters, "Include unplaced", and the switches inside a view, such as Overview or List.

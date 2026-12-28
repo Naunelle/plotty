@@ -46,7 +46,7 @@ The choice is remembered on this device. It never changes the story: colours are
 | Undo and Redo                     | `#185fa5` with white                                   | Outline and text `#ff2bd6`                                |
 | Danger                            | `#e24b4a`                                              | `#f83534`                                                 |
 | Page for writing                  | White, blue rules `#d3e3f5`, red margin line `#e9a0a0` | `#03060e`, rules `#1a4163`, margin line `#ff2bd6`         |
-| Summary                           | `#fdfcf6` with `#2b2b28`                               | `#050a14` with `#cfffff`                                  |
+| Précis                            | `#fdfcf6` with `#2b2b28`                               | `#050a14` with `#cfffff`                                  |
 | Jotter                            | `#fff9c9` with `#3b3200`                               | `#020804` with `#7fff9a`, like a green screen             |
 | Stamps window                     | `#f6ecd0` with `#b3292e`, like a sheet of postage      | `#0b1822` with `#cfffff`                                  |
 | Highlight of a note, and selected | `#fff1b8`, `#ffd966`                                   | `#4a3c00`, `#806700`                                      |
@@ -136,4 +136,4 @@ The four inks for sketches, by number:
 - Measure any control in Paper and in Neon: its place and size are the same.
 - Adding a skin with other colours, a larger font and thicker borders needs a new style sheet, and no change to any view.
 - A story saved in one skin is the same file as in any other.
-- A tag has the same colour in Wheel, Threads and Staves.
+- A tag has the same colour in Wheel, Threads and Intensity.

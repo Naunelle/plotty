@@ -27,7 +27,7 @@ const scene_m1: Scene = {
   title: "The Gift",
   prompt: "What change turns the plot?",
   place: { on: "wheel", start: 0, width: 45 },
-  summary: "<p>The slippers are made.</p>",
+  precis: "<p>The slippers are made.</p>",
   tags: [{ tag: tag_k1, verb: "made" }],
 };
 
@@ -36,7 +36,7 @@ const scene_m2: Scene = {
   title: "Midnight",
   prompt: "What change turns the plot?",
   place: { on: "track", angle: 120 },
-  tags: [{ tag: tag_k1, strength: 3, verb: "lost", passage: "the slipper" }],
+  tags: [{ tag: tag_k1, intensity: 3, verb: "lost", passage: "the slipper" }],
 };
 
 const idea_p1: Idea = {
@@ -143,33 +143,22 @@ interface Scene {
   color?: Color;
   stamps?: Stamp[];
   words?: number;
-  summary?: RichText;
+  precis?: RichText;
   text?: RichText;
   notes?: RichText;
-  passageNotes?: PassageNote[];
   tags?: TagLink[];
 }
 
 type Stamp = "question" | "fix" | "keep" | "star" | "rewrite" | { words: string };
 
-interface PassageNote {
-  /** The same as in the highlight in the scene's text. */
-  id: string;
-  passage: string;
-  note?: RichText;
-  tag?: Tag;
-}
-
 interface TagLink {
   tag: Tag;
-  /** 1 when left out. It can be zero or negative. */
-  strength?: number;
+  /** From -5 to 5 in steps of 0.5. 1 when left out. */
+  intensity?: number;
   /** An optional label: what happens to the tag in the scene, such as "fired". */
   verb?: string;
   passage?: string;
   comment?: RichText;
-  /** A passage note made this link. */
-  fromNote?: true;
 }
 
 interface Idea {
@@ -185,6 +174,8 @@ interface Idea {
   /** Written as described in Ideas. */
   drawing?: string;
   became?: (Scene | Tag)[];
+  /** For an idea that began as a note on a passage. The highlight has the idea's name. */
+  about?: { scene: Scene; passage: string };
 }
 
 interface Link {
@@ -211,7 +202,7 @@ About some of them:
 - **`links`** holds the [links between ideas](ideas.md#linking-ideas), and also those that carried over to the scenes and tags which the ideas became. This is how they are kept in the background.
 - **`drawing`** is described in [Ideas](ideas.md#how-a-drawing-is-saved).
 - **`fix`, `keep` and `rewrite`** are the stamps for something to fix, a tick and a rewrite. `{ words: … }` is the one with the writer's own words.
-- **What is still open can change the types:** the list of kinds, the range of strengths, and links with a direction.
+- **What is still open can change the types:** the list of kinds, and links with a direction.
 
 ## Saving
 

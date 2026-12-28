@@ -60,12 +60,12 @@ Once wide, it goes back to narrow only below 685 pixels, so that it doesn't flic
 It has the scene's colour, and holds:
 
 - "Placed" or "Unplaced", "★" for a [major turning point](story-model.md#major-turning-point), the title, the colour dot, and "↑" and "↓", which swap it with the scene before or after it in the same group.
-- The summary, as formatted text.
+- The précis, as formatted text.
 - "Words", with the stamps and "+ Stamp" beside it. For a scene with text the count can't be typed in.
 - "Jotter", folded: the scene's notes, which say "Jot ideas, quotes or citations here..." when empty, and the links in them.
-- "Passage notes (3)", folded, when there are any.
+- "Notes on passages (3)", folded, when there are any. They are [ideas](writing-text.md#a-note-on-a-passage-becomes-an-idea).
 - Delete, which needs a second click within 3 seconds.
-- "Tags": its tags, each with its icon, its strength and its [verb](story-model.md#the-verb), which can be changed, and "×", and a field "+ tag". `Return` adds the tag with that name, and makes a new one if there is none. The field suggests the tags it doesn't have.
+- "Tags": its tags, each with its icon, its intensity and its [verb](story-model.md#the-verb), which can be changed, and "×", and a field "+ tag". `Return` adds the tag with that name, and makes a new one if there is none. The field suggests the tags it doesn't have.
 
 Everything is saved as it is typed. Pressing a key inside a card never moves or deletes the scene.
 
@@ -85,7 +85,7 @@ When another part of the app opens a scene here, its chapter is unfolded, the pa
 
 ## Checks
 
-- Dragging the first chapter's heading to the end moves its scenes to the end in Text, Web and Staves.
+- Dragging the first chapter's heading to the end moves its scenes to the end in Text, Web and Intensity.
 - Dragging an unplaced scene between two placed ones in another chapter places it there, in that chapter.
 - In Overview, no chapter's column has an unplaced scene. Dragging a scene of chapter 2 to "Unplaced" shows it there with the name of chapter 2.
 - Dropping a scene on a folded chapter puts it last, and the chapter stays folded.

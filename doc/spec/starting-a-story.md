@@ -70,6 +70,6 @@ About the import as a whole:
 - **The result is an ordinary story,** which the author can change like any other.
 - **It is one step of Undo,** like every other import.
 
-What does the reading, whether it also infers the strength of each link, and what happens when a story is already open are [open](open-questions.md#still-open).
+What does the reading, whether it also infers the intensity of each link, and what happens when a story is already open are [open](open-questions.md#still-open).
 
 [Importing a manuscript](import.md) is a different tool, and stays. It brings text into the scenes of a story by its headings, and doesn't work out any structure.

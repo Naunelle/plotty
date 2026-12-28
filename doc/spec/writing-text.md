@@ -1,13 +1,13 @@
 # Writing text
 
-> **Partly in question.** The editor itself is needed: note fields for summaries and notes, and the page for the optional [main text](story-model.md#a-scenes-summary-and-main-text) in [Edit scene](shared-windows.md#edit-scene). Whether there are passage notes on the text, and a scene text panel beside other views, is [open](open-questions.md#still-open). Ask the owner before building those.
+> **Partly in question.** Whether there is a [scene text panel](#the-scene-text-panel) beside other views is [open](open-questions.md#still-open). Ask the owner before building it.
 
-The editor for formatted text, the notes on a scene's text, and the panel that shows a scene's text beside other views.
+The editor for formatted text, the notes on passages, and the panel that shows a scene's text beside other views.
 
 There are two sizes of the same editor:
 
-- The **page** is for the text of a scene. It has every tool and can hold passages with notes.
-- A **note field** is for summaries, Jotter notes and comments. It has B, I, U, the two lists, the text colour and Clear in a small bar of its own. Formatting and pasting work the same. It has no smart quotes, and can't hold passages with notes.
+- The **page** is for the main text of a scene. It has every tool, and its passages can have notes.
+- A **note field** is for the précis, Jotter notes and comments. It has B, I, U, the two lists, the text colour and Clear in a small bar of its own. Formatting and pasting work the same. It has no smart quotes. Only in the précis can passages have notes.
 
 ## Tools
 
@@ -53,17 +53,17 @@ When it is on, these change as they are typed, one character at a time. Pasted t
 
 ## Rich text
 
-Summaries, scene texts and all notes can hold only this formatting. It is given here as HTML. The [story file](story-file.md) keeps it in this form.
+The précis, the main text and all notes can hold only this formatting. It is given here as HTML. The [story file](story-file.md) keeps it in this form.
 
-| Form                                      | Meaning                                                    |
-| ----------------------------------------- | ---------------------------------------------------------- |
-| `<p>…</p>`                                | a paragraph                                                |
-| `<br>`                                    | a line break                                               |
-| `<b>`, `<i>`, `<u>`                       | bold, italic, underlined                                   |
-| `<ul>`, `<ol>`, `<li>`                    | lists, which can be nested. An item holds lines, not `<p>` |
-| `<span style="color:#rrggbb">`            | text colour                                                |
-| `<span style="background-color:#rrggbb">` | highlight                                                  |
-| `<mark data-n="noteid">`                  | the passage of a note. Only in a scene's text              |
+| Form                                      | Meaning                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------ |
+| `<p>…</p>`                                | a paragraph                                                        |
+| `<br>`                                    | a line break                                                       |
+| `<b>`, `<i>`, `<u>`                       | bold, italic, underlined                                           |
+| `<ul>`, `<ol>`, `<li>`                    | lists, which can be nested. An item holds lines, not `<p>`         |
+| `<span style="color:#rrggbb">`            | text colour                                                        |
+| `<span style="background-color:#rrggbb">` | highlight                                                          |
+| `<mark data-n="ideaid">`                  | the passage that an idea is about. Only in a précis or a main text |
 
 ## Cleaning rich text
 
@@ -76,7 +76,7 @@ Everything that comes from a file, from pasting or from the editor itself is red
 5. Styles become elements: a font weight of 600 or more is bold, and italic, underlined, colour and background colour likewise. The colour of a `font` element counts too.
 6. Drop the text colours `#333333` and `#3b3200`, which are the editor's own defaults, and a white highlight.
 7. In a list item, paragraphs become lines separated by `<br>`. A list may hold another list.
-8. A `mark` is kept only in a scene's text, and only if its id has nothing but letters, digits, `_` and `-`.
+8. A `mark` is kept only in a précis or a main text, and only if its id has nothing but letters, digits, `_` and `-`.
 9. A no-break space and a line break in the source become ordinary spaces.
 10. If no text is left, the result is empty.
 
@@ -84,63 +84,53 @@ Cleaning something that is clean already changes nothing.
 
 Pasting adds three rules: no `mark`, no highlight, and the limit on colours above.
 
-## Notes on the text
+## A note on a passage becomes an idea
 
-A **passage note** belongs to some words in a scene's text. The words are highlighted and carry the note's number.
+The author can highlight some words in the précis or the main text and add a note to them. **The note is an [idea](ideas.md).** It is on the Ideas board like any other, where it can be elaborated on, sketched, linked to other ideas and promoted. It keeps a link back to its passage and its scene.
 
-- Notes are numbered by the place of their passage in the text, from 1. Notes that have lost their passage come last.
+**Why:** a remark about a passage is often the start of something larger. As an idea it can grow, and there is only one kind of thing to learn.
+
+### Adding one
+
+"+ Add note", with words selected in one paragraph, highlights them and opens an empty note beside them, ready to type in. Its words are the words of the idea. Without a selection a hint shows for 3 seconds: "Highlight some text first", or "Highlight within one paragraph".
+
+- The new idea is on the board at the nearest free place, with the type Event, as every new idea has at first.
+- An idea without words shows its passage in quotation marks on its card.
+- Adding a note is one step of Undo, which takes back the highlight and the idea.
+
+### Highlights
+
+- The highlighted words have the colour of the idea, at 30%, with a line below them, and a number. Notes are numbered by the place of their passages, first in the précis and then in the main text, from 1.
 - One highlight can lie inside or across another. Deleting a note takes off only its own.
-- A note with a tag has the tag's colour, at 30%, with a line below it. Others are pale yellow. The selected one is stronger.
-
-### Adding
-
-"+ Add note" opens a menu:
-
-| Choice          | Description shown                                  | What it does                                                                                           |
-| --------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Note**        | "A comment on the text"                            | Highlights the selected words and adds an empty note, ready to type in                                 |
-| **Tag note**    | "Tag this scene, with an optional comment"         | The same, and opens the box for a tag on the new note. With no words selected, it tags the whole scene |
-| **Detect tags** | "Find known tag names in this scene, then confirm" | Looks for the names of all tags in this scene                                                          |
-
-For a note, and for a tag note with a passage, words must be selected within one paragraph. Otherwise a hint shows for 3 seconds: "Highlight some text first" or "Highlight within one paragraph". Each choice opens the Notes column if it is closed.
+- Clicking a highlight selects its note, and clicking a note scrolls to its passage.
+- In [Text](text.md) and on cards no highlights show.
 
 ### The Notes column
 
-"Notes" shows or hides it, with the number of passage notes and tag links as "Notes (3)". Whether it is open is remembered on this device. It starts closed.
+"Notes (3)" in Edit scene and in the scene text panel shows or hides a column with the notes of the scene. Whether it is open is remembered on this device. It starts closed, and opens when a note is added.
 
-At the top are the filters All, Text and Tag. The choice is remembered on this device. With All or Tag there are also buttons for tags. Choosing some shows only their notes, and this is remembered too. "Clear filters" ends it. The highlights of notes that are filtered out don't show.
+A note shows its number, its passage in quotation marks, and a field with its words, which is the same text as on the board. It has "Open in Ideas", which selects the idea there, and "×", which deletes the idea with its highlight. The words of the scene stay. It needs no second click, and Undo brings it back. Web addresses in a note are listed below it, as in the [Jotter](finding.md#links).
 
-**A passage note** shows:
+Ideas that are parked or used stay in the column too, with a word that says so. With no notes it says "Highlight a passage and press Add note. The note becomes an idea."
 
-- Its number, and "· detached" if the passage is gone.
-- "+ Tag", or its tag with its icon, its strength and [verb](story-model.md#the-verb) in this scene, which can be changed, and "×" to take the tag off the note. "+ Tag" opens the box for a tag with this passage. Choosing one tags the scene.
-- "×", which deletes the note and its highlight. The words stay. It needs no second click, and Undo brings it back.
-- The passage in quotation marks, and a field "Your note...". Web addresses in the note are listed below it, as in the [Jotter](finding.md#links).
+### When the passage goes
 
-What the tag of a note does to the scene is in [Story model](story-model.md#links-that-come-from-notes).
+When the highlighted words are deleted, **the idea stays, and stays linked to the scene.** The column says "· passage gone" and keeps the words as they were. "Re-attach" gives it the words that are selected now.
 
-**A tag that no passage note has** shows the tag's icon, name and kind, its strength and verb in this scene, which can be changed, its passage or "Tagged for the whole scene.", with "Edit" or "Add name", a field "Comment on this tag...", and "×" to untag the scene. An empty passage means the whole scene. "Mark selected passage" turns it into a passage note for the selected words, with this tag and its comment.
+When words inside a highlight are edited, the idea keeps the passage as it was when the note was made. A passage is found by its highlight, never by its words. When the scene is deleted, the idea stays on the board without the link.
 
-Clicking a highlight selects its note and scrolls it into view. Clicking a note selects it and scrolls its passage into view.
+## Tags of a scene in the editor
 
-What an empty column says:
+Beside "+ Add note" are two tools for [tags](story-model.md#tags):
 
-| When                                      | Text                                                                                             |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Nothing at all                            | "Highlight a passage in the text and press Add note. Your notes appear here, numbered to match." |
-| Text is chosen, and there are other notes | "No text notes on this scene."                                                                   |
-| Tag is chosen                             | "No tag notes on this scene."                                                                    |
-| Tag is chosen, with tags picked           | "No notes for the chosen tags on this scene."                                                    |
+- **"Tag"** opens a box "Tag this scene", with the selected words as the passage, if there are any, and "×" to go without one.
+- **"Detect tags"** looks for the names of all tags in this scene.
 
-### Notes that lost their passage
-
-When the highlighted words are deleted, the note stays, with "· detached" and "Its highlight was removed. Highlight a passage in the text, then press Re-attach." "Re-attach" gives it the words that are selected, and says "Note attached".
-
-When words inside a highlight are edited, the note keeps the passage as it was when it was made. A passage is found by its highlight, never by its words.
+Below the notes, the column lists the tags of the scene. Each shows its icon, name and kind, its intensity and [verb](story-model.md#the-verb), which can be changed, its passage or "Tagged for the whole scene.", a field "Comment on this tag...", and "×" to untag the scene.
 
 ### The box for a tag
 
-"Tag this scene", with the passage and "×" to go without one, and a field "Tag name...".
+It has a field "Tag name...".
 
 - Up to 8 tags show that aren't on the scene and whose name or other name contains what is typed. Clicking one links it.
 - `Return` links the tag that has exactly that name or other name. If there is none, it makes a new tag. `Escape` cancels.
@@ -149,16 +139,16 @@ When words inside a highlight are edited, the note keeps the passage as it was w
 
 ### Detect tags
 
-A box "Tags found in this scene" lists each tag whose names are in the text and that isn't on the scene yet, with what was found, such as "Mara ×4, Miss Quill ×1". All are ticked. "Tag scene with N" links the ticked ones, with the form found most often as the passage.
+A box "Tags found in this scene" lists each tag whose names are in the précis or the main text and that isn't on the scene yet. Those found in the précis come first. Each says what was found and where, such as "Mara ×2 in the précis, Miss Quill ×1 in the main text". All are ticked. "Tag scene with N" links the ticked ones. The passage is the form found most often in the précis, or in the main text if the précis has none.
 
 - A name that belongs to more than one tag is listed as "“Ann” ×2 belongs to more than one tag. Not applied."
 - With nothing to add it says "Nothing new found.", or "No tags yet." when the library is empty.
 
-How names are found is in [Story model](story-model.md#finding-names-in-text).
+How names are found is in [Story model](story-model.md#finding-names).
 
 ## The scene text panel
 
-A scene's text beside any other view: Scenes, Wheel (not by chapter), Threads, Tags and Staves. "Scene text" in the bar above the view opens and closes it. Whether it is open is remembered on this device.
+A scene's main text beside any other view: Scenes, Wheel (not by chapter), Threads, Tags and Intensity. "Scene text" in the bar above the view opens and closes it. Whether it is open is remembered on this device.
 
 - It shows the scene last clicked in any view, and stays with it when the view changes. With none it says "Click a scene to write or read its text here."
 - It has the colour dot, title and chapter, stamps, words, "+ Add note", Notes and all tools.
