@@ -47,6 +47,14 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
     },
   },
   {
+    name: "Wheel, with a scene's details kept open,",
+    view: "Wheel",
+    steps: async (page) => {
+      await page.locator("[data-scene]").first().dispatchEvent("click");
+      await page.keyboard.press("Space");
+    },
+  },
+  {
     name: "Text, with the import open,",
     view: "Text",
     steps: (page) => press(page, "Import text"),

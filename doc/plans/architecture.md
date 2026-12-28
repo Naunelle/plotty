@@ -33,6 +33,8 @@ Before building a general-purpose component:
 
 Parts that already work aren't replaced just to follow this rule.
 
+Wheel uses native SVG paths and text with browser pointer and keyboard events. The prototype already computes variable angles, radial wrapping and circular hit positions. [visx shape](https://visx.airbnb.tech/docs/shape) 4.0.0 can draw arcs but leaves those calculations to us. [Motion](https://motion.dev/docs/react-reduce-bundle-size) 15.0.3 supports gestures but still needs our angular mapping for touch and keys. Both are MIT and support React 19. Direct positioning adds no library bytes and no animated transitions, including under reduced motion. Edits go through the story store.
+
 ## Order of work
 
 1. Model and storage, compared with the prototype. Fixes to the save format follow as a separate step.

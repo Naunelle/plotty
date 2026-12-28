@@ -153,3 +153,17 @@ test("text: scenes added, renamed and written, and text imported by title", asyn
     await p.getByRole("button", { name: "Import 1 scene" }).click();
   });
 });
+
+test("wheel: scenes moved along and deleted with the keys", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Wheel", exact: true }).click();
+    const [first, second] = fullStory.cards
+      .filter((c) => c.act)
+      .map(({ id }) => p.locator(`svg [data-card="${id}"], svg [data-scene="${id}"] > path`));
+    await first.click();
+    await p.keyboard.press("ControlOrMeta+ArrowRight");
+    await second.click();
+    await p.keyboard.press("Delete");
+  });
+});

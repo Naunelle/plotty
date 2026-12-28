@@ -1,0 +1,125 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0 12px 10px;
+}
+.bar,
+.bar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.bar {
+  justify-content: center;
+}
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.hub {
+  color: var(--ink-muted);
+  fill: currentColor;
+}
+.track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 54;
+  stroke-dasharray: 3 6;
+  opacity: 0.55;
+}
+.sections {
+  fill: none;
+  stroke: var(--border);
+}
+.sections path {
+  stroke-dasharray: 4 4;
+}
+.scene {
+  cursor: pointer;
+  fill: var(--ink);
+}
+.scene[data-dimmed="true"] {
+  opacity: 0.15;
+}
+.scene path {
+  fill: var(--own);
+  stroke: var(--own-edge);
+}
+/* The segment itself shows the focus. The browser's outline would be a rectangle around it. */
+.scene:focus {
+  outline: none;
+}
+.scene:hover path,
+.scene:focus-visible path {
+  stroke: var(--select);
+  stroke-width: 3;
+}
+.outline {
+  fill: none;
+  stroke: var(--select);
+  stroke-width: 4;
+  pointer-events: none;
+}
+.label,
+.moreStamps {
+  pointer-events: none;
+}
+.label[data-major="true"] {
+  font-weight: 700;
+}
+.stamp circle {
+  fill: var(--stamp-bg);
+  stroke: var(--stamp);
+  stroke-width: 1.2;
+}
+.stamp text {
+  fill: var(--stamp);
+}
+.details {
+  position: absolute;
+  inset: 6px auto auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 95%;
+  overflow: auto;
+  pointer-events: none;
+}
+.details button {
+  display: grid;
+  gap: 4px;
+  width: min(220px, 50vw);
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.details button[data-pinned="true"] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.details span:empty {
+  display: none;
+}
+.details .summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
