@@ -147,6 +147,16 @@ So zero isn't the same as no link, and every view that shows links must make the
 
 When a passage note is given a tag, the scene gets that tag, and the link remembers that a note made it. When the scene's last note with that tag is deleted or given another tag, the scene loses the tag, but only if a note had made the link. A link made any other way stays.
 
+### The verb
+
+Beside its strength, a link can have a **verb**: what happens to the tag in that scene. Chekhov's gun is **revealed** in Act One, Scene One, but only **fired** in Act Three, Scene Three. The strength says how much the tag matters there, and the verb says what becomes of it. Read along the [thread](threads.md), the verbs tell the tag's own story.
+
+- A link needn't have a verb.
+- It is a word or a few, such as "revealed" or "taken down". Whether the author can type any word or chooses from a list is [open](open-questions.md#still-open).
+- The app draws no conclusions from it.
+
+**It isn't a label on a link between ideas.** Both say in words what a link means, but they join different things. A [label](ideas.md#linking-ideas) says how two ideas belong together: the fairy godmother "creates" the glass slippers. A verb says what happens to one tag in one scene: the slippers are "lost". So they are kept apart.
+
 ### A gun that never fires
 
 What is shown should matter in the end. This is known as Chekhov's gun. The app **warns** about a tag that is linked at zero and never matters in a later scene, because from the point of view of the narrative that is a sort of bug.
@@ -158,7 +168,7 @@ A gun that works is introduced passively, perhaps with a reminder on the way, an
 - Names are compared without regard to capitals or spaces at the ends. Two tags can't have the same main name. Adding a tag whose name exists gives the existing tag.
 - A new tag takes the next of the six tag colours in [Appearance](appearance.md#tags), going round.
 - A tag's **other names** (aliases) are also searched for. Adding one that the tag already has changes nothing. The same alias may belong to two tags, and is then a shared name.
-- **Merging** tag A into tag B: A's name and other names become other names of B. Links to A become links to B, with their strengths, unless the scene already has B, in which case A's link goes. Ideas linked to A are linked to B. Passage notes with A get B. References and decisions that named A name B. B keeps its own colour, description and notes. Then A goes.
+- **Merging** tag A into tag B: A's name and other names become other names of B. Links to A become links to B, with their strengths and verbs, unless the scene already has B, in which case A's link goes. Ideas linked to A are linked to B. Passage notes with A get B. References and decisions that named A name B. B keeps its own colour, description and notes. Then A goes.
 - **Deleting** a tag removes its links, takes it off passage notes, which stay, takes it out of every reference, and removes decisions that chose it. A reference set to Assign that has no tags left becomes Ignore.
 
 ### References and decisions

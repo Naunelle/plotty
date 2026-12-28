@@ -12,13 +12,13 @@ It is marked as an experiment in its help. With no tags that are linked to scene
 
 The owner's example is Chekhov's gun, as a tag:
 
-| Scene                           | Strength | What the line does          |
-| ------------------------------- | -------- | --------------------------- |
-| The gun hangs on the wall       | 0        | Starts at the bottom        |
-| It is in the room, unremarked   | 0        | Runs flat                   |
-| Someone takes it down and looks | 2        | Rises once: foreshadowing   |
-| It is back on the wall          | 0        | Falls back                  |
-| It is fired                     | 5        | Peaks, in the pivotal scene |
+| Scene                                         | Strength | [Verb](story-model.md#the-verb) | What the line does          |
+| --------------------------------------------- | -------- | ------------------------------- | --------------------------- |
+| Act One, Scene One: the gun hangs on the wall | 0        | revealed                        | Starts at the bottom        |
+| It is in the room, unremarked                 | 0        |                                 | Runs flat                   |
+| Someone takes it down and looks               | 2        | taken down                      | Rises once: foreshadowing   |
+| It is back on the wall                        | 0        |                                 | Falls back                  |
+| Act Three, Scene Three: it is used            | 5        | fired                           | Peaks, in the pivotal scene |
 
 It plays almost no role at all, until one point of foreshadowing and one point where it is finally fired. A line that stays at the bottom to the end is a [gun that never fires](story-model.md#a-gun-that-never-fires).
 
@@ -39,7 +39,9 @@ It plays almost no role at all, until one point of foreshadowing and one point w
 
 Height is the strength: 1 is the bottom line, 5 the top line, and halves are the spaces between. A link whose strength was never set is at 1, on the bottom line. A strength of 0 is a note below the staff, on a short line of its own, so that it can be told from a scene without the tag.
 
-Hovering a note shows small arrows for up and down, and a pop-up: the scene's title; its chapter and "Scenes" or "Unplaced"; the tag, its place in the thread and "strength N"; and "Also:" with the scene's other tags.
+The [verb](story-model.md#the-verb) of a link stands in small letters above its note. When there is no room for all of them, those of the tag that is hovered or whose note is selected show, and the others don't.
+
+Hovering a note shows small arrows for up and down, and a pop-up: the scene's title; its chapter and "Scenes" or "Unplaced"; the tag, its place in the thread, its verb and "strength N"; and "Also:" with the scene's other tags.
 
 ### Overall energy
 

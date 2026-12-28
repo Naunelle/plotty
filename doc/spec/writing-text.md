@@ -111,13 +111,13 @@ At the top are the filters All, Text and Tag. The choice is remembered on this d
 **A passage note** shows:
 
 - Its number, and "· detached" if the passage is gone.
-- "+ Tag", or its tag with its icon, its strength in this scene, which can be changed, and "×" to take the tag off the note. "+ Tag" opens the box for a tag with this passage. Choosing one tags the scene.
+- "+ Tag", or its tag with its icon, its strength and [verb](story-model.md#the-verb) in this scene, which can be changed, and "×" to take the tag off the note. "+ Tag" opens the box for a tag with this passage. Choosing one tags the scene.
 - "×", which deletes the note and its highlight. The words stay. It needs no second click, and Undo brings it back.
 - The passage in quotation marks, and a field "Your note...". Web addresses in the note are listed below it, as in the [Jotter](finding.md#links).
 
 What the tag of a note does to the scene is in [Story model](story-model.md#links-that-come-from-notes).
 
-**A tag that no passage note has** shows the tag's icon, name and kind, its strength in this scene, which can be changed, its passage or "Tagged for the whole scene.", with "Edit" or "Add name", a field "Comment on this tag...", and "×" to untag the scene. An empty passage means the whole scene. "Mark selected passage" turns it into a passage note for the selected words, with this tag and its comment.
+**A tag that no passage note has** shows the tag's icon, name and kind, its strength and verb in this scene, which can be changed, its passage or "Tagged for the whole scene.", with "Edit" or "Add name", a field "Comment on this tag...", and "×" to untag the scene. An empty passage means the whole scene. "Mark selected passage" turns it into a passage note for the selected words, with this tag and its comment.
 
 Clicking a highlight selects its note and scrolls it into view. Clicking a note selects it and scrolls its passage into view.
 

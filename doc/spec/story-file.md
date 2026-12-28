@@ -28,7 +28,7 @@ const scene_m1: Scene = {
   prompt: "What change turns the plot?",
   place: { on: "wheel", start: 0, width: 45 },
   summary: "<p>The slippers are made.</p>",
-  tags: [{ tag: tag_k1 }],
+  tags: [{ tag: tag_k1, verb: "made" }],
 };
 
 const scene_m2: Scene = {
@@ -36,7 +36,7 @@ const scene_m2: Scene = {
   title: "Midnight",
   prompt: "What change turns the plot?",
   place: { on: "track", angle: 120 },
-  tags: [{ tag: tag_k1, strength: 3, passage: "the slipper" }],
+  tags: [{ tag: tag_k1, strength: 3, verb: "lost", passage: "the slipper" }],
 };
 
 const idea_p1: Idea = {
@@ -174,6 +174,8 @@ interface TagLink {
   tag: Tag;
   /** 1 when left out. It can be zero or negative. */
   strength?: number;
+  /** What happens to the tag in the scene, such as "fired". */
+  verb?: string;
   passage?: string;
   comment?: RichText;
   /** A passage note made this link. */

@@ -18,7 +18,7 @@ It holds:
 - "↑" and "↓", which move the scene one place earlier or later, as `Cmd`+arrow keys do.
 - Delete, which needs a second click within 3 seconds and closes the window.
 - The summary, a [note field](writing-text.md) on ruled paper. When empty it shows the scene's own prompt, or a general one.
-- Its tags, each with its icon, its strength, which can be changed, and "×", and a field "+ tag", as on [a card](scenes.md#a-card). A tag the scene already has isn't added twice.
+- Its tags, each with its icon, its strength and its [verb](story-model.md#the-verb), which can be changed, and "×", and a field "+ tag", as on [a card](scenes.md#a-card). A tag the scene already has isn't added twice.
 - "From idea:" with the ideas it [came from](ideas.md#the-link-back), if any.
 - "Passage notes (3)", folded: each with its number, the first 60 characters of its passage, its tag and its words, or "No note text yet".
 
