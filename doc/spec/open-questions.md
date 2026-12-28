@@ -26,7 +26,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 18. **The [kind of story](story-model.md#kind-of-story).** The owner's examples are a novel, a novella, a short story, a play and a solo speech. Are there others? What does each call its divisions, and which other words does it change? How does it guide importing and writing? Does it suggest a word goal? Does an import work out the kind?
 19. **[Settings](page-frame.md#settings).** Story settings hold the kind of story, and System settings the skin. What else belongs in each? Which other buttons move from the top, and does Set up become a part of System settings?
 20. **[Skins](appearance.md#skins).** Which come first, and what does each look like? Do Paper and Neon keep the same layout as each other?
-21. **The [verb](story-model.md#the-verb) of a link.** Is it any word that the author types, with suggestions from those in use, or does it come from a set list? Can a link have several, when more than one thing happens to a tag in a scene?
+21. **Several [verbs](story-model.md#the-verb) on one link.** Can a link have more than one, when more than one thing happens to a tag in a scene?
 
 ## Later ideas
 
@@ -99,7 +99,7 @@ Nobody has confirmed these:
 - How [Threads](threads.md) works for tags: the names Introduced, Step and Last seen, the choice of tags that Threads, Staves and the wheel share, the words about how long a tag has been gone, and that notes and the window went from threads to tags. The owner decided that a thread is a view of a tag over time, and that it is there to see the timeline of anything in the story.
 - That a tag which falls to zero after it has mattered gets no warning.
 - How Staves draws and plays strengths of 0 and below, and that negative ones count by their size in the overall energy. The owner said what Staves is for, and gave the themes of Cinderella as an example.
-- Where the verb of a link shows and is changed. The owner said that a link could have a verb beside its strength.
+- Where the verb of a link shows and is changed, that it can be any words, and that the field suggests verbs already used in the story. The owner said that it is an optional label on the link.
 - How icons, descriptions and strengths are saved, and where a strength can be changed.
 - [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes, Tags, Threads and Ideas.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).

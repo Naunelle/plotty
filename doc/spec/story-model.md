@@ -149,13 +149,16 @@ When a passage note is given a tag, the scene gets that tag, and the link rememb
 
 ### The verb
 
-Beside its strength, a link can have a **verb**: what happens to the tag in that scene. Chekhov's gun is **revealed** in Act One, Scene One, but only **fired** in Act Three, Scene Three. The strength says how much the tag matters there, and the verb says what becomes of it. Read along the [thread](threads.md), the verbs tell the tag's own story.
+A link can have a **verb**, which is an optional label that says what happens to the tag in that scene.
 
-- A link needn't have a verb.
-- It is a word or a few, such as "revealed" or "taken down". Whether the author can type any word or chooses from a list is [open](open-questions.md#still-open).
-- The app draws no conclusions from it.
+- **Without a verb,** the link simply says that the tag is there. Chekhov's gun can be linked to every scene where the gun is visible.
+- **With a verb,** it says what happens. The gun is **revealed** in Act One, Scene One, but only **fired** in Act Three, Scene Three.
 
-**It isn't a label on a link between ideas.** Both say in words what a link means, but they join different things. A [label](ideas.md#linking-ideas) says how two ideas belong together: the fairy godmother "creates" the glass slippers. A verb says what happens to one tag in one scene: the slippers are "lost". So they are kept apart.
+The strength says how much the tag matters there, and the verb says what becomes of it. Read along the [thread](threads.md), the verbs tell the tag's own story.
+
+The author types any word or words, such as "revealed" or "taken down". There is no set list. The field suggests verbs that are already used in the story. The app draws no conclusions from a verb.
+
+[Links between ideas](ideas.md#linking-ideas) have optional labels too, but they join different things. That label says how two ideas belong together: the fairy godmother "creates" the glass slippers. A verb says what happens to one tag in one scene: the slippers are "lost". So the two are kept apart, and neither suggests words from the other.
 
 ### A gun that never fires
 

@@ -174,7 +174,7 @@ interface TagLink {
   tag: Tag;
   /** 1 when left out. It can be zero or negative. */
   strength?: number;
-  /** What happens to the tag in the scene, such as "fired". */
+  /** An optional label: what happens to the tag in the scene, such as "fired". */
   verb?: string;
   passage?: string;
   comment?: RichText;
