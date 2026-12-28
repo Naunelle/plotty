@@ -230,7 +230,7 @@ The shape follows Gwen Hayes's Romancing the Beat, in four phases: setup, fallin
 
 **What it depends on:** the fall comes from a mistake or a flaw of the main character, who isn't simply bad. So it seems unavoidable afterwards, and moves the reader to pity and fear. Understanding comes too late.
 
-Sources: [Aristotle's Poetics](<https://en.wikipedia.org/wiki/Poetics_(Aristotle)>) and [The Seven Basic Plots](https://en.wikipedia.org/wiki/The_Seven_Basic_Plots) by Christopher Booker.
+Sources: [Aristotle's Poetics](https://en.wikipedia.org/wiki/Poetics_%28Aristotle%29) and [The Seven Basic Plots](https://en.wikipedia.org/wiki/The_Seven_Basic_Plots) by Christopher Booker.
 
 | Beat         | Prompt                                                         |
 | ------------ | -------------------------------------------------------------- |
@@ -276,7 +276,7 @@ The middle follows the philosopher Noël Carroll's "complex discovery plot": ons
 
 **What it depends on:** the threat is one's own body, so there is nowhere to run. Control is lost a little at a time, and seldom through one act of violence. The change is also about something else, such as illness, desire, ageing or who one is, and those who love the person have to watch.
 
-The sources describe the genre and give no list of beats. This one follows the course of [The Fly](<https://en.wikipedia.org/wiki/The_Fly_(1986_film)>) from 1986, which is the example, so other stories of the kind may go another way. Sources for the genre: [the BFI](https://www.bfi.org.uk/lists/10-great-body-horror-films) and [Body horror](https://en.wikipedia.org/wiki/Body_horror).
+The sources describe the genre and give no list of beats. This one follows the course of [The Fly](https://en.wikipedia.org/wiki/The_Fly_%281986_film%29) from 1986, which is the example, so other stories of the kind may go another way. Sources for the genre: [the BFI](https://www.bfi.org.uk/lists/10-great-body-horror-films) and [Body horror](https://en.wikipedia.org/wiki/Body_horror).
 
 | Beat               | Prompt                                                               | In The Fly                                           |
 | ------------------ | -------------------------------------------------------------------- | ---------------------------------------------------- |

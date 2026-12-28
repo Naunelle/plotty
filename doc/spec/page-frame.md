@@ -6,7 +6,7 @@ From top to bottom: the top bar with tabs and buttons, the row with the title an
 
 ## Tabs
 
-One tab for each view. At first they are in this order: Scenes, Wheel, Ideas, Threads, Staves, Text, Tags. The app opens on Wheel. Which tabs show, their order and the one that opens first can be changed in [Set up](#set-up).
+One tab for each view. At first they are in this order: Scenes, Wheel, Ideas, Threads, Staves, Text, Tags. A story opens on Wheel. Which tabs show, their order and the one that opens first can be changed in [Set up](#set-up).
 
 A hidden view is in the menu "More ▾". While it is open, it shows as a tab too. On a device whose main input is touch, only Wheel and Ideas show at first.
 
