@@ -24,7 +24,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 What each view has to do is in [acceptance.md](acceptance.md).
 
-In progress: Wheel. Text is set aside until Wheel is live.
+In progress: Wheel (claimed by Codex). Text is set aside until Wheel is live.
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
