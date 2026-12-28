@@ -124,3 +124,14 @@ test("addToScene adds the words to the end of the summary", () => {
   expect(story.ideas.addToScene("fog", "?")).toBe(story);
   expect(story.ideas.addToScene("gone", "s1")).toBe(story);
 });
+
+test("a summary keeps its formatting, and an idea that looks like HTML keeps its signs", () => {
+  const formatted = story.scenes
+    .change(["s1"], (scene) => scene.with({ text: "<p><b>Rain</b></p>" }))
+    .ideas.change(["fog"], (i) => i.with({ text: "1 < 2 & <b>" }));
+  expect(formatted.ideas.addToScene("fog", "s1").data.cards[0].text).toBe(
+    "<p><b>Rain</b></p><p>1 &lt; 2 &amp; &lt;b&gt;</p>",
+  );
+  const made = formatted.ideas.change(["fog"], (i) => i.with({ text: "<b>\nor <i>" }));
+  expect(made.ideas.toScene("fog").data.cards[2].text).toBe("<p>&lt;b&gt;<br>or &lt;i&gt;</p>");
+});

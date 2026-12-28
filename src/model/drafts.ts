@@ -26,13 +26,23 @@ export function escHtml(s: string | null | undefined): string {
   return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function draftToHtml(v: string | null | undefined): string {
-  if (!v) return "";
-  if (isHtmlDraft(v)) return v;
-  return v
+/** Words exactly as they were typed, also when they look like HTML. */
+const plainToHtml = (words: string): string =>
+  words
     .split(/\n{2,}/)
     .map((p) => "<p>" + escHtml(p).replace(/\n/g, "<br>") + "</p>")
     .join("");
+
+export function draftToHtml(v: string | null | undefined): string {
+  if (!v) return "";
+  return isHtmlDraft(v) ? v : plainToHtml(v);
+}
+
+/** Adds words at the end. Formatting stays, and the words themselves are never read as HTML. */
+export function withWords(draft: string, words: string): string {
+  if (!words) return draft;
+  if (isHtmlDraft(draft) || isHtmlDraft(words)) return draftToHtml(draft) + plainToHtml(words);
+  return draft ? `${draft}\n${words}` : words;
 }
 
 const decoded = (html: string): string =>

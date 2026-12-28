@@ -1,5 +1,6 @@
 /* The story's ideas: on the board, set aside, or already used. */
 import { blankCard } from "../cards.ts";
+import { withWords } from "../drafts.ts";
 import { Trait } from "../entity.ts";
 import { Idea, blankIdea, summaryFrom, titleFrom } from "../idea.ts";
 import type { Places } from "../ideaPlaces.ts";
@@ -97,7 +98,8 @@ export class IdeaBoard<Self> extends Trait<HasIdeas, Self> {
     if (!idea) return this.unchanged();
     const title = titleFrom(idea.text);
     const chapterId = this.data.chapters.at(-1)?.id ?? null;
-    const scene = blankCard({ title, text: summaryFrom(idea.text), chapterId });
+    const text = withWords("", summaryFrom(idea.text));
+    const scene = blankCard({ title, text, chapterId });
     return this.host.with({
       cards: [...this.data.cards, scene],
       ideas: this.used(id, `New scene: ${title}`),
@@ -110,7 +112,7 @@ export class IdeaBoard<Self> extends Trait<HasIdeas, Self> {
     const [idea] = this.onBoard([id]);
     const scene = cards.find((c) => c.id === sceneId);
     if (!idea || !scene) return this.unchanged();
-    const text = scene.text ? `${scene.text}\n${idea.text}` : idea.text;
+    const text = withWords(scene.text, idea.text);
     return this.host.with({
       cards: changeScene(cards, sceneId, (s) => s.with({ text })),
       ideas: this.used(id, `Added to ${scene.title || "scene"}`),

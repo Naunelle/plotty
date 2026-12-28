@@ -24,6 +24,7 @@ const {
   draftPieces: _draftPieces,
   hasMark: _hasMark,
   withoutMark: _withoutMark,
+  withWords: _withWords,
   ...draftNames
 } = drafts;
 const {

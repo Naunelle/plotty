@@ -10,6 +10,7 @@ import {
   mapDraftText,
   orderNotesByText,
   withoutMark,
+  withWords,
 } from "./drafts.ts";
 
 test("isHtmlDraft looks for the editor's own tags", () => {
@@ -81,4 +82,19 @@ test("draftPieces gives the text between tags, with a space where a line ends", 
       { text: "e", at: 9 },
     ],
   });
+});
+
+test("withWords adds words after plain text, or as a paragraph after formatted text", () => {
+  expect(withWords("Rain", "Fog")).toBe("Rain\nFog");
+  expect(withWords("", "Fog")).toBe("Fog");
+  expect(withWords("Rain", "")).toBe("Rain");
+  expect(withWords("<p><b>Rain</b></p>", "Fog\nat night")).toBe(
+    "<p><b>Rain</b></p><p>Fog<br>at night</p>",
+  );
+});
+
+test("withWords never reads the words as HTML", () => {
+  expect(withWords("Rain & wind", "a <b> tag")).toBe(
+    "<p>Rain &amp; wind</p><p>a &lt;b&gt; tag</p>",
+  );
 });
