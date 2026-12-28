@@ -35,6 +35,10 @@ The second row has the title, the state of saving, "Autosave", "All notes", "Fin
 - **"Clear starter scenes (N)"** removes the starter scenes that weren't touched, as defined in [Story model](story-model.md#starter-scenes). It shows only when there are any. Undo brings them back.
 - A small label in the bottom right corner names the version of the app.
 
+## Kind of story
+
+A setting for the whole story says what [kind of story](story-model.md#kind-of-story) it is. It is separate from Set up, which arranges the app on this device and isn't part of the story. Changing it is one step of Undo. Where it stands on the page is free to choose.
+
 ## Files
 
 ### Export

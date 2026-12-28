@@ -169,6 +169,10 @@ Fields 9 and later are written only if one of them has a value.
 - i1 | Place | 120 | 80 | board | A%20lamp%20that%20never%20goes%20out |  |
 ```
 
+### Kind of story
+
+The [kind of story](story-model.md#kind-of-story) needs a section of its own. A file without it uses the words of a novel. Its values can be fixed once the list of kinds is decided.
+
 ### Links between ideas
 
 [Links between ideas](ideas.md#linking-ideas), with their labels and explanations, need a section of their own, left out when there are none. Its fields can be fixed once it is decided whether an explanation belongs to one link or to a label, and whether links have a direction. See [Open questions](open-questions.md#still-open).

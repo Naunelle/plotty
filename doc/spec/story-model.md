@@ -6,7 +6,7 @@ What a story is made of, and the rules that hold whichever view changes it. How 
 
 | Thing       | What it has                                                                                                                                                                                                                |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**   | title, scenes, chapters, parts, threads, tags, ideas and the links between them, a word goal, notes on the whole book, and the words in the hub of the wheel                                                               |
+| **Story**   | title, [kind of story](#kind-of-story), scenes, chapters, parts, threads, tags, ideas and the links between them, a word goal, notes on the whole book, and the words in the hub of the wheel                              |
 | **Chapter** | id, title, an optional colour, notes. Chapters have an order                                                                                                                                                               |
 | **Part**    | id, name, its chapters, notes                                                                                                                                                                                              |
 | **Scene**   | id, chapter, whether it is placed, title, prompt, summary, text, Jotter notes, passage notes, words, target, colour, stamps, threads, tags, place on the wheel or on the outer track, and a mark for a major turning point |
@@ -64,9 +64,21 @@ A scene can be marked as a major turning point in the story file. It then shows 
 
 The scene goes, with its text and notes. Threads and tags stay in the story. The roles of its threads are [worked out again](#roles).
 
+## Kind of story
+
+Each story has one setting for what kind of story it is, such as a play, a novel, a short story or some other kind of narrative. It belongs to the whole story, like the page setup of a document in a word processor, which says whether the page is portrait or landscape.
+
+**The words of the app follow from it.** A play shows "Act" where a novel shows "Chapter", in every view, menu and message. The author doesn't choose the word by itself. Texts quoted in this specification use the words of a novel.
+
+- The setting is saved in the story.
+- Changing it changes words on the screen. The author's scenes, titles and text stay as they are.
+- A story without the setting uses the words of a novel.
+
+The full list of kinds, what a short story calls its divisions, and whether the setting controls more than words are [open](open-questions.md#still-open).
+
 ## Chapters
 
-A chapter and an act are the same concept: a play has acts, and a book has chapters. The app has one such thing, and this specification calls it a chapter. Whether the author can choose which word the app shows is [open](open-questions.md#still-open).
+A chapter and an act are the same concept: a play has acts, and a book has chapters. The app has one such thing, and this specification calls it a chapter. Which word the app shows follows from the [kind of story](#kind-of-story).
 
 - A story always has at least one chapter. The last one can't be deleted.
 - A new chapter goes at the end and gets the seven starter scenes.

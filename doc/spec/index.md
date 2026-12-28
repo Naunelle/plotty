@@ -54,7 +54,7 @@ It is a single web page that works without a server or an account. The story sta
 
 - **It says how the app works.** Features that the owner hasn't spoken about come from the prototype, which was read from start to finish, without its faults.
 - **What isn't decided is marked as open,** and listed in [Open questions](open-questions.md). Ask the owner before building those parts.
-- **Words in quotation marks** are the exact words on the screen. The app is in British English.
+- **Words in quotation marks** are the exact words on the screen. The app is in British English. Where a text says "chapter", the word follows from the [kind of story](story-model.md#kind-of-story).
 - **Numbers** such as sizes, limits and times are meant exactly, unless they say "about". Sizes are in CSS pixels.
 - **"Cmd"** means the Command key on a Mac and Ctrl elsewhere.
 - **"Saved in the story"** means it is in the exported file. **"Remembered on this device"** means that the browser keeps it, and that it never reaches the file.

@@ -26,7 +26,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 16. **Stories saved so far.** Must the new app open them? The version before it had to.
 17. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
 18. **A blank canvas.** Is it entirely empty, or does it have the standard beats? The owner said both that a story starts with the standard beats and that one can start from a blank canvas. Until this is decided, [Start Over](page-frame.md#start-over) offers both.
-19. **The word for a chapter.** Chapters and acts are [the same concept](story-model.md#chapters). Can the author choose which word the app shows, so that a play has "Act 1" and a novel "Chapter 1"?
+19. **The [kind of story](story-model.md#kind-of-story).** Which kinds are there, besides a play, a novel and a short story? What does a short story call its divisions? The owner said that the setting might affect some of the terminology. Does it affect anything else, such as the beats that a new story starts with? Does an import work out the kind?
 
 ## Differences from the prototype
 
@@ -38,6 +38,7 @@ The owner asked for these:
 - **Ideas** can become tags, and stay linked to what they became. In the prototype they could only become scenes, or be added to one, and nothing joined the two afterwards. Ideas can also be linked to each other, with labels.
 - **A formal data structure** is the record, and the Markdown is an outline made from it. In the prototype, one file in the style of Markdown was both.
 - **Any existing story** can be imported, and the app works out its structure. The prototype could only bring in text that had a heading for each scene.
+- **The kind of story** is a setting, which decides words such as "act" or "chapter". The prototype always said "chapter".
 - **Unplaced scenes** have a column of their own in Overview. In the prototype they were in a part of each chapter's column.
 
 ### Faults that aren't repeated
@@ -83,6 +84,7 @@ Nobody has confirmed these:
 - The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter.
 - The details of [promoting an idea](ideas.md#promoting-an-idea): what is copied, that the idea then goes to Used, where the link shows and how it is saved. The owner decided that an idea can be promoted into a scene or a tag from its right-click menu, that it keeps the link, and that other targets may follow.
 - How links between ideas are made, changed and shown, and what merging, parking and deleting do to them. The owner decided that ideas can be linked, that links can have labels, and that a label's meaning can be explained.
+- That changing the [kind of story](story-model.md#kind-of-story) leaves the author's own words alone, and that a story without one uses the words of a novel.
 - How icons, descriptions and strengths are saved, and where a strength can be changed.
 - [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes, Tags and Ideas.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
