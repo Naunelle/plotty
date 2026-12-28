@@ -118,9 +118,18 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
     return this.host.with({ cards: this.withoutLinks() });
   }
 
-  /** Takes away every thread, with its links and notes. */
+  /** Takes away every thread, with all that is kept by its name. Passage notes stay, without a thread. */
   clear(): Self {
-    return this.host.with({ cards: this.withoutLinks(), threads: [], threadNotes: {} });
+    const { threads } = this.data;
+    return this.host.with({
+      ...this.records(() => ({})),
+      threads: [],
+      cards: threads.reduce(
+        (cards, name) =>
+          changeScenes(cards, ({ passageNotes }) => passageNotes.moveThread(name, "")),
+        this.withoutLinks(),
+      ),
+    });
   }
 
   private withoutLinks(): Card[] {

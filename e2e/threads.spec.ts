@@ -419,8 +419,14 @@ test("every thread is cleared, and the scenes stay", async ({ page }) => {
   const { md } = await exported(page);
   expect(md.match(/^### Scene/gm)).toHaveLength(5);
   expect(md).not.toMatch(/Thread \|/);
-  await button(page, /Undo/).click();
-  await expectShape(page, START);
+  // A thread made later with the same name starts afresh.
+  await button(view(page), "+ New thread").click();
+  await page.keyboard.type("Letter");
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("Resolved: Letter")).not.toBeChecked();
+  await apart(page);
+  await open(page, "Letter");
+  await expect(button(thread(page), "Violet")).toHaveAttribute("aria-pressed", "false");
 });
 
 test("threads are kept in the file, and one change changes nothing else", async ({ page }) => {

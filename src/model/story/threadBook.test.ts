@@ -390,8 +390,15 @@ test("clearLinks takes the scenes out of every thread, and keeps the rest", () =
   expect(next.cards[1]).toBe(story.cards[1]);
 });
 
-test("clear takes the threads away too, with their notes", () => {
+test("clear takes the threads away too, with all that belongs to their names", () => {
   const next = new Story(story).threads.clear().data;
-  expect(next).toMatchObject({ threads: [], threadNotes: {} });
+  expect(next).toMatchObject({
+    threads: [],
+    threadNotes: {},
+    threadColors: {},
+    threadLanes: {},
+    threadResolved: {},
+  });
   expect(next.cards[0].tags).toEqual([{ id: "m", type: "Mood", note: "Tide" }]);
+  expect(next.cards[0].critique?.map((n) => n.thread)).toEqual(["", ""]);
 });
