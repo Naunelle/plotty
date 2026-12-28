@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Card } from "../../model/types.ts";
 import { stepFrom, togglePins } from "../../model/wheel.ts";
+import { isDialogOpen } from "../../ui/isDialogOpen.ts";
 import { isTyping } from "../../ui/isTyping.ts";
 import type { SceneSelection } from "../scenes/useSceneSelection.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
@@ -41,7 +42,7 @@ export function useWheelKeys(placed: Card[], scenes: SceneSelection) {
   // listeners, and one replaced during its own phase is skipped. So this one uses the earlier phase.
   useEffect(() => {
     const closeOnEscape = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || isTyping(e.target)) return;
+      if (e.key !== "Escape" || isTyping(e.target) || isDialogOpen()) return;
       setPinned([]);
       hover(null);
     };
@@ -52,7 +53,7 @@ export function useWheelKeys(placed: Card[], scenes: SceneSelection) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      if (e.defaultPrevented) return;
+      if (e.defaultPrevented || isDialogOpen()) return;
       if (e.target instanceof Element && e.target.closest(HAS_OWN_KEYS)) return;
       const chosen = scenes.chosen.map((c) => c.id);
       const act = new Map<string, () => void>([

@@ -108,3 +108,20 @@ test("the list is narrowed by kind, chapter and tag, and put in another order", 
   await order.selectOption("Story order");
   await expect(notes(page).first()).toContainText("Too soon?");
 });
+
+test("keys pressed in the list don't reach the scenes selected behind it", async ({ page }) => {
+  await importStory(page, "story.md", cardsToMarkdown(story));
+  await page.getByRole("button", { name: "Scenes", exact: true }).click();
+  const selected = page.locator('[data-scene][data-selected="true"]');
+  await page.getByRole("button", { name: "Select Alpha" }).press("Space");
+  await expect(selected).toHaveCount(1);
+  await open(page);
+  await dialog(page).getByRole("button", { name: "Close" }).focus();
+  await page.keyboard.press("Delete");
+  await page.keyboard.press("u");
+  await page.keyboard.press("Escape");
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(selected).toHaveCount(1);
+  await expect(page.locator('[data-scene="a"]')).toHaveCount(1);
+  await expect(page.getByText("✓ Exported")).toBeVisible();
+});

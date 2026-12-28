@@ -3,6 +3,7 @@ import { clickSelection, type ClickKeys } from "../../model/selection.ts";
 import type { Card } from "../../model/types.ts";
 import { useProject } from "../../state/useProject.ts";
 import type { MenuItem, MenuPlace } from "../../ui/ContextMenu.tsx";
+import { isDialogOpen } from "../../ui/isDialogOpen.ts";
 import { isTyping } from "../../ui/isTyping.ts";
 import { onLongPress } from "../../ui/onLongPress.ts";
 import { useWorkspace } from "../workspace/workspace.ts";
@@ -28,7 +29,7 @@ export function useSceneSelection(ordered: Card[]) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (isTyping(e.target) || e.defaultPrevented || !ids.length) return;
+      if (isTyping(e.target) || isDialogOpen() || e.defaultPrevented || !ids.length) return;
       const hasMod = e.metaKey || e.ctrlKey;
       const isOnButton = e.target instanceof Element && e.target.closest(ANSWERS_ENTER);
       const act = new Map<string, () => void>([
