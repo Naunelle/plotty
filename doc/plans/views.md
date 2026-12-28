@@ -92,9 +92,11 @@ Line numbers are for `prototype/story-shape.html`, which never changes. Some lin
 - **Opening things:** `sceneWindow.open(id)`, `colours.show("scene", id)`, and `scenesLayout.showInDetail(id, groupKey)`, which scrolls to a scene and rings it.
 - **Scene parts:** the fields in `src/features/scene-fields`, `SceneTags` and `TagFilterBar` in `tags`, `StampBadges` and `StampMenu` in `stamps`.
 - **Choosing and dragging scenes:** `useSceneSelection`, `useSceneDrag` and `InsertPoint` in `src/features/scenes`. Move them to a shared folder when a second view needs them.
+- **Threads:** `story.threads.all()` gives each `Thread` with its scenes in order. `useThreadColours()` gives their colours, and `ThreadWindow` in `src/features/thread-window` edits one thread.
+- **A view that always shows the whole story:** `WholeBookNote` in `src/features/chapters` says so when some chapters are chosen.
 - **Rich text:** in `src/editor`, `usePage`, `Page` and `PageToolbar` for a scene's text (Tiptap), and `RichField` for notes. Everything that uses `execCommand` is in `commands.ts` there. `toolsFor` gives the toolbar and Colours the same tools for both. A new field needs `richTextProps`, so that Colours can find it.
 - **Dragging:** `useDragged` and `useDropPlace` in `src/features/book` use Pragmatic drag and drop. Move them to a shared folder when a second view needs them. `MoveButton` there gives the same moves to the keyboard and to touch.
-- **Small windows:** `useCorner` for a window that only moves, `useDrag` and `windowBox.ts` for one that is resized too. Add the window to [Windows.tsx](../../src/features/workspace/Windows.tsx).
+- **Small windows:** `useCorner` for a window that only moves, `useDrag` and `windowBox.ts` for one that is resized too. Add the window to [Windows.tsx](../../src/features/workspace/Windows.tsx), or put it in a `Layer` if only one view opens it.
 - **A view with columns that scroll by themselves:** put `data-fill-window` on it, and the page stays as tall as the window. What sticks below the page's header uses `--header-height`.
 - **Looks:** the CSS variables in [theme.css](../../src/theme/theme.css). `useLook().shown(colour)` gives the version to show of a colour that the writer chose.
 - **Test stories:** `card()`, `emptyStory`, `fullStory` (uses every field and section) and `randomStory(seed)` in [stories.ts](../../src/testing/stories.ts).
@@ -164,3 +166,8 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - Kept as it was: deleting a scene doesn't change the Start and End roles of the other scenes.
 - Details of scenes on the wheel are in a pile beside it, not next to each scene. Titles on the outer track are straight, not curved.
 - On the wheel, the arrow keys move the keyboard focus with the selection, and Return opens the scene in focus. A scene without a title says "Untitled".
+- Opening Threads doesn't change the story. The prototype gave every thread its row in the file as soon as it was opened. Here that happens when a thread is added.
+- In Web, scenes follow the order of the story also after chapters have moved, and the label of a dot where threads meet gives the scene's place in each of them.
+- A tag filter dims scenes in Threads too, and says that it is on.
+- A thread's window also opens from the ✎ button in the list, and with Return on the thread's name in a row or in Web. A name that is taken is refused with a message in the window or dialog.
+- "Clear Threads…" says that Undo brings threads back. Clearing hubs and links also clears the threads' colours, rows and resolved marks, and notes on passages no longer name a thread.

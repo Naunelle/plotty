@@ -23,17 +23,17 @@
 | Threads on the wheel  | 5        | 0       |
 | Wheels by chapter     | 4        | 0       |
 | Matching on the wheel | 1        | 0       |
-| Threads panel         | 12       | 0       |
+| Threads panel         | 12       | 10      |
 | Set up                | 9        | 0       |
 | Tips                  | 2        | 0       |
 | Book                  | 13       | 10      |
-| Threads               | 10       | 0       |
+| Threads               | 10       | 8       |
 | Tags                  | 20       | 0       |
 | Count                 | 12       | 0       |
 | Staves                | 14       | 0       |
 | Ideas                 | 19       | 0       |
 | Sketch panel          | 9        | 0       |
-| **Total**             | **322**  | **180** |
+| **Total**             | **322**  | **198** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -1079,37 +1079,48 @@ The list beside the wheel, and the window for editing one thread, shared with Th
 - [ ] **TP-2 Mark a thread as resolved**
   - Tick Resolved: it moves to the resolved list everywhere, and is saved in the story. [browser test]
   - _Built from:_ `setResolved`; `ThreadBook`.
-- [ ] **TP-3 Rename a thread**
+  - _Checked:_ 0.1.84, in Threads and the thread window. Not checked in the Wheel's panel, which isn't built yet.
+- [x] **TP-3 Rename a thread**
   - Type a new name and press Return: its scenes, notes and colour keep up. [browser test]
   - Use a name that is taken: it is refused with a message. [browser test]
   - _Built from:_ `threadRename`; `ThreadBook`.
-- [ ] **TP-4 Colour a thread**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-4 Colour a thread**
   - Choose a colour: it changes everywhere. "Reset to auto" takes it back. [browser test]
   - _Built from:_ `ThreadEditPopup`; `ThreadBook`.
-- [ ] **TP-5 Add a scene to a thread from its window**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-5 Add a scene to a thread from its window**
   - Choose a scene and press "+ Add scene": it joins, and Start, Step and End settle. Scenes already in it aren't offered. [browser test]
   - _Built from:_ `threadAddRole`; `ThreadBook`.
-- [ ] **TP-6 Make a new scene for a thread**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-6 Make a new scene for a thread**
   - Press "+ New unplaced card", type a title and press Return: it is made in the last chapter and joins the thread. [browser test]
   - _Built from:_ `threadNewCard`; `ThreadBook`.
-- [ ] **TP-7 Take a scene out of a thread from its window**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-7 Take a scene out of a thread from its window**
   - Press × on it: it leaves the thread, and the scene stays. [browser test]
   - _Built from:_ `ThreadEditPopup`; `ThreadBook`.
-- [ ] **TP-8 Write notes on a thread**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-8 Write notes on a thread**
   - Type notes, export and import: they come back. [browser test]
   - _Built from:_ `ThreadEditPopup`; codec `ThreadNotes`.
-- [ ] **TP-9 Read a thread's scenes in a row**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-9 Read a thread's scenes in a row**
   - Press "Show scene text", or click scenes in the window: their texts open in the scene text panel. [browser test]
   - _Built from:_ `showSharedScenes`; scene text panel.
-- [ ] **TP-10 Switch to another thread**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-10 Switch to another thread**
   - Choose one from the menu at the top: the window shows it without closing. [browser test]
   - _Built from:_ `ThreadEditPopup`.
-- [ ] **TP-11 Delete a thread**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-11 Delete a thread**
   - Press Delete twice: it leaves every scene, and the scenes stay. [browser test]
   - _Built from:_ `threadDelete`; `ThreadBook`.
-- [ ] **TP-12 Move the thread window**
+  - _Checked:_ 0.1.84, from Threads.
+- [x] **TP-12 Move the thread window**
   - Drag it: it stays in reach, and its place is remembered on this device. [browser test]
   - _Built from:_ `ThreadEditPopup`; setting `threadwinpos`.
+  - _Checked:_ 0.1.84, from Threads.
 
 ### Set up
 
@@ -1220,42 +1231,52 @@ The book's outline: parts, and the chapters in them.
 
 Every thread in the story, as rows (Swimlanes) or as lines that meet (Web).
 
-- [ ] **TH-1 See threads as rows**
+- [x] **TH-1 See threads as rows**
   - Open Threads: each has a row of its scenes in story order, called Start, Step 1, Step 2 and End. [browser test]
   - Have a thread with no scenes: it says "No links yet". Have no threads: it says how to begin. [browser test]
   - Choose a chapter in the chapter bar: the whole story still shows, and it says so (D-9). [browser test]
   - _Built from:_ `ThreadLibraryView`; a `Thread` class, `ThreadBook`.
+  - _Checked:_ 0.1.84.
 - [ ] **TH-2 See where threads meet**
   - Choose Web: each thread is a line, and scenes in more than one are larger grey dots where lines meet. [both]
   - Reorder chapters: scenes in Web follow story order (D-14). [browser test]
   - Hover a dot: its place in the thread and its title show. [browser test]
   - _Built from:_ `ThreadLibraryView`; `SceneOrder`.
-- [ ] **TH-3 Open a scene from a thread**
+  - _Checked:_ 0.1.84, by the browser tests. Not tried by hand yet.
+- [x] **TH-3 Open a scene from a thread**
   - Click a scene in either layout: its editor opens. [browser test]
   - _Built from:_ `CardEditModal`.
-- [ ] **TH-4 Pick out one thread**
+  - _Checked:_ 0.1.84.
+- [x] **TH-4 Pick out one thread**
   - Click it in the list: the others fade. Click it again or press "Clear filters": they come back. [browser test]
   - _Built from:_ `ThreadLibraryView`.
-- [ ] **TH-5 Add a thread**
+  - _Checked:_ 0.1.84.
+- [x] **TH-5 Add a thread**
   - Press "+ New thread", type a name and press Return: it is added. A name that is taken is refused with a message. [browser test]
   - _Built from:_ `ThreadLibraryView`; `ThreadBook`.
-- [ ] **TH-6 Edit a thread**
+  - _Checked:_ 0.1.84.
+- [x] **TH-6 Edit a thread**
   - Double-click it anywhere: its window opens, with everything listed under Threads panel. [browser test]
   - Do it in Web: the window says to switch to Swimlanes to change links. [browser test]
   - _Built from:_ `ThreadEditPopup`; `ThreadBook`.
+  - _Checked:_ 0.1.84.
 - [ ] **TH-7 Mark a thread as resolved in the library**
   - Tick it: it turns grey here, and moves to Resolved in the Wheel's panel. [browser test]
   - _Built from:_ `setResolved`; `ThreadBook`.
-- [ ] **TH-8 Clear the links of every thread**
+  - _Checked:_ 0.1.84, in this view and the thread window. Not checked in the Wheel's panel, which isn't built yet.
+- [x] **TH-8 Clear the links of every thread**
   - Choose "Clear Threads…", then "Clear links only": scenes leave their threads, and the names stay. [browser test]
   - Read the dialog: it says that Undo brings them back, and Undo does (D-14). [browser test]
   - _Built from:_ `doClearThreads`; `ThreadBook`.
-- [ ] **TH-9 Clear every thread**
+  - _Checked:_ 0.1.84.
+- [x] **TH-9 Clear every thread**
   - Choose "Clear hubs & links": the threads go too, with their notes, colours and resolved marks. [browser test]
   - _Built from:_ `doClearThreads`; `ThreadBook`.
-- [ ] **TH-10 Keep threads in the story file**
+  - _Checked:_ 0.1.84.
+- [x] **TH-10 Keep threads in the story file**
   - Export and import: threads, their links, notes, colours, rows and resolved marks come back. [browser test]
   - _Built from:_ codecs `Threads`, `ThreadNotes`, `ThreadColors`, `ThreadLanes`, `ThreadResolved`.
+  - _Checked:_ 0.1.84.
 
 ## Tags
 

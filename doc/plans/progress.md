@@ -14,10 +14,12 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
   - **Chapter:** title
   - **Part:** name, chapters
   - **Tag:** names
+  - **Thread:** scenes in order, each called Start, Step or End
 - The store for the open story: undo and redo, its file, and autosave
 - App frame: view tabs, title, import and export, start over, autosave settings and recovery, chapters and parts, word meter, help, and the paper and neon looks, with browser tests
 - **Scenes view**, live: Overview, and Detail as cards or a list, with browser tests that also compare its exports with the prototype's
 - **Book view**, live since 0.1.70: the outline of parts and chapters, with dragging, keys and menus, and browser tests that also compare its export with the prototype's
+- **Threads view**, live since 0.1.80: Swimlanes and Web, adding and clearing threads, and the window for one thread, with browser tests that also compare its exports with the prototype's
 - Shared panels, for every view: scene fields, Edit scene window, Colours window, Stamps window, tags on a scene, tag filter, Clear filters, context menu, small rich note field
 - A version number that goes up with every published build, shown in the bottom right corner of the page
 
@@ -29,8 +31,8 @@ In progress: Wheel. Its first group is done, and what comes next is under "Wheel
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
-1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Threads, Tags, Count, Staves, Ideas
-2. Classes that come with the view that needs their behaviour: Thread with Threads, Idea with Ideas
+1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Tags, Count, Staves, Ideas
+2. Classes that come with the view that needs their behaviour: Idea with Ideas
 
 ## Ready for Wheel
 
@@ -45,6 +47,12 @@ The first group is live: seeing, selecting and opening scenes, with their detail
 
 - **Next, in the order of the [prompt](../prompts/2026-12-28_001_wheel.md):** changing the story on the wheel (dragging, the track's "+", the message after deleting, turning by swipe or twist), then the hub, threads, wheels by chapter, and Set up with tips.
 - **Drag grips** come with dragging, so that nothing looks draggable before it is.
+
+- **The window for one thread** is ready in `src/features/thread-window`, shared with Threads. `ThreadWindow` takes the thread's name and how to list its scenes: `EditableScenes` or `ReadableScenes`. The panel beside the wheel is still to be built.
+
+## Threads is built
+
+What is left is trying Web by hand, and checking that a resolved thread moves to Resolved in the Wheel's panel when that is built, as noted in [acceptance.md](acceptance.md). `threadWeb.ts` places the lines and dots of Web, and `ThreadBook` has every change to threads.
 
 ## Text is built
 
