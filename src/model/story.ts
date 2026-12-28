@@ -8,6 +8,7 @@ import {
   UNASSIGNED_COLOR,
 } from "./colours.ts";
 import { Entity } from "./entity.ts";
+import { BookOutline } from "./story/bookOutline.ts";
 import { ChapterList } from "./story/chapterList.ts";
 import { ManuscriptImport } from "./story/manuscriptImport.ts";
 import { PartList } from "./story/partList.ts";
@@ -39,6 +40,7 @@ export class Story extends Entity<StoryState> {
   });
   readonly chapters = new ChapterList<Story>(this, { firstScenes: freshDefaultCards });
   readonly parts = new PartList<Story>(this);
+  readonly outline = new BookOutline<Story>(this, { partName: (n) => `Part ${n}` });
   readonly starters = new StarterScenes<Story>(this);
   readonly tags = new TagLibrary<Story>(this, { colours: TAG_COLOURS });
   readonly tagLinks = new TagLinks<Story>(this);
