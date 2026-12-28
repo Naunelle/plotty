@@ -27,7 +27,7 @@ Some shapes to know:
 
 - **The genie of the ring** matters for a while, and then is never heard of again. Nothing says what became of him.
 - **A mentor** often dies early, and the death normally triggers further adventure. The line may stop early, and that is as it should be. It may also begin again much later, when the mentor returns.
-- **Chekhov's gun** has no arc as a character has. It is introduced passively. As time goes on, the audience may be reminded that it is there. Then the foreshadowing pays off in a pivotal scene. Its [strength](story-model.md#linking-a-tag-to-a-scene) shows this, from zero at first to high at the end. [Staves](staves.md#an-example) draws it.
+- **Chekhov's gun** has no arc as a character has. It is introduced passively. As time goes on, the audience may be reminded that it is there. Then the foreshadowing pays off in a pivotal scene. Its [strength](story-model.md#linking-a-tag-to-a-scene) shows this, from zero at first to high at the end. [Staves](staves.md#examples) draws it.
 
 A gun that is shown and never fires does get a [warning](story-model.md#a-gun-that-never-fires). Judging other loose ends is an idea for [later](open-questions.md#later-ideas).
 
