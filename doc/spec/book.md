@@ -33,7 +33,7 @@ While something is dragged, the place where it would land is marked.
 - Dropping something on itself changes nothing.
 - Each drop is one step of Undo.
 
-Everything that can be dragged can also be done from the keyboard, with the same results: with a chapter or a band focused, `Cmd`+arrow keys move it earlier or later, and a menu offers each part, a new part and no part. This is new: in the original, only a mouse works.
+Everything that can be dragged can also be done from the keyboard, with the same results: with a chapter or a band focused, `Cmd`+arrow keys move it earlier or later, and a menu offers each part, a new part and no part.
 
 ## Parts
 

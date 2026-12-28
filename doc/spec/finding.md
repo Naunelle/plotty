@@ -79,8 +79,6 @@ It always covers the whole story, whichever chapters show. It has two modes, "Te
 | Chapter, part & book notes | The rest of the Jotter                                                            |
 | Ideas                      | Their words                                                                       |
 
-The last three are new. The original leaves them out.
-
 Moving through the matches, which are in story order, place by place within a scene, and then the names and everything else:
 
 - "Find next" or `Return` goes to the next match, "‹" or `Shift`+`Return` to the one before. They go round at the ends.
@@ -109,7 +107,7 @@ When two threads become one:
 
 Replaces the names of one tag, such as when a character gets a new name.
 
-1. **"Choose a tag…"** lists every tag with its type.
+1. **"Choose a tag…"** lists every tag with its kind.
 2. Its name and other names are listed and ticked, with the number of matches for each. Names that another tag also has, or that are references, can't be chosen: "Left alone (shared with another tag or a reference): Ann".
 3. **"Replace with"**, and the options "Scene text" (on), "Scene summaries" (off), "Only scenes tagged with it" (off) and "Rename the tag too" (off).
 4. **"Replace all (12)"**. One Undo reverts it.

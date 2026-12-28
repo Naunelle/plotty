@@ -107,7 +107,7 @@ What the thread of a note does to the scene is in [Story model](story-model.md#l
 
 **A thread without a passage,** for a scene that is in a thread no note names: its name with Start, Step or End, and "Linked from the Wheel. No passage marked yet.", a field "Comment on this thread link...", and "Mark selected passage". That makes a note for the selected words, with this thread and the comment. The comment moves from the link to the note.
 
-**A tag note** shows the tag's name and type, its passage or "Tagged for the whole scene.", with "Edit" or "Add name", a field "Comment on this tag...", and "×" to untag the scene. An empty passage means the whole scene.
+**A tag note** shows the tag's icon, name and kind, its strength in this scene, which can be changed, its passage or "Tagged for the whole scene.", with "Edit" or "Add name", a field "Comment on this tag...", and "×" to untag the scene. An empty passage means the whole scene.
 
 Clicking a highlight selects its note and scrolls it into view. Clicking a note selects it and scrolls its passage into view.
 
@@ -133,7 +133,7 @@ When words inside a highlight are edited, the note keeps the passage as it was w
 
 - Up to 8 tags show that aren't on the scene and whose name or other name contains what is typed. Clicking one links it.
 - `Return` links the tag that has exactly that name or other name. If there is none, it makes a new tag. `Escape` cancels.
-- For a new name there is also a field "Type for the new tag (optional)", which suggests Character, Place, Object and the types in use, and a button "+ New tag “name”".
+- For a new name there is also a field "Kind of the new tag (optional)", which suggests the kinds in [Story model](story-model.md#what-a-tag-has) and those in use, and a button "+ New tag “name”".
 - With no tags it says "No tags yet. Type a name to make one."
 
 ### Detect tags

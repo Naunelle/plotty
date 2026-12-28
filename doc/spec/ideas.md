@@ -64,7 +64,7 @@ The column has "+ New unplaced scene, drop an idea here", and below it the story
 
 A sketch isn't copied, but stays with the used idea.
 
-The same can be done without dragging, through a menu on the card with "New scene", "Add to scene…" and "Park". This is new: in the original, only a mouse or a finger works.
+The same can be done without dragging, through a menu on the card with "New scene", "Add to scene…" and "Park".
 
 ## Sketch panel
 

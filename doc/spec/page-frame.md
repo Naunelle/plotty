@@ -65,8 +65,6 @@ Reads a story file and puts it in place of the story.
 
 "Cancel" and "Start Over" close it. A new story shows all its chapters. The first time the app is opened it shows the starter scenes.
 
-The original says "This can't be undone", which is wrong.
-
 ### State of saving
 
 Beside the title:

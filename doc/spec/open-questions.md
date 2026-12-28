@@ -1,8 +1,31 @@
-# Sources and differences
+# Open questions
 
-The other pages describe the original app. This page says where they differ from it, and what was inferred. What the owner wants to change is in [Wanted changes](wanted-changes.md). The only open questions are about the [new design for tags](tag-design.md#still-open).
+What is still to be decided, what was inferred, and how this differs from the prototype.
 
-## Faults that this specification corrects
+## Still open
+
+Nobody has decided these. Ask the owner before building the parts that depend on them.
+
+1. **Threads.** If a thread is a kind of tag, what happens to its Start, Step and End, to being resolved, and to the Threads view? Setup and payoff are kinds of tag, while a thread's Start and End are saved as `setup` and `payoff`. Are they the same idea?
+2. **The range of strengths.** How high and how low can one go, and in what steps? The intensity of a thread goes from 1 to 5 in halves.
+3. **Thread intensities in older files.** A thread's link without an intensity is drawn at 3, but a tag's link has a strength of 1. If threads become tags, which one holds?
+4. **Kinds.** Must every tag have one? Can the author add kinds? Can a kind carry more than its name, as a "kind of a kind"?
+5. **The warning about a tag that never matters.** Where does it show? Does a later strength below zero count as mattering? Can the author dismiss it?
+6. **Staves.** How is the choice of tags made? How are zero and strengths below it drawn, and do they have a sound? Does the overall energy add up tags too?
+7. **Tagging from the text.** Tags found in the text get a strength of 1. Is that right for a name that is only mentioned?
+8. **Old labels.** Some older files have labels made of a kind, a character and a direction, up or down, such as an emotion of one character that goes down. They are [kept](story-file.md#old-data) but not shown. Should they become tags with a strength above or below zero?
+9. **Following a tag.** Does it work in every view, or is it a view of its own? Can several tags be followed at once?
+
+## Differences from the prototype
+
+The owner asked for these:
+
+- **Tags** have an icon, a description, and a strength in each scene. There is a warning for what never matters, Staves plots any tags, and one tag can be followed. In the prototype a tag was only on a scene or not.
+- **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
+- **Start and End of a thread** always follow the order of the story. In the prototype they could end up the wrong way round.
+- **Unplaced scenes** have a column of their own in Overview. In the prototype they were in a part of each chapter's column.
+
+### Faults that aren't repeated
 
 - Start Over and Clear Threads said that they couldn't be undone. They can.
 - Tag notes didn't work with several scenes open in Text.
@@ -10,11 +33,11 @@ The other pages describe the original app. This page says where they differ from
 - Ideas could end up out of reach in a narrower window.
 - Neon changed fonts and some borders.
 
-## Smaller differences
+### Smaller differences
 
-Here the original does something surprising, and these pages describe a safer or clearer behaviour. The owner hasn't confirmed them one by one.
+Here the prototype does something surprising, and this specification has a safer or clearer behaviour. The owner hasn't confirmed them one by one.
 
-| Subject                                       | In the original                             | On these pages                                 |
+| Subject                                       | In the prototype                            | Here                                           |
 | --------------------------------------------- | ------------------------------------------- | ---------------------------------------------- |
 | Keys for scenes while typing                  | They sometimes delete scenes                | They never work while typing                   |
 | The `Delete` key                              | Deletes without a word                      | Deletes, with a message and Undo               |
@@ -41,10 +64,13 @@ These were added, because everything must work without a mouse:
 
 Nobody has confirmed these:
 
+- How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how dragging and splitting work, how places are saved, and that wheels [by chapter](wheel.md#by-chapter) are evenly spread. The owner decided that a story starts with the standard beats, that beats can be split and inserted, that they needn't line up after one is deleted, that the author decides where each goes, and that one circle is the entire book.
+- The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter.
+- How icons, descriptions and strengths are saved, and where a strength can be changed.
 - [Why each view is there](how-views-relate.md#why-each-one-is-there), except for the Wheel, Staves, Scenes and Tags.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
 - That `Escape` closes one thing at a time.
-- How to show story colours in [Neon](appearance.md#story-colours-in-neon). The original has a rule for changing any colour, which isn't repeated here.
+- How to show story colours in [Neon](appearance.md#story-colours-in-neon). The prototype has a rule for changing any colour, which isn't repeated here.
 
 ## Kept but without a use
 

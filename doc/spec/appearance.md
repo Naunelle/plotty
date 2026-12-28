@@ -6,7 +6,7 @@ Two looks, and the palettes of colours that writers can choose from.
 
 **Paper** is light and calm: warm greys, white pages, ruled paper for writing, and a yellow notepad for the Jotter. **Neon** is dark, with glowing lines in bright colours, like signs and old screens.
 
-A look changes only colours and effects, such as shadows and glows. Sizes, spacing, border widths and fonts are the same in both, so that nothing moves when the look changes. The original also changes fonts and some borders in Neon. Don't.
+A look changes only colours and effects, such as shadows and glows. Sizes, spacing, border widths and fonts are the same in both, so that nothing moves when the look changes.
 
 The choice is remembered on this device. It never changes the story: colours are saved as they were chosen, whichever look is on.
 

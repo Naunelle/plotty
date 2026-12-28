@@ -12,7 +12,7 @@ Many models of stories are circles: the story leaves a familiar place, goes thro
 - Life and death, and order and chaos, are pairs that are often read into that circle. Ignorance and enlightenment seem to be the app's own.
 - Other models are cycles too, such as Maureen Murdock's [heroine's journey](https://en.wikipedia.org/wiki/Heroine%27s_journey) and Northrop Frye's four kinds of story, which follow the seasons.
 
-The wheel stands for the arc of the story, and one circle represents the entire book. A writer can see where each scene falls in the arc. The words in the hub can be changed, to follow another model.
+The wheel stands for the arc of the story, and one circle represents the entire book. An author can put a beat in any part of it, because the parts of a story may be added in any order. The words in the hub can be changed, to follow another model.
 
 ## Parts of the wheel
 
@@ -31,17 +31,15 @@ With no scenes, the wheel still draws, with its hub and an empty ring and track.
 
 ## Where scenes go
 
-The ring has eight **sections** of 45°, starting at the top. Two sections make a **quarter**.
+**Each placed scene keeps the place on the circle that the author gave it.** Nothing is spread out again when scenes are added, moved or deleted. An empty stretch shows where the story isn't written yet. The details of how places are given are in [Story model](story-model.md#places-on-the-wheel).
 
-- The placed scenes that show, in story order, are dealt over the eight sections as evenly as possible. With _n_ scenes, each section gets _n_ divided by 8, rounded down. The first sections get one more each, until the remainder is used up. Scenes stay in order: the first section gets the first scenes, and so on.
-- Scenes in one section share it equally. A margin of 1.5° is left at the start of the first section and at the end of the last, so that the start of the story can be seen.
-- Section 1 and 2 are quarter 1, 3 and 4 are quarter 2, and so on.
+The ring has eight **sections** of 45°, starting at the top, one for each stage in the hub. Two sections make a **quarter**. A scene is in the section where the middle of its wedge is. Scenes needn't line up with the sections. After a beat is deleted or moved they often won't.
 
-So adding, moving or deleting a scene moves others round the ring. The owner wants this to [change](wanted-changes.md#a-beat-stays-where-the-author-puts-it).
+A new story starts with the seven starter scenes, one in each of the first seven sections. The eighth is empty. From there the author splits beats, inserts others, and moves them round the circle.
 
-Example: with 10 scenes, sections 1 and 2 hold two scenes each and the others one. Scenes 1 to 4 are in quarter 1, 5 and 6 in quarter 2, 7 and 8 in quarter 3, and 9 and 10 in quarter 4.
+A margin of 1.5° at the top is left free when drawing, so that the start of the story can be seen.
 
-A wedge has the scene's own colour, or else the automatic colour from its place in its chapter, as in [Story model](story-model.md#quarters). With several chapters on the wheel, the four colours repeat for each chapter. They say nothing about the quarters of the wheel.
+A wedge has the scene's own colour, or else the automatic colour from its order in its chapter, as in [Story model](story-model.md#quarters). The colours say nothing about the quarters of the wheel.
 
 An unplaced scene sits on the track at its own saved angle. One without a saved angle takes the next free slot from the top: slots are 14° wide, or 340° divided by the number of unplaced scenes if that is less. The scene in slot _i_, counting from 0, has its middle at -90° plus the width times (_i_ + 0.5).
 
@@ -82,21 +80,27 @@ Hovering a scene shows a dark pop-up near the pointer with:
 - `Right` and `Left` select the next or previous placed scene, and stop at the ends. With none selected, `Right` starts at the first and `Left` at the last.
 - `Escape` closes the pinned pop-ups and clears the selection. So does a click on empty space.
 - Double-click, or `Return` with one scene selected, opens Edit scene.
-- Right-click, or press and hold, opens the [scene menu](shared-windows.md#scene-menu) with Open, Unplace and Delete.
+- Right-click, or press and hold, opens the [scene menu](shared-windows.md#scene-menu) with Open, Split, Unplace and Delete. Split is there for one placed scene.
 - `Delete` removes the selected scenes, and a message offers Undo.
-- `Cmd`+`Left` or `Right` moves the selected scenes one place in the story.
+- `Cmd`+`Left` or `Right` moves the selected scenes one place in the story. They trade places on the circle with the scenes they pass.
 
 ## Dragging scenes
 
 A drag begins after 6 pixels. Less than that is a click.
 
-- **From the track onto the ring:** a line shows the nearest boundary between two wedges. Dropping there places the scene at that point. It takes the chapter of the scene before it, or of the scene after it when it becomes the first.
+- **Onto an empty stretch of the ring,** from the track or from elsewhere on the ring: the scene goes there, with its middle at the pointer, moved as far as needed to fit. It keeps the width it had, or takes 45° if it comes from the track, and is made narrower if the stretch is too small.
+- **Onto another scene's wedge:** that wedge is split in two halves. The dragged scene takes the half under the pointer, and the other scene keeps the other half.
+- While dragging, the wedge it would get is shown, and the dragged scene's old place counts as empty.
+- The scene then comes after the one before it on the circle, in the story too, and takes its chapter. When it becomes the first, it takes the chapter of the scene after it.
 - **From the ring outwards onto the track:** the scene becomes unplaced and stays at the angle where it was dropped. It keeps its chapter.
 - **Along the track:** the scene moves to that angle, which is saved in the story.
-- Dropping a scene from the ring back on the ring changes nothing. New order comes from the keys.
+- With the keys, `Alt`+`Left` or `Right` moves the selected scene by 5° within the empty stretch around it.
 - Dropping in the hub counts as the ring if it is no more than 10 units inside it. Further in, nothing changes.
 
 ## Adding a scene
+
+- **Insert:** hovering an empty stretch of the ring shows "+". Clicking adds a placed "New Card" there, by the same rules as dropping one.
+- **Split:** "Split" in the menu of a placed scene halves its wedge and puts a placed "New Card" in the second half, in the same chapter.
 
 Hovering an empty place on the track shows "+" there. Clicking adds an unplaced "New Card" at that angle. It belongs to the first of the chosen chapters. When every chapter shows, it belongs to the chapter of the last scene in the story's list.
 
@@ -142,13 +146,14 @@ In Threads mode, a list of threads stands beside the wheel. It has the threads t
 
 ## By chapter
 
-A smaller wheel for each chapter that shows, with that chapter's scenes only. The ring goes from 95 to 230 units and the track from 240 to 276. There is no hub and no Threads mode.
+A way of looking at one chapter's scenes at a time. The circle of the book stays the one that counts. There is a smaller wheel for each chapter that shows, with that chapter's scenes only. The ring goes from 95 to 230 units and the track from 240 to 276. There is no hub and no Threads mode.
 
 - Above each wheel: the chapter's title, a "Jotter" button, the number of scenes, and its own Rotate and Reset. Turning one doesn't turn the others.
 - Double-clicking the title renames the chapter. `Return` or leaving the field saves, and `Escape` cancels. An empty title is ignored.
 - "Jotter" opens the Jotter on that chapter. "●" before the word means that the chapter has notes.
 - "Wrap" puts the wheels in rows. "Continuum" puts them in one line that scrolls sideways.
-- The scenes of a chapter are dealt over eight sections as on the big wheel.
+- These wheels don't use the places on the big wheel. They spread the scenes of a chapter evenly, as in [Story model](story-model.md#even-spread).
+- Dropping a scene from the track goes to the nearest boundary between two wedges, and places it there in the story. A drag from ring to ring changes nothing here.
 - Keys act only on the wheel where scenes were last selected.
 
 ## Matching on the wheel
@@ -157,7 +162,7 @@ Used during a [manuscript import](import.md#matching-on-the-wheel), to give sect
 
 ## Filters and chapters
 
-- Only scenes of the chosen chapters are on the wheel, spread over the whole ring.
+- Only scenes of the chosen chapters are on the wheel, each at its own place. Places of other scenes show as faint outlines without a title, so that they don't look empty.
 - Scenes that a filter leaves out fade to 15%.
 
 ## Place and size
@@ -173,8 +178,12 @@ The width of the wheel is at most 1100 pixels and at least 300 at 100%, and neve
 
 ## Checks
 
-- With 10 placed scenes, the wedges are spread 2, 2, 1, 1, 1, 1, 1, 1.
+- A file without places and with 10 placed scenes opens with the wedges spread 2, 2, 1, 1, 1, 1, 1, 1.
 - Dropping a track scene between scenes of chapters 1 and 2 puts it in chapter 1.
 - After export and import, unplaced scenes are at the same angles.
 - Turning the wheel by any angle leaves no label upside down.
 - Pressing `Delete` while typing anywhere removes no scene.
+- In a new story, deleting Climax leaves an empty stretch in the fourth section, and no other wedge moves. Undo brings it back to the same place.
+- Splitting Beginning gives two wedges of 22.5° in the first section, and no other wedge moves.
+- Dragging Resolution to the empty eighth section moves only that wedge.
+- After saving and opening the file, every wedge is where it was.

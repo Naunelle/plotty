@@ -51,7 +51,7 @@ Rules for reading:
 
 ## Versions
 
-`FormatVersion` says which escaping rules the file uses. Files from the original app have no such section, and are version 1. Version 2 was added later, because version 1 can't keep some characters apart. New files say `2`. A file with no `FormatVersion` section is version 1 and must be read by the version 1 rules. Because the version affects everything after it, it is always the first section.
+`FormatVersion` says which escaping rules the file uses. Files from the prototype have no such section, and are version 1. Version 2 was added later, because version 1 can't keep some characters apart. New files say `2`. A file with no `FormatVersion` section is version 1 and must be read by the version 1 rules. Because the version affects everything after it, it is always the first section.
 
 If the rules ever have to change, add a new version number and keep reading the older ones. A file from a version that is newer than 2 is read by the version 2 rules.
 
@@ -85,35 +85,35 @@ Some values are percent-encoded as UTF-8 in both versions, in the way of JavaScr
 
 In this order. "Line", "field" and "URL" name the escaping above.
 
-| Section                 | One item is                                                    | Default if missing                |
-| ----------------------- | -------------------------------------------------------------- | --------------------------------- |
-| `FormatVersion`         | a whole number                                                 | version 1                         |
-| `Title`                 | title (line). One item                                         | empty                             |
-| `Chapters`              | id, title (field)                                              | one new chapter named "Chapter 1" |
-| `ChapterColors`         | chapter id, colour. Only chapters that have one                | none                              |
-| `Characters`            | name (line). See "Old data"                                    | none                              |
-| `Themes`                | name (line). See "Old data"                                    | none                              |
-| `Threads`               | thread name (line)                                             | none                              |
-| `ThreadNotes`           | thread name (field), note (line). One item for every thread    | no notes                          |
-| `ThreadColors`          | thread name (field), colour. Only chosen colours               | automatic colours                 |
-| `ThreadResolved`        | thread name (line). Only resolved threads                      | none                              |
-| `ThreadLanes`           | thread name (field), whole number. Only threads that have one  | none                              |
-| `TagTypes`              | kind of label (line). See "Old data"                           | the kinds used on scenes          |
-| `Tags`                  | id, name (URL), type (URL), colour, other names, extra fields… | none. Omit if empty               |
-| `TagRefs`               | text (URL), mode, candidate tag ids                            | none. Omit if empty               |
-| `TagResolutions`        | scene id, reference text (URL), tag id or nothing              | none. Omit if empty               |
-| `CircleStages`          | label (line). Exactly 8 items                                  | the standard 8                    |
-| `CircleStagesHidden`    | `true` or `false`                                              | `false`                           |
-| `Dichotomy`             | label (line). Exactly 8 items                                  | the standard 8                    |
-| `DichotomyHidden`       | `true` or `false`                                              | `false`                           |
-| `DichotomyMiddleHidden` | `true` or `false`                                              | the same as `DichotomyHidden`     |
-| `WordGoal`              | whole number, or nothing                                       | no goal                           |
-| `ChapterNotes`          | chapter id, note (line). Only notes that contain text          | none                              |
-| `BookNotes`             | note (line). One item                                          | empty                             |
-| `Parts`                 | id, name (field), chapter ids                                  | none                              |
-| `PartNotes`             | part id, note (line). Only notes that contain text             | none                              |
-| `Ideas`                 | see below                                                      | none. Omit if empty               |
-| `Cards`                 | the scenes. See below                                          | none                              |
+| Section                 | One item is                                                                                   | Default if missing                |
+| ----------------------- | --------------------------------------------------------------------------------------------- | --------------------------------- |
+| `FormatVersion`         | a whole number                                                                                | version 1                         |
+| `Title`                 | title (line). One item                                                                        | empty                             |
+| `Chapters`              | id, title (field)                                                                             | one new chapter named "Chapter 1" |
+| `ChapterColors`         | chapter id, colour. Only chapters that have one                                               | none                              |
+| `Characters`            | name (line). See "Old data"                                                                   | none                              |
+| `Themes`                | name (line). See "Old data"                                                                   | none                              |
+| `Threads`               | thread name (line)                                                                            | none                              |
+| `ThreadNotes`           | thread name (field), note (line). One item for every thread                                   | no notes                          |
+| `ThreadColors`          | thread name (field), colour. Only chosen colours                                              | automatic colours                 |
+| `ThreadResolved`        | thread name (line). Only resolved threads                                                     | none                              |
+| `ThreadLanes`           | thread name (field), whole number. Only threads that have one                                 | none                              |
+| `TagTypes`              | kind of label (line). See "Old data"                                                          | the kinds used on scenes          |
+| `Tags`                  | id, name (URL), kind (URL), colour, other names, icon (URL), description (URL), extra fields… | none. Omit if empty               |
+| `TagRefs`               | text (URL), mode, candidate tag ids                                                           | none. Omit if empty               |
+| `TagResolutions`        | scene id, reference text (URL), tag id or nothing                                             | none. Omit if empty               |
+| `CircleStages`          | label (line). Exactly 8 items                                                                 | the standard 8                    |
+| `CircleStagesHidden`    | `true` or `false`                                                                             | `false`                           |
+| `Dichotomy`             | label (line). Exactly 8 items                                                                 | the standard 8                    |
+| `DichotomyHidden`       | `true` or `false`                                                                             | `false`                           |
+| `DichotomyMiddleHidden` | `true` or `false`                                                                             | the same as `DichotomyHidden`     |
+| `WordGoal`              | whole number, or nothing                                                                      | no goal                           |
+| `ChapterNotes`          | chapter id, note (line). Only notes that contain text                                         | none                              |
+| `BookNotes`             | note (line). One item                                                                         | empty                             |
+| `Parts`                 | id, name (field), chapter ids                                                                 | none                              |
+| `PartNotes`             | part id, note (line). Only notes that contain text                                            | none                              |
+| `Ideas`                 | see below                                                                                     | none. Omit if empty               |
+| `Cards`                 | the scenes. See below                                                                         | none                              |
 
 Details:
 
@@ -122,6 +122,7 @@ Details:
 - **Chapters** with an id but no title use the id as the title.
 - **Notes** in `ThreadNotes`, `ChapterNotes` and `PartNotes` run to the end of the line and may contain `|`. Split at the first `|` only. In `BookNotes`, only one space after the `-` is a separator, so spaces at the start of the note survive.
 - **`CircleStages` and `Dichotomy`** with any number of items other than 8 are replaced by the standard labels as a whole.
+- **The icon and description** of a tag are missing in older files, and are then empty. They are written only if one of them has a value or extra fields follow.
 - **`TagRefs`** modes are `ignore`, `review` and `assign`. Read anything else as `ignore`.
 - **`TagResolutions`** with nothing for the tag id means that the writer chose "Neither".
 - **`WordGoal`**: keep only the digits. No digits means no goal.
@@ -181,6 +182,7 @@ Fields 9 and later are written only if there is a colour or an extra field.
 - wordTarget:
 - stickers: q,t:check%20tide
 - trackAngle:
+- wheelPlace: 0 45
 - placeholder: What change turns the plot?
 - text: <p>Mara rows ashore at dusk.</p>
 - notes:
@@ -197,26 +199,35 @@ Fields 9 and later are written only if there is a colour or an extra field.
 
 The heading holds the scene's title (line). After the last field come an empty line, `---` and an empty line. An empty value still has the space after the colon.
 
-| Field         | Value                                                                | When reading                                                 |
-| ------------- | -------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `id`          | the scene's id                                                       | make a new id if it is missing                               |
-| `chapterId`   | id of its chapter                                                    | if empty, use the first chapter                              |
-| `act`         | `1` if the scene is placed, nothing if it is unplaced                | any number other than 0 means placed                         |
-| `gapIndex`    | nothing. Not used any more                                           | keep a whole number if there is one                          |
-| `major`       | `true` or `false`: a major turning point                             | only `true` is true                                          |
-| `color`       | chosen colour, or nothing                                            | nothing means automatic                                      |
-| `words`       | number of words, or nothing                                          | keep only digits. If empty and there is text, count the text |
-| `wordTarget`  | target number of words, or nothing                                   | keep only digits                                             |
-| `stickers`    | stamps, separated by `,`. Omit the field if there are none           | ignore unknown stamps                                        |
-| `trackAngle`  | place on the wheel's outer track, in degrees, or nothing             | nothing if it isn't a number                                 |
-| `placeholder` | the scene's own prompt (line)                                        | if empty, use "What change turns the plot?"                  |
-| `text`        | the summary (line), as rich text                                     |                                                              |
-| `notes`       | the scene's Jotter notes (line), as rich text                        |                                                              |
-| `draft`       | the scene's text (line), as rich text. Omit the field if it is empty |                                                              |
-| `critique`    | passage notes, one JSON object per line. Omit the field if none      | skip a line that isn't valid JSON or has no `id`             |
-| `tags`        | threads and tags, one per line. Always written                       |                                                              |
+| Field         | Value                                                                                                                         | When reading                                                 |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `id`          | the scene's id                                                                                                                | make a new id if it is missing                               |
+| `chapterId`   | id of its chapter                                                                                                             | if empty, use the first chapter                              |
+| `act`         | `1` if the scene is placed, nothing if it is unplaced                                                                         | any number other than 0 means placed                         |
+| `gapIndex`    | nothing. Not used any more                                                                                                    | keep a whole number if there is one                          |
+| `major`       | `true` or `false`: a major turning point                                                                                      | only `true` is true                                          |
+| `color`       | chosen colour, or nothing                                                                                                     | nothing means automatic                                      |
+| `words`       | number of words, or nothing                                                                                                   | keep only digits. If empty and there is text, count the text |
+| `wordTarget`  | target number of words, or nothing                                                                                            | keep only digits                                             |
+| `stickers`    | stamps, separated by `,`. Omit the field if there are none                                                                    | ignore unknown stamps                                        |
+| `trackAngle`  | place on the wheel's outer track, in degrees, or nothing                                                                      | nothing if it isn't a number                                 |
+| `wheelPlace`  | a placed scene's start and width on the wheel, in degrees from the top, separated by a space. Omit the field if there is none | see below                                                    |
+| `placeholder` | the scene's own prompt (line)                                                                                                 | if empty, use "What change turns the plot?"                  |
+| `text`        | the summary (line), as rich text                                                                                              |                                                              |
+| `notes`       | the scene's Jotter notes (line), as rich text                                                                                 |                                                              |
+| `draft`       | the scene's text (line), as rich text. Omit the field if it is empty                                                          |                                                              |
+| `critique`    | passage notes, one JSON object per line. Omit the field if none                                                               | skip a line that isn't valid JSON or has no `id`             |
+| `tags`        | threads and tags, one per line. Always written                                                                                |                                                              |
 
 Fields may be read in any order. Ignore fields with other names. Items of a list are indented by two spaces and start with `- `.
+
+**Places on the wheel** aren't in older files, which must still open.
+
+- The start is from 0 up to 360, and the width is above 0. Together they are at most 360. Write up to 6 decimals, without zeros at the end.
+- If no placed scene has a place, use the [even spread](story-model.md#even-spread). Until a placed scene is added, moved or removed, don't write places, so that an old file stays the same. After that, write them for every placed scene.
+- Go through the placed scenes in story order. Drop a place that is damaged, or that begins before the end of the one before it, allowing for a difference of 0.001. Then give scenes without one a place by the rules in [Story model](story-model.md#places-on-the-wheel).
+- Ignore the place of an unplaced scene.
+- The version stays 2, because older readers skip a field they don't know. They lose the places if they save the file again.
 
 **Stamps** are a letter, and for the text stamp optionally `:` and its words (URL). The letters are `q` Question, `f` Fix, `k` Keep, `s` Star, `r` Rewrite and `t` Text.
 
@@ -225,11 +236,12 @@ Fields may be read in any order. Ignore fields with other names. Items of a list
 **Threads and tags** start with their kind:
 
 - `Thread | role | thread name (field) | intensity | comment (URL) | viaNote`
-  - The role is `setup` for Start, `step` for Step or `payoff` for End.
+  - The role is `setup` for Start, `step` for Step or `payoff` for End. It follows from the order of the scenes, so [work it out again](story-model.md#roles) when reading.
   - Intensity is 1 to 5 in steps of 0.5, or nothing. Round to the nearest half, and drop a value outside that range.
   - The comment is written if there is one, or if `viaNote` follows. Drop a comment that can't be decoded.
   - `viaNote` is written only for a scene that joined the thread because of a passage note.
-- `TagLink | tag id | passage (URL) | comment (URL) | extra fields…`
+- `TagLink | tag id | passage (URL) | comment (URL) | strength | extra fields…`
+  - The strength is a number, which can be zero or negative. If it is missing, empty or not a number, it is 1. The strength is written only if it isn't 1 or if extra fields follow.
 - Any other kind is an old label: `kind (field) | name (field) | direction | note (field)`, where the direction is `up` or `down`.
 
 Ids for threads and tag links on a scene aren't saved. Make new ones when reading.
@@ -262,6 +274,7 @@ After all sections are read:
 2. Give scenes without a chapter the first chapter.
 3. Fill in missing word counts from the text.
 4. Clean the parts, as described above.
+5. Work out the roles of threads.
 
 ## Files that are too old
 
@@ -278,5 +291,6 @@ Some old files have a list field named `values` on scenes. Skip it and its items
 - Writing a story, reading it and writing it again gives the same file, byte for byte.
 - A story with `|`, `\`, line breaks and the text `\n` in every title, name and note comes back unchanged.
 - A version 1 file that contains the text `\n` in a title opens with a line break there.
+- A file without `wheelPlace` opens with its scenes spread evenly, and exporting it at once gives the same file.
 - A file with unknown sections, unknown fields and damaged lines opens, and everything that can be understood is there.
 - A file with a script, an event handler or an image in any rich text opens, runs nothing and loads nothing.

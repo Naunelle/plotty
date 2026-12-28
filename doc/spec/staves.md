@@ -1,12 +1,12 @@
 # Staves
 
-A chart of intensity by scene, drawn as music. It shows where each thread is strong or weak, and where the whole story rises and falls. The musical look is a choice of style and carries no meaning of its own.
+A chart of strength by scene, from the beginning of the story to its end, drawn as music. It shows where each tag or thread is strong or weak, and where the whole story rises and falls. The musical look is a choice of style and carries no meaning of its own.
 
-Each thread is a stave of five lines, each of its scenes is a note, and the height of a note is how strongly the thread is felt there.
+The author chooses which tags to see. Each thread, and each chosen tag, is a stave. Each of its scenes is a note, and the height of a note is how strongly it is felt there: the [strength](story-model.md#linking-a-tag-to-a-scene) of a tag, or the [intensity](story-model.md#intensity) of a thread.
+
+The rest of this page describes the staves of threads, which have five lines for 1 to 5. A tag's strength can also be zero or negative. How its stave shows and sounds then is [open](open-questions.md#still-open). A note at zero must be there to see, because it isn't the same as a scene without the tag.
 
 It is marked as an experiment in its help. With no threads that have scenes it says "No threads yet — add a thread to a scene to see it here."
-
-The owner wants it to plot [any tags](tag-design.md#staves), and not only threads.
 
 ## The score
 
@@ -34,7 +34,7 @@ A strip at the bottom adds the intensities of all threads in each scene, countin
 ## Changing notes
 
 - Dragging a note up or down by 4 pixels or more sets its intensity in steps of 0.5 from 1 to 5. The score follows while dragging, and one Undo reverts it.
-- With a note focused, `Up` and `Down` change its intensity by 0.5. This is new: the original has no way without a mouse.
+- With a note focused, `Up` and `Down` change its intensity by 0.5.
 - Click selects a note. `Cmd`+click or `Shift`+click adds or removes one. There is no range here. `Escape` or a click on empty space clears the selection.
 - Double-click opens the scene in Edit scene.
 - `Delete` takes the selected notes off their threads. The scenes stay, and Start, Step and End are worked out again.

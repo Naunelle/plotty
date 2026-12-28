@@ -45,7 +45,7 @@ No message may say that something can't be undone when Undo brings it back.
 
 ## Filters
 
-A filter fades scenes and never hides them. Faded scenes are at 30%, or 15% on the wheel, and can still be used. The chapter bar does hide. Filters and chosen chapters never change the story, and aren't saved in it.
+A filter fades scenes and never hides them. Only the chapter bar and [following a tag](tags.md#following-a-tag-through-the-story) hide. Faded scenes are at 30%, or 15% on the wheel, and can still be used. Filters and chosen chapters never change the story, and aren't saved in it.
 
 ## Touch
 
@@ -53,7 +53,7 @@ A filter fades scenes and never hides them. Faded scenes are at 30%, or 15% on t
 - What shows only when the pointer is over it must have another way.
 - Scrolling a list with a finger never drags a scene. Drag by the grip, or after a short hold.
 
-The original relies on the browser's own dragging in several places, which doesn't work by touch on every device. Build it so that it does.
+The browser's own dragging doesn't work by touch on every device, so don't rely on it.
 
 ## Accessibility
 

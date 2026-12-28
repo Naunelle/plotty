@@ -67,15 +67,17 @@ They show on the wheel, in Overview, on cards, in both lists and in the scene te
 
 ## Tag filter
 
-A row above Scenes and Book: "Tags", a chip for each tag with the number of scenes that have it, "Add tag…", a menu of types, "Library…" and "Scan text for tags…".
+A row above Scenes and Book: "Tags", a chip for each tag with the number of scenes that have it, "Add tag…", a menu of kinds, "Library…" and "Scan text for tags…".
 
 - **Clicking a chip** filters by that tag: scenes without it fade to 30%. Clicking it again ends that. One tag at a time. A line says "Filtering: scenes tagged Mara — 4 of 20 shown, others dimmed" with "Clear filter". Faded scenes can still be used.
 - With a stamp chosen as well, a scene must have both.
 - The filter works in every view. Views without the row say "Tag filter: scenes tagged Mara (4 of 20); others dimmed", with "Clear filter".
-- **"Add tag…":** `Return` makes a tag with that name, with the type that is chosen in the menu. If the name exists, nothing changes.
+- **"Add tag…":** `Return` makes a tag with that name, with the kind that is chosen in the menu. If the name exists, nothing changes.
 - **"×" on a chip** deletes the tag from every scene. A tag in use first asks "delete?", for 3 seconds. An unused one goes at once.
-- **The menu of types,** "Type: all", shows only the tags of one type, or "(no type)". It is there when tags have more than one type.
+- **The menu of kinds,** "Kind: all", shows only the tags of one kind, or "(no kind)". It is there when tags have more than one kind.
 - **"Library…"** opens the [tag library](tags.md) over the view, and "Scan text for tags…" opens it with the scan.
+
+To see only the scenes with a tag, and not the others faded, [follow the tag](tags.md#following-a-tag-through-the-story).
 
 The filter isn't saved.
 
@@ -86,6 +88,7 @@ Right-clicking a scene, or pressing it for 0.55 seconds, opens a menu for it. If
 | Item                                       | When                                                                        |
 | ------------------------------------------ | --------------------------------------------------------------------------- |
 | "Open"                                     | One scene                                                                   |
+| "Split"                                    | On the [wheel](wheel.md#adding-a-scene) only, for one placed scene          |
 | "Unplace", or "Unplace 3 scenes"           | At least one of them is placed                                              |
 | "Stamp: ?" and so on, or "Remove stamp: ?" | In List only. It says "Remove" when all of them have that stamp             |
 | "Delete", or "Delete 3 scenes"             | Always. It becomes "Click again to confirm" and deletes on the second click |
