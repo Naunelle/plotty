@@ -71,10 +71,10 @@ Each story has one setting for what kind of story it is, such as a play, a novel
 **The words of the app follow from it.** A play shows "Act" where a novel shows "Chapter", in every view, menu and message. The author doesn't choose the word by itself. Texts quoted in this specification use the words of a novel.
 
 - The setting is saved in the story.
-- Changing it changes words on the screen. The author's scenes, titles and text stay as they are.
+- It changes the words that the app shows, and nothing else. The author's scenes, titles and text stay as they are.
 - A story without the setting uses the words of a novel.
 
-The full list of kinds, what a short story calls its divisions, and whether the setting controls more than words are [open](open-questions.md#still-open).
+The full list of kinds, and what a short story calls its divisions, are [open](open-questions.md#still-open).
 
 ## Chapters
 

@@ -26,7 +26,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 16. **Stories saved so far.** Must the new app open them? The version before it had to.
 17. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
 18. **A blank canvas.** Is it entirely empty, or does it have the standard beats? The owner said both that a story starts with the standard beats and that one can start from a blank canvas. Until this is decided, [Start Over](page-frame.md#start-over) offers both.
-19. **The [kind of story](story-model.md#kind-of-story).** Which kinds are there, besides a play, a novel and a short story? What does a short story call its divisions? The owner said that the setting might affect some of the terminology. Does it affect anything else, such as the beats that a new story starts with? Does an import work out the kind?
+19. **The [kind of story](story-model.md#kind-of-story).** Which kinds are there, besides a play, a novel and a short story? What does a short story call its divisions? Which other words does it change? Does an import work out the kind?
 
 ## Differences from the prototype
 
