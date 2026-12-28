@@ -26,7 +26,7 @@ The top bar stays at the top of the window while the page scrolls.
 | **Load story**         | [Opens a story file](#load)                                                                                                                         |
 | **Save story**         | [Saves the story as a file](#save)                                                                                                                  |
 | **Export Markdown**    | [Makes the readable outline](#export-markdown)                                                                                                      |
-| **Start Over**         | [Begins a new story](#start-over)                                                                                                                   |
+| **New story**          | [Begins a new story](#new-story)                                                                                                                    |
 | **Story settings**     | Opens the [settings of this story](#story-settings)                                                                                                 |
 | **System settings**    | Opens the [settings of the app](#system-settings)                                                                                                   |
 | **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                                      |
@@ -78,14 +78,9 @@ Reads a story file and puts it in place of the story.
 
 Makes the [readable outline](data-and-markdown.md#the-markdown) as a file with the ending `.md`, named like the story file. It isn't a way to save: the story doesn't count as saved after it.
 
-### Start over
+### New story
 
-"⚠ Start Over" warns that this clears everything in the story, and that Undo brings it back until the page is closed. Under "Then start with:" are:
-
-- The [templates](templates.md#the-templates) in their two groups, structures and genres, each with its sentence and its number of beats. "Completely blank" is first, and chosen at first.
-- "Scenes imported from Scrivener", which starts completely blank and opens the [manuscript import](import.md).
-
-"Cancel" and "Start Over" close it. A new story shows all its chapters. The first time the app is opened, a window offers the same list without the warning. Closing it gives a completely blank story.
+Opens the [New story screen](starting-a-story.md#the-new-story-screen), which asks for a name and a template. It is also what shows when the app opens.
 
 ### State of saving
 
@@ -209,4 +204,4 @@ If the browser gives nothing back, or something that makes no sense, use the sta
 - Change something, wait two seconds, reload: the banner offers the change.
 - With autosave off, changing something and closing the page makes the browser ask.
 - Loading a file and pressing Undo brings back the story from before.
-- Start Over and then Undo brings everything back.
+- Creating a new story and then Undo brings everything back.

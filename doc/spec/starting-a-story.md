@@ -10,7 +10,41 @@ The app is for experimenting creatively with stories. There are three ways to st
 
 **Priority:** saving and loading stories matters more than importing, and is built early. Importing an existing story has a fairly low priority, and is built late.
 
-How the first two work on the screen is in [The page around the views](page-frame.md#files).
+The first is chosen in [New story](#the-new-story-screen). The second is in [The page around the views](page-frame.md#load).
+
+## The New story screen
+
+It asks for two things, on one screen:
+
+1. **A name for the story.** It is tentative: it can be left empty, and changed at any time in the [title](page-frame.md#buttons) field.
+2. **Whether to start from an existing structure.** "Completely blank" comes first and is chosen at first. Then come the [templates](templates.md#the-templates) in two groups, "Structures" and "Genres".
+
+Each template is a card with:
+
+- its icon,
+- its name,
+- a short description, and the number of beats,
+- "Read more", a link to a page elsewhere that explains it, if there is one. It opens in a new tab, without telling the other site where it came from.
+
+Choosing a card shows its beats in order below it, and for a genre what it depends on, so that the author knows what they will get. A line says: "This is only a start. You can change all of it." One card can be chosen.
+
+"Create story" makes the story and opens it on the view that opens first, with all its chapters showing.
+
+Below the cards are the other ways to start: "Load story", and "Scenes imported from Scrivener", which makes a blank story and opens the [manuscript import](import.md).
+
+**When it shows:**
+
+- **When the app opens.** Autosaved work is offered [above it](page-frame.md#getting-work-back). `Escape`, or closing the screen, gives a completely blank story without a name.
+- **With "New story" at the top,** at any time. Then it also has "Cancel", which leaves the open story as it is. If that story has changes that aren't saved to a file, the screen says so and offers "Save story". Creating a story takes the place of the open one, and Undo brings that back until the page is closed.
+
+The screen works with the keyboard alone: the arrow keys move between the cards.
+
+### Checks
+
+- Typing "Cinder", choosing Three-act play and pressing "Create story" gives a story named "Cinder" with three chapters and nine scenes.
+- Pressing "Create story" at once gives a completely blank story without a name. Undo brings back the one before, if there was one.
+- "Cancel" changes nothing.
+- Without a connection, everything but the links works.
 
 ## Importing an existing story
 

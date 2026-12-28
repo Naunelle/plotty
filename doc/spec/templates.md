@@ -1,12 +1,12 @@
 # Templates
 
-A new story starts from a template. A template fills in the first beats, and the chapters or acts where it has them. It is a starting point and never a rule: the author can rename, split, move and delete all of it, like anything else in the story.
+A new story starts from a template. A template fills in the first beats, and the chapters or acts where it has them. **It is a starting point and never a rule.** Authors are expected to change the structures and to make their own: everything can be renamed, split, moved and deleted, like anything else in the story.
 
-**Why:** many models of how stories work exist, and an author may want to begin with one of them, or with none.
+**Why:** the templates show how flexible the app is. Many models of how stories work exist, and an author may want to begin with one of them, or with none. The list isn't meant to be complete.
 
 ## Choosing one
 
-[Start Over](page-frame.md#start-over) offers the templates, each with its name, one sentence about it and its number of beats. The first time the app is opened, it offers them too. Closing that without choosing gives a completely blank story.
+The [New story](starting-a-story.md#the-new-story-screen) screen shows them. A story starts from one template. A structure and a genre can't be combined, because the templates are only there to start from.
 
 ## The templates
 
@@ -16,32 +16,35 @@ There are two groups. The list shows them apart, structures first.
 
 A structure gives the shape of a story, whatever it is about. The owner chose these nine:
 
-| Template                  | Chapters | Beats | In one sentence                                                                        |
-| ------------------------- | -------- | ----- | -------------------------------------------------------------------------------------- |
-| **Completely blank**      | 1        | 0     | Nothing but an empty wheel                                                             |
-| **Hero's Journey**        | 1        | 12    | Someone leaves home, faces the worst, and comes back with something of value           |
-| **Heroine's Journey**     | 1        | 8     | Someone succeeds on other people's terms, finds that empty, and becomes whole          |
-| **Three-act play**        | 3        | 9     | Setup, confrontation and resolution                                                    |
-| **Five-act play**         | 5        | 5     | A rise to a turning point in the middle, and a fall from it                            |
-| **Save the Cat**          | 1        | 15    | A detailed plan from the world of film, from the first image to the last               |
-| **Story Circle**          | 1        | 8     | Someone wants something, goes and gets it, pays for it, and returns changed            |
-| **Seven-point structure** | 1        | 7     | Three turns and two moments of pressure, between a beginning and an end that mirror it |
-| **Kishōtenketsu**         | 1        | 4     | An East Asian form that turns on a twist instead of a conflict                         |
+| Template                  | Icon | Chapters | Beats | Description                                                                                     | Link                                                                                 |
+| ------------------------- | ---- | -------- | ----- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Completely blank**      | ⬜   | 1        | 0     | Nothing but an empty wheel. Make it up as you go.                                               | None                                                                                 |
+| **Hero's Journey**        | ⚔️   | 1        | 12    | Someone leaves home, faces the worst, and comes back with something of value.                   | [Reedsy](https://reedsy.com/blog/guide/story-structure/heros-journey/)               |
+| **Heroine's Journey**     | 🌙   | 1        | 8     | Someone succeeds on other people's terms, finds that empty, and becomes whole.                  | [Maureen Murdock](https://maureenmurdock.com/articles-the-heroines-journey/)         |
+| **Three-act play**        | 🎭   | 3        | 9     | Setup, confrontation and resolution.                                                            | [Reedsy](https://reedsy.com/blog/guide/story-structure/three-act-structure/)         |
+| **Five-act play**         | ⛰️   | 5        | 5     | A rise to a turning point in the middle, and a fall from it.                                    | [Reedsy](https://reedsy.com/blog/guide/story-structure/freytags-pyramid/)            |
+| **Save the Cat**          | 🐈   | 1        | 15    | A detailed plan from the world of film, from the first image to the last.                       | [Reedsy](https://reedsy.com/blog/guide/story-structure/save-the-cat-beat-sheet/)     |
+| **Story Circle**          | ⭕   | 1        | 8     | Someone wants something, goes and gets it, pays for it, and returns changed.                    | [Reedsy](https://reedsy.com/blog/guide/story-structure/dan-harmon-story-circle/)     |
+| **Seven-point structure** | 🪜   | 1        | 7     | Three turns and two moments of pressure, between a beginning and an end that mirror each other. | [Reedsy](https://reedsy.com/blog/guide/story-structure/seven-point-story-structure/) |
+| **Kishōtenketsu**         | 🔀   | 1        | 4     | An East Asian form that turns on a twist instead of a conflict.                                 | [Wikipedia](https://en.wikipedia.org/wiki/Kish%C5%8Dtenketsu)                        |
 
 ### Genres
 
 A genre template goes into the **anatomy of a story:** what makes that kind of story work. The owner chose these six:
 
-| Template           | Chapters | Beats | In one sentence                                                           |
-| ------------------ | -------- | ----- | ------------------------------------------------------------------------- |
-| **Murder mystery** | 1        | 8     | A crime, clues and false leads, and an answer the reader could have found |
-| **Romance**        | 1        | 8     | Two people find each other, lose each other, and choose love              |
-| **Tragedy**        | 1        | 6     | Someone's own mistake brings them down                                    |
-| **Heist**          | 1        | 7     | A crew, a plan, and the plan going wrong                                  |
-| **Horror**         | 1        | 6     | Something that shouldn't exist is found, doubted, proved and faced        |
-| **Body horror**    | 1        | 7     | Someone's own body changes and is no longer theirs                        |
+| Template           | Icon | Chapters | Beats | Description                                                                | Link                                                                  |
+| ------------------ | ---- | -------- | ----- | -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Murder mystery** | 🔍   | 1        | 8     | A crime, clues and false leads, and an answer the reader could have found. | [Wikipedia](https://en.wikipedia.org/wiki/Whodunit)                   |
+| **Romance**        | ❤️   | 1        | 8     | Two people find each other, lose each other, and choose love.              | [Wikipedia](https://en.wikipedia.org/wiki/Romance_novel)              |
+| **Tragedy**        | 🥀   | 1        | 6     | Someone's own mistake brings them down.                                    | [Wikipedia](https://en.wikipedia.org/wiki/Tragedy)                    |
+| **Heist**          | 💎   | 1        | 7     | A crew, a plan, and the plan going wrong.                                  | [No Film School](https://nofilmschool.com/heist-movie-beats-template) |
+| **Horror**         | 👻   | 1        | 6     | Something that shouldn't exist is found, doubted, proved and faced.        | [Wikipedia](https://en.wikipedia.org/wiki/Horror_fiction)             |
+| **Body horror**    | 🪰   | 1        | 9     | Someone's own body changes and is no longer theirs.                        | [Wikipedia](https://en.wikipedia.org/wiki/Body_horror)                |
 
-Whether a structure and a genre can be combined in one story, such as a body horror story in five acts, is [open](open-questions.md#still-open). Until it is decided, a story starts from one template.
+### Icons and links
+
+- **The icon** is a Unicode symbol, as for a [tag](story-model.md#what-a-tag-has). So no pictures have to be drawn, licensed or loaded.
+- **The link** leads to a page elsewhere that explains the structure. All of them opened on 28 December 2026. A template without a good page has none.
 
 ## What a template fills in
 
@@ -55,7 +58,7 @@ Nothing else follows from a template. The story doesn't remember which one it ca
 
 ## Adding a template
 
-**A template is definitions, not code.** Its chapters and scenes are written in the form of a [story file](story-file.md), with nothing in it but titles, prompts and places. Beside them stand its name, its sentence and its source. Adding one means adding such a file. No other part of the app changes, and none asks which template was used.
+**A template is definitions, not code.** Its chapters and scenes are written in the form of a [story file](story-file.md), with nothing in it but titles, prompts and places. Beside them stand its name, description, icon and link. Adding one means adding such a file. No other part of the app changes, and none asks which template was used.
 
 ## The beats of the structures
 
@@ -82,7 +85,7 @@ Christopher Vogler's version in twelve stages, which he made for screenwriters f
 
 ### Heroine's Journey
 
-Maureen Murdock's answer to Campbell. It turns inward, and isn't only for women. The stages are those of [her own account of it](https://gailcarriger.com/HJ_Murdock) from 2016. Other sources divide them in another way, some into ten.
+Maureen Murdock's answer to Campbell. It turns inward, and isn't only for women. The stages are those of [her own account of it](https://maureenmurdock.com/articles-the-heroines-journey/) from 2016. Other sources divide them in another way, some into ten.
 
 | Beat                              | Prompt                                                                     |
 | --------------------------------- | -------------------------------------------------------------------------- |
@@ -113,7 +116,7 @@ Source: [Reedsy](https://reedsy.com/blog/guide/story-structure/three-act-structu
 
 ### Five-act play
 
-The shape that Gustav Freytag described in 1863, mostly from tragedies. Sources: [Reedsy](https://reedsy.com/blog/guide/story-structure/freytags-pyramid/) and [MasterClass](https://www.masterclass.com/articles/five-act-structure). Each act has one beat to begin with, for the author to split.
+The shape that Gustav Freytag described in 1863, mostly from tragedies. Source: [Reedsy](https://reedsy.com/blog/guide/story-structure/freytags-pyramid/). Each act has one beat to begin with, for the author to split.
 
 | Chapter            | Beat           | Prompt                                                          |
 | ------------------ | -------------- | --------------------------------------------------------------- |
@@ -187,7 +190,7 @@ A form in four parts that began in Chinese poetry and spread to Korea and Japan.
 
 ## The beats of the genres
 
-No genre has one agreed list of beats. Each list here is put together for this specification from what the sources describe, and the titles and prompts are its own. **"What it depends on"** is shown with the template when the author chooses it.
+No genre has one agreed list of beats. Each list here is put together for this specification from what the sources describe, and the titles and prompts are its own. **"What it depends on"** is shown with the template once it is chosen.
 
 ### Murder mystery
 
@@ -258,7 +261,7 @@ Sources: [No Film School](https://nofilmschool.com/heist-movie-beats-template) a
 
 **What it depends on:** the reader often knows before the characters do. Much of the fear lies in finding out, and in not being believed, more than in the threat itself.
 
-The middle follows the philosopher Noël Carroll's "complex discovery plot": onset, discovery, confirmation, confrontation. Sources: [Philosophy in Film](https://philosophyinfilm.com/?p=524) and [an essay on plot in horror films](https://monsterstmc.blogspot.com/2009/05/importance-of-plot-in-horror-films_21.html).
+The middle follows the philosopher Noël Carroll's "complex discovery plot": onset, discovery, confirmation, confrontation. Source: [an essay on plot in horror films](https://monsterstmc.blogspot.com/2009/05/importance-of-plot-in-horror-films_21.html).
 
 | Beat          | Prompt                                               |
 | ------------- | ---------------------------------------------------- |
@@ -271,19 +274,21 @@ The middle follows the philosopher Noël Carroll's "complex discovery plot": ons
 
 ### Body horror
 
-**What it depends on:** the threat is one's own body, so there is nowhere to run. Control is lost a little at a time. The change is also about something else, such as illness, desire, ageing or who one is, and those who love the person have to watch.
+**What it depends on:** the threat is one's own body, so there is nowhere to run. Control is lost a little at a time, and seldom through one act of violence. The change is also about something else, such as illness, desire, ageing or who one is, and those who love the person have to watch.
 
-Sources: [the BFI on body horror](https://www.bfi.org.uk/lists/10-great-body-horror-films) and [Body horror](https://en.wikipedia.org/wiki/Body_horror). They describe the genre and not its beats, so this list is inferred more than the others. It is close to the course of The Fly from 1986.
+The sources describe the genre and give no list of beats. This one follows the course of [The Fly](<https://en.wikipedia.org/wiki/The_Fly_(1986_film)>) from 1986, which is the example, so other stories of the kind may go another way. Sources for the genre: [the BFI](https://www.bfi.org.uk/lists/10-great-body-horror-films) and [Body horror](https://en.wikipedia.org/wiki/Body_horror).
 
-| Beat             | Prompt                                                                  |
-| ---------------- | ----------------------------------------------------------------------- |
-| A Body at Home   | How does this person live in their body, and what do they want from it? |
-| The Breach       | What gets in, or is done to them?                                       |
-| The First Change | What small sign appears, and might it even feel good?                   |
-| Hiding It        | What do they conceal, and from whom?                                    |
-| Losing Control   | What can the body do now, or no longer do?                              |
-| No Longer Me     | Who still sees the person in it?                                        |
-| The Last Form    | Is it an end, a release or a beginning?                                 |
+| Beat               | Prompt                                                               | In The Fly                                           |
+| ------------------ | -------------------------------------------------------------------- | ---------------------------------------------------- |
+| An Ordinary Body   | How does this person live in their body, and what is uneasy already? | A brilliant, jealous scientist                       |
+| The Breach         | What gets in, or is done to them?                                    | A fly is in the machine with him                     |
+| First Signs        | What small change is hidden, or even enjoyed?                        | He is stronger, and thinks he has been purified      |
+| It Speeds Up       | When does the body stop obeying, and when do they know?              | His fingernails fall off, and he finds the cause     |
+| Isolation          | Who notices, and who pulls away?                                     | He is alone for weeks as he decays                   |
+| The Old Self Slips | What of the person is going, beyond the body?                        | He loses reason and pity, and warns her to stay away |
+| The Failed Cure    | What desperate remedy makes it worse?                                | He tries to fuse himself with her                    |
+| The New Self       | What are they, now that the change is complete?                      | He sheds the last of his human skin                  |
+| The End            | Is it destruction, release or acceptance?                            | He asks her to end it                                |
 
 ### Starter tags: a suggestion
 
@@ -293,6 +298,7 @@ A genre template could also bring [tags](story-model.md#tags) to begin with, suc
 
 - Each template gives exactly the chapters and beats listed here, in that order, all placed and without gaps or overlaps on the wheel. Completely blank gives one empty chapter.
 - Starting from Three-act play gives three chapters with three scenes each, in Scenes, Text and Staves too.
+- Every template has an icon and a description. Every link opens a page about that structure.
 - Choosing a template and pressing Undo brings back the story from before.
 - Adding another template in a test needs a file of definitions, and no change to any view.
 - A story from Story Circle with the kind "play" has the same beats as one with the kind "novel".
