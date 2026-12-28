@@ -24,7 +24,7 @@ A scene has two pieces of writing, and either can be empty.
 - **The summary** is the one that matters most. Once the author knows roughly what happens in the scene, they write a rough précis of it here. Later they can use it to write the novel. It is what the views show, and what the plan takes along.
 - **The main text** is optional. An author can write the entire scene in the app, and needn't. This specification often calls it just the text.
 
-No view or message treats a scene without a main text as unfinished. Both are written in [Edit scene](shared-windows.md#edit-scene).
+A scene without a main text isn't unfinished, and no view or message says so. Only [Count](count.md), which is about words, tells such scenes apart. Both are written in [Edit scene](shared-windows.md#edit-scene).
 
 ## Scenes and their order
 
