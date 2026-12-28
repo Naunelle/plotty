@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useStory } from "../../state/useProject.ts";
 import { orderNotesByText } from "../../model/drafts.ts";
 import { NOTE_FILTERS, kindOf, unmarkedThreads } from "../../model/sceneNotes.ts";
@@ -15,8 +16,15 @@ import { ThreadLinkCard } from "./ThreadLinkCard.tsx";
 import { tagLinksOf } from "./tagLinksOf.ts";
 import type { NoteTools } from "./useNoteTools.ts";
 
+interface NotesColumnProps {
+  card: Card;
+  tools: NoteTools;
+  /** Goes under the heading. */
+  children?: ReactNode;
+}
+
 /** The notes on one scene: on its text, its threads and its tags. */
-export function NotesColumn({ card, tools }: { card: Card; tools: NoteTools }) {
+export function NotesColumn({ card, tools, children }: NotesColumnProps) {
   const { tagLib = [] } = useStory();
   const { notes, filters } = useWorkspace();
   const { filter } = notes;
@@ -33,6 +41,7 @@ export function NotesColumn({ card, tools }: { card: Card; tools: NoteTools }) {
   return (
     <section className={styles.column} aria-label="Notes on this text">
       <h3>Notes on this text</h3>
+      {children}
       <Segments
         label="Kind of note"
         options={NOTE_FILTERS}
@@ -42,7 +51,12 @@ export function NotesColumn({ card, tools }: { card: Card; tools: NoteTools }) {
       {filter.kinds.includes("tag") && <TagChips />}
       <div className={styles.cards}>
         {adding?.kind === "tag" && (
-          <TagComposer card={card} anchor={adding.anchor} onClose={tools.doneAdding} />
+          <TagComposer
+            key={card.id}
+            card={card}
+            anchor={adding.anchor}
+            onClose={tools.doneAdding}
+          />
         )}
         {adding?.kind === "detect" && <DetectTags card={card} onClose={tools.doneAdding} />}
         {onText.map(({ note, number }) => (

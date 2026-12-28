@@ -1,25 +1,33 @@
 .page {
   position: relative;
   display: flex;
-  flex: 1;
   min-width: 0;
   min-height: 0;
 }
 
 .sheet {
+  flex: 1;
+}
+
+.part .text > div {
+  min-height: 96px;
+  overflow-y: visible;
+}
+
+.text {
   display: flex;
   flex: 1;
   min-width: 0;
 }
 
-.sheet > div,
+.text > div,
 .placeholder {
   font-family: Georgia, serif;
   font-size: 15px;
   line-height: 24px;
 }
 
-.sheet > div {
+.text > div {
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
@@ -38,48 +46,54 @@
   text-shadow: var(--page-glow);
 }
 
-.sheet > div:focus {
+.text > div:focus {
   outline: none;
   border-color: var(--select);
 }
 
-.sheet p {
+.part .text > div,
+.part .placeholder {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.text p {
   margin: 0;
 }
 
-.sheet > div > p {
+.text > div > p {
   text-indent: 1.5em;
 }
 
-.sheet ul,
-.sheet ol {
+.text ul,
+.text ol {
   margin: 0;
   padding-left: 26px;
 }
 
 /* Each piece of a highlight, inside the mark that is saved with the text. */
-.sheet mark {
+.text mark {
   background: none;
   color: inherit;
 }
 
-.sheet [data-passage] {
+.text [data-passage] {
   background: var(--mark);
   cursor: pointer;
 }
 
-.sheet [data-passage][style] {
+.text [data-passage][style] {
   border-bottom: 2px solid var(--thread);
   background:
     linear-gradient(var(--thread-lift), var(--thread-lift)),
     color-mix(in srgb, var(--thread) 30%, transparent);
 }
 
-.sheet [data-passage][data-selected] {
+.text [data-passage][data-selected] {
   background: var(--mark-on);
 }
 
-.sheet [data-number]::after {
+.text [data-number]::after {
   content: attr(data-number);
   margin-left: 2px;
   color: var(--mark-ink);
@@ -89,13 +103,13 @@
   vertical-align: super;
 }
 
-.sheet [data-passage][data-dimmed] {
+.text [data-passage][data-dimmed] {
   border-bottom: none;
   background: none;
   cursor: text;
 }
 
-.sheet [data-dimmed]::after {
+.text [data-dimmed]::after {
   display: none;
 }
 

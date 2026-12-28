@@ -60,6 +60,15 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
       await press(page, "Tag note");
     },
   },
+  {
+    name: "Text, with several scenes and their notes,",
+    view: "Text",
+    steps: async (page) => {
+      const scenes = page.locator("[data-scene]");
+      await scenes.nth(2).dispatchEvent("click", { shiftKey: true });
+      await page.getByRole("button", { name: /^Notes/ }).dispatchEvent("click");
+    },
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

@@ -4,6 +4,7 @@ import { draftWords } from "../../model/drafts.ts";
 import { fmtWords } from "../../model/words.ts";
 import { useProject, useStory } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
+import { MOD_NAME } from "../../ui/keys.ts";
 import { HelpNote } from "../../ui/HelpNote.tsx";
 import { ImportManuscript } from "../manuscript/ImportManuscript.tsx";
 import { TagFilterNote } from "../tags/TagFilterNote.tsx";
@@ -12,6 +13,7 @@ import { useWorkspace } from "../workspace/workspace.ts";
 import { ColumnEdge } from "./ColumnEdge.tsx";
 import { ImportText } from "./ImportText.tsx";
 import { SceneText } from "./SceneText.tsx";
+import { ScenesText } from "./ScenesText.tsx";
 import { TextList } from "./TextList.tsx";
 import styles from "./TextView.module.css";
 import { useListWidth } from "./useListWidth.ts";
@@ -26,7 +28,7 @@ export function TextView({ name, scope }: ViewProps) {
   const listWidth = useListWidth();
   const [isPasting, setPasting] = useState(false);
   const [isImporting, setImporting] = useState(false);
-  const { scenes, current } = rows;
+  const { scenes, current, opened } = rows;
 
   /** A new scene is placed if the last one of its chapter is. */
   const add = (chapterId: string) => {
@@ -44,7 +46,8 @@ export function TextView({ name, scope }: ViewProps) {
         Write or paste each scene's text here. The list follows story order and uses the same titles
         as the Wheel. The text is saved with your project and stays on this device. Click a scene's
         title, in the list or above its text, to rename it. Drag the divider to change the width of
-        the list. A thin Stamps strip under the scene's title shows its stamps; + Stamp adds one.
+        the list. {MOD_NAME}+click or Shift+click more scenes to read and write them one after
+        another. A thin Stamps strip under the scene's title shows its stamps; + Stamp adds one.
         Highlight a passage and press + Add note to comment on it, link it to a thread or tag the
         scene; the notes are listed beside the text, numbered to match. Colours shows or hides the
         floating Colours window: drag it anywhere, and click a colour to apply it to the selected
@@ -76,7 +79,11 @@ export function TextView({ name, scope }: ViewProps) {
         <div className={styles.columns}>
           <TextList rows={rows} width={listWidth.width} onAdd={add} />
           <ColumnEdge {...listWidth} />
-          <SceneText key={current.id} card={current} />
+          {opened.length > 1 ? (
+            <ScenesText cards={opened} />
+          ) : (
+            <SceneText key={current.id} card={current} />
+          )}
         </div>
       ) : (
         <p className={styles.none}>

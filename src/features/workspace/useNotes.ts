@@ -8,6 +8,11 @@ export function useNotes() {
   const [isOpen, setOpen] = useSetting(notesOpenSetting);
   const [filterId, setFilterId] = useSetting(notesFilterSetting);
   const [selected, select] = useState<string | null>(null);
+  /** Selects a note where it can be seen. */
+  const show = (id: string) => {
+    select(id);
+    setOpen(true);
+  };
   return {
     isOpen,
     toggle: () => setOpen(!isOpen),
@@ -16,10 +21,8 @@ export function useNotes() {
     setFilter: setFilterId,
     selected,
     select,
-    /** Selects a note where it can be seen. */
-    show: (id: string) => {
-      select(id);
-      setOpen(true);
-    },
+    show,
+    /** Follows a click in the text: on the passage of a note, or on other words. */
+    point: (id: string | null) => (id ? show(id) : select(null)),
   };
 }

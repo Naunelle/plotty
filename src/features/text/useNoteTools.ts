@@ -11,15 +11,15 @@ const HINT_MS = 3000;
 /** The part of a new note to fill in first. */
 type FirstField = "text" | "thread";
 
-/** What is being added above the notes. */
-type Adding = { kind: "tag"; anchor: string } | { kind: "detect" } | null;
+type Adding = { kind: "tag"; anchor: string } | { kind: "detect" };
 
 /** Adding notes to one scene, and to the passage that is selected in its text. */
-export function useNoteTools(card: Card, editor: Editor) {
+export function useNoteTools(card: Card, getEditor: () => Editor | null) {
   const project = useProject();
   const { notes } = useWorkspace();
   const [hint, setHint] = useState("");
-  const [adding, setAdding] = useState<Adding>(null);
+  /** What is being added above the notes, and to which scene. */
+  const [adding, setAdding] = useState<{ cardId: string; what: Adding } | null>(null);
   const [fresh, setFresh] = useState<{ id: string; field: FirstField } | null>(null);
 
   useEffect(() => {
@@ -28,20 +28,25 @@ export function useNoteTools(card: Card, editor: Editor) {
     return () => clearTimeout(timer);
   }, [hint]);
 
-  const passage = () => {
+  /** Highlights the selected words for a note, and gives them back. */
+  const mark = (id: string): string | null => {
+    const editor = getEditor();
+    if (!editor) return null;
     const found = selectedPassage(editor.state);
-    if (!("problem" in found)) return found;
-    setHint(found.problem);
-    return null;
+    if ("problem" in found) {
+      setHint(found.problem);
+      return null;
+    }
+    markPassage(editor, found, id);
+    return found.quote;
   };
   const add = (details: Partial<Critique> = {}, field: FirstField = "text"): boolean => {
-    const found = passage();
-    if (!found) return false;
     const id = `n${uid()}`;
-    markPassage(editor, found, id);
+    const quote = mark(id);
+    if (!quote) return false;
     project.update((s) =>
       s.scenes.change([card.id], ({ passageNotes }) =>
-        passageNotes.add({ id, quote: found.quote, text: "", thread: "", ...details }),
+        passageNotes.add({ id, quote, text: "", thread: "", ...details }),
       ),
     );
     setFresh({ id, field });
@@ -49,31 +54,30 @@ export function useNoteTools(card: Card, editor: Editor) {
     return true;
   };
   const startAdding = (what: Adding) => {
-    setAdding(what);
+    setAdding({ cardId: card.id, what });
     notes.open();
   };
 
   return {
     hint,
-    adding,
+    adding: adding?.cardId === card.id ? adding.what : null,
     fresh,
     addNote: () => add(),
     addThreadNote: () => add({}, "thread"),
     addTag: (anchor?: string) => {
-      const found = selectedPassage(editor.state);
-      startAdding({ kind: "tag", anchor: anchor ?? ("quote" in found ? found.quote : "") });
+      const editor = getEditor();
+      const found = editor && selectedPassage(editor.state);
+      const quote = found && "quote" in found ? found.quote : "";
+      startAdding({ kind: "tag", anchor: anchor ?? quote });
     },
     detectTags: () => startAdding({ kind: "detect" }),
     doneAdding: () => setAdding(null),
     /** Gives a note the selected passage, in place of the one it lost. */
     reattach: (id: string) => {
-      const found = passage();
-      if (!found) return;
-      markPassage(editor, found, id);
+      const quote = mark(id);
+      if (!quote) return;
       project.update((s) =>
-        s.scenes.change([card.id], ({ passageNotes }) =>
-          passageNotes.change(id, { quote: found.quote }),
-        ),
+        s.scenes.change([card.id], ({ passageNotes }) => passageNotes.change(id, { quote })),
       );
       setHint("Note attached");
     },

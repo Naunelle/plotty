@@ -43,7 +43,8 @@ Missing features come first. Improving or replacing parts that already work come
 The list of scenes, the page for writing and both imports are live. The page uses Tiptap 3.35.3 (`src/editor`).
 
 - **Notes on the text** are beside the page: on passages, threads and tags, with Detect tags and the filters. `useNoteTools` adds them, and `src/editor/passages.ts` shows their highlights.
-- **Next, in this order:** the texts of several selected scenes together, Find & replace, Jotter, and the scene text panel.
+- **Several selected scenes** are shown one after another (`ScenesText`), in the same frame as one scene (`TextFrame`).
+- **Next, in this order:** Find & replace, Jotter, and the scene text panel.
 - **Scrivener import** is live from Start Over and from Text. "Match on the wheel" comes with Wheel.
 - **All notes** is live. Until the scene text panel is here, choosing a note opens the Edit scene window, without selecting the note.
 - **Left, and needs the editor:** highlighting a passage for a note, the notes column beside the text, several scenes' texts at once, and the scene text panel.

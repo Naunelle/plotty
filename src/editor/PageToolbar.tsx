@@ -1,14 +1,14 @@
 import { Button } from "../ui/Button.tsx";
 import { TextToolbar, type TextToolbarProps } from "./TextToolbar.tsx";
-import type { useSmartQuotes } from "./useSmartQuotes.ts";
+import type { SmartQuotes } from "./useSmartQuotes.ts";
 
 interface PageToolbarProps extends TextToolbarProps {
-  smartQuotes: ReturnType<typeof useSmartQuotes>;
+  smartQuotes: SmartQuotes;
 }
 
 /** The buttons above a scene's text. */
 export function PageToolbar({ smartQuotes, children, ...toolbar }: PageToolbarProps) {
-  const [isOn, setOn] = smartQuotes;
+  const { isOn, toggle } = smartQuotes;
   return (
     <TextToolbar {...toolbar}>
       <Button
@@ -20,7 +20,7 @@ export function PageToolbar({ smartQuotes, children, ...toolbar }: PageToolbarPr
             : "Smart quotes and dashes are off. Click to turn on."
         }
         onMouseDown={(e) => e.preventDefault()}
-        onClick={() => setOn(!isOn)}
+        onClick={toggle}
       >
         “”
       </Button>

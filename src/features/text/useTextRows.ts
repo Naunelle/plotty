@@ -35,6 +35,8 @@ export function useTextRows(scope: ChapterScope) {
     groups,
     scenes,
     current,
+    /** The scenes that are open, in the order of the story. */
+    opened: scenes.filter((c) => open.includes(c.id)),
     folds,
     isOpen: (id: string) => open.includes(id),
     openOnly: (id: string) => selection.select({ ids: [id], anchor: id }),

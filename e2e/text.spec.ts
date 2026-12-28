@@ -420,6 +420,93 @@ test.describe("The page", () => {
   });
 });
 
+test.describe("Several scenes", () => {
+  const part = (page: Page, title: string) =>
+    frame(page).getByRole("article", { name: title, exact: true });
+  const text = (page: Page, title: string) =>
+    page.getByRole("textbox", { name: `Text of ${title}`, exact: true });
+
+  test("are shown in story order, and each can be written in", async ({ page }) => {
+    await scene(page, "d").click();
+    await scene(page, "a").click({ modifiers: ["ControlOrMeta"] });
+    await expect(frame(page)).toContainText("2 scenes selected");
+    await expect(frame(page)).toContainText("9 words");
+    await expect(frame(page).getByRole("article")).toHaveText([
+      /One two three/,
+      /✂ Delta · 4 words/,
+    ]);
+    await text(page, "Delta").click();
+    await keys(page, TEXT_END);
+    await page.keyboard.type(" now");
+    await text(page, "Alpha").click();
+    await keys(page, TEXT_END);
+    await page.keyboard.type(" ends");
+    await expect(frame(page)).toContainText("11 words");
+    const { md } = await exported(page);
+    expect(md).toContain("Four words are here now");
+    expect(md).toContain("Second line ends");
+    await part(page, "Delta").getByLabel("Scene title").fill("Last");
+    await expect(scene(page, "d")).toContainText("Last");
+  });
+
+  test("Shift+click opens all from one to another, and a click goes back to one", async ({
+    page,
+  }) => {
+    await scene(page, "a").click();
+    await scene(page, "c").click({ modifiers: ["Shift"] });
+    await expect(frame(page).getByRole("article")).toHaveCount(3);
+    await scene(page, "b").click();
+    await expect(paper(page)).toHaveCount(1);
+    await expect(frame(page).getByRole("article")).toHaveCount(0);
+  });
+
+  test("share a toolbar, which works on the one in use", async ({ page }) => {
+    await scene(page, "d").click({ modifiers: ["ControlOrMeta"] });
+    await text(page, "Delta").focus();
+    await keys(page, "ControlOrMeta+a");
+    await button(frame(page), "B").click();
+    await expect(text(page, "Delta").locator("strong")).toHaveText("Four words are here");
+    await expect(text(page, "Alpha").locator("strong")).toHaveCount(0);
+    await button(frame(page), "Smart quotes").click();
+    await text(page, "Alpha").focus();
+    await keys(page, TEXT_START);
+    await page.keyboard.type('"');
+    await expect(text(page, "Alpha")).toHaveText(/^"One/);
+  });
+
+  test("take notes and tags, each on the scene in use", async ({ page }) => {
+    await scene(page, "d").click({ modifiers: ["ControlOrMeta"] });
+    await text(page, "Delta").focus();
+    await keys(page, TEXT_START, NEXT_WORD);
+    await button(page, "+ Add note").click();
+    await button(page, "Note").click();
+    await page.keyboard.type("Which?");
+    const notes = page.getByRole("region", { name: "Notes on this text" });
+    await expect(notes).toContainText("Notes for: Delta");
+    await expect(notes.getByRole("article", { name: "Note 1" })).toContainText("Four");
+    await button(page, "+ Add note").click();
+    await button(page, "Tag note").click();
+    await page.keyboard.type("Sea");
+    await page.keyboard.press("Enter");
+    await expect(notes.getByRole("article", { name: "Tag Sea" })).toBeVisible();
+    await text(page, "Alpha").click();
+    await expect(notes).toContainText("Notes for: Alpha");
+    await expect(notes.getByRole("article", { name: "Note 1" })).toHaveCount(0);
+    await text(page, "Alpha").focus();
+    await keys(page, TEXT_END);
+    await page.keyboard.type(" by the sea");
+    await button(page, "+ Add note").click();
+    await button(page, "Detect tags").click();
+    await expect(notes).toContainText("Nothing new found.");
+    await text(page, "Delta").locator("[data-passage]").click();
+    await expect(notes).toContainText("Notes for: Delta");
+    await expect(notes.getByRole("article", { name: "Note 1" })).toHaveAttribute(
+      "data-selected",
+      "true",
+    );
+  });
+});
+
 test.describe("Import", () => {
   test("pasted text goes into the scenes that its headings name", async ({ page }) => {
     await button(page, "Import text").click();

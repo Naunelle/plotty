@@ -70,3 +70,74 @@
   min-height: 0;
   padding: 8px;
 }
+
+.several {
+  flex: 1;
+  color: var(--frame-ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.notesFor {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--frame-soft);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.parts {
+  flex: 1;
+  min-height: 0;
+  padding: 0 10px 10px;
+  overflow-y: auto;
+}
+
+.partHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0;
+}
+
+.partHead input {
+  font-size: 13px;
+}
+
+.partHead small {
+  color: var(--ink-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: 0 0 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--own);
+  box-shadow: inset 0 0 0 1px var(--own-edge);
+}
+
+/* The line to cut along, between one scene and the next. */
+.cut {
+  margin: 14px 0 10px;
+  background: radial-gradient(circle, var(--ink-faint) 1.1px, transparent 1.5px) 0 50% / 8px 2px
+    repeat-x;
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cut span {
+  display: inline-block;
+  max-width: 80%;
+  padding: 0 8px;
+  overflow: hidden;
+  background: var(--surface);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
