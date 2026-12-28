@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { VIEWS } from "../../storage/preferences.ts";
 import type { ChapterScope } from "../../model/types.ts";
+import { WheelView } from "../wheel/WheelView.tsx";
 import { ScenesView } from "../scenes/ScenesView.tsx";
 import { TextView } from "../text/TextView.tsx";
 import { NotMovedYet } from "./NotMovedYet.tsx";
@@ -20,6 +21,7 @@ export interface View {
 
 const moved: Record<string, View["component"]> = {
   Scenes: ScenesView,
+  Wheel: WheelView,
   Text: TextView,
 };
 
