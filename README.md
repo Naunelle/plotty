@@ -4,7 +4,9 @@ A browser app for planning and shaping stories. It is being rebuilt from a singl
 
 ## Commands
 
-Needs Node 22.18+, 24.11+ or 26+. Run `npm install` first.
+Needs Node 22.18+, 24.11+ or 26+. To install what is needed and start the app, run `./dev-server.sh`, then open the `/plotty/` address it prints.
+
+The separate commands (run `npm install` first):
 
 | Command           | What it does                                   |
 | ----------------- | ---------------------------------------------- |
