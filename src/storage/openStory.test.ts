@@ -3,7 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 import type { StoryState } from "../model/types.ts";
 import { card, emptyStory, fullStory } from "../testing/stories.ts";
 import { cardsToMarkdown, markdownToCards } from "./markdown.ts";
-import { openStory } from "./openStory.ts";
+import { openStory, sanitizeStory } from "./openStory.ts";
 
 const reopen = (s: StoryState) => markdownToCards(cardsToMarkdown(s));
 
@@ -110,4 +110,10 @@ describe("opening a file cleans its HTML", () => {
   test("files from the old act structure are refused", () => {
     expect(openStory("## Cards\n### A\n- act: 2\n")).toBeNull();
   });
+});
+
+test("sanitizeStory keeps a scene without text as it is", () => {
+  const story = markdownToCards(cardsToMarkdown({ ...emptyStory, cards: [card()] }));
+  expect(sanitizeStory(story)).toEqual(story);
+  expect("draft" in sanitizeStory(story).cards[0]).toBe(false);
 });

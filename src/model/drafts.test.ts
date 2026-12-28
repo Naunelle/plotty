@@ -1,0 +1,67 @@
+import { expect, test } from "vite-plus/test";
+import { card } from "../testing/stories.ts";
+import {
+  draftToHtml,
+  draftToText,
+  draftWords,
+  escHtml,
+  isHtmlDraft,
+  mapDraftText,
+  orderNotesByText,
+  withDraft,
+} from "./drafts.ts";
+
+test("isHtmlDraft looks for the editor's own tags", () => {
+  expect(isHtmlDraft("<p>x</p>")).toBe(true);
+  expect(isHtmlDraft("a <br/> b")).toBe(true);
+  expect(isHtmlDraft("1 < 2 and <img>")).toBe(false);
+  expect(isHtmlDraft(null)).toBe(false);
+});
+
+test("draftToText removes tags and decodes characters", () => {
+  expect(draftToText("<p>a &lt;b&gt; &amp;&nbsp;c</p><p>d</p>")).toBe("a <b> & c d ");
+  expect(draftToText("plain &amp; <x>")).toBe("plain &amp; <x>");
+  expect(draftToText(undefined)).toBe("");
+});
+
+test("draftWords counts words, not tags", () => {
+  expect(draftWords("<p>one <b>two</b></p><p>three</p>")).toBe(3);
+  expect(draftWords("<p> </p>")).toBe(0);
+  expect(draftWords(null)).toBe(0);
+});
+
+test("escHtml", () => {
+  expect(escHtml("<a & b>")).toBe("&lt;a &amp; b&gt;");
+  expect(escHtml(null)).toBe("");
+});
+
+test("draftToHtml makes paragraphs from plain text and leaves HTML alone", () => {
+  expect(draftToHtml("a & b\nc\n\nd")).toBe("<p>a &amp; b<br>c</p><p>d</p>");
+  expect(draftToHtml("<p>x</p>")).toBe("<p>x</p>");
+  expect(draftToHtml("")).toBe("");
+});
+
+test("withDraft keeps the word count in step with the text", () => {
+  expect(withDraft(card(), "two words")).toMatchObject({ draft: "two words", words: 2 });
+  expect(withDraft(card({ draft: "old", words: 1 }), "")).toMatchObject({ draft: "", words: null });
+});
+
+test("withDraft keeps a count typed by hand when there was never any text", () => {
+  expect(withDraft(card({ words: 900 }), "")).toMatchObject({ draft: "", words: 900 });
+});
+
+test("mapDraftText changes only the text between tags", () => {
+  const upper = (s: string) => s.toUpperCase();
+  expect(mapDraftText("<p>a &lt;&amp;&gt;&nbsp;b</p>", upper)).toBe("<p>A &lt;&amp;&gt; B</p>");
+  expect(mapDraftText("plain", upper)).toBe("PLAIN");
+  expect(mapDraftText("", upper)).toBe("");
+});
+
+test("orderNotesByText follows the marks in the text, with unmarked notes last", () => {
+  const note = (id: string) => ({ id, text: "", thread: "", quote: "" });
+  const draft = '<p><mark data-n="b">x</mark> <mark data-n="a">y</mark></p>';
+  const notes = [note("lost 1"), note("a"), note("lost 2"), note("b")];
+  expect(orderNotesByText(notes, draft).map((n) => n.id)).toEqual(["b", "a", "lost 1", "lost 2"]);
+  expect(orderNotesByText([note("a"), note("b")], null).map((n) => n.id)).toEqual(["a", "b"]);
+  expect(orderNotesByText(null, draft)).toEqual([]);
+});
