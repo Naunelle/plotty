@@ -1,8 +1,8 @@
-import { useState } from "react";
 import type { Card } from "../../model/types.ts";
 import { fmtWords } from "../../model/words.ts";
 import { useStory } from "../../state/useProject.ts";
 import { Button } from "../../ui/Button.tsx";
+import { useWorkspace } from "../workspace/workspace.ts";
 import { SceneTools } from "./SceneTools.tsx";
 import styles from "./WordMeter.module.css";
 
@@ -22,11 +22,9 @@ export function ViewBar({ view, onOpenCount }: { view: string; onOpenCount: () =
 
 function WordMeter({ onOpenCount }: { onOpenCount: () => void }) {
   const { cards, wordGoal } = useStory();
-  const [withUnplaced, setWithUnplaced] = useState(false);
-  const all = wordsIn(cards);
-  const placed = wordsIn(cards.filter((c) => c.act));
-  const total = withUnplaced ? all : placed;
-  const skipped = all - total;
+  const { withUnplaced, setWithUnplaced, counts } = useWorkspace().wordCount;
+  const total = wordsIn(cards.filter(counts));
+  const skipped = wordsIn(cards) - total;
   const goal = wordGoal ?? 0;
   const percent = goal > 0 ? Math.round((total / goal) * 100) : 0;
   return (

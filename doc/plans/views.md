@@ -95,7 +95,8 @@ Line numbers are for `prototype/story-shape.html`, which never changes. Some lin
 - **Threads:** `story.threads.all()` gives each `Thread` with its scenes in order. `useThreadColours()` gives their colours, and `ThreadWindow` in `src/features/thread-window` edits one thread.
 - **Tags:** `TagChip` shows a tag in its colour, and `AnchorField` edits the passage it stands on. `tagScan.ts` reads what `story.tagSearch.inStory()` found. `TagLibraryDialog` opens the library over any view.
 - **Fields inside a dialog:** Escape in a field or popup must call `preventDefault`, or the dialog closes too. `NameInput`, `AnchorField` and `usePopup` do. Keys on `window` that act on scenes check `isDialogOpen`.
-- **A view that always shows the whole story:** `WholeBookNote` in `src/features/chapters` says so when some chapters are chosen.
+- **A view that always shows the whole story:** `WholeBookNote` in `src/features/chapters` says so when some chapters are chosen. Text of its own can go inside it.
+- **Which scenes count:** `useWorkspace().wordCount` has "Include unplaced", for the word meter and Count.
 - **Rich text:** in `src/editor`, `usePage`, `Page` and `PageToolbar` for a scene's text (Tiptap), and `RichField` for notes. Everything that uses `execCommand` is in `commands.ts` there. `toolsFor` gives the toolbar and Colours the same tools for both. A new field needs `richTextProps`, so that Colours can find it.
 - **Dragging:** `useDragged` and `useDropPlace` in `src/features/book` use Pragmatic drag and drop. Move them to a shared folder when a second view needs them. `MoveButton` there gives the same moves to the keyboard and to touch.
 - **Small windows:** `useCorner` for a window that only moves, `useDrag` and `windowBox.ts` for one that is resized too. Add the window to [Windows.tsx](../../src/features/workspace/Windows.tsx), or put it in a `Layer` if only one view opens it.
@@ -178,3 +179,5 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - A scene opened from the library over another view closes the library, so that Edit scene can be seen. In the prototype it opened behind the library. The library opens again at the same tag.
 - Kept as it was: changing what a reference means in a scene doesn't take away the tag that an earlier choice gave it.
 - The words of a scene with text can't be typed over, in Count or anywhere else (D-12). A count that was typed over the text in the prototype stays until the text is changed.
+- In Count, a line says that the totals and targets are for the whole book while chapters are chosen (D-13). Scenes without a chapter say "No chapter", where the prototype left the column empty.
+- "Clear all targets" changes nothing when no scene has a target, so there is nothing to undo.

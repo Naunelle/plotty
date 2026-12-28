@@ -313,3 +313,31 @@ test("tags: scanned, untagged, and references decided", async ({ page }) => {
     await p.getByRole("button", { name: /^Restore/ }).click();
   });
 });
+
+test("count: goal, words and targets, one by one and all at once", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Count", exact: true }).click();
+    const row = (title: string) =>
+      p.getByRole("row", { name: title }).locator('input[type="number"]');
+    await p.getByPlaceholder("not set").fill("12000");
+    await p.getByRole("button", { name: /^Divide goal equally/ }).click();
+    await row("Third").first().fill("450");
+    await row("Third").last().fill("");
+    await p.getByRole("checkbox", { name: /unplaced scenes in the totals/ }).check();
+    await row("Loose").last().fill("77");
+    await expect(row("Third").last()).toHaveAttribute("placeholder", "auto");
+  });
+});
+
+test("count: every target set, cleared, and set again with unplaced scenes", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Count", exact: true }).click();
+    await p.getByPlaceholder("or a number").fill("300");
+    await p.getByRole("button", { name: "Set all" }).click();
+    await p.getByRole("button", { name: "Clear all targets" }).click();
+    await p.getByRole("checkbox", { name: /unplaced scenes in the totals/ }).check();
+    await p.getByRole("button", { name: "Set all" }).click();
+  });
+});

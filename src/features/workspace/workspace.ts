@@ -13,6 +13,7 @@ import { useSceneWindow } from "./useSceneWindow.ts";
 import { useSelection } from "./useSelection.ts";
 import { useTextPanel } from "./useTextPanel.ts";
 import { useStamps } from "./useStamps.ts";
+import { useWordCount } from "./useWordCount.ts";
 
 /** Lives as long as the page, so that a view finds everything as it was left. */
 export function useWorkspaceState() {
@@ -31,6 +32,7 @@ export function useWorkspaceState() {
     jotter: useJotter(),
     layers: useLayers(),
     scenesLayout: useScenesLayout(),
+    wordCount: useWordCount(),
   };
 }
 

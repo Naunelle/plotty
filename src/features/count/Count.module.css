@@ -1,0 +1,201 @@
+.view {
+  padding: 12px 16px;
+}
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.totals > div {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--surface-help);
+}
+
+.totals dt {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.totals dd {
+  margin: 0;
+  color: var(--count-ink);
+  font-size: 20px;
+  font-weight: 600;
+  text-shadow: var(--count-glow);
+}
+
+.totals dd[data-none="true"] {
+  color: var(--hint);
+  text-shadow: none;
+}
+
+.totals input {
+  width: 100%;
+  max-width: 130px;
+  padding: 0;
+  border: none;
+  border-bottom: 1px dashed var(--border);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+}
+
+.totals input::placeholder {
+  color: var(--hint);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.tools button:disabled {
+  opacity: 0.4;
+}
+
+.tools small {
+  color: var(--hint);
+  font-size: 12px;
+}
+
+.tools input,
+.table input {
+  width: 80px;
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.tools input {
+  width: 100px;
+}
+
+.table input:read-only {
+  border-color: transparent;
+  background: transparent;
+}
+
+.unplaced {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+/* On a small screen the table scrolls, not the page. */
+.scroller {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border-soft);
+  font-weight: 400;
+  text-align: left;
+}
+
+.table thead th {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.table thead th:last-child {
+  width: 26%;
+}
+
+.table tr[data-uncounted="true"] {
+  opacity: 0.55;
+}
+
+.table tr[data-dimmed="true"] {
+  opacity: 0.3;
+}
+
+.table th button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.table small {
+  color: var(--hint);
+  font-size: 11px;
+}
+
+.table .chapter {
+  background: var(--chapter);
+  color: var(--chapter-text, var(--ink-muted));
+}
+
+.table progress {
+  display: block;
+  width: 100%;
+  min-width: 60px;
+  height: 8px;
+  accent-color: var(--meter);
+}
+
+.shares {
+  margin-top: 8px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.chart {
+  margin: 14px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface-help);
+}
+
+.chart figcaption {
+  margin-bottom: 4px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+}
+
+.pace {
+  stroke: var(--ink-disabled);
+  stroke-dasharray: 4 4;
+}
+
+.words {
+  fill: none;
+  stroke: var(--meter);
+  stroke-width: 2;
+}

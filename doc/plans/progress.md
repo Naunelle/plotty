@@ -21,6 +21,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 - **Book view**, live since 0.1.70: the outline of parts and chapters, with dragging, keys and menus, and browser tests that also compare its export with the prototype's
 - **Threads view**, live since 0.1.80: Swimlanes and Web, adding and clearing threads, and the window for one thread, with browser tests that also compare its exports with the prototype's
 - **Tags view**, live since 0.1.89: the library by tag, by reference and by names without a tag, scanning the text, and the same library over other views from the tag filter, with browser tests that also compare its exports with the prototype's
+- **Count view**, live: totals, the goal, words and targets for each scene and for all at once, and a chart of the pace, with browser tests that also compare its exports with the prototype's
 - Shared panels, for every view: scene fields, Edit scene window, Colours window, Stamps window, tags on a scene, tag filter, Clear filters, context menu, small rich note field
 - A version number that goes up with every published build, shown in the bottom right corner of the page
 
@@ -32,7 +33,7 @@ In progress: Wheel. Its first group is done, and what comes next is under "Wheel
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
-1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Count, Staves, Ideas
+1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Staves, Ideas
 2. Classes that come with the view that needs their behaviour: Idea with Ideas
 
 ## Ready for Wheel
