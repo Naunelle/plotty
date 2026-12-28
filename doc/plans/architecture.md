@@ -37,7 +37,7 @@ Parts that already work aren't replaced just to follow this rule.
 
 1. Model and storage, compared with the prototype. Fixes to the save format follow as a separate step.
 2. The frame: the story store, tabs, open, save, autosave and restore, and the two looks.
-3. The views, one at a time: Scenes, Wheel, Text, Book, Threads, Tags, Count, Staves, Ideas. Shared panels arrive with the first view that needs them.
+3. The views, one at a time: Scenes, Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas. Shared panels arrive with the first view that needs them.
 
 Until a view has moved, the app says so plainly. Opening and saving a story never loses data that belongs to a view that hasn't moved yet.
 
