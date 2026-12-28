@@ -29,11 +29,11 @@
 | Book                  | 13       | 10      |
 | Threads               | 10       | 8       |
 | Tags                  | 20       | 20      |
-| Count                 | 12       | 0       |
+| Count                 | 12       | 11      |
 | Staves                | 14       | 0       |
 | Ideas                 | 19       | 0       |
 | Sketch panel          | 9        | 0       |
-| **Total**             | **322**  | **218** |
+| **Total**             | **322**  | **229** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -1375,49 +1375,61 @@ The library of people, places, objects or anything else, and every scene that ha
 
 Word counts and targets for the book and for each scene.
 
-- [ ] **CO-1 See the book's totals**
+- [x] **CO-1 See the book's totals**
   - Open Count: the total, goal, what remains and the average per written scene show. [browser test]
   - Choose a chapter: these still cover the whole book, and say so (D-13). [browser test]
   - Have no scenes: they are zero, and nothing breaks. [browser test]
   - _Built from:_ `WordCountView`, `wordStats`; `WordBudget`.
-- [ ] **CO-2 Set a goal for the book**
+  - _Checked:_ 0.1.92.
+- [x] **CO-2 Set a goal for the book**
   - Type a goal: what remains is worked out. Empty it: it says "not set". [browser test]
   - _Built from:_ `WordCountView`; `WordBudget`.
-- [ ] **CO-3 See each scene's count**
+  - _Checked:_ 0.1.92.
+- [x] **CO-3 See each scene's count**
   - Look at the table: scenes are in story order, with chapter, words, target and progress. [browser test]
   - Choose a chapter: only its scenes are listed. [browser test]
   - Click a row: Edit scene and the scene text panel follow it. [browser test]
   - _Built from:_ `WordCountView`; `SceneOrder`.
-- [ ] **CO-4 Type a scene's word count**
+  - _Checked:_ 0.1.92.
+- [x] **CO-4 Type a scene's word count**
   - Type words for a scene with no text: they count. [browser test]
   - Look at a scene with text: its number comes from the text and can't be typed over (D-12). [browser test]
   - _Built from:_ `parseWords`; `Drafted`.
-- [ ] **CO-5 Set a scene's target**
+  - _Checked:_ 0.1.92.
+- [x] **CO-5 Set a scene's target**
   - Type a target: the scene keeps it. Clear it: it shares what remains again. [browser test]
   - _Built from:_ `WordCountView`; `WordBudget`.
-- [ ] **CO-6 Share the goal among unwritten scenes**
+  - _Checked:_ 0.1.92.
+- [x] **CO-6 Share the goal among unwritten scenes**
   - Set a goal: scenes with no words and no target show an equal share as "~N". [browser test]
   - Write more or less in a scene: the shares change to fit. [browser test]
   - _Built from:_ `wordStats`; `WordBudget`.
-- [ ] **CO-7 Divide the goal equally**
+  - _Checked:_ 0.1.92.
+- [x] **CO-7 Divide the goal equally**
   - Press "Divide goal equally": every counted scene gets the same target, which the button names first. It is off without a goal. [browser test]
   - _Built from:_ `WordCountView`; `WordBudget`.
-- [ ] **CO-8 Set or clear every target**
+  - _Checked:_ 0.1.92.
+- [x] **CO-8 Set or clear every target**
   - Type a number and press "Set all", then "Clear all targets": every counted scene has it, then none does. Each is one Undo. [browser test]
   - _Built from:_ `WordCountView`; `WordBudget`.
-- [ ] **CO-9 Include unplaced scenes**
+  - _Checked:_ 0.1.92.
+- [x] **CO-9 Include unplaced scenes**
   - Tick it: they count here and in the word meter. Unticked, they are grey and say "unplaced, not counted". [browser test]
   - Reload: it is unticked. [browser test]
   - _Built from:_ `WordCountView`, `WordMeter`; `WordBudget`.
+  - _Checked:_ 0.1.92.
 - [ ] **CO-10 See progress across the book**
   - Have two or more scenes: a line shows words adding up, and a dashed one an even pace to the goal. [both]
   - _Built from:_ `WordCountView`.
-- [ ] **CO-11 Open Count from any view**
+  - _Checked:_ 0.1.92, by the browser tests. Not tried by hand yet.
+- [x] **CO-11 Open Count from any view**
   - Press "Word count" on the word meter: Count opens. [browser test]
   - _Built from:_ `WordMeter`.
-- [ ] **CO-12 Keep goals in the story file**
+  - _Checked:_ 0.1.92.
+- [x] **CO-12 Keep goals in the story file**
   - Export and import: the goal, words and targets come back. [browser test]
   - _Built from:_ codec `WordGoal` and scenes.
+  - _Checked:_ 0.1.92.
 
 ## Staves
 
