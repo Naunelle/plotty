@@ -130,7 +130,7 @@ For the selected card, it has:
 - "Undo" here takes back the last stroke only. "Clear" asks "Sure?" and then removes the whole drawing. The words stay.
 - Each finished stroke is saved with the story, and can also be undone with the app's Undo.
 - A drawing may take 100 KB (102,400 characters) when saved. Above 80% it says "Nearly full." A stroke that would go over isn't kept, and it says "This sketch is full. Undo, erase or clear some of it to keep drawing."
-- The ink is saved as a number, so it takes other colours when the look changes. They are in [Appearance](appearance.md#ideas).
+- The ink is saved as a number, so it takes other colours when the skin changes. They are in [Appearance](appearance.md#ideas).
 
 ## How a drawing is saved
 

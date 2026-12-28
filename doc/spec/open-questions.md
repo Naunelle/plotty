@@ -26,7 +26,8 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 16. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
 17. **A blank canvas.** Is it entirely empty, or does it have the standard beats? The owner said both that a story starts with the standard beats and that one can start from a blank canvas. Until this is decided, [Start Over](page-frame.md#start-over) offers both.
 18. **The [kind of story](story-model.md#kind-of-story).** The owner's examples are a novel, a novella, a short story, a play and a solo speech. Are there others? What does each call its divisions, and which other words does it change? How does it guide importing and writing? Does it suggest a word goal? Does an import work out the kind?
-19. **[Settings](page-frame.md#settings).** The look and the kind of story are there. Which other buttons move from the top, and does Set up become a part of it?
+19. **[Settings](page-frame.md#settings).** Story settings hold the kind of story, and System settings the skin. What else belongs in each? Which other buttons move from the top, and does Set up become a part of System settings?
+20. **[Skins](appearance.md#skins).** May a new skin change more than colours and effects, such as fonts, borders and the shape of buttons, as long as nothing moves? Which skins come first?
 
 ## Differences from the prototype
 
@@ -39,7 +40,8 @@ The owner asked for these:
 - **A formal data structure** is the record, and the Markdown is an outline made from it. In the prototype, one file in the style of Markdown was both.
 - **Stories saved by the prototype,** or by the version built from it, don't open in the new app. Characters, themes and labels from an earlier way of tagging, which only came from such files, are gone.
 - **Any existing story** can be imported, and the app works out its structure. The prototype could only bring in text that had a heading for each scene.
-- **A settings page** holds the look and the kind of story. In the prototype the look had buttons at the top.
+- **Story settings and System settings** are two separate places. In the prototype the look had buttons at the top.
+- **Skins** can be added. The prototype had two fixed looks, Paper and Neon.
 - **The kind of story** is a setting, which decides words such as "act" or "chapter". The prototype always said "chapter".
 - **Unplaced scenes** have a column of their own in Overview. In the prototype they were in a part of each chapter's column.
 
@@ -86,7 +88,7 @@ Nobody has confirmed these:
 - The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter.
 - The details of [promoting an idea](ideas.md#promoting-an-idea): what is copied, that the idea then goes to Used, where the link shows and how it is saved. The owner decided that an idea can be promoted into a scene or a tag from its right-click menu, that it keeps the link, and that other targets may follow.
 - How links between ideas are made, changed and shown, and what merging, parking and deleting do to them. The owner decided that ideas can be linked, that links can have labels, and that a label's meaning can be explained.
-- That Settings shows what belongs to the story apart from what belongs to the device.
+- The word "skin". The owner said that the appearance should be skinnable, and apart from the themes of a story.
 - That changing the [kind of story](story-model.md#kind-of-story) leaves the author's own words alone, and that a story without one uses the words of a novel.
 - The names "Load story", "Save story" and "Export Markdown", and the messages about saving. The prototype said "Import .md" and "Export .md".
 - How icons, descriptions and strengths are saved, and where a strength can be changed.

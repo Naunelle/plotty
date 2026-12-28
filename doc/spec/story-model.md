@@ -66,7 +66,7 @@ The scene goes, with its text and notes. Threads and tags stay in the story. The
 
 ## Kind of story
 
-Each story has one setting for what kind of story it is, such as a novel, a novella, a short story, a play, or a solo speech for a single performer. The author chooses it in [Settings](page-frame.md#settings). It belongs to the whole story, like the page setup of a document in a word processor, which says whether the page is portrait or landscape.
+Each story has one setting for what kind of story it is, such as a novel, a novella, a short story, a play, or a solo speech for a single performer. The author chooses it in [Story settings](page-frame.md#story-settings). It belongs to the whole story, like the page setup of a document in a word processor, which says whether the page is portrait or landscape.
 
 **The words of the app follow from it.** A play shows "Act" where a novel shows "Chapter", in every view, menu and message. The author doesn't choose the word by itself. Texts quoted in this specification use the words of a novel.
 

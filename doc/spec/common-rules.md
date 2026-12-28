@@ -62,7 +62,7 @@ The browser's own dragging doesn't work by touch on every device, so don't rely 
 - Dialogs take the focus, keep it, close with `Escape`, and give it back.
 - Whatever can be dragged can also be done another way.
 - Colour is never the only sign: a selected, matched or unplaced scene also has a mark, an outline or a word.
-- Text has a contrast of at least 4.5 to 1 in both looks.
+- Text has a contrast of at least 4.5 to 1 in every skin.
 - With reduced motion set in the system, nothing slides or scrolls smoothly.
 
 ## Small windows
@@ -84,7 +84,7 @@ From 390 pixels wide, every control can be reached, and the page itself doesn't 
 
 ## Requirements for every view
 
-1. Changing the look changes colours and effects and nothing else.
+1. Changing the skin changes colours and effects and nothing else.
 2. Undo and then redo gives exactly the same story.
 3. Changing one thing and saving changes only that thing in the file.
 4. After a reload, the autosaved copy has the last change.

@@ -27,7 +27,8 @@ The top bar stays at the top of the window while the page scrolls.
 | **Save story**         | [Saves the story as a file](#save)                                                                                                                     |
 | **Export Markdown**    | [Makes the readable outline](#export-markdown)                                                                                                         |
 | **Start Over**         | [Begins a new story](#start-over)                                                                                                                      |
-| **Settings**           | Opens the [settings page](#settings)                                                                                                                   |
+| **Story settings**     | Opens the [settings of this story](#story-settings)                                                                                                    |
+| **System settings**    | Opens the [settings of the app](#system-settings)                                                                                                      |
 | **About**              | A small window with "Story Shape", "Created by Nardle, built with the help of Claude (Anthropic)." and "Close"                                         |
 
 The second row has the title, the state of saving, "Autosave", "All notes", "Find & replace", and "Clear starter scenes (N)".
@@ -38,12 +39,21 @@ The second row has the title, the state of saving, "Autosave", "All notes", "Fin
 
 ## Settings
 
-A page for choices that are made once in a while. **Why:** too many buttons stood at the top, so what isn't needed all the time moves here. It has two groups, so that the author can see which choices travel with the story:
+Choices that are made once in a while. **Why:** too many buttons stood at the top, so what isn't needed all the time moves into settings. There are two separate places, because a choice about one story and a choice about the app are different things.
 
-- **This story:** the [kind of story](story-model.md#kind-of-story), such as a novel or a play. It is saved in the story, and changing it is one step of Undo.
-- **This device:** the [look](appearance.md), "Paper" or "Neon". It is remembered on this device, applies to every story and isn't undone.
+### Story settings
 
-The look has no button at the top. Which other buttons move here is [open](open-questions.md#still-open), and so is whether [Set up](#set-up) becomes a part of this page. Until that is decided, they stay where this page describes them.
+About this story. They are saved in the story, and changing one is one step of Undo.
+
+- The [kind of story](story-model.md#kind-of-story), such as a novel or a play.
+
+### System settings
+
+About the app. They are remembered on this device, apply to every story and aren't undone.
+
+- The [skin](appearance.md#skins), such as Paper or Neon.
+
+The skin has no button at the top. Which other buttons move into settings is [open](open-questions.md#still-open), and so is whether [Set up](#set-up) becomes a part of System settings. Until that is decided, they stay where this page describes them.
 
 ## Files
 
@@ -192,7 +202,7 @@ Small bubbles that explain something once, in four places: the wheel's outer tra
 
 ## Remembered on this device
 
-- **The page:** the look, full width, tabs, hidden parts, tips that were seen, how autosave works, and the copies.
+- **The page:** the skin, full width, tabs, hidden parts, tips that were seen, how autosave works, and the copies.
 - **Windows and panels:** place and size of the Jotter, Edit scene, Colours, Stamps, the thread window, Find & replace and the scene text panel, and which of them are open. All notes and dialogs always start closed.
 - **Text:** smart quotes, the strip of quick colours, whether Notes is open and its filter, folded chapters, and the width of the list.
 - **Wheel:** its place and size.

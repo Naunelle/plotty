@@ -1,14 +1,30 @@
 # Appearance
 
-Two looks, and the palettes of colours that writers can choose from.
+The skins, and the palettes of colours that writers can choose from.
 
-## The looks
+## Skins
+
+A **skin** is what the app looks like. The author chooses one in [System settings](page-frame.md#system-settings), and can change it at any time. A skin isn't a theme: in this app a theme belongs to a story, and is a kind of [tag](story-model.md#tags), like an emotion or a character.
+
+There are two skins now, Paper and Neon. More will follow. The owner's examples are:
+
+- **Frutiger Aero,** which makes everything look a bit like Windows Vista.
+- **Cyberpunk.**
+- **Windows NT Server.**
+
+What these look like in detail isn't described yet.
+
+**Adding a skin must be easy.** Everything that belongs to a skin is in one place: its name, its value for each part in the tables below, and its effects. Adding one changes no view, and no view asks which skin is on.
+
+### Paper and Neon
 
 **Paper** is light and calm: warm greys, white pages, ruled paper for writing, and a yellow notepad for the Jotter. **Neon** is dark, with glowing lines in bright colours, like signs and old screens.
 
-A look changes only colours and effects, such as shadows and glows. Sizes, spacing, border widths and fonts are the same in both, so that nothing moves when the look changes.
+### What a skin may change
 
-The choice is remembered on this device. It never changes the story: colours are saved as they were chosen, whichever look is on.
+A skin changes only colours and effects, such as shadows and glows. Sizes, spacing, border widths and fonts are the same in all of them, so that nothing moves when the skin changes. The owner made this rule for Paper and Neon. Whether it also holds for the new skins is [open](open-questions.md#still-open), and until that is decided it does.
+
+The choice is remembered on this device. It never changes the story: colours are saved as they were chosen, whichever skin is on.
 
 ### Main colours
 
@@ -114,6 +130,7 @@ The four inks for sketches, by number:
 
 ## Checks
 
-- Measure any control in Paper and in Neon: its place and size are the same.
-- A story saved in Neon is the same file as in Paper.
+- Measure any control in every skin: its place and size are the same.
+- Adding a skin with made-up colours needs no change to any view.
+- A story saved in one skin is the same file as in any other.
 - A thread without a chosen colour has the same colour in Wheel, Threads and Staves.

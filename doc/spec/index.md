@@ -32,7 +32,7 @@ It is a single web page that works without a server or an account. The story sta
 | [Story model](story-model.md)               | Scenes, chapters, parts, threads, tags, words, and their rules                          |
 | [Starting a story](starting-a-story.md)     | A blank canvas, a saved story, or one imported from elsewhere                           |
 | [Data and Markdown](data-and-markdown.md)   | The formal record of a story, and the readable outline that is made from it             |
-| [The page around the views](page-frame.md)  | Tabs, title, settings, files, autosave, chapter bar, Set up, tips                       |
+| [The page around the views](page-frame.md)  | Tabs, title, both settings, files, autosave, chapter bar, Set up, tips                  |
 | [Shared windows](shared-windows.md)         | Edit scene, Colours, Stamps, filters, the scene menu                                    |
 | [Writing text](writing-text.md)             | The rich text editor, notes on the text, the scene text panel                           |
 | [Finding things](finding.md)                | All notes, Jotter, Find & replace                                                       |
@@ -46,7 +46,7 @@ It is a single web page that works without a server or an account. The story sta
 | [Count](count.md)                           | Words, goals and targets                                                                |
 | [Staves](staves.md)                         | Threads as music                                                                        |
 | [Ideas](ideas.md)                           | Free association: notes and sketches, and promoting them to scenes and tags             |
-| [Appearance](appearance.md)                 | The Paper and Neon looks, and every palette                                             |
+| [Appearance](appearance.md)                 | The skins, such as Paper and Neon, and every palette                                    |
 | [Open questions](open-questions.md)         | What is still to be decided, what was inferred, and how this differs from the prototype |
 
 ## How to read it
@@ -55,6 +55,7 @@ It is a single web page that works without a server or an account. The story sta
 - **What isn't decided is marked as open,** and listed in [Open questions](open-questions.md). Ask the owner before building those parts.
 - **Words in quotation marks** are the exact words on the screen. The app is in British English. Where a text says "chapter", the word follows from the [kind of story](story-model.md#kind-of-story).
 - **Numbers** such as sizes, limits and times are meant exactly, unless they say "about". Sizes are in CSS pixels.
+- **A "skin"** is what the app looks like. **A "theme"** is what a story is about, and is a kind of [tag](story-model.md#tags).
 - **"Cmd"** means the Command key on a Mac and Ctrl elsewhere.
 - **"Saved in the story"** means it is in the story's file. **"Remembered on this device"** means that the browser keeps it, and that it never reaches the file.
 - **"Checks"** at the end of a page say how to tell that it works.
@@ -65,4 +66,4 @@ The owner has set one priority so far: **saving and loading stories comes early,
 
 ## What is free to choose
 
-Programming language, libraries, structure, names in code, and how preferences are stored on the device are all open. So are details of layout that aren't described. The format of the [data structure](data-and-markdown.md) isn't chosen yet. These are fixed: what each action does, the words on the screen, and the rule that the two looks never differ in layout.
+Programming language, libraries, structure, names in code, and how preferences are stored on the device are all open. So are details of layout that aren't described. The format of the [data structure](data-and-markdown.md) isn't chosen yet. These are fixed: what each action does, the words on the screen, and the rule that skins never differ in layout.
