@@ -399,6 +399,7 @@ test("the window is dragged, stays in reach and is found where it was left", asy
 test("the links of every thread are cleared, and Undo brings them back", async ({ page }) => {
   await apart(page);
   await button(view(page), "Clear Threads…").click();
+  await expect(page.getByRole("dialog")).toContainText("Undo brings it back.");
   await button(page.getByRole("dialog"), "Cancel").click();
   await expectShape(page, START);
   await button(view(page), "Clear Threads…").click();

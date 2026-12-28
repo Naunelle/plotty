@@ -47,7 +47,7 @@ export function ClearThreads({ onClear, onClose }: ClearThreadsProps) {
         </>
       }
     >
-      <p>This can’t be undone. Choose what to remove:</p>
+      <p>Choose what to remove. Undo brings it back.</p>
       <fieldset className={styles.choices} aria-label="What to remove">
         {CHOICES.map((option) => (
           <label key={option.label} data-chosen={option === choice}>
