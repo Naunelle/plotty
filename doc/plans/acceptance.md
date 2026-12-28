@@ -31,9 +31,9 @@
 | Tags                  | 20       | 20      |
 | Count                 | 12       | 11      |
 | Staves                | 14       | 6       |
-| Ideas                 | 19       | 0       |
-| Sketch panel          | 9        | 0       |
-| **Total**             | **322**  | **235** |
+| Ideas                 | 19       | 16      |
+| Sketch panel          | 9        | 5       |
+| **Total**             | **322**  | **256** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -1500,102 +1500,130 @@ Threads as music: each is a stave, each scene in it is a note, and height is how
 
 A board of quick notes and sketches that can turn into scenes.
 
-- [ ] **ID-1 Capture an idea**
+- [x] **ID-1 Capture an idea**
   - Type and press Return: a card appears in the part of the board you can see, and the box is ready for the next. Empty text adds nothing. [browser test]
   - Open Ideas with none: it says "No ideas yet. Type one above." [browser test]
   - _Built from:_ `IdeasView`; an `Idea` class and an idea board trait on `Story`.
-- [ ] **ID-2 Give an idea a type**
+  - _Checked:_ 0.1.103.
+- [x] **ID-2 Give an idea a type**
   - Choose a dot first: the card is a Place, Person, Event, Object or Theme, in that colour. It starts on Event. [browser test]
   - Choose another in the Sketch panel: the card changes. [browser test]
   - _Built from:_ `IDEA_TYPES`; `ideaType`.
+  - _Checked:_ 0.1.103.
 - [ ] **ID-3 Arrange cards freely**
   - Drag a card in Free: it stays where it is put, inside the board. [both]
   - _Built from:_ `IdeasView`; a trait for an idea's place.
-- [ ] **ID-4 Snap cards while dragging**
+  - _Checked:_ 0.1.103, by the browser tests. Not tried by hand yet.
+- [x] **ID-4 Snap cards while dragging**
   - Turn on "Snap while dragging" and drag: the card goes to the nearest place on the grid. [browser test]
   - _Built from:_ `IdeasView`.
+  - _Checked:_ 0.1.103.
 - [ ] **ID-5 Arrange cards in a grid**
   - Choose Grid and drag a card: the others make room, and the new order is kept. [both]
   - Change Columns from 2 to 8: the cards fill that many. It starts at 4. [browser test]
   - _Built from:_ `IdeasView`, with Free and Grid as two layouts.
-- [ ] **ID-6 Tidy the board**
+  - _Checked:_ 0.1.103, by the browser tests. Not tried by hand yet.
+- [x] **ID-6 Tidy the board**
   - Press "Tidy up": cards move to their nearest free place on the grid without overlapping. One Undo puts them back. [browser test]
   - _Built from:_ `tidy`.
-- [ ] **ID-7 Shuffle the board**
+  - _Checked:_ 0.1.103.
+- [x] **ID-7 Shuffle the board**
   - Press Shuffle: cards scatter, and one Undo puts them back. [browser test]
   - _Built from:_ `shuffle`.
+  - _Checked:_ 0.1.103.
 - [ ] **ID-8 Move around the board**
   - Swipe, scroll or drag the empty board: the other half comes into view. [both]
   - Open a board in a narrower window: every card can still be reached (D-14). [browser test]
   - _Built from:_ `IdeasView`.
-- [ ] **ID-9 Use the map of the board**
+  - _Checked:_ 0.1.103, by the browser tests. Not tried by hand yet.
+- [x] **ID-9 Use the map of the board**
   - Click the small map: the board jumps there. [browser test]
   - _Built from:_ `IdeasView`.
-- [ ] **ID-10 Select several ideas**
+  - _Checked:_ 0.1.103.
+- [x] **ID-10 Select several ideas**
   - Cmd+click or Shift+click cards: each is added or taken out. Click the empty board: none is selected. [browser test]
   - _Built from:_ `IdeasView`.
-- [ ] **ID-11 Merge ideas**
+  - _Checked:_ 0.1.103.
+- [x] **ID-11 Merge ideas**
   - Select two or more and press Merge: one card has all their words and sketches, and the originals go to Used. [browser test]
   - _Built from:_ `merge`.
-- [ ] **ID-12 Pair two ideas at random**
+  - _Checked:_ 0.1.103.
+- [x] **ID-12 Pair two ideas at random**
   - Press Pair: two different ideas show with "what connects them?". With fewer than two, it asks for more. [browser test]
   - _Built from:_ `pair`.
-- [ ] **ID-13 Capture ideas against the clock**
+  - _Checked:_ 0.1.103.
+- [x] **ID-13 Capture ideas against the clock**
   - Press "5-min burst": a bar shows time passed and left, then "Time's up". Stop ends it early. [browser test]
   - _Built from:_ `startBurst`.
-- [ ] **ID-14 Park an idea, and bring it back**
+  - _Checked:_ 0.1.103.
+- [x] **ID-14 Park an idea, and bring it back**
   - Drag a card onto Parked, or press Park: it leaves the board. Click it there: it returns. [browser test]
   - _Built from:_ `IdeasView`.
-- [ ] **ID-15 Turn an idea into a scene**
+  - _Checked:_ 0.1.103.
+- [x] **ID-15 Turn an idea into a scene**
   - Drop a card on "+ New unplaced scene": a scene is made in the last chapter. Its title is the first line, up to 80 characters, and longer text is its summary. [browser test]
   - Do the same without a mouse: it works. The prototype can't. [browser test]
   - _Built from:_ `onUp` in `IdeasView`; `SceneList`.
-- [ ] **ID-16 Add an idea to a scene**
+  - _Checked:_ 0.1.103.
+- [x] **ID-16 Add an idea to a scene**
   - Drop a card on a scene in the list: its words go at the end of the summary, and formatting there stays. [browser test]
   - _Built from:_ `onUp` in `IdeasView`; `SceneList`.
-- [ ] **ID-17 Bring back a used idea**
+  - _Checked:_ 0.1.103.
+- [x] **ID-17 Bring back a used idea**
   - Click a card in Used: it returns to the board. The scene it made stays. [browser test]
   - _Built from:_ `IdeasView`.
-- [ ] **ID-18 Colour ideas**
+  - _Checked:_ 0.1.103.
+- [x] **ID-18 Colour ideas**
   - Select cards and choose a colour in the Colours window: they change, and their type stays. [browser test]
   - _Built from:_ `ColourWindow`.
-- [ ] **ID-19 Keep ideas in the story file**
+  - _Checked:_ 0.1.103.
+- [x] **ID-19 Keep ideas in the story file**
   - Export and import: words, types, places, order, colours, sketches and status come back. [browser test]
   - Reload: Free, 4 columns and no snapping are chosen again. [browser test]
   - _Built from:_ codec `Ideas`.
+  - _Checked:_ 0.1.103.
 
 ### Sketch panel
 
 Draw on an idea, and edit its words.
 
-- [ ] **SK-1 Edit an idea's words**
+- [x] **SK-1 Edit an idea's words**
   - Click a card and type in the panel: the card changes. [browser test]
   - _Built from:_ `IdeasView`.
+  - _Checked:_ 0.1.103.
 - [ ] **SK-2 Open, close and resize the panel**
   - Click the SKETCH tab: it opens or closes. Pull it: it resizes, up to 620 pixels. [both]
   - _Built from:_ `IdeasView`.
+  - _Checked:_ 0.1.103, by the browser tests. Not tried by hand yet.
 - [ ] **SK-3 Draw on an idea**
   - Draw with the Pen or Marker in any of four colours: it shows here and small on the card. [both]
   - Switch look: the ink takes that look's colours. [both]
   - _Built from:_ `SketchPad`, `InkThumb`, `drawInkStroke`; `encodeInk`.
+  - _Checked:_ 0.1.103, by the browser tests. Not tried by hand yet.
 - [ ] **SK-4 Draw with a pencil or finger**
   - Use a pencil on a tablet: it draws, wider with pressure, and a finger scrolls. Tick "Finger draws": a finger draws too. [hand]
   - _Built from:_ `SketchPad`.
+  - _Checked:_ 0.1.103, drawing wider with pressure, by the browser tests. Not tried by hand yet.
 - [ ] **SK-5 Erase part of a sketch**
   - Use the Eraser: only what it touches goes. [both]
   - _Built from:_ `SketchPad`.
-- [ ] **SK-6 Take back the last stroke**
+  - _Checked:_ 0.1.103, by the browser tests. Not tried by hand yet.
+- [x] **SK-6 Take back the last stroke**
   - Press the panel's Undo: only that stroke goes. [browser test]
   - _Built from:_ `decodeInk`, `encodeInk`.
-- [ ] **SK-7 Clear a sketch**
+  - _Checked:_ 0.1.103.
+- [x] **SK-7 Clear a sketch**
   - Press Clear: it asks "Sure?", then the drawing goes and the words stay. [browser test]
   - _Built from:_ `IdeasView`.
-- [ ] **SK-8 Know when a sketch is full**
+  - _Checked:_ 0.1.103.
+- [x] **SK-8 Know when a sketch is full**
   - Fill it to 100 KB: it warns when nearly full, then stops adding and says so. Nothing drawn is lost. [browser test]
   - _Built from:_ `INK_CAP`.
-- [ ] **SK-9 Delete an idea**
+  - _Checked:_ 0.1.103.
+- [x] **SK-9 Delete an idea**
   - Press Delete: it asks "Sure?", then the card goes. Undo brings it back. [browser test]
   - _Built from:_ `IdeasView`.
+  - _Checked:_ 0.1.103.
 
 ## Decisions for the owner
 
