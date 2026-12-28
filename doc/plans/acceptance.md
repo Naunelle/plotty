@@ -30,10 +30,10 @@
 | Threads               | 10       | 8       |
 | Tags                  | 20       | 20      |
 | Count                 | 12       | 11      |
-| Staves                | 14       | 0       |
+| Staves                | 14       | 6       |
 | Ideas                 | 19       | 0       |
 | Sketch panel          | 9        | 0       |
-| **Total**             | **322**  | **229** |
+| **Total**             | **322**  | **235** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -1440,47 +1440,61 @@ Threads as music: each is a stave, each scene in it is a note, and height is how
   - Look at the notes: the first is hollow, the last is ringed and those between are small. [both]
   - Have no threads: it says "No threads yet — add a thread to a scene to see it here." [browser test]
   - _Built from:_ `StavesView`; `ThreadBook`, `SceneOrder`.
+  - _Checked:_ 0.1.98, by the browser tests. Not tried by hand yet.
 - [ ] **SV-2 Set intensity by dragging**
   - Drag a note 4 pixels or more: it moves in half steps from 1 to 5. A note never set sits in the middle. [both]
   - _Built from:_ `StavesView`; a trait for thread links.
-- [ ] **SV-3 Set intensity with the keyboard**
+  - _Checked:_ 0.1.98, by the browser tests. Not tried by hand yet.
+- [x] **SV-3 Set intensity with the keyboard**
   - Choose a note and use the keyboard: it goes up or down. The prototype can't. [browser test]
   - _Built from:_ new; the same trait.
-- [ ] **SV-4 See the story's overall energy**
+  - _Checked:_ 0.1.98.
+- [x] **SV-4 See the story's overall energy**
   - Change an intensity: the "Overall energy" line changes to match. [browser test]
   - _Built from:_ `StavesView`.
+  - _Checked:_ 0.1.98.
 - [ ] **SV-5 Read a note's details**
   - Hover a note: its scene, chapter, thread, intensity and other threads show. [both]
   - _Built from:_ `StavesView`.
-- [ ] **SV-6 Select notes**
+  - _Checked:_ 0.1.98, by the browser tests. Not tried by hand yet.
+- [x] **SV-6 Select notes**
   - Click one, then Cmd+click or Shift+click others: they are added one at a time. Escape or empty space clears them. [browser test]
   - _Built from:_ `StavesView`.
-- [ ] **SV-7 Open a scene from a note**
+  - _Checked:_ 0.1.98.
+- [x] **SV-7 Open a scene from a note**
   - Double-click a note, or choose Open in its menu: the scene's editor opens. [browser test]
   - _Built from:_ `SceneEditorPopup`, `ContextMenu`.
+  - _Checked:_ 0.1.98.
 - [ ] **SV-8 Remove scenes from threads**
   - Press Delete, or choose "Remove from thread" and confirm: they leave those threads and stay in the story. First and last settle again. [browser test]
   - Press and hold a note on a touch screen: the menu opens. [both]
   - _Built from:_ `removeNotes`; `ThreadBook`.
+  - _Checked:_ 0.1.98, by the browser tests. Not tried by hand yet.
 - [ ] **SV-9 Play the story**
   - Press Play: each scene is a beat, higher notes are more intense, and a line moves along. [both]
   - Press Stop, reach the end or leave the view: it goes quiet. [both]
   - _Built from:_ `startPlay`, `stopPlay`, in a hook of their own.
+  - _Checked:_ 0.1.98, by the browser tests. Not tried by hand yet.
 - [ ] **SV-10 Choose major or minor**
   - Change it and play: the notes use that scale. It starts on Major each time. [both]
   - _Built from:_ `StavesView`.
+  - _Checked:_ 0.1.98, by the browser tests. Not tried by hand yet.
 - [ ] **SV-11 Choose the tempo**
   - Choose from 60 to 180 and play: it goes at that speed. It starts at 100 each time. [both]
   - _Built from:_ `StavesView`.
+  - _Checked:_ 0.1.98, by the browser tests. Not tried by hand yet.
 - [ ] **SV-12 Silence a thread**
   - Click its name above the staves: it fades and is silent. Click again: it is back. [both]
   - _Built from:_ `StavesView`.
-- [ ] **SV-13 Show only the chosen chapters**
+  - _Checked:_ 0.1.98, by the browser tests. Not tried by hand yet.
+- [x] **SV-13 Show only the chosen chapters**
   - Choose a chapter: only its scenes show and play. [browser test]
   - _Built from:_ `filterByChapter`.
-- [ ] **SV-14 Keep intensity in the story file**
+  - _Checked:_ 0.1.98.
+- [x] **SV-14 Keep intensity in the story file**
   - Export and import: every note is at the same height. [browser test]
   - _Built from:_ codec for `Thread` links.
+  - _Checked:_ 0.1.98.
 
 ## Ideas
 
