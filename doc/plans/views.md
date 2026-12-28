@@ -97,6 +97,7 @@ Line numbers are for `prototype/story-shape.html`, which never changes. Some lin
 - **Fields inside a dialog:** Escape in a field or popup must call `preventDefault`, or the dialog closes too. `NameInput`, `AnchorField` and `usePopup` do. Keys on `window` that act on scenes check `isDialogOpen`.
 - **A view that always shows the whole story:** `WholeBookNote` in `src/features/chapters` says so when some chapters are chosen. Text of its own can go inside it.
 - **Which scenes count:** `useWorkspace().wordCount` has "Include unplaced", for the word meter and Count.
+- **How strong a thread is in a scene:** `story.intensities` sets and shifts it, and `story.threads.takeOut` takes several scenes out of their threads at once.
 - **Rich text:** in `src/editor`, `usePage`, `Page` and `PageToolbar` for a scene's text (Tiptap), and `RichField` for notes. Everything that uses `execCommand` is in `commands.ts` there. `toolsFor` gives the toolbar and Colours the same tools for both. A new field needs `richTextProps`, so that Colours can find it.
 - **Dragging:** `useDragged` and `useDropPlace` in `src/features/book` use Pragmatic drag and drop. Move them to a shared folder when a second view needs them. `MoveButton` there gives the same moves to the keyboard and to touch.
 - **Small windows:** `useCorner` for a window that only moves, `useDrag` and `windowBox.ts` for one that is resized too. Add the window to [Windows.tsx](../../src/features/workspace/Windows.tsx), or put it in a `Layer` if only one view opens it.
@@ -181,3 +182,7 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - The words of a scene with text can't be typed over, in Count or anywhere else (D-12). A count that was typed over the text in the prototype stays until the text is changed.
 - In Count, a line says that the totals and targets are for the whole book while chapters are chosen (D-13). Scenes without a chapter say "No chapter", where the prototype left the column empty.
 - "Clear all targets" changes nothing when no scene has a target, so there is nothing to undo.
+- In Staves, Up and Down move the note that has the focus, or every chosen note when it is one of them. Return opens its scene and Space chooses it.
+- In Staves, Delete and the menu leave alone the chosen notes of chapters that don't show. In the prototype they were removed too.
+- In Staves, a note's details say Start, Step or End, as everywhere else, where the prototype said "setup", "step" or "payoff". They also show while the note has the keyboard focus. A tag filter dims notes.
+- The tip in Staves about dragging notes comes with the other tips, in Set up.

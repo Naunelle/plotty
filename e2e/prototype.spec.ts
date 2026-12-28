@@ -341,3 +341,25 @@ test("count: every target set, cleared, and set again with unplaced scenes", asy
     await p.getByRole("button", { name: "Set all" }).click();
   });
 });
+
+test("staves: a note dragged, and others removed with the key and the menu", async ({ page }) => {
+  await compare(page, async (p) => {
+    await importStory(p, "full.md", cardsToMarkdown(fullStory));
+    await p.getByRole("button", { name: "Staves", exact: true }).click();
+    // The prototype marks a note with data-card, and this app with data-scene.
+    const notes = p.locator("svg g:is([data-card], [data-scene])");
+    await expect(notes).toHaveCount(3);
+    const { x, y, width, height } = (await notes.nth(1).boundingBox())!;
+    await p.mouse.move(x + width / 2, y + height / 2);
+    await p.mouse.down();
+    await p.mouse.move(x + width / 2, y + height / 2 - 12, { steps: 4 });
+    await p.mouse.up();
+    await notes.last().click();
+    await p.keyboard.press("Delete");
+    await expect(notes).toHaveCount(2);
+    await notes.first().click({ button: "right" });
+    await p.getByText("Remove from thread", { exact: true }).click();
+    await p.getByText("Click again to confirm").click();
+    await expect(notes).toHaveCount(1);
+  });
+});

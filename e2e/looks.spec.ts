@@ -146,6 +146,16 @@ const SCREENS: { name: string; view: string; steps: (page: Page) => Promise<void
     view: "Scenes",
     steps: (page) => press(page, "Library…"),
   },
+  {
+    name: "Staves, with a thread muted and a note's details,",
+    view: "Staves",
+    steps: async (page) => {
+      await page.getByRole("button", { name: /^Mute/ }).first().dispatchEvent("click");
+      const note = page.getByRole("region", { name: "Staves" }).locator("[data-scene]").first();
+      await note.dispatchEvent("click");
+      await note.focus();
+    },
+  },
   { name: "All notes", view: "Scenes", steps: (page) => press(page, "All notes") },
 ];
 

@@ -9,7 +9,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 - Quality tools: strict linting, unit tests, coverage limits, unused code, CodeQL, Dependabot updates and security alerts
 - The save format as a list of codecs: one per section, scene field and kind of tag
 - Classes composed of traits:
-  - **Story:** scene order, scene moves, chapters, parts, starter scenes, book outline, tag library, tag links, tag references, tag search, tag replacement, thread book, word budget, manuscript import
+  - **Story:** scene order, scene moves, chapters, parts, starter scenes, book outline, tag library, tag links, tag references, tag search, tag replacement, thread book, intensities, word budget, manuscript import
   - **Scene:** title, draft, tags, passage notes, stickers
   - **Chapter:** title
   - **Part:** name, chapters
@@ -22,6 +22,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 - **Threads view**, live since 0.1.80: Swimlanes and Web, adding and clearing threads, and the window for one thread, with browser tests that also compare its exports with the prototype's
 - **Tags view**, live since 0.1.89: the library by tag, by reference and by names without a tag, scanning the text, and the same library over other views from the tag filter, with browser tests that also compare its exports with the prototype's
 - **Count view**, live since 0.1.92: totals, the goal, words and targets for each scene and for all at once, and a chart of the pace, with browser tests that also compare its exports with the prototype's
+- **Staves view**, live: threads as staves with their notes, intensity by dragging and with the keys, the overall energy, and playing it, with browser tests that also compare its export with the prototype's
 - Shared panels, for every view: scene fields, Edit scene window, Colours window, Stamps window, tags on a scene, tag filter, Clear filters, context menu, small rich note field
 - A version number that goes up with every published build, shown in the bottom right corner of the page
 
@@ -33,7 +34,7 @@ In progress: Wheel. Its first group is done, and what comes next is under "Wheel
 
 Missing features come first. Improving or replacing parts that already work comes later.
 
-1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Staves, Ideas
+1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Ideas
 2. Classes that come with the view that needs their behaviour: Idea with Ideas
 
 ## Ready for Wheel

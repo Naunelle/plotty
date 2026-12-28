@@ -20,7 +20,7 @@ const ENERGY = { above: 6, height: 70, below: 50 };
 /** When a scene is linked to a thread twice, the later role in this list counts. */
 const ROLE_RANK = [THREAD_ROLES.middle, THREAD_ROLES.first, THREAD_ROLES.last];
 
-interface StaveNote extends ThreadPlace {
+export interface StaveNote extends ThreadPlace {
   title: string;
   role: string;
   /** Null until the writer sets it. */

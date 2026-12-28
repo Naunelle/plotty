@@ -195,6 +195,9 @@
   --notes-bg: #fff8ec;
   --note-edge: #e0b040;
 
+  /* Words on a thread's colour */
+  --on-thread: #333333;
+
   --veil: rgba(255, 255, 255, 0.75);
 
   /* Jotter */
@@ -378,6 +381,7 @@
   --frame-soft: #ff8a00;
   --notes-bg: #02030a;
   --note-edge: #ffb84d;
+  --on-thread: #06080f;
   --veil: rgba(0, 0, 0, 0.75);
   --jotter-bg: #020804;
   --jotter-bar: #06140a;

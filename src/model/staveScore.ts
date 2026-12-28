@@ -15,6 +15,9 @@ export const SCALES: Scale[] = [
   { id: "min", label: "Minor", semitones: [0, 2, 3, 5, 7, 8, 10, 12, 14] },
 ];
 
+/** In beats a minute. */
+export const TEMPO = { slowest: 60, fastest: 180, start: 100 };
+
 const MIDDLE_C = 261.63;
 
 /** Threads take turns with these. The rougher ones are quieter, to sound as loud. */
@@ -29,7 +32,7 @@ const VOICES = [
 const END = { beats: 2, volume: 0.2 };
 const OTHER = { beats: 0.9, volume: 0.12 };
 
-interface Tone {
+export interface Tone {
   wave: (typeof VOICES)[number]["wave"];
   /** In hertz. */
   frequency: number;

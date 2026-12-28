@@ -4,6 +4,7 @@ import type { ChapterScope } from "../../model/types.ts";
 import { WheelView } from "../wheel/WheelView.tsx";
 import { BookView } from "../book/BookView.tsx";
 import { CountView } from "../count/CountView.tsx";
+import { StavesView } from "../staves/StavesView.tsx";
 import { TagsView } from "../tag-library/TagsView.tsx";
 import { ScenesView } from "../scenes/ScenesView.tsx";
 import { TextView } from "../text/TextView.tsx";
@@ -31,6 +32,7 @@ const moved: Record<string, View["component"]> = {
   Threads: ThreadsView,
   Tags: TagsView,
   Count: CountView,
+  Staves: StavesView,
 };
 
 /** Every view, by the name on its tab. A view replaces NotMovedYet when it moves over. */
