@@ -8,6 +8,8 @@
     "build": "tsc -b && vp build",
     "check": "vp check",
     "test": "vp test",
+    "test:coverage": "vp test --coverage --exclude src/testing/prototype.test.ts",
+    "unused": "knip",
     "lint": "vp lint",
     "preview": "vp preview",
     "prepare": "vp config"
@@ -22,7 +24,9 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "5.1.2",
     "jsdom": "^31.3.0",
+    "knip": "6.59.0",
     "typescript": "~7.1.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
     "vite-plus": "1.12.0"

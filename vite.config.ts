@@ -167,6 +167,16 @@ export default defineConfig({
   },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
+    coverage: {
+      provider: "v8",
+      include: ["src/model/**", "src/storage/**"],
+      exclude: ["**/*.test.ts"],
+      reporter: ["text"],
+      thresholds: {
+        "src/model/**": { statements: 90, branches: 90, functions: 90, lines: 90 },
+        "src/storage/**": { statements: 90, branches: 90, functions: 90, lines: 90 },
+      },
+    },
   },
   plugins: lazyPlugins(() => [react()]),
 });

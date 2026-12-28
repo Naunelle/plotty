@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // Vitest loads the coverage package by name when it runs with --coverage, and
+  // Knip doesn't recognise that because Vitest comes bundled in Vite+.
+  "ignoreDependencies": ["@vitest/coverage-v8"],
+}
