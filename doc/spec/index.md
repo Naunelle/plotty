@@ -24,12 +24,12 @@ It is a single web page that works without a server or an account. The story sta
 | [Importing a manuscript](import.md)        | Bringing in text from Scrivener or other programs              | soon |
 | [Scenes](scenes.md)                        | Overview, Cards and List                                       | soon |
 | [Text](text.md)                            | The list of scenes beside a page for writing                   | soon |
-| [Wheel](wheel.md)                          | The story as a circle, threads on the wheel, wheels by chapter | soon |
+| [Wheel](wheel.md)                          | The story as a circle, threads on the wheel, wheels by chapter |      |
 | [Book](book.md)                            | Parts and chapters as an outline                               | soon |
 | [Threads](threads.md)                      | Rows, web, and the window for one thread                       | soon |
 | [Tags](tags.md)                            | The tag library                                                | soon |
-| [Count](count.md)                          | Words, goals and targets                                       | soon |
-| [Staves](staves.md)                        | Threads as music                                               | soon |
+| [Count](count.md)                          | Words, goals and targets                                       |      |
+| [Staves](staves.md)                        | Threads as music                                               |      |
 | [Ideas](ideas.md)                          | The board of quick notes and sketches                          | soon |
 | [Appearance](appearance.md)                | The Paper and Neon looks, and every palette                    | soon |
 | [Open questions](open-questions.md)        | What was inferred, and what the owner may still decide         | soon |

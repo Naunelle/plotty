@@ -1,0 +1,168 @@
+# Wheel
+
+The whole story as a circle. Placed scenes are wedges in a ring, read clockwise from the top. Unplaced scenes wait in an outer track round the ring. The middle, called the hub, holds words that describe the shape of a story.
+
+This is the view that opens first.
+
+## Parts of the wheel
+
+The drawing scales with its box. It is described here on a square of 1100 by 1100 units, with its centre in the middle.
+
+| Part           | Distance from the centre | What it shows                                 |
+| -------------- | ------------------------ | --------------------------------------------- |
+| Journey stages | 105                      | Eight labels in lozenges, at every 45°        |
+| Contrasts      | 168                      | Four words on the axes, four on the diagonals |
+| Ring           | 190 to 460               | Placed scenes                                 |
+| Outer track    | 474 to 528               | Unplaced scenes                               |
+
+Angles are measured clockwise. 0° is at the right and -90° is at the top.
+
+With no scenes, the wheel still draws, with its hub and an empty ring and track.
+
+## Where scenes go
+
+The ring has eight **sections** of 45°, starting at the top. Two sections make a **quarter**.
+
+- The placed scenes that show, in story order, are dealt over the eight sections as evenly as possible. With _n_ scenes, each section gets _n_ divided by 8, rounded down. The first sections get one more each, until the remainder is used up. Scenes stay in order: the first section gets the first scenes, and so on.
+- Scenes in one section share it equally. A margin of 1.5° is left at the start of the first section and at the end of the last, so that the start of the story can be seen.
+- Section 1 and 2 are quarter 1, 3 and 4 are quarter 2, and so on.
+
+Example: with 10 scenes, sections 1 and 2 hold two scenes each and the others one. Scenes 1 to 4 are in quarter 1, 5 and 6 in quarter 2, 7 and 8 in quarter 3, and 9 and 10 in quarter 4.
+
+A wedge has the scene's own colour, or else the colour of its quarter. That quarter is always worked out from the wheel of the whole story, so that a scene keeps its colour when only one chapter shows. The palette is in [Appearance](appearance.md#quarters).
+
+An unplaced scene sits on the track at its own saved angle. One without a saved angle takes the next free slot from the top: slots are 14° wide, or 340° divided by the number of unplaced scenes if that is less. The scene in slot _i_, counting from 0, has its middle at -90° plus the width times (_i_ + 0.5).
+
+## Labels
+
+- A wedge shows the scene's title. It runs along the radius, and is wrapped and made smaller to fit, from 12 units down to 8. If it doesn't fit even then, it is cut with "…".
+- A scene on the track shows its title in at most two lines along the curve, with small dots at one end as a grip.
+- Labels are always readable from below. None is upside down, however the wheel is turned.
+- A major turning point has "★" before its title.
+- Up to three stamps show on a scene, and then "+N" for the rest.
+
+## Tools
+
+In the bar above the view: "Story" and "Threads", "Whole book" or "By chapter", "Rotate" with "Reset", and "Hub".
+
+### Turning
+
+- The Rotate slider goes from 0° to 359°. Reset is off at 0°.
+- Swiping sideways with two fingers, or a sideways scroll wheel, turns the wheel by a quarter of a degree for each pixel. Scrolling up and down scrolls the page as usual.
+- Twisting on a trackpad that supports it turns the wheel by the same angle.
+- The ring and the words of the hub turn together. The scenes on the outer track stay where they are. The order doesn't change.
+- The angle isn't saved. The wheel opens unturned.
+
+## Reading a scene
+
+Hovering a scene shows a dark pop-up near the pointer with:
+
+1. Its summary, in at most two lines, with "…" if there is more.
+2. "820 words", "820 words / 1,000", or "target 1,000 words". Nothing if it has neither.
+3. Its threads.
+4. "Chapter title · name of the quarter", or "Unplaced · Chapter title". The quarter's name is the word on that diagonal of the hub.
+
+`Space` keeps the pop-ups of the selected scenes open. They stand outside the ring beside their scenes and are moved apart so that they don't cover each other. `Space` again, a click on a pop-up, or `Escape` closes them.
+
+## Selecting and opening
+
+- Click, `Cmd`+click and `Shift`+click select as in every view. For a range, the order is the ring and then the track.
+- `Right` and `Left` select the next or previous placed scene, and stop at the ends. With none selected, `Right` starts at the first and `Left` at the last.
+- `Escape` closes the pinned pop-ups and clears the selection. So does a click on empty space.
+- Double-click, or `Return` with one scene selected, opens Edit scene.
+- Right-click, or press and hold, opens the [scene menu](shared-windows.md#scene-menu) with Open, Unplace and Delete.
+- `Delete` removes the selected scenes, and a message offers Undo.
+- `Cmd`+`Left` or `Right` moves the selected scenes one place in the story.
+
+## Dragging scenes
+
+A drag begins after 6 pixels. Less than that is a click.
+
+- **From the track onto the ring:** a line shows the nearest boundary between two wedges. Dropping there places the scene at that point. It takes the chapter of the scene before it, or of the scene after it when it becomes the first.
+- **From the ring outwards onto the track:** the scene becomes unplaced and stays at the angle where it was dropped. It keeps its chapter.
+- **Along the track:** the scene moves to that angle, which is saved in the story.
+- Dropping a scene from the ring back on the ring changes nothing. New order comes from the keys.
+- Dropping in the hub counts as the ring if it is no more than 10 units inside it. Further in, nothing changes.
+
+## Adding a scene
+
+Hovering an empty place on the track shows "+" there. Clicking adds an unplaced "New Card" at that angle. It belongs to the first of the chosen chapters. When every chapter shows, it belongs to the chapter of the last scene in the story's list.
+
+## Hub
+
+The hub has three circles of words. Each can be hidden by itself.
+
+| Circle | Words when a story is new                                                                                              |
+| ------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Inner  | Eight stages, clockwise from the top: You, Need, Go, Search, Find, Take, Return, Change                                |
+| Middle | Diagonals, which also name the quarters: top right Familiar, bottom right Unfamiliar, bottom left Death, top left Life |
+| Outer  | Axes: top Order, bottom Chaos, right Ignorance, left Enlightenment. Shown in capitals, with two dotted lines           |
+
+The stages show in Story mode only. The words turn with the wheel.
+
+"Hub" opens a dialog with three groups: "Journey / Inner circle", "Middle circle / Corners" and "Outer circle / Axes". Each has a box to hide it and fields for its words. The contrasts are shown in pairs of opposites.
+
+- Nothing changes until Save. Cancel, `Escape` and a click outside leave the hub as it was.
+- "Reset to default" puts the first words back and shows every circle, in the dialog only.
+- An empty word is saved as "Untitled".
+- The words and what is hidden are saved in the story.
+
+## Threads mode
+
+- Each thread has a dot in the hub, in its colour. The dots are in a small grid round the centre, about 30 units apart across and 15 down.
+- Lines run from the dot to the inner edge of the thread's scenes: solid to the Start and End, and dashed to the Steps.
+- Above the wheel is "All threads", and a button for each thread. With no threads it says "No threads yet — add a thread to a scene first."
+- Hovering a dot, or a scene that has threads, makes those threads stand out while the pointer is there. Other threads and scenes fade.
+- Clicking a dot **picks out** the thread, so that it stays. Several can be picked out. Clicking the dot again lets it go.
+- Clicking a scene picks out every thread it belongs to. If they were all picked out already, they are let go.
+- "All threads" lets them all go. So does "Clear filters".
+- Double-clicking a dot, or clicking a thread's button, opens [its window](threads.md#the-window-of-a-thread). The button also picks the thread out.
+- Dragging a dot onto a scene, placed or not, links that scene to the thread. A line follows the pointer, and the scene under it is marked. If the scene is in the thread already, nothing changes.
+
+## Threads panel
+
+In Threads mode, a list of threads stands beside the wheel. It has the threads that have at least one scene.
+
+- "All", "Unresolved" and "Resolved" choose what is listed, under the headings "Open" and "Resolved". An empty group says "None".
+- A row shows the thread's colour and name, a "Resolved" box, and "Linked scenes:" with their titles in story order.
+- Clicking a row picks the thread out on the wheel, or lets it go. While any are picked out, the other rows fade.
+- "✎" opens the window of the thread.
+
+## By chapter
+
+A smaller wheel for each chapter that shows, with that chapter's scenes only. The ring goes from 95 to 230 units and the track from 240 to 276. There is no hub and no Threads mode.
+
+- Above each wheel: the chapter's title, a "Jotter" button, the number of scenes, and its own Rotate and Reset. Turning one doesn't turn the others.
+- Double-clicking the title renames the chapter. `Return` or leaving the field saves, and `Escape` cancels. An empty title is ignored.
+- "Jotter" opens the Jotter on that chapter. "●" before the word means that the chapter has notes.
+- "Wrap" puts the wheels in rows. "Continuum" puts them in one line that scrolls sideways.
+- The scenes of a chapter are dealt over eight sections as on the big wheel. Their colours still come from the wheel of the whole story.
+- Keys act only on the wheel where scenes were last selected.
+
+## Matching on the wheel
+
+Used during a [manuscript import](import.md#matching-on-the-wheel), to give sections to scenes by hand.
+
+## Filters and chapters
+
+- Only scenes of the chosen chapters are on the wheel, spread over the whole ring.
+- Scenes that a filter leaves out fade to 15%.
+
+## Place and size
+
+[Set up](page-frame.md#set-up) chooses the wheel's place (left, centre or right), its size from 40% to 160%, and whether the Hub button and the outer track show. A hidden track takes no clicks, and unplaced scenes can then be reached only in other views.
+
+The width of the wheel is at most 1100 pixels and at least 300 at 100%, and never more than its box.
+
+## Tips
+
+- "Drag an unplaced scene from the outer track onto the wheel to place it", when there are unplaced scenes.
+- "Drag a thread's dot onto a scene to link them", in Threads mode.
+
+## Checks
+
+- With 10 placed scenes, the wedges are spread 2, 2, 1, 1, 1, 1, 1, 1.
+- Dropping a track scene between scenes of chapters 1 and 2 puts it in chapter 1.
+- After export and import, unplaced scenes are at the same angles.
+- Turning the wheel by any angle leaves no label upside down.
+- Pressing `Delete` while typing anywhere removes no scene.

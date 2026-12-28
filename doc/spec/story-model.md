@@ -157,6 +157,7 @@ The wheel is divided into four quarters, and a placed scene without a colour of 
 - Every change to the story can be undone and redone, whichever view made it. Opening a story and starting over can be undone too.
 - Changes made less than 0.7 seconds apart are undone together.
 - A new change after Undo clears what could be redone.
+- The last 100 steps can be undone.
 - Selection, filters, open windows and settings aren't part of the story and aren't undone.
 
 ## Kept but not used
