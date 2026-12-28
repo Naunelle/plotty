@@ -17,6 +17,8 @@ In the prototype, and in the version built from it, one file does both. It looks
 
 ## The data structure
 
+_High priority: saving and loading stories is built early, and depends on this._
+
 - **It is formal.** It says exactly which things a story can have, which values are allowed and how things refer to each other. So a story can be checked, and one that breaks the rules is found at once.
 - **It is complete.** The views and the Markdown are all made from it, and nothing in the story is kept only somewhere else.
 - **It keeps what is in the background.** Some data matters although no view shows it, such as a [link between two ideas](ideas.md#linking-ideas) that have become tags.

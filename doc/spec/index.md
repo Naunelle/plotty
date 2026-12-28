@@ -60,6 +60,10 @@ It is a single web page that works without a server or an account. The story sta
 - **"Saved in the story"** means it is in the exported file. **"Remembered on this device"** means that the browser keeps it, and that it never reaches the file.
 - **"Checks"** at the end of a page say how to tell that it works.
 
+## What to build first
+
+The owner has set one priority so far: **saving and loading stories comes early, and [importing an existing story](starting-a-story.md#importing-an-existing-story) comes late.** So the format of the [data structure](data-and-markdown.md#the-data-structure) is one of the first things to decide with the owner.
+
 ## What is free to choose
 
 Programming language, libraries, structure, names in code, and how preferences are stored on the device are all open. So are details of layout that aren't described. The format of the [data structure](data-and-markdown.md) isn't chosen yet. These are fixed: what each action does, the words on the screen, and the rule that the two looks never differ in layout.

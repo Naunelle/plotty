@@ -8,9 +8,13 @@ The app is for experimenting creatively with stories. There are three ways to st
 
 **A story is just a story.** However it began, it is the same kind of thing and can be changed in the same ways. It has no state such as draft, trusted, checked or finished, and an imported story carries no mark that sets it apart.
 
+**Priority:** saving and loading stories matters more than importing, and is built early. Importing an existing story has a fairly low priority, and is built late.
+
 How the first two work on the screen is in [The page around the views](page-frame.md#files). Whether a blank canvas has the standard beats on its wheel is [open](open-questions.md#still-open).
 
 ## Importing an existing story
+
+_Low priority: build this late._
 
 The app reads any story, in Markdown or any other form, and works out how it is built. The owner's example is to put in the screenplay of Star Wars and get its narrative structure.
 
