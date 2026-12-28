@@ -9,6 +9,7 @@ import { Thread } from "../thread.ts";
 import type { ThreadLink } from "../traits/stops.ts";
 import { inThread } from "../traits/taggable.ts";
 import type { Card, CardTag, StoryState } from "../types.ts";
+import type { ThreadPlace } from "./intensities.ts";
 import type { SceneOrder } from "./sceneOrder.ts";
 
 type HasThreads = Pick<
@@ -232,6 +233,25 @@ export class ThreadBook<Self> extends Trait<HasThreads, Self> {
           .remove((t) => t === gone)
           .tags.change(inThread(gone.note ?? ""), (t) => ({ ...t, role: UNSETTLED })),
       ),
+    });
+  }
+
+  /** Takes scenes out of threads. The scenes that are left in those threads get their role again. */
+  takeOut(places: ThreadPlace[]): Self {
+    const inAny = (names: string[]) => (t: CardTag) =>
+      t.type === "Thread" && names.includes(t.note ?? "");
+    const { cards } = this.data;
+    const gone = places.filter(({ cardId, thread }) =>
+      cards.some((c) => c.id === cardId && c.tags.some(inThread(thread))),
+    );
+    const left = gone.map((p) => p.thread);
+    return this.host.with({
+      cards: changeScenes(cards, (scene) => {
+        const own = gone.filter((p) => p.cardId === scene.data.id).map((p) => p.thread);
+        return scene.tags
+          .remove(inAny(own))
+          .tags.change(inAny(left), (t) => ({ ...t, role: UNSETTLED }));
+      }),
     });
   }
 

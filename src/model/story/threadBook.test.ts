@@ -346,6 +346,39 @@ describe("all", () => {
   });
 });
 
+describe("takeOut", () => {
+  const start = new Story({
+    ...story,
+    threadNotes: {},
+    cards: [
+      scene("1", { tags: [thread("Tide", "setup"), thread("Letter", "setup")] }),
+      scene("2", { tags: [thread("Tide"), { id: "m", type: "Mood", note: "Tide" }] }),
+      scene("3", { tags: [thread("Tide", "payoff"), thread("Letter", "payoff")] }),
+    ],
+  });
+
+  test("takes several scenes out of their threads, and settles the first and last again", () => {
+    const next = start.threads
+      .takeOut([
+        { cardId: "1", thread: "Tide" },
+        { cardId: "3", thread: "Letter" },
+      ])
+      .threads.settle().data;
+    expect(roles(next, "Tide")).toEqual([null, "setup", "payoff"]);
+    expect(roles(next, "Letter")).toEqual(["setup", null, null]);
+    expect(next.cards[1].tags).toHaveLength(2);
+    expect(next.threads).toEqual(["Tide", "Letter"]);
+  });
+
+  test("a scene that isn't in the thread changes nothing", () => {
+    const places = [
+      { cardId: "2", thread: "Letter" },
+      { cardId: "?", thread: "Tide" },
+    ];
+    expect(start.threads.takeOut(places).data).toBe(start.data);
+  });
+});
+
 describe("add", () => {
   test("adds a thread, and gives every thread without a row the first free one", () => {
     const next = new Story(story).threads.add(" Storm ").data;
