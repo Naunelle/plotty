@@ -8,6 +8,7 @@ Nothing here has been installed or tried in the new app yet. The facts about eac
 
 The owner agreed to these.
 
+- **A new repository,** with the [build tooling](#build-tooling) of this one.
 - **TypeScript.** The [story file](story-file.md) is TypeScript too, so the app and the file share the same types.
 - **Contracts.** The rules of the story data are written down and checked by the computer, in the three ways below.
 
@@ -87,8 +88,59 @@ No ready-made component fits these, because they are particular to this app:
 - Windows that float over a view, such as Edit scene and the Jotter, which can be moved and resized while the view stays in use.
 - Reading a story file without running it. An existing parser, such as [Babel's](https://babeljs.io/docs/babel-parser), can take the file apart. The app then has to allow only what [a story file may contain](story-file.md#what-a-file-may-contain).
 
+## Build tooling
+
+The owner is making a new repository for the new app, and wants the build tooling of this one copied across: it builds by itself, numbers its versions, tests every commit in full, and publishes to GitHub Pages on every merge to main. **This is the one exception to the rule that no code of the old app is reused.** It covers only the files below. Nothing has been copied yet.
+
+### What does each job here
+
+Everything runs on GitHub, from one file: `.github/workflows/ci.yml`, "Check and publish".
+
+| Job                     | Files                                                                                                                                                                                                                                                     | Settings on GitHub                                                                          | Does it work today?                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Build**               | `package.json` and `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `index.html`                                                                                                                        | None                                                                                        | Yes                                                                             |
+| **Test every commit**   | `ci.yml` runs the checks, the unit tests, the coverage, the search for unused code, the build and the browser tests. `vite.config.ts` has the rules and `playwright.config.ts` the browser. `.vite-hooks/pre-commit` tidies the format before each commit | None. A failed test doesn't stop a merge                                                    | **Not fully:** see below                                                        |
+| **Number the versions** | `src/build/version.ts` with its test, `src/build/build.d.ts`, the `define` part of `vite.config.ts`, and the build step of `ci.yml`. `VersionLabel` shows the number at the bottom right                                                                  | None                                                                                        | **Partly:** see below                                                           |
+| **Publish**             | The job `publish` in `ci.yml`. It runs only on main, only after every test has passed, and never puts an older build over a newer one                                                                                                                     | Pages has "GitHub Actions" as its source. The environment `github-pages` only allows `main` | Yes. The live page showed the last finished run, 0.1.148, when this was checked |
+
+These help, and are worth copying too: `.github/dependabot.yml` for weekly updates, `.github/workflows/codeql.yml` for security checks, `dev-server.sh`, `.gitignore`, `src/theme/css.d.ts`, `doc/quality.md`, and the working rules in `CLAUDE.md`. On GitHub, Dependabot's alerts and security updates, secret scanning and push protection are on, and workflows may only read by default.
+
+### What doesn't fully work
+
+- **Not every commit is tested.** GitHub starts one run for each push, and it tests only the last commit in it. Here that is solved by a rule to push each commit on its own, which nothing enforces. A commit on another branch isn't tested at all until it has a pull request.
+- **Failed work can get into main.** The branch isn't protected. A failed commit isn't published, but it is in main.
+- **Only the last part of the version number goes up by itself.** It is the number of the run, so 0.1.148 is followed by 0.1.149. Runs that fail or belong to a pull request use up a number too, so some are skipped. The first two parts are changed by hand in `package.json`. No tags or releases are made, so an old version can only be found by the commit that its label names.
+- **Browser tests use only Chromium,** the base of Chrome. Safari, Firefox and touch screens aren't covered.
+- **The security check stands apart.** CodeQL runs on main and once a week. It doesn't hold up publishing, and doesn't look at pull requests.
+
+### What must change in the new repository
+
+"When you merge to main" suggests that changes arrive there on branches, unlike here. That is a reading of the owner's words, and the first three changes follow from it.
+
+1. **Test every branch.** In `ci.yml`, `push` must cover all branches and not only `main`. Publishing stays limited to `main`. To test every single commit even when several are pushed together, the rule of one commit in each push stays, or the workflow goes through the commits one by one.
+2. **Protect main.** A ruleset on GitHub lets a change in only through a pull request whose `checks` job has passed. Whether the owner approves each one, or it merges by itself after that, is [open](open-questions.md#still-open).
+3. **Working rules.** `CLAUDE.md` says to work on `main` without branches, and to push without asking. Both change.
+4. **The address path.** `/plotty/` is in `vite.config.ts` as `base`, and twice in `playwright.config.ts`. It becomes the name of the new repository between slashes. `README.md` and `CLAUDE.md` mention it too. With a web address of its own the path is `/`.
+5. **Pages.** Choose "GitHub Actions" as the source, under Settings and then Pages, before the first publish. Allow only `main` in the environment `github-pages`. On a free account, [Pages needs a public repository](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+6. **Other settings.** Files don't carry over the settings for Dependabot, secret scanning and push protection. Turn them on again.
+7. **Name and number.** Change `name` in `package.json`, the title in `index.html`, and the first two parts of the version. The last part starts again at 1.
+8. **Packages.** Take out what only the old app needs, add the [chosen components](#recommended), Zod and fast-check, and make a new `package-lock.json`.
+9. **Folders.** The coverage limits and the rules on which layer may use which, in `vite.config.ts`, name `src/model`, `src/storage`, `src/state` and others. Keep those names or change the rules with them.
+
+### What to leave behind
+
+These only serve the prototype or the old app:
+
+- `prototype/`, `e2e/prototype.spec.ts`, and `src/testing/prototype.ts` and `prototype.test.ts`, which compare the old app with the prototype.
+- The parts that name them: `--exclude src/testing/prototype.test.ts` in the script `test:coverage`, the two `ignorePatterns` in `vite.config.ts`, `paths-ignore` in `codeql.yml`, and `PROTOTYPE` in `e2e/helpers.ts`.
+- All other tests in `e2e/` and `src/`. They test the old screens and the old Markdown file. The new app gets its own, from the "Checks" on each page.
+- `@atlaskit/pragmatic-drag-and-drop`, unless dnd kit fails its trial. `prosemirror-view` is held at one version for the old editor, so try without that first.
+- `doc/plans/` and `doc/prompts/`, which plan the old app.
+
 ## Checks
 
 - Each rule above has a property-based test, and breaking the rule on purpose makes that test fail.
 - Taking any one component out changes only the part of the code that wraps it, and nothing in the story file.
 - The app doesn't load anything from another site, components and fonts included.
+- A commit with a failing test, on any branch, gets a failed run, can't be merged, and isn't published.
+- A merge to main is on the live page a few minutes later, with a higher version number.

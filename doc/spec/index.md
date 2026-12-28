@@ -4,7 +4,7 @@
 
 This is the blueprint for a completely new app. It describes everything the app does and why, so that it can be built from nothing. It says what happens, not how to program it.
 
-An earlier prototype exists. It can be looked at as an example, but **none of its code is reused**. Where the two differ, this specification is right.
+An earlier prototype exists. It can be looked at as an example, but **none of its code is reused**, apart from the [build tooling](how-it-is-built.md#build-tooling). Where the two differ, this specification is right.
 
 ## What the app is
 
