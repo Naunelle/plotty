@@ -26,17 +26,17 @@ Large views take several commits, each of which passes on its own. The view stay
 
 ## Order, and what each view needs
 
-| #   | View    | Brings with it                                                                                                                                                                | Builds on                             |
-| --- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| 1   | Scenes  | Scene fields, tag editor, small rich note field, colour palette, stamps, Edit scene window, context menu, drag and drop of scenes, reveal and fold, tag filter, Clear filters | The frame                             |
-| 2   | Text    | Rich text editor, notes on the text, tag notes, Scrivener import, Jotter, All notes, Find & replace, scene text panel                                                         | Scene fields, note field              |
-| 3   | Wheel   | Wheel drawing (SVG), popups, manuscript matching, threads panel, Set up bar                                                                                                   | Text editor, scene text panel, import |
-| 4   | Book    | Parts and chapters laid out as a book                                                                                                                                         | Tag filter, `structure.ts`            |
-| 5   | Threads | `Thread` class                                                                                                                                                                | Scene fields, thread popup from Wheel |
-| 6   | Tags    | Tag library screen and scan                                                                                                                                                   | Tag traits, which are done            |
-| 7   | Count   | Goals and targets                                                                                                                                                             | `WordBudget`, which is done           |
-| 8   | Staves  | Staves drawing (SVG)                                                                                                                                                          | Context menu, scene editor popup      |
-| 9   | Ideas   | `Idea` class, sketch pad                                                                                                                                                      | `ideas.ts` (ink), which is done       |
+| #   | View    | Brings with it                                                                                                                                                                | Builds on                              |
+| --- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 1   | Scenes  | Scene fields, tag editor, small rich note field, colour palette, stamps, Edit scene window, context menu, drag and drop of scenes, reveal and fold, tag filter, Clear filters | The frame                              |
+| 2   | Wheel   | Wheel drawing (SVG), popups, manuscript matching, threads panel, Set up bar                                                                                                   | Scene fields; some parts wait for Text |
+| 3   | Text    | Rich text editor, notes on the text, tag notes, Scrivener import, Jotter, All notes, Find & replace, scene text panel                                                         | Scene fields, note field               |
+| 4   | Book    | Parts and chapters laid out as a book                                                                                                                                         | Tag filter, `structure.ts`             |
+| 5   | Threads | `Thread` class                                                                                                                                                                | Scene fields, thread popup from Wheel  |
+| 6   | Tags    | Tag library screen and scan                                                                                                                                                   | Tag traits, which are done             |
+| 7   | Count   | Goals and targets                                                                                                                                                             | `WordBudget`, which is done            |
+| 8   | Staves  | Staves drawing (SVG)                                                                                                                                                          | Context menu, scene editor popup       |
+| 9   | Ideas   | `Idea` class, sketch pad                                                                                                                                                      | `ideas.ts` (ink), which is done        |
 
 A shared panel comes with the first view that needs it, and goes in a folder of its own under `src/features/` so that later views can use it. If a panel turns out to be large, move it in its own commits before the view.
 
@@ -138,4 +138,5 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - The words of an Aa stamp are asked in a dialog of the app, and Cancel adds no stamp.
 - Enter in the thread name field adds the thread.
 - Detail scrolls to a scene opened from the Overview once, not again each time Detail is opened.
+- Deleting a note whose highlight has another inside it leaves the inner highlight whole. The prototype left a stray end tag.
 - Kept as it was: taking a scene out of a thread, or deleting it, doesn't change the Start and End roles of the other scenes.

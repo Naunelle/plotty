@@ -17,7 +17,7 @@ Each layer uses only the ones below it.
 - **Styling:** CSS stylesheets (CSS Modules) sit beside their components. The paper and neon looks are two sets of CSS variables. Nothing patches React.
 - **State:** one store holds the open story, with undo and redo. Screens change the story only through it.
 - **Story files:** Markdown. New files carry a format version. Existing files must keep opening.
-- **Rich text editor:** it sits behind its own interface, because it relies on the deprecated `document.execCommand`.
+- **Rich text editor:** it sits behind its own interface. The small note field relies on the deprecated `document.execCommand`. The editor for the Text view is on hold while free editors are compared.
 - **Tests:** model and storage are compared with the prototype. Each view gets a browser test before it goes live.
 - **Hosting:** static files on GitHub Pages, with no back end.
 
@@ -37,7 +37,7 @@ Parts that already work aren't replaced just to follow this rule.
 
 1. Model and storage, compared with the prototype. Fixes to the save format follow as a separate step.
 2. The frame: the story store, tabs, open, save, autosave and restore, and the two looks.
-3. The views, one at a time: Scenes, Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas. Shared panels arrive with the first view that needs them.
+3. The views, one at a time: Scenes, Wheel, Text, Book, Threads, Tags, Count, Staves, Ideas. Shared panels arrive with the first view that needs them.
 
 Until a view has moved, the app says so plainly. Opening and saving a story never loses data that belongs to a view that hasn't moved yet.
 

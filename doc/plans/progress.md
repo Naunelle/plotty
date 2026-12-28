@@ -22,8 +22,19 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 
 ## Next
 
-1. Views, each as a task of its own, following [views.md](views.md), in this order: Text, Wheel, Book, Threads, Tags, Count, Staves, Ideas
+1. Views, each as a task of its own, following [views.md](views.md), in this order: Wheel, Text, Book, Threads, Tags, Count, Staves, Ideas
 2. Classes that come with the view that needs their behaviour: Thread with Threads, Idea with Ideas
+
+## Text is paused
+
+Wheel comes before Text, and the Text editor waits for the choice of a free component. The view still says that it hasn't moved yet.
+
+- **Done, with unit tests but no screens:** adding, changing and deleting notes on the text, moving them between threads, taking a note's highlight out of a draft, comments on thread and tag links, the kinds of notes and their filters, finding a scene's new tags, and finding tags by part of a name.
+- **Left, and doesn't need the editor:** All notes, Find & replace, Scrivener import, Jotter, and the view's scene list and layout.
+- **Left, and needs the editor:** the editor itself, highlighting a passage for a note, the notes column beside the text, several scenes' texts at once, and the scene text panel.
+- **To clean first:** `openStory` doesn't clean the HTML in the text of passage notes or in comments on links. Do that before any screen shows them.
+
+These parts of Wheel wait for Text: matching imported scenes on the wheel (Scrivener import), reading scene text beside the wheel and from a thread's window, and setting how that text opens (scene text panel). The Jotter button on chapter wheels needs the Jotter, which can be built without the editor.
 
 ## Not in the frame yet
 
