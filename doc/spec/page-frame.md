@@ -82,11 +82,10 @@ Makes the [readable outline](data-and-markdown.md#the-markdown) as a file with t
 
 "⚠ Start Over" warns that this clears everything in the story, and that Undo brings it back until the page is closed. Under "Then start with:" are:
 
-- "The default starter scenes", chosen at first.
-- "A blank project (no scenes)", which has one empty chapter.
-- "Scenes imported from Scrivener", which starts blank and opens the [manuscript import](import.md).
+- The [templates](templates.md#the-templates), each with its sentence and its number of beats. "Completely blank" is first, and chosen at first.
+- "Scenes imported from Scrivener", which starts completely blank and opens the [manuscript import](import.md).
 
-"Cancel" and "Start Over" close it. A new story shows all its chapters. The first time the app is opened it shows the starter scenes.
+"Cancel" and "Start Over" close it. A new story shows all its chapters. The first time the app is opened, a window offers the same list without the warning. Closing it gives a completely blank story.
 
 ### State of saving
 
@@ -188,12 +187,14 @@ A bar for arranging the app. Everything in it is remembered on this device. Whil
 
 ## Tips
 
-Small bubbles that explain something once, in four places: the wheel's outer track, the hub, the notes on a text, and autosave. "Got it" closes one for good on this device. "Reset tips" brings them all back.
+Small bubbles that explain something once, in five places: the wheel's outer track, the dots in its Threads mode, the points in Staves, the notes on a text, and autosave. "Got it" closes one for good on this device. "Reset tips" brings them all back.
 
 ## Remembered on this device
 
 - **The page:** the skin, full width, tabs, hidden parts, tips that were seen, how autosave works, and the copies.
 - **Windows and panels:** place and size of the Jotter, Edit scene, Colours, Stamps, the window of a tag, Find & replace and the scene text panel, and which of them are open. All notes and dialogs always start closed.
+- **Scenes:** folded chapters in Cards and List.
+- **Edit scene:** whether the main text is folded.
 - **Text:** folded chapters in the contents, their width and whether they show.
 - **Writing text:** smart quotes, the strip of quick colours, whether Notes is open and its filter.
 - **Wheel:** its place and size.

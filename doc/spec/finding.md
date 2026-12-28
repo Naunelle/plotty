@@ -6,7 +6,7 @@ All notes, the Jotter, and Find & replace. Each can be opened from any view.
 
 ## All notes
 
-"All notes" in the top bar opens a list of every note on the text of every scene: passage notes, and tag notes. Its heading counts them all: "12 notes in 5 scenes".
+"All notes" in the row with the title opens a list of every note on the text of every scene: passage notes, and tag notes. Its heading counts them all: "12 notes in 5 scenes".
 
 - **Tabs:** All, Text notes (passage notes without a tag) and Tag notes (the others).
 - **"Search notes":** keeps notes where the words typed are in the note, its passage, the scene's title or the tag. Capitals don't matter. What was found is marked. The field has the focus when the list opens.
@@ -56,7 +56,7 @@ Under a scene's Jotter notes on its card, and under passage notes, the web addre
 
 ## Find & replace
 
-"Find & replace" in the top bar opens a panel at the bottom of the screen or at its right. A button moves it to the other place, and "Close" or `Escape` closes it. At the bottom it can be 150 pixels high up to three quarters of the window, and starts at 320. At the right it starts at 340 wide. Place and size are remembered on this device. The view stays usable beside it.
+"Find & replace" in the row with the title opens a panel at the bottom of the screen or at its right. A button moves it to the other place, and "Close" or `Escape` closes it. At the bottom it can be 150 pixels high up to three quarters of the window, and starts at 320. At the right it starts at 340 wide. Place and size are remembered on this device. The view stays usable beside it.
 
 It always covers the whole story, whichever chapters show. It has two modes, "Text" and "By tag".
 

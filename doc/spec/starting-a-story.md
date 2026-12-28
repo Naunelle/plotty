@@ -2,7 +2,7 @@
 
 The app is for experimenting creatively with stories. There are three ways to start:
 
-1. **A blank canvas.** Begin with nothing and make it up.
+1. **A template.** Begin with the first beats of a known structure, such as the Hero's Journey, or with a completely blank story. [Templates](templates.md) lists them.
 2. **A saved story.** Open a story file that the app saved.
 3. **An existing story.** Import one that was written elsewhere, and the app works out its structure.
 
@@ -10,7 +10,7 @@ The app is for experimenting creatively with stories. There are three ways to st
 
 **Priority:** saving and loading stories matters more than importing, and is built early. Importing an existing story has a fairly low priority, and is built late.
 
-How the first two work on the screen is in [The page around the views](page-frame.md#files). Whether a blank canvas has the standard beats on its wheel is [open](open-questions.md#still-open).
+How the first two work on the screen is in [The page around the views](page-frame.md#files).
 
 ## Importing an existing story
 

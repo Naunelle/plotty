@@ -39,8 +39,8 @@ It plays almost no role at all, until one point of foreshadowing and one point w
 - Upright lines separate chapters, with the chapter's title above.
 - Chosen tags with at least one scene showing each have a stave, in the order of the list in Threads. The icon and name are at the left, the name cut to 22 characters.
 - Every stave has a heavier line for zero, and thin lines at 1, 2, 3, 4 and 5 above it. Below it is room for negative strengths, as deep as the lowest point needs, with thin lines at the same steps.
-- A line in the tag's colour joins its points.
-- Unplaced scenes are included.
+- A line in the tag's colour joins its points in placed scenes.
+- Unplaced scenes stand apart at the right, after all placed ones, and no line runs to them.
 
 ### Points
 
@@ -49,6 +49,7 @@ It plays almost no role at all, until one point of foreshadowing and one point w
 | Introduced                                               | Hollow                    |
 | Step                                                     | Small and filled          |
 | Last seen                                                | Larger, filled and ringed |
+| Unplaced                                                 | Dashed outline            |
 
 Height is the strength, and halves are between the lines. A link whose strength was never set is at 1. A strength of 0 is a point on the zero line, so that it can be told from a scene without the tag, which has no point.
 

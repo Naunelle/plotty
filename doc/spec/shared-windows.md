@@ -53,7 +53,7 @@ Each choice is one step of Undo.
 
 Small marks on scenes. There are six kinds: a question, something to fix, a tick, a star, a rewrite, and one with words of the writer's own. The writer decides what each means. A scene has at most one of each kind. Their colours are in [Appearance](appearance.md#stamps).
 
-They show on the wheel, in Overview, on cards, in both lists and in the scene text panel. Hovering over one with words shows them. Double-clicking a stamp removes it, when none is picked.
+They show on the wheel, in Overview, on cards, in List, in the contents of Text and in the scene text panel. Hovering over one with words shows them. Double-clicking a stamp removes it, when none is picked.
 
 ### The window
 

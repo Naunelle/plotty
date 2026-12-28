@@ -12,7 +12,7 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 4. **Kinds.** Must every tag have one? Can the author add kinds? Can a kind carry more than its name, as a "kind of a kind"?
 5. **The warning about a tag that never matters.** Where does it show? Can the author dismiss it?
 6. **The name Staves.** It comes from the prototype, where the graph looked and played like music. Does it stay, now that this is only a graph?
-7. **Tagging from the text.** Tags found in the text get a strength of 1. Is that right for a name that is only mentioned?
+7. **Tagging from the text.** Tags found in the text get a strength of 1. Is that right for a name that is only mentioned? And names are only looked for in the main text, which many scenes won't have now that the summary matters most. Should summaries be searched too?
 8. **Major turning points.** A scene can [have the mark](story-model.md#major-turning-point), but nothing sets it. How does the author do that, or is a turning point a kind of tag?
 9. **Only the scenes of a tag.** Does [that](tags.md#following-a-tag-through-the-story) work in every view? Can it take several tags at once?
 10. **Links between ideas.** Does the explanation of a label belong to one [link](ideas.md#linking-ideas), or to every link with that label? Has a link a direction, as in "A creates B"? A link carries over when both ideas are promoted. Does it then show between the tags or scenes, or stay in the background?
@@ -22,7 +22,12 @@ Nobody has decided these. Ask the owner before building the parts that depend on
 14. **Importing into an open story.** Reading Markdown back in is an [import](starting-a-story.md#importing-an-existing-story) that works out the structure, not an exact reverse. When a story is already open, does the import match its scenes, for example after someone filled in the outline, or does it always start a new story?
 15. **Writing with an AI.** Does it happen in the app, or outside it with the exported Markdown? Writing in the app would send the story to a service, while today [nothing is sent anywhere](common-rules.md#speed-and-safety).
 16. **Working out the structure of an existing story.** It makes the [scenes, tags and chapters](starting-a-story.md#importing-an-existing-story). Does it also place the scenes on the wheel, which is likely, and infer the strength of each link? What becomes of a source with neither acts nor chapters, or with both? What does the reading? An AI is likely, but the owner hasn't chosen, and it could mean sending the story to a service. Which kinds of file can it read?
-17. **A blank canvas.** Is it entirely empty, or does it have the standard beats? The owner said both that a story starts with the standard beats and that one can start from a blank canvas. Until this is decided, [Start Over](page-frame.md#start-over) offers both.
+17. **[Templates](templates.md).** The owner chose nine.
+    - Murder mystery, romance, tragedy and heist were suggested as well. Are they wanted?
+    - Save the Cat, Story Circle and others are methods with names that belong to other people. The names, and the use of their beats, need checking before the app has them.
+    - Do the words in the [hub](wheel.md#hub) follow the template? Until this is decided, every story starts with those of the Story Circle.
+    - Does a chapter that is added later still get [seven starter scenes](story-model.md#starter-scenes), or does it start empty?
+    - Do the two plays also set the [kind of story](story-model.md#kind-of-story) to a play?
 18. **The [kind of story](story-model.md#kind-of-story).** The owner's examples are a novel, a novella, a short story, a play and a solo speech. Are there others? What does each call its divisions, and which other words does it change? How does it guide importing and writing? Does an import work out the kind?
 19. **[Settings](page-frame.md#settings).** Story settings hold the kind of story, and System settings the skin. What else belongs in each? Which other buttons move from the top, and does Set up become a part of System settings?
 20. **[Skins](appearance.md#skins).** Which come first, and what does each look like? Do Paper and Neon keep the same layout as each other?
@@ -50,6 +55,7 @@ The owner asked for these:
 - **A scene stays where the author puts it** on the wheel. The prototype spread all scenes evenly after every change.
 - **There is no Book view,** and chapters aren't grouped into parts, [for now](#later-ideas).
 - **There is no Count view,** and there are no word goals or targets, [for now](#later-ideas).
+- **A new story starts from a [template](templates.md).** The prototype offered its seven starter scenes or an empty story.
 - **[Text](text.md) is one continuous column.** The prototype had a list of scenes beside a page for one of them.
 - **[Staves](staves.md) is only a graph.** The prototype could also play it as music. The owner dropped that, because it was an experiment without real value.
 - **A thread is a [view of a tag over time](threads.md).** In the prototype, threads were separate from tags, with an intensity in each scene and a mark for resolved ones, and their Start and End could end up the wrong way round.
@@ -98,7 +104,8 @@ These were added, because everything must work without a mouse:
 
 Nobody has confirmed these:
 
-- How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how dragging and splitting work, how places are saved, and that wheels [by chapter](wheel.md#by-chapter) are evenly spread. The owner decided that a story starts with the standard beats, that beats can be split and inserted, that they needn't line up after one is deleted, that the author decides where each goes, and that one circle is the entire book.
+- How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how dragging and splitting work, how places are saved, and that wheels [by chapter](wheel.md#by-chapter) are evenly spread. The owner decided that a story starts from a template, that beats can be split and inserted, that they needn't line up after one is deleted, that the author decides where each goes, and that one circle is the entire book.
+- How [templates](templates.md) work: the prompts, that beats share the circle equally at first, that only the two plays have several chapters, what shows when the app is first opened, and that the story doesn't remember its template. The owner chose the nine templates.
 - The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter.
 - The details of [promoting an idea](ideas.md#promoting-an-idea): what is copied, that the idea then goes to Used, where the link shows and how it is saved. The owner decided that an idea can be promoted into a scene or a tag from its right-click menu, that it keeps the link, and that other targets may follow.
 - How links between ideas are made, changed and shown, and what merging, parking and deleting do to them. The owner decided that ideas can be linked, that links can have labels, and that a label's meaning can be explained.
@@ -107,7 +114,7 @@ Nobody has confirmed these:
 - That changing the [kind of story](story-model.md#kind-of-story) leaves the author's own words alone, and that a story without one uses the words of a novel.
 - The details of the [story file](story-file.md): one definition for each thing, the names of types and fields, the ending `.story.ts`, that the app reads a file without running it, that a file with anything besides definitions is refused, and what happens with each kind of mistake. The owner decided that it is TypeScript and holds no logic.
 - The names "Load story", "Save story" and "Export Markdown", and the messages about saving. The prototype said "Import .md" and "Export .md".
-- How [Threads](threads.md) works for tags: the names Introduced, Step and Last seen, the choice of tags that Threads, Staves and the wheel share, the words about how long a tag has been gone, and that notes and the window went from threads to tags. The owner decided that a thread is a view of a tag over time, and that it is there to see the timeline of anything in the story.
+- How [Threads](threads.md) works for tags: the names Introduced, Step and Last seen, the choice of tags that Threads, Staves and the wheel share, the words about how long a tag has been gone, that unplaced scenes don't count for that, and that notes and the window went from threads to tags. The owner decided that a thread is a view of a tag over time, and that it is there to see the timeline of anything in the story.
 - That a tag which falls to zero after it has mattered gets no warning.
 - How [Text](text.md) works: a summary in a lighter style where a scene has no main text, scene breaks without titles, unplaced scenes left out, a bar that slides away, and the contents, which come from the prototype's list and start hidden. The owner said that Text is a text-centred view of the same content, one scene after another, that looks continuous and is as close as possible to reading a book.
 - Moving chapters by their headings in [Scenes](scenes.md#moving-chapters).

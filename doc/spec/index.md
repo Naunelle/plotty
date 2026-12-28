@@ -33,7 +33,8 @@ It is a single web page that works without a server or an account. The story sta
 | [How the views relate](how-views-relate.md) | What the views share, what each is for, and what a change shows elsewhere               |
 | [Rules for every view](common-rules.md)     | Selection, keys, undo, touch, accessibility, requirements                               |
 | [Story model](story-model.md)               | Scenes, chapters, tags, words, and their rules                                          |
-| [Starting a story](starting-a-story.md)     | A blank canvas, a saved story, or one imported from elsewhere                           |
+| [Starting a story](starting-a-story.md)     | A template, a saved story, or one imported from elsewhere                               |
+| [Templates](templates.md)                   | The structures that a new story can start from, with their beats                        |
 | [Data and Markdown](data-and-markdown.md)   | The formal record of a story, and the readable outline that is made from it             |
 | [Story file](story-file.md)                 | How a story is saved as TypeScript, and loaded                                          |
 | [The page around the views](page-frame.md)  | Tabs, title, both settings, files, autosave, chapter bar, Set up, tips                  |

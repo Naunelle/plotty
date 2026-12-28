@@ -35,7 +35,7 @@ With no scenes, the wheel still draws, with its hub and an empty ring and track.
 
 The ring has eight **sections** of 45°, starting at the top, one for each stage in the hub. Two sections make a **quarter**. A scene is in the section where the middle of its wedge is. Scenes needn't line up with the sections. After a beat is deleted or moved they often won't.
 
-A new story starts with the seven starter scenes, one in each of the first seven sections. The eighth is empty. From there the author splits beats, inserts others, and moves them round the circle.
+A new story starts with the beats of its [template](templates.md), which share the circle equally, or with an empty ring. With Story Circle there is one beat in each section. From there the author splits beats, inserts others, and moves them round the circle.
 
 A margin of 1.5° at the top is left free when drawing, so that the start of the story can be seen.
 
@@ -128,7 +128,7 @@ The stages show in Story mode only. The words turn with the wheel.
 Shows which scenes each chosen tag runs through. The tags are chosen as in [Threads](threads.md#the-list-of-tags), and it is the same choice.
 
 - Each chosen tag has a dot in the hub, in its colour. The dots are in a small grid round the centre, about 30 units apart across and 15 down.
-- Lines run from the dot to the inner edge of the tag's scenes: solid to those where it is introduced and last seen, and dashed to the steps between.
+- Lines run from the dot to the inner edge of the tag's scenes: solid to those where it is introduced and last seen, and dashed to the steps between. Lines to unplaced scenes are dotted.
 - Above the wheel is "All tags", and a button for each chosen tag. With no tags it says "No tags yet. Tag a scene to follow it here."
 - Hovering a dot, or a scene that has chosen tags, makes those tags stand out while the pointer is there. Other tags and scenes fade.
 - Clicking a dot **picks out** the tag, so that it stays. Several can be picked out. Clicking the dot again lets it go.
@@ -184,7 +184,7 @@ The width of the wheel is at most 1100 pixels and at least 300 at 100%, and neve
 - After saving and loading, unplaced scenes are at the same angles.
 - Turning the wheel by any angle leaves no label upside down.
 - Pressing `Delete` while typing anywhere removes no scene.
-- In a new story, deleting Climax leaves an empty stretch in the fourth section, and no other wedge moves. Undo brings it back to the same place.
-- Splitting Beginning gives two wedges of 22.5° in the first section, and no other wedge moves.
-- Dragging Resolution to the empty eighth section moves only that wedge.
+- In a new story from the template Story Circle, deleting Search leaves an empty stretch in the fourth section, and no other wedge moves. Undo brings it back to the same place.
+- Splitting You gives two wedges of 22.5° in the first section, and no other wedge moves.
+- After Change is deleted, dragging Return to the empty eighth section moves only that wedge.
 - After saving and loading, every wedge is where it was.

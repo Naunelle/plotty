@@ -5,7 +5,7 @@ One story has seven views. This page says what they share, what each is for, and
 ## The scene ties them together
 
 - **There is one story, and one list of scenes.** No view has a copy. A change made in one view is there in every other at once, and one Undo takes it back everywhere.
-- **Eight views show scenes.** Each asks something different about the same ones. Tags has things of its own to manage, but they matter only through the scenes they are linked to.
+- **Six views show scenes.** Each asks something different about the same ones. Tags is one of them. It has things of its own to manage, which matter only through the scenes they are linked to.
 - **Ideas comes before the rest.** Its cards aren't part of the story until they are promoted into a scene or a tag, or added to a scene. They stay linked to what they became.
 
 | View                  | What it asks                                        | What it changes                                                                                                                    |
@@ -58,14 +58,14 @@ This is a common way, and not a required one. A writer can start in any view and
 
 An unplaced scene belongs to a chapter, and can have text and tags like any other. The views treat it differently:
 
-| View            | Unplaced scenes                                                             |
-| --------------- | --------------------------------------------------------------------------- |
-| Wheel           | In the outer track                                                          |
-| Scenes          | In a column of their own                                                    |
-| Text            | Not in the reading. In its contents they come last in their chapter, marked |
-| Threads, Staves | Like the others, after all placed scenes                                    |
-| Tags            | Like the others                                                             |
-| Ideas           | Listed first among the scenes that an idea can be added to                  |
+| View            | Unplaced scenes                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| Wheel           | In the outer track                                                                               |
+| Scenes          | In a column of their own                                                                         |
+| Text            | Not in the reading. In its contents they come last in their chapter, marked                      |
+| Threads, Staves | After all placed scenes, and marked. They don't count for where a tag is introduced or last seen |
+| Tags            | Like the others                                                                                  |
+| Ideas           | Listed first among the scenes that an idea can be added to                                       |
 
 The [word meter](page-frame.md#word-meter) leaves out the words of unplaced scenes unless they are included.
 

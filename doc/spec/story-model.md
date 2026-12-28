@@ -96,7 +96,7 @@ A chapter and an act are the same concept: a play has acts, and a book has chapt
 
 ## Starter scenes
 
-A new chapter gets these scenes, all placed, each with its own prompt:
+A new story starts from a [template](templates.md), which gives it its first beats, or none. A chapter that is added later gets these scenes, all placed, each with its own prompt. Whether it still should is [open](open-questions.md#still-open).
 
 | Title             | Prompt                                                           |
 | ----------------- | ---------------------------------------------------------------- |
@@ -108,13 +108,13 @@ A new chapter gets these scenes, all placed, each with its own prompt:
 | Resolution        | How does the story settle?                                       |
 | Loose Ends        | What threads resolve or remain deliberately open?                |
 
-A starter scene is **untouched** when it still has one of these titles with its own prompt, is placed, and has no summary, text, notes, passage notes, tags, colour, words, stamps or major mark. Its chapter doesn't matter. "Clear starter scenes" and the manuscript import remove only untouched ones.
+A starter scene is one of these or a beat of a template. It is **untouched** when it still has such a title with its own prompt, is placed, and has no summary, text, notes, passage notes, tags, colour, words, stamps or major mark. Its chapter doesn't matter. "Clear starter scenes" and the manuscript import remove only untouched ones.
 
-A new story has the title "", one chapter named "Chapter 1", and either the starter scenes or none.
+A new story has the title "", and the chapters and beats of its template. A completely blank one has one chapter, named "Chapter 1", and no scenes.
 
 ## Threads
 
-A thread is not a thing in the story. It is a [view of a tag over time](threads.md): the scenes that have the tag, in story order, from the one that introduces it to the one where it is last seen. What a thread shows follows from the tags and the order of the scenes, so it is worked out and never saved.
+A thread is not a thing in the story. It is a [view of a tag over time](threads.md): the scenes that have the tag, in story order, from the one that introduces it to the one where it is last seen. Only placed scenes count for that, because an unplaced one has no time yet. What a thread shows follows from the tags and the order of the scenes, so it is worked out and never saved.
 
 ## Tags
 
