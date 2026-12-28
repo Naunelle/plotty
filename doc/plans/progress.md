@@ -20,7 +20,7 @@ Where the rebuild stands. The plan is in [architecture.md](architecture.md).
 - **Scenes view**, live: Overview, and Detail as cards or a list, with browser tests that also compare its exports with the prototype's
 - **Book view**, live since 0.1.70: the outline of parts and chapters, with dragging, keys and menus, and browser tests that also compare its export with the prototype's
 - **Threads view**, live since 0.1.80: Swimlanes and Web, adding and clearing threads, and the window for one thread, with browser tests that also compare its exports with the prototype's
-- **Tags view**, live: the library by tag, by reference and by names without a tag, scanning the text, and the same library over other views from the tag filter, with browser tests that also compare its exports with the prototype's
+- **Tags view**, live since 0.1.89: the library by tag, by reference and by names without a tag, scanning the text, and the same library over other views from the tag filter, with browser tests that also compare its exports with the prototype's
 - Shared panels, for every view: scene fields, Edit scene window, Colours window, Stamps window, tags on a scene, tag filter, Clear filters, context menu, small rich note field
 - A version number that goes up with every published build, shown in the bottom right corner of the page
 

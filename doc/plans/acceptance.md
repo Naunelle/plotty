@@ -28,12 +28,12 @@
 | Tips                  | 2        | 0       |
 | Book                  | 13       | 10      |
 | Threads               | 10       | 8       |
-| Tags                  | 20       | 0       |
+| Tags                  | 20       | 20      |
 | Count                 | 12       | 0       |
 | Staves                | 14       | 0       |
 | Ideas                 | 19       | 0       |
 | Sketch panel          | 9        | 0       |
-| **Total**             | **322**  | **198** |
+| **Total**             | **322**  | **218** |
 
 Every feature of the app, with what it has to do before it counts as finished. How to build a view is in [views.md](views.md), and the order of work is in [progress.md](progress.md).
 
@@ -1282,74 +1282,94 @@ Every thread in the story, as rows (Swimlanes) or as lines that meet (Web).
 
 The library of people, places, objects or anything else, and every scene that has them.
 
-- [ ] **TG-1 Browse the library**
+- [x] **TG-1 Browse the library**
   - Open Tags: tags are grouped by type, with the number of scenes. With none, it says how to start. [browser test]
   - Choose a chapter in the chapter bar: the whole story is still covered, and it says so (D-9). [browser test]
   - _Built from:_ `TagsView`; `TagLibrary`.
-- [ ] **TG-2 Open the library over another view**
+  - _Checked:_ 0.1.89.
+- [x] **TG-2 Open the library over another view**
   - Press "Library…" in a tag filter: it opens over the view, and Escape goes back. [browser test]
   - _Built from:_ `openLibrary` in `PlotTool`.
-- [ ] **TG-3 Search tags**
+  - _Checked:_ 0.1.89.
+- [x] **TG-3 Search tags**
   - Type a tag's name or one of its other names: it is found. [browser test]
   - _Built from:_ `TagsView`; `Aliased`.
-- [ ] **TG-4 Add a tag**
+  - _Checked:_ 0.1.89.
+- [x] **TG-4 Add a tag**
   - Press "+ New tag" and type: Return adds it, and Escape cancels. [browser test]
   - _Built from:_ `TagsView`; `TagLibrary`.
-- [ ] **TG-5 Rename a tag**
+  - _Checked:_ 0.1.89.
+- [x] **TG-5 Rename a tag**
   - Type a new name: it changes everywhere. [browser test]
   - Use a name that is taken, in any capitals: it is refused with a message. [browser test]
   - _Built from:_ `tagRename`; `TagLibrary`.
-- [ ] **TG-6 Set a tag's type**
+  - _Checked:_ 0.1.89.
+- [x] **TG-6 Set a tag's type**
   - Choose or type a type: the tag moves to that group. [browser test]
   - _Built from:_ `TagsView`; `TagLibrary`.
-- [ ] **TG-7 Colour a tag**
+  - _Checked:_ 0.1.89.
+- [x] **TG-7 Colour a tag**
   - Choose a colour: the tag has it everywhere. [browser test]
   - _Built from:_ `TagsView`; `TagLibrary`.
-- [ ] **TG-8 Give a tag other names**
+  - _Checked:_ 0.1.89.
+- [x] **TG-8 Give a tag other names**
   - Add one: the text is searched for it too, and it shows how often it appears. × removes it. [browser test]
   - _Built from:_ `tagAliasAdd`, `tagAliasRemove`; `Aliased`.
-- [ ] **TG-9 Merge two tags**
+  - _Checked:_ 0.1.89.
+- [x] **TG-9 Merge two tags**
   - Choose "Merge into…" and a tag: it asks for a second click. Then scenes, other names and decisions move to that tag (D-8). [browser test]
   - Press Undo: both are back as they were. [browser test]
   - _Built from:_ `tagMerge`; `TagLibrary`.
-- [ ] **TG-10 Delete a tag**
+  - _Checked:_ 0.1.89.
+- [x] **TG-10 Delete a tag**
   - Press Delete: it asks "Delete tag from N scenes?" for 3 seconds. The scenes stay. [browser test]
   - _Built from:_ `ArmButton`, `tagDelete`; `TagLibrary`.
-- [ ] **TG-11 See and open a tag's scenes**
+  - _Checked:_ 0.1.89.
+- [x] **TG-11 See and open a tag's scenes**
   - Open a tag: its scenes are listed in story order, and a click opens the scene's editor. [browser test]
   - _Built from:_ `TagsView`; `TagLinks`.
-- [ ] **TG-12 Name the words a tag stands on**
+  - _Checked:_ 0.1.89.
+- [x] **TG-12 Name the words a tag stands on**
   - Edit the passage beside a scene: it is saved in the story. [browser test]
   - _Built from:_ `TagRowAnchor`; `TagLinks`.
-- [ ] **TG-13 Untag a scene from the library**
+  - _Checked:_ 0.1.89.
+- [x] **TG-13 Untag a scene from the library**
   - Press × beside a scene: only that scene loses the tag. [browser test]
   - _Built from:_ `TagsView`; `TagLinks`.
-- [ ] **TG-14 Tag scenes that mention it**
+  - _Checked:_ 0.1.89.
+- [x] **TG-14 Tag scenes that mention it**
   - Use a tag's name in a scene without tagging it: the scene says "found but not tagged", with "Tag scene" and "Tag all N". [browser test]
   - Write "Annual" with a tag called Ann: it isn't counted. [browser test]
   - _Built from:_ `scanProject`; `TagSearch`.
-- [ ] **TG-15 Scan the whole text for tags**
+  - _Checked:_ 0.1.89.
+- [x] **TG-15 Scan the whole text for tags**
   - Press "Scan text…": everything found is listed and ticked. All, None and single ticks work. [browser test]
   - Press "Tag selected": those are tagged, and one Undo reverts them all. [browser test]
   - Press "Scan text for tags…" in a tag filter: the library opens with the scan showing. [browser test]
   - _Built from:_ `TagsView`; `TagSearch`, `TagLinks`.
-- [ ] **TG-16 Decide what an unclear name means**
+  - _Checked:_ 0.1.89.
+- [x] **TG-16 Decide what an unclear name means**
   - Set a reference to Ignore, Review or Assign, with its possible tags: the choice is kept. [browser test]
   - Choose a tag, or Neither, for one scene: only that scene follows it. [browser test]
   - _Built from:_ `tagRefSet`, `tagResolve`; `TagReferences`.
-- [ ] **TG-17 Sort out names shared by two tags**
+  - _Checked:_ 0.1.89.
+- [x] **TG-17 Sort out names shared by two tags**
   - Give two tags the same name: scenes that use it are listed for a decision, and never tagged by guessing. [browser test]
   - _Built from:_ `scanText`; `TagReferences`, `TagSearch`.
-- [ ] **TG-18 Find names that have no tag yet**
+  - _Checked:_ 0.1.89.
+- [x] **TG-18 Find names that have no tag yet**
   - Open Unassigned: capitalised words in two or more scenes are listed, up to 60. [browser test]
   - Choose "New tag…" or "Add to existing…": the word becomes a tag, or another name for one. [browser test]
   - _Built from:_ `UnassignedRow`; `TagSearch`.
-- [ ] **TG-19 Dismiss a word, and restore it**
+  - _Checked:_ 0.1.89.
+- [x] **TG-19 Dismiss a word, and restore it**
   - Dismiss a word: it moves to "Dismissed words". Restore brings it back. [browser test]
   - _Built from:_ `UnassignedRow`; `TagReferences`.
-- [ ] **TG-20 Keep tags in the story file**
+  - _Checked:_ 0.1.89.
+- [x] **TG-20 Keep tags in the story file**
   - Export and import: tags, types, colours, other names, links and decisions come back. [browser test]
   - _Built from:_ codecs `Tags`, `TagRefs`, `TagResolutions`.
+  - _Checked:_ 0.1.89.
 
 ## Count
 
