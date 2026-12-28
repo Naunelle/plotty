@@ -37,14 +37,20 @@ const roomFor = ({ col, row }: Cell): Size => ({
   h: EDGE * 2 + row * STEP.h - GAP,
 });
 
-/** A free board is twice as wide as the part that can be seen. */
-export const freeBoard = (seen: Size): Size => ({ w: seen.w * 2, h: seen.h });
-
-/** In a grid the board is as high as its rows. */
-export const gridBoard = (seen: Size, cols: number, count: number): Size => ({
-  w: seen.w,
-  h: Math.max(seen.h, roomFor({ col: cols, row: Math.max(1, Math.ceil(count / cols)) }).h),
+const larger = (one: Size, other: Size): Size => ({
+  w: Math.max(one.w, other.w),
+  h: Math.max(one.h, other.h),
 });
+
+/** A free board is twice as wide as the part that can be seen, and has room for every card. */
+export const freeBoard = (seen: Size, cards: Point[]): Size =>
+  cards
+    .map(({ x, y }) => ({ w: x + CARD.w, h: y + CARD.h }))
+    .reduce(larger, { w: seen.w * 2, h: seen.h });
+
+/** In a grid the board has room for the columns and rows that are in use. */
+export const gridBoard = (seen: Size, cols: number, count: number): Size =>
+  larger(seen, roomFor({ col: Math.min(cols, count), row: Math.ceil(count / cols) }));
 
 /** The nearest point where a whole card is on the board. */
 export const onBoard = ({ x, y }: Point, board: Size): Point => ({
@@ -95,28 +101,26 @@ export function scattered(cards: { id: string }[], board: Size): Places {
   return new Map(cards.map(({ id }) => [id, onBoard(anywhere(), board)]));
 }
 
-/** Puts each card at the nearest free place on the grid, from the top down and from left to right. */
+/**
+ * Puts each card at the nearest free place on the grid, from the top down and from left to right.
+ * When the board is full, they go in more rows below it.
+ */
 export function tidied(cards: ({ id: string } & Point)[], board: Size): Places {
   const last = cellAt({ x: board.w - EDGE - CARD.w, y: board.h - EDGE - CARD.h });
   const cols = Math.max(0, Math.floor(last.col)) + 1;
   const rows = Math.max(0, Math.floor(last.row)) + 1;
-  const free = new Map(
-    Array.from({ length: cols * rows }, (_, i) => [
-      i,
-      { col: i % cols, row: Math.floor(i / cols) },
-    ]),
+  const count = cols * Math.max(rows, Math.ceil(cards.length / cols));
+  const free = new Set(
+    Array.from({ length: count }, (_, i): Cell => ({ col: i % cols, row: Math.floor(i / cols) })),
   );
   const nearestTo = (card: Point): Cell => {
     const at = cellAt(card);
     const col = between(0, at.col, cols - 1);
     const row = between(0, at.row, rows - 1);
     const away = (cell: Cell) => (cell.col - col) ** 2 + (cell.row - row) ** 2;
-    const [index, cell] = [...free].reduce(
-      (best, next) => (away(next[1]) < away(best[1]) ? next : best),
-      [...free][0] ?? [-1, { col: 0, row: 0 }],
-    );
-    free.delete(index);
-    return cell;
+    const nearest = [...free].reduce((best, next) => (away(next) < away(best) ? next : best));
+    free.delete(nearest);
+    return nearest;
   };
   const inOrder = [...cards].sort((a, b) => a.y - b.y || a.x - b.x);
   return new Map(inOrder.map((card) => [card.id, cellPlace(nearestTo(card))]));

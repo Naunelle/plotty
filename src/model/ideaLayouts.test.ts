@@ -47,3 +47,7 @@ test("in Grid, cards fill rows, and dropping one changes only the order", () => 
     "a 0 5",
   ]);
 });
+
+test("in Free, a card that was put left of the board or above it is at its edge", () => {
+  expect(freeLayout((at) => at).place({ x: -3, y: -200 }, 0)).toEqual({ x: 0, y: 0 });
+});

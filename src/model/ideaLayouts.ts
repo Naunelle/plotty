@@ -30,10 +30,10 @@ export interface BoardLayout {
   drop: (story: Story, dropped: Dropped) => Story;
 }
 
-/** Cards lie where they are put, once that place is settled. */
+/** Cards lie where they are put, once that place is settled. The board has no left of 0. */
 export const freeLayout = (settle: (at: Point) => Point): BoardLayout => ({
   size: freeBoard,
-  place: ({ x, y }) => ({ x, y }),
+  place: ({ x, y }) => ({ x: Math.max(0, x), y: Math.max(0, y) }),
   order: (ids) => ids,
   drop: (story, { id, at, board }) =>
     story.ideas.place(new Map([[id, settle(onBoard(at, board))]])),

@@ -7,6 +7,7 @@ import { useIdeaColours } from "./useIdeaColours.ts";
 
 const WIDTH = 140;
 const LEAST_HEIGHT = 30;
+const MOST_HEIGHT = 120;
 
 interface BoardMapProps {
   view: BoardView;
@@ -18,6 +19,7 @@ interface BoardMapProps {
 export function BoardMap({ view, board, cards }: BoardMapProps) {
   const coloursOf = useIdeaColours();
   const { size, from, scrollTo } = view;
+  const height = Math.round((WIDTH * board.h) / board.w);
   const goTo = (e: MouseEvent) => {
     const { left, width } = e.currentTarget.getBoundingClientRect();
     const isKey = e.detail === 0;
@@ -35,7 +37,7 @@ export function BoardMap({ view, board, cards }: BoardMapProps) {
     >
       <svg
         width={WIDTH}
-        height={Math.max(LEAST_HEIGHT, Math.round((WIDTH * board.h) / board.w))}
+        height={Math.min(MOST_HEIGHT, Math.max(LEAST_HEIGHT, height))}
         viewBox={`0 0 ${board.w} ${board.h}`}
         preserveAspectRatio="none"
         aria-hidden

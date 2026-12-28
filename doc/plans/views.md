@@ -196,3 +196,4 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - An idea's words go into a scene's summary as plain words, in a paragraph of their own when the summary has formatting.
 - A full sketch says "Undo or clear some of it". The prototype also said "erase", but erasing adds to a sketch.
 - While a pencil draws on a sketch, a finger or hand on the screen adds nothing to its stroke.
+- In Ideas, the board grows to hold every card, also in a window smaller than the one it was made in, and Grid is as wide as its columns. In the prototype such cards were out of reach. When the board is full, Tidy up goes on below it, where the prototype put the remaining cards on top of each other.

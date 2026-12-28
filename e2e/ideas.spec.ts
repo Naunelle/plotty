@@ -219,6 +219,26 @@ test("the board moves by dragging it, and by its map", async ({ page }) => {
   expect(await left()).toBe(0);
 });
 
+test("every card can be reached in a window narrower than the one it was put in", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  const far = [idea("far", 1900, 40), idea("low", 30, 900), idea("out", -300, -300)];
+  await open(page, { ...story, ideas: [...story.ideas!, ...far] });
+  const reached = async (id: string) => {
+    await at(page, id).scrollIntoViewIfNeeded();
+    const [card, seen] = [(await at(page, id).boundingBox())!, (await board(page).boundingBox())!];
+    expect(card.x).toBeGreaterThanOrEqual(seen.x);
+    expect(card.x + card.width).toBeLessThanOrEqual(seen.x + seen.width);
+    expect(card.y).toBeGreaterThanOrEqual(seen.y);
+    expect(card.y + card.height).toBeLessThanOrEqual(seen.y + seen.height);
+  };
+  for (const id of ["far", "low", "out"]) await reached(id);
+  await button(view(page), "Grid").click();
+  await settled(page);
+  for (const id of ["a", "far", "out"]) await reached(id);
+});
+
 test("clicks select ideas, and a click on the empty board none", async ({ page }) => {
   await at(page, "a").click({ modifiers: ["Shift"] });
   await at(page, "b").click({ modifiers: ["ControlOrMeta"] });

@@ -17,13 +17,26 @@ const seen = { w: 700, h: 420 };
 afterEach(() => vi.restoreAllMocks());
 
 test("a free board is twice as wide as what can be seen", () => {
-  expect(freeBoard(seen)).toEqual({ w: 1400, h: 420 });
+  expect(freeBoard(seen, [{ x: 30, y: 40 }])).toEqual({ w: 1400, h: 420 });
+});
+
+test("a free board has room for cards that were put there in a larger window", () => {
+  const cards = [
+    { x: 1500, y: 40 },
+    { x: 30, y: 600 },
+  ];
+  expect(freeBoard(seen, cards)).toEqual({ w: 1632, h: 684 });
 });
 
 test("a grid is as high as its rows, and fills what can be seen", () => {
   expect(gridBoard(seen, 4, 4)).toEqual(seen);
   expect(gridBoard(seen, 2, 9)).toEqual({ w: 700, h: 28 + 5 * 98 - 14 });
   expect(gridBoard(seen, 4, 0)).toEqual(seen);
+});
+
+test("a grid is as wide as the columns in use", () => {
+  expect(gridBoard(seen, 8, 9)).toEqual({ w: 28 + 8 * 146 - 14, h: 420 });
+  expect(gridBoard(seen, 8, 2)).toEqual(seen);
 });
 
 test("onBoard moves a card that is partly outside to the inside", () => {
@@ -85,4 +98,12 @@ test("tidied cards go to the nearest free place, the topmost first", () => {
     low: { x: 14, y: 112 },
     far: { x: 14 + 3 * 146, y: 14 + 3 * 98 },
   });
+});
+
+test("when the board is full, tidied cards go below it, each in its own place", () => {
+  const cards = Array.from({ length: 20 }, (_, i) => ({ id: `${i}`, x: 0, y: 0 }));
+  const places = [...tidied(cards, seen).values()];
+  expect(new Set(places.map(({ x, y }) => `${x} ${y}`)).size).toBe(20);
+  expect(Math.max(...places.map(({ x }) => x))).toBeLessThan(seen.w - 132);
+  expect(Math.max(...places.map(({ y }) => y))).toBe(14 + 4 * 98);
 });
