@@ -1,0 +1,24 @@
+/* Something with written text and a word count. */
+import { draftWords, mapDraftText } from "../drafts.ts";
+import { Trait } from "../entity.ts";
+
+interface HasDraft {
+  draft?: string;
+  words?: number | null;
+}
+
+export class Drafted<Self> extends Trait<HasDraft, Self> {
+  /** Sets the text and counts it. A count typed by hand stays while there was never any text. */
+  write(draft: string): Self {
+    const words = draftWords(draft);
+    if (words > 0) return this.host.with({ draft, words });
+    return this.host.with(draftWords(this.data.draft) > 0 ? { draft, words: null } : { draft });
+  }
+
+  /** Changes the words between the tags. */
+  revise(change: (text: string) => string): Self {
+    const draft = this.data.draft ?? "";
+    const next = mapDraftText(draft, change);
+    return next === draft ? this.unchanged() : this.write(next);
+  }
+}

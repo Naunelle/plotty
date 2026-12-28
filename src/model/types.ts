@@ -74,7 +74,7 @@ export interface Part {
 }
 
 /** An entry in the tag library. */
-export interface Tag {
+export interface TagData {
   id: string;
   name: string;
   type: string;
@@ -131,7 +131,7 @@ export interface StoryState {
   themes: string[];
   threads: string[];
   tagTypes?: string[];
-  tagLib?: Tag[];
+  tagLib?: TagData[];
   tagRefs?: TagRef[];
   tagRes?: TagResolution[];
   threadNotes?: Record<string, string>;
@@ -166,10 +166,6 @@ export interface DropSpec {
   afterId?: string;
 }
 
-export interface ScanOptions {
-  summary?: boolean;
-}
-
 export interface ScanResult {
   matches: { tagId: string; form: string; count: number }[];
   ambiguous: {
@@ -187,12 +183,6 @@ export interface ProjectScan {
     string,
     { forms: Record<string, number>; total: number; scenes: string[]; untaggedScenes: string[] }
   >;
-}
-
-export interface TagForm {
-  form: string;
-  tagIds: Set<string>;
-  ref: boolean;
 }
 
 export interface WordStats {

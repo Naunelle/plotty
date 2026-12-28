@@ -8,17 +8,19 @@ import * as id from "../model/id.ts";
 import * as ideas from "../model/ideas.ts";
 import * as stickers from "../model/stickers.ts";
 import * as structure from "../model/structure.ts";
-import * as tags from "../model/tags.ts";
-import * as threads from "../model/threads.ts";
 import * as words from "../model/words.ts";
 import * as autosave from "../storage/autosave.ts";
 import * as markdown from "../storage/markdown.ts";
 import * as preferences from "../storage/preferences.ts";
 import * as sanitize from "../storage/sanitize.ts";
+import { oldNames } from "./oldNames.ts";
+
+// These two are new.
+const { blankCard: _blankCard, isStarter: _isStarter, ...cardNames } = cards;
 
 /** Everything ported so far, by the name it has in the prototype. */
 export const port = {
-  ...cards,
+  ...cardNames,
   ...colours,
   ...draftImport,
   ...drafts,
@@ -26,13 +28,12 @@ export const port = {
   ...ideas,
   ...stickers,
   ...structure,
-  ...tags,
-  ...threads,
   ...words,
   ...autosave,
   ...markdown,
   ...preferences,
   ...sanitize,
+  ...oldNames,
 };
 
 export type Port = typeof port;

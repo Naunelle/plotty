@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
-import { chronoOrderMap } from "../model/cards.ts";
 import { structureBands } from "../model/structure.ts";
 import type { BandDrag, BandTarget, StoryState } from "../model/types.ts";
 import { loadPrototype, port } from "./prototype.ts";
@@ -446,5 +445,5 @@ describe("the port behaves like the prototype", () => {
 
 test("the sample stories are varied enough to mean something", () => {
   expect(stories.some((s) => s.cards.length > 5)).toBe(true);
-  expect(Object.keys(chronoOrderMap(fullStory.cards, fullStory.chapters))).toHaveLength(5);
+  expect(Object.keys(port.chronoOrderMap(fullStory.cards, fullStory.chapters))).toHaveLength(5);
 });

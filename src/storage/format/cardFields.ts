@@ -1,6 +1,5 @@
 /* The fields of a scene, in the order they are written. */
-import { GENERIC_PLACEHOLDER } from "../../model/cards.ts";
-import { uid } from "../../model/id.ts";
+import { GENERIC_PLACEHOLDER, blankCard } from "../../model/cards.ts";
 import { stickersFromMd, stickersOf, stickersToMd } from "../../model/stickers.ts";
 import type { Card, Critique } from "../../model/types.ts";
 import { parseWords } from "../../model/words.ts";
@@ -203,20 +202,6 @@ export function writeCard(card: Card): string {
   return `### ${esc(card.title)}\n${fields.join("")}\n---\n\n`;
 }
 
-const blankCard = (title: string): Card => ({
-  id: uid(),
-  act: null,
-  gapIndex: null,
-  chapterId: null,
-  title,
-  text: "",
-  notes: "",
-  tags: [],
-  placeholder: GENERIC_PLACEHOLDER,
-  customColor: null,
-  major: false,
-});
-
 /** Reads every scene from the lines of the scenes section. */
 export function readCards(lines: string[], escaping: Escaping): Card[] {
   const cards: Card[] = [];
@@ -225,7 +210,7 @@ export function readCards(lines: string[], escaping: Escaping): Card[] {
   for (const line of lines) {
     const heading = line.match(/^###\s+(.*)$/);
     if (heading) {
-      current = blankCard(escaping.text(heading[1].trim()));
+      current = blankCard({ title: escaping.text(heading[1].trim()) });
       cards.push(current);
       readItem = null;
       continue;

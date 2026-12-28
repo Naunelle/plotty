@@ -1,8 +1,7 @@
 /* Matching sections of an imported manuscript to scenes. */
-import type { Card, StoryState, DraftSection, SectionMatch } from "./types.ts";
-import { GENERIC_PLACEHOLDER, starterCardIds } from "./cards.ts";
-import { draftWords, escHtml, withDraft } from "./drafts.ts";
-import { uid } from "./id.ts";
+import type { Card, DraftSection, SectionMatch } from "./types.ts";
+import { isStarter } from "./cards.ts";
+import { draftWords, escHtml } from "./drafts.ts";
 
 export function normTitle(t: string | null | undefined): string {
   return (t || "")
@@ -58,7 +57,7 @@ export function autoMatchSections(sections: { title: string }[], scenes: Card[])
     }
   });
   const pairs: { i: number; j: number; sc: number }[] = [];
-  const starters = new Set(starterCardIds(scenes));
+  const starters = new Set(scenes.filter(isStarter).map((c) => c.id));
   sections.forEach((_s, i) => {
     if (result[i]) return;
     scenes.forEach((c, j) => {
@@ -132,56 +131,4 @@ export function reassign(assign: SectionMatch[], i: number, target: string): Sec
       return { target: "new", status: "new" };
     return a;
   });
-}
-
-export function applyScrivenerImport(
-  st: StoryState,
-  sections: DraftSection[],
-  assign: SectionMatch[],
-  rename?: boolean,
-  removeStarters?: boolean,
-  placement?: { mode: string; begin?: number; end?: number } | null,
-): StoryState {
-  const rows = sections
-    .map((s, i) => ({ s, a: assign[i] }))
-    .filter((r) => r.a && r.a.target !== "skip");
-  const byTarget: Record<string, DraftSection> = {};
-  rows.forEach((r) => {
-    if (r.a.target !== "new") byTarget[r.a.target] = r.s;
-  });
-  const defCh = st.chapters[st.chapters.length - 1]?.id || null;
-  const next = st.cards.map((c) => {
-    const sec = byTarget[c.id];
-    if (!sec) return c;
-    const nc = withDraft(c, sec.html);
-    return rename ? { ...nc, title: sec.title } : nc;
-  });
-  const newRows = rows.filter((r) => r.a.target === "new");
-  const N = newRows.length;
-  const spread = !!(placement && placement.mode === "acts");
-  const nb = spread ? Math.round((N * (placement.begin || 0)) / 100) : 0;
-  let ne = spread ? Math.round((N * (placement.end || 0)) / 100) : 0;
-  if (nb + ne > N) ne = Math.max(0, N - nb);
-  const adds = newRows.map((r) =>
-    withDraft(
-      {
-        id: uid(),
-        act: spread ? 1 : null,
-        gapIndex: null,
-        chapterId: defCh,
-        title: r.s.title,
-        text: "",
-        notes: "",
-        tags: [],
-        placeholder: GENERIC_PLACEHOLDER,
-        customColor: null,
-        major: false,
-      },
-      r.s.html,
-    ),
-  );
-  const drop = removeStarters
-    ? new Set(starterCardIds(st.cards).filter((id) => !(id in byTarget)))
-    : null;
-  return { ...st, cards: [...(drop ? next.filter((c) => !drop.has(c.id)) : next), ...adds] };
 }

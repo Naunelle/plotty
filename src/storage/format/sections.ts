@@ -1,7 +1,7 @@
 /* Every section of a story file, in the order they are written. */
 import { draftToText } from "../../model/drafts.ts";
 import { CIRCLE_STAGES, DICHOTOMY_DEFAULT } from "../../model/structure.ts";
-import { TAG_REF_MODES } from "../../model/tags.ts";
+import { TAG_REF_MODES } from "../../model/tag.ts";
 import type { StoryState } from "../../model/types.ts";
 import { parseWords } from "../../model/words.ts";
 import { readCards, writeCard } from "./cardFields.ts";

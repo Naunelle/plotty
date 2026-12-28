@@ -1,5 +1,5 @@
 /* Scene text and notes are stored as plain text or as a small subset of HTML. */
-import type { Critique, Card } from "./types.ts";
+import type { Critique } from "./types.ts";
 
 export function isHtmlDraft(v: string | null | undefined): boolean {
   return /<\/?(p|b|i|u|br|mark|span|ul|ol|li)[\s>/]/i.test(v || "");
@@ -33,12 +33,6 @@ export function draftToHtml(v: string | null | undefined): string {
     .split(/\n{2,}/)
     .map((p) => "<p>" + escHtml(p).replace(/\n/g, "<br>") + "</p>")
     .join("");
-}
-
-export function withDraft(card: Card, draft: string): Card {
-  const w = draftWords(draft);
-  if (w > 0) return { ...card, draft, words: w };
-  return { ...card, draft, ...(draftWords(card.draft) > 0 ? { words: null } : {}) };
 }
 
 export function mapDraftText(draft: string, fn: (text: string) => string): string {

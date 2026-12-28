@@ -1,5 +1,4 @@
 import { expect, test } from "vite-plus/test";
-import { card } from "../testing/stories.ts";
 import {
   draftToHtml,
   draftToText,
@@ -8,7 +7,6 @@ import {
   isHtmlDraft,
   mapDraftText,
   orderNotesByText,
-  withDraft,
 } from "./drafts.ts";
 
 test("isHtmlDraft looks for the editor's own tags", () => {
@@ -39,15 +37,6 @@ test("draftToHtml makes paragraphs from plain text and leaves HTML alone", () =>
   expect(draftToHtml("a & b\nc\n\nd")).toBe("<p>a &amp; b<br>c</p><p>d</p>");
   expect(draftToHtml("<p>x</p>")).toBe("<p>x</p>");
   expect(draftToHtml("")).toBe("");
-});
-
-test("withDraft keeps the word count in step with the text", () => {
-  expect(withDraft(card(), "two words")).toMatchObject({ draft: "two words", words: 2 });
-  expect(withDraft(card({ draft: "old", words: 1 }), "")).toMatchObject({ draft: "", words: null });
-});
-
-test("withDraft keeps a count typed by hand when there was never any text", () => {
-  expect(withDraft(card({ words: 900 }), "")).toMatchObject({ draft: "", words: 900 });
 });
 
 test("mapDraftText changes only the text between tags", () => {

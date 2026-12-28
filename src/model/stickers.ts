@@ -17,11 +17,6 @@ STICKER_TYPES.forEach((t) => {
 export const stickersOf = (c: Card | null | undefined): Sticker[] =>
   c && Array.isArray(c.stickers) ? c.stickers : [];
 
-export const stickerApply = (list: Sticker[], k: string, label?: string): Sticker[] =>
-  list.some((s) => s.k === k)
-    ? list.filter((s) => s.k !== k)
-    : [...list, k === "t" && (label || "").trim() ? { k, l: (label || "").trim() } : { k }];
-
 export const stickersToMd = (list: Sticker[]): string =>
   list.map((s) => s.k + (s.l ? ":" + encodeURIComponent(s.l) : "")).join(",");
 
