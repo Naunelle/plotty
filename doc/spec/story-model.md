@@ -145,14 +145,14 @@ From 1 to 5 in steps of 0.5: how strongly the thread is felt in that scene. Stav
 
 ## Tags
 
-Tags are the main way to describe a scene. A tag is one general idea: a thing with a name, which can stand for a person, an object, an emotion, a theme or anything else that the author wants to follow. A character is a tag, and so is a theme.
+Tags are the main way to describe a scene. A tag is one general idea: a thing with a name, which can stand for a person, an object, an emotion, a theme or anything else that the author wants to follow. A character is a tag, and so is a theme. A story can have many themes.
 
 ### What a tag has
 
 - **A name.**
 - **An icon:** a single Unicode symbol. A tag needn't have one.
 - **A description** of what it is or means.
-- **A kind.** The obvious ones are Character, Emotion, Scene type, Setup, Payoff, Object and Theme. Whether every tag needs one, and whether authors can add their own, is [open](open-questions.md#still-open).
+- **A kind.** The obvious ones are Character, Emotion, Scene type, Setup, Payoff, Object and Theme. A theme and a concept are roughly the same thing, so Theme covers both, and there is no kind named Concept. Whether every tag needs one, and whether authors can add their own, is [open](open-questions.md#still-open).
 - **A colour** and **other names** (aliases).
 
 ### Linking a tag to a scene
