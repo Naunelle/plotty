@@ -1,6 +1,6 @@
 # Wheel
 
-The whole story as a circle. Placed scenes are wedges in a ring, read clockwise from the top. Unplaced scenes wait in an outer track round the ring. The middle, called the hub, holds words that describe the shape of a story.
+The whole story as a circle. Placed scenes are wedges in a ring, read clockwise from the top. Unplaced scenes, which were cut from the story, are kept in an outer track round the ring, from where they can be put back. The middle, called the hub, holds words that describe the shape of a story.
 
 This is the view that opens first.
 
@@ -41,7 +41,7 @@ A margin of 1.5° at the top is left free when drawing, so that the start of the
 
 The original doesn't keep places: it spreads all scenes evenly after every change.
 
-A wedge has the scene's own colour, or else the automatic colour from its order in its chapter, as in [Story model](story-model.md#quarters). With several chapters on the wheel, the four colours therefore repeat for each chapter and don't line up with the quarters of the wheel.
+A wedge has the scene's own colour, or else the automatic colour from its order in its chapter, as in [Story model](story-model.md#quarters). The colours say nothing about the quarters of the wheel.
 
 An unplaced scene sits on the track at its own saved angle. One without a saved angle takes the next free slot from the top: slots are 14° wide, or 340° divided by the number of unplaced scenes if that is less. The scene in slot _i_, counting from 0, has its middle at -90° plus the width times (_i_ + 0.5).
 
@@ -154,7 +154,7 @@ A smaller wheel for each chapter that shows, with that chapter's scenes only. Th
 - Double-clicking the title renames the chapter. `Return` or leaving the field saves, and `Escape` cancels. An empty title is ignored.
 - "Jotter" opens the Jotter on that chapter. "●" before the word means that the chapter has notes.
 - "Wrap" puts the wheels in rows. "Continuum" puts them in one line that scrolls sideways.
-- These wheels don't use the places on the big wheel. They spread the scenes of a chapter evenly, as in [Story model](story-model.md#even-spread), so here the colours do line up with the quarters.
+- These wheels don't use the places on the big wheel. They spread the scenes of a chapter evenly, as in [Story model](story-model.md#even-spread).
 - Dropping a scene from the track goes to the nearest boundary between two wedges, and places it there in the story. A drag from ring to ring changes nothing here.
 - Keys act only on the wheel where scenes were last selected.
 

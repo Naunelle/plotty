@@ -10,6 +10,8 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 
 - **The wheel** stands for the arc of the story. An author can put a beat in any part of it, because the parts of a story may be added in any order. It is a wheel because many models of how stories work describe them as wheels or cycles. [Wheel](wheel.md#where-the-idea-comes-from) says which.
 - **The staves** are a chart of intensity by scene. The musical look is only one way to draw it.
+- **An unplaced scene is one that was cut.** The scenes of the story are the ones in the circle.
+- **Colours have no meaning of their own.** The author can give any beat any colour. The automatic colours are only a starting look.
 - **Chapters and beats differ in length,** as in any fiction. Nothing in the app may assume that they are equal, or suggest to the writer that they should be.
 
 It is a single web page that works without a server or an account. The story stays on the writer's device: it is autosaved in the browser, and saved for good by exporting it as a file.

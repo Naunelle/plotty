@@ -20,7 +20,8 @@ Ids are short, unique and never shown. A thread has no id: its name identifies i
 
 ## Scenes and their order
 
-- A scene is **placed** when it has a place in the story, and **unplaced** when it is waiting for one. An unplaced scene still belongs to a chapter.
+- A scene is **placed** when it is part of the story, which means that it is in the circle. It is **unplaced** when it was cut. The app says "Unplaced" for it. A cut scene keeps its chapter, text, notes, threads and tags, so that it can be put back.
+- **A cut scene isn't part of the story.** It doesn't count in the words, unless "Include unplaced" is on, and it isn't in Staves, the rows and web of Threads, or the roles of threads. It still shows, apart from the others, in Scenes, Text, Ideas and on the wheel's outer track, and in lists of tags, notes and matches. The owner said that unplaced means cut. What follows from it here is inferred.
 - The story has one list of all scenes. Views show parts of it.
 - **Story order** is used wherever this specification says so. It is: for each chapter in order, that chapter's placed scenes in the order of the list. After all of those come the remaining scenes, in the order of the list.
 - Placed scenes whose chapter no longer exists come after the known chapters, under the heading "No chapter". A story made in the app never has any.
@@ -97,8 +98,8 @@ A thread is a plot line that runs through several scenes. A scene is **linked** 
 
 ### Roles
 
-- In story order, the first linked scene is **Start**, the last is **End**, and those between are **Step**. A thread with one scene has only Start.
-- Roles are worked out again when a scene joins or leaves the thread through any screen. Deleting a scene, or reordering scenes, leaves the roles of the others as they are. See the open question about this.
+- Only placed scenes have a role. In story order, the first linked scene is **Start**, the last is **End**, and those between are **Step**. A thread with one scene has only Start.
+- Roles are worked out again when a scene joins or leaves the thread through any screen. Cutting a scene, or putting it back, counts as that. A cut scene stays linked without a role, and is saved in the file as a Step. Deleting a scene, or reordering scenes, leaves the roles of the others as they are. See the open question about this.
 - Views that number steps count them in story order: Step 1, Step 2.
 
 ### Links that come from notes
@@ -172,7 +173,7 @@ With a goal for the book, and a set of counted scenes:
 
 ## Quarters
 
-A placed scene without a colour of its own takes one of four colours in every view, from its place in its chapter. Deal the chapter's placed scenes, in story order, over eight sections, by the [even spread](#even-spread). Sections 1 and 2 give the first colour, 3 and 4 the second, 5 and 6 the third, and 7 and 8 the fourth. The colours are in [Appearance](appearance.md#quarters). So every chapter starts with the first colour, and a scene's colour doesn't depend on which chapters show, or on its place on the wheel.
+The author can give any scene any colour, and colours have no meaning of their own. A placed scene without a chosen colour starts with one of four, only so that the story isn't all one colour. It is the same in every view, and comes from the scene's order in its chapter. Deal the chapter's placed scenes, in story order, over eight sections, by the [even spread](#even-spread). Sections 1 and 2 give the first colour, 3 and 4 the second, 5 and 6 the third, and 7 and 8 the fourth. The colours are in [Appearance](appearance.md#quarters). So every chapter starts with the first colour, and a scene's colour doesn't depend on which chapters show, or on its place on the wheel.
 
 ## Undo
 

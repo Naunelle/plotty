@@ -45,7 +45,7 @@ The page uses the system's own sans-serif font. Titles and labels in Edit scene 
 
 ### Quarters
 
-The automatic colours of placed scenes. When each applies is in [Story model](story-model.md#quarters).
+The colours that placed scenes start with. They have no meaning, and the author can change any of them. Which scene gets which is in [Story model](story-model.md#quarters).
 
 | Quarter | Fill      | Border    |
 | ------- | --------- | --------- |
