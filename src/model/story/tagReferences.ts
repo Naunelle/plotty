@@ -18,6 +18,33 @@ export class TagReferences<Self> extends Trait<HasReferences, Self> {
     this.config = config;
   }
 
+  private get list(): TagRef[] {
+    return this.data.tagRefs ?? [];
+  }
+
+  /** A word that is ignored and could mean no tag was only dismissed as a suggestion. */
+  private isDismissed({ mode, candidateTagIds }: TagRef): boolean {
+    return mode === this.config.modes[0] && !candidateTagIds.length;
+  }
+
+  /** The words that may mean several tags. */
+  open(): TagRef[] {
+    return this.list.filter((r) => !this.isDismissed(r));
+  }
+
+  /** The words that are no longer suggested as tags. */
+  dismissed(): TagRef[] {
+    return this.list.filter((r) => this.isDismissed(r));
+  }
+
+  /** The tag that a word means in one scene: "" for none of them, null if that isn't decided. */
+  meaning(sceneId: string, ref: string): string | null {
+    const decided = this.data.tagRes?.find(
+      (x) => x.sceneId === sceneId && tagKey(x.ref) === tagKey(ref),
+    );
+    return decided?.tagId ?? null;
+  }
+
   /** Adds a word, or replaces what was set for it. */
   set(ref: { text: string; mode?: string; candidateTagIds?: string[] }): Self {
     const text = ref.text.trim();
@@ -28,7 +55,7 @@ export class TagReferences<Self> extends Trait<HasReferences, Self> {
       mode: modes.find((m) => m === ref.mode) ?? modes[0],
       candidateTagIds: ref.candidateTagIds ?? [],
     };
-    const refs = this.data.tagRefs ?? [];
+    const refs = this.list;
     const isSame = (r: TagRef) => tagKey(r.text) === tagKey(text);
     return this.host.with({
       tagRefs: refs.some(isSame) ? refs.map((r) => (isSame(r) ? next : r)) : [...refs, next],
@@ -41,5 +68,13 @@ export class TagReferences<Self> extends Trait<HasReferences, Self> {
       (x) => x.sceneId !== sceneId || tagKey(x.ref) !== tagKey(ref),
     );
     return this.host.with({ tagRes: [...others, { sceneId, ref, tagId }] });
+  }
+
+  /** Forgets a word and what was decided about it. Scenes keep the tags they got. */
+  remove(text: string): Self {
+    return this.host.with({
+      tagRefs: this.list.filter((r) => tagKey(r.text) !== tagKey(text)),
+      tagRes: (this.data.tagRes ?? []).filter((x) => tagKey(x.ref) !== tagKey(text)),
+    });
   }
 }

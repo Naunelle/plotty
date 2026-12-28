@@ -114,3 +114,25 @@ test("tags are found by any of their names, or a part of one", () => {
   expect(tags.matching("").map((t) => t.id)).toEqual(["zoe", "tom", "sea"]);
   expect(new Story(emptyStory).tags.matching("a")).toEqual([]);
 });
+
+test("sharing finds another tag with the same name", () => {
+  const { tags } = new Story(story);
+  expect(tags.sharing("sea", "old tom")?.id).toBe("tom");
+  expect(tags.sharing("tom", "Old Tom")).toBeUndefined();
+});
+
+test("types and byType follow the order of the tags, with no type last", () => {
+  const { tags } = new Story(story).tags
+    .update("tom", { type: "Person" })
+    .tags.update("sea", { type: "Place" });
+  const ids = (groups: ReturnType<typeof tags.byType>) =>
+    groups.map((g) => [g.type, ...g.tags.map((t) => t.id)]);
+  expect(tags.types()).toEqual(["Person", "Place"]);
+  expect(ids(tags.byType())).toEqual([
+    ["Person", "tom"],
+    ["Place", "sea"],
+    ["", "zoe"],
+  ]);
+  expect(ids(tags.byType(tags.matching("se")))).toEqual([["Place", "sea"]]);
+  expect(new Story(emptyStory).tags.byType()).toEqual([]);
+});

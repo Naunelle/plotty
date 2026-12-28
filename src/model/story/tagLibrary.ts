@@ -52,11 +52,29 @@ export class TagLibrary<Self> extends Trait<HasTagLibrary, Self> {
     return this.list.find((t) => new Tag(t).names.all().some((n) => tagKey(n) === tagKey(name)));
   }
 
+  /** Another tag that also has this as one of its names. */
+  sharing(id: string, name: string): TagData | undefined {
+    const others = this.list.filter((t) => t.id !== id);
+    return others.find((t) => new Tag(t).names.all().some((n) => tagKey(n) === tagKey(name)));
+  }
+
+  /** The types in use, in the order they were first used. */
+  types(): string[] {
+    return [...new Set(this.list.map((t) => t.type).filter(Boolean))];
+  }
+
   /** The tags with this somewhere in one of their names. */
   matching(part: string): TagData[] {
     return this.list.filter((t) =>
       new Tag(t).names.all().some((n) => tagKey(n).includes(tagKey(part))),
     );
+  }
+
+  /** Some of the tags, by type. Those without one come last. */
+  byType(tags: TagData[] = this.list): { type: string; tags: TagData[] }[] {
+    return [...this.types(), ""]
+      .map((type) => ({ type, tags: tags.filter((t) => t.type === type) }))
+      .filter((group) => group.tags.length);
   }
 
   /** Adds a tag. A name in use gives the tag that has it, and an empty name gives none. */

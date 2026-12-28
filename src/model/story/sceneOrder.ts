@@ -23,6 +23,21 @@ export class SceneOrder<Self> extends Trait<HasScenes, Self> {
     return Object.fromEntries([...ids].map((id, i) => [id, i]));
   }
 
+  /** Each scene in story order, with its chapter's title and its number in that chapter. */
+  places(): Map<string, { chapter: string; number: number }> {
+    const { cards, chapters } = this.data;
+    const titles = new Map(chapters.map((ch) => [ch.id, ch.title || "Untitled chapter"]));
+    const counts = new Map<string | null, number>();
+    return new Map(
+      this.sort(cards, (c) => c.id).map(({ id, chapterId }) => {
+        const known = chapterId !== null && titles.has(chapterId) ? chapterId : null;
+        const number = (counts.get(known) ?? 0) + 1;
+        counts.set(known, number);
+        return [id, { chapter: titles.get(known ?? "") ?? "No chapter", number }];
+      }),
+    );
+  }
+
   /** Sorts anything that belongs to a scene. Unknown scenes go last. */
   sort<T>(items: T[], sceneOf: (item: T) => string): T[] {
     const positions = this.positions();

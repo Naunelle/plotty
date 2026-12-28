@@ -24,3 +24,34 @@ test("resolve keeps one choice per scene and word", () => {
     2,
   );
 });
+
+test("a word that is ignored without any tags is dismissed, and the others are open", () => {
+  const refs = [
+    { text: "Rose", mode: "ignore", candidateTagIds: [] },
+    { text: "she", mode: "ignore", candidateTagIds: ["zoe"] },
+    { text: "her", mode: "review", candidateTagIds: [] },
+  ];
+  const { tagReferences } = new Story({ ...story, tagRefs: refs });
+  expect(tagReferences.dismissed()).toEqual([refs[0]]);
+  expect(tagReferences.open()).toEqual([refs[1], refs[2]]);
+  expect(new Story({ ...story, tagRefs: undefined }).tagReferences.open()).toEqual([]);
+});
+
+test("meaning gives the tag, nothing for Neither, and null while undecided", () => {
+  const start = new Story(story);
+  expect(start.tagReferences.meaning("1", "The Captain")).toBe("tom");
+  expect(start.tagReferences.meaning("2", "the captain")).toBeNull();
+  const neither = start.tagReferences.resolve("2", "the captain", "");
+  expect(neither.tagReferences.meaning("2", "the captain")).toBe("");
+  expect(new Story({ ...story, tagRes: undefined }).tagReferences.meaning("1", "x")).toBeNull();
+});
+
+test("remove forgets the word and its decisions, and leaves the scenes alone", () => {
+  const added = new Story(story).tagReferences.set({ text: "she" }).tagReferences;
+  const s = added.resolve("1", "she", "zoe").tagReferences.remove("The Captain").data;
+  expect(s.tagRefs?.map((r) => r.text)).toEqual(["she"]);
+  expect(s.tagRes).toEqual([{ sceneId: "1", ref: "she", tagId: "zoe" }]);
+  expect(s.cards).toBe(story.cards);
+  const none = new Story({ ...story, tagRefs: undefined, tagRes: undefined });
+  expect(none.tagReferences.remove("x").data.tagRefs).toEqual([]);
+});

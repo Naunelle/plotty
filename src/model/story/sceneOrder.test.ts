@@ -42,3 +42,21 @@ test("number counts a thread's steps in story order", () => {
     { cardId: "x", step: 3 },
   ]);
 });
+
+test("places numbers the scenes of each chapter, in story order", () => {
+  const all = [
+    ...cards,
+    scene("4", { chapterId: null }),
+    scene("5", { chapterId: "gone" }),
+    scene("6"),
+  ];
+  const titled = [chapters[0], { id: "ch1", title: "One" }];
+  expect([...orderOf(all, titled).places()]).toEqual([
+    ["2", { chapter: "Untitled chapter", number: 1 }],
+    ["1", { chapter: "One", number: 1 }],
+    ["6", { chapter: "One", number: 2 }],
+    ["3", { chapter: "One", number: 3 }],
+    ["4", { chapter: "No chapter", number: 1 }],
+    ["5", { chapter: "No chapter", number: 2 }],
+  ]);
+});
