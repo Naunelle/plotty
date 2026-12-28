@@ -80,7 +80,7 @@ Makes the [readable outline](data-and-markdown.md#the-markdown) as a file with t
 
 ### New story
 
-Opens the [New story screen](starting-a-story.md#the-new-story-screen), which asks for a name and a template. It is also what shows when the app opens.
+Opens the [New story screen](starting-a-story.md#the-new-story-screen), which asks for a name and a template. It is also what shows when the app opens and the browser has no story.
 
 ### State of saving
 
@@ -91,9 +91,9 @@ Beside the title:
 
 ## Autosave
 
-A copy of the story is kept in the browser, so that work isn't lost when the page closes.
+The browser remembers the story. Every change is kept in it by itself, so that refreshing or closing the page loses nothing.
 
-- It saves 1.2 seconds after the last change, and at once when the page is hidden or closed. A new story that hasn't been touched isn't saved.
+- It saves 1.2 seconds after the last change, and at once when the page is hidden or closed. A new story from a template is saved at once. A completely blank one without a name is saved once something changes.
 - There is one copy for each title, compared without spaces at its ends. Stories without a title share "Untitled". After the title is changed, the copy under the old title is removed.
 - The newest 8 copies are kept.
 - If storing fails, for example because the browser is full, the state says so. The app keeps working.
@@ -112,13 +112,13 @@ It starts on the first, and the choice is remembered on this device. Changing it
 
 The first time a copy is saved, a notice says: "Autosave is on: a copy of your work is now kept in this browser, on this device only. Using a shared computer? Keep it to this tab only, or turn it off." It has "This tab only", "Turn autosave off" and "Got it", and doesn't come back after one of them.
 
-### Getting work back
+### Coming back
 
-When the app opens and there are copies, a banner says "Autosaved work found in this browser:" with up to 3 of them, the newest first. Each has its title, the date and time like "28 Dec, 16:15", and "↺ Restore".
+**When the page is refreshed, or closed and opened again, the story is simply there.** The app opens the copy that this tab last had, or else the newest one, with nothing to ask or press. The state of saving is as it was before. Undo starts afresh.
 
-- Restoring puts that copy in place of the story, and shows all chapters. It counts as not saved to a file.
-- "Dismiss" hides the banner and keeps the copies.
-- The banner goes once the new story is changed.
+The [New story screen](starting-a-story.md#the-new-story-screen) shows only when no copy is kept, or when the author asks for it. There, the other copies are listed under "Autosaved in this browser", the newest first, each with its title, the date and time like "28 Dec, 16:15", and "Open". Opening one puts it in place of the story that is open, and can be undone.
+
+**A copy in the browser isn't a file.** It lives in this one browser on this one device, and is gone when the browser's data is cleared. The [saved file](#save) is what an author keeps, and moves to another computer. The choices below say so, and "● Not saved to a file" stays in sight as a reminder.
 
 ### Leaving the page
 
@@ -201,7 +201,9 @@ If the browser gives nothing back, or something that makes no sense, use the sta
 ## Checks
 
 - Type a title "A/B: the _end_". The saved file is named "AB the _end_.story.ts".
-- Change something, wait two seconds, reload: the banner offers the change.
+- Change something, wait two seconds, refresh the page: the same story is open, with the change.
+- Change something and refresh at once: the change is there too.
+- With no copies in the browser, the app opens on the New story screen.
 - With autosave off, changing something and closing the page makes the browser ask.
 - Loading a file and pressing Undo brings back the story from before.
 - Creating a new story and then Undo brings everything back.

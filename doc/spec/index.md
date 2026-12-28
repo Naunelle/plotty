@@ -24,7 +24,7 @@ It is meant as a new take on the architecture of stories. Its owner gives these 
 - **When in doubt, keep the feature.** Some parts that are about writing more than planning are [in question](open-questions.md#still-open), and stay until the owner decides. Don't leave out something this specification describes because it seems small or rarely used.
 - **Chapters and beats differ in length,** as in any fiction. Nothing in the app may assume that they are equal, or suggest to the writer that they should be.
 
-It is a single web page that works without a server or an account. The story stays on the writer's device: it is autosaved in the browser, and saved for good as a file.
+It is a single web page that works without a server or an account. The story stays on the writer's device: the browser remembers it, so a refresh brings it straight back, and it is saved for good as a file.
 
 ## Pages
 
@@ -65,7 +65,7 @@ It is a single web page that works without a server or an account. The story sta
 
 ## What to build first
 
-The owner has set one priority so far: **saving and loading stories comes early, and [importing an existing story](starting-a-story.md#importing-an-existing-story) comes late.** How a story is saved is in [Story file](story-file.md).
+The owner has set one priority so far: **saving and loading stories comes early, with the browser [remembering the story](page-frame.md#coming-back), and [importing an existing story](starting-a-story.md#importing-an-existing-story) comes late.** How a story is saved is in [Story file](story-file.md).
 
 ## What is free to choose
 

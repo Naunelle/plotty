@@ -87,6 +87,6 @@ From 390 pixels wide, every control can be reached, and the page itself doesn't 
 1. Everything in the view works in every [skin](appearance.md#skins), and changing the skin changes nothing in the story.
 2. Undo and then redo gives exactly the same story.
 3. Changing one thing and saving changes only that thing in the file.
-4. After a reload, the autosaved copy has the last change.
+4. After a refresh, the same story is open, with the last change.
 5. "? Help" shows an explanation of the view, and hides it.
 6. Using the view from start to finish gives no errors.

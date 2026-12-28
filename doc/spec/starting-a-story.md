@@ -30,11 +30,11 @@ Choosing a card shows its beats in order below it, and for a genre what it depen
 
 "Create story" makes the story and opens it on the view that opens first, with all its chapters showing.
 
-Below the cards are the other ways to start: "Load story", and "Scenes imported from Scrivener", which makes a blank story and opens the [manuscript import](import.md).
+Below the cards are the other ways to start: the stories autosaved in this browser, "Load story", and "Scenes imported from Scrivener", which makes a blank story and opens the [manuscript import](import.md).
 
 **When it shows:**
 
-- **When the app opens.** Autosaved work is offered [above it](page-frame.md#getting-work-back). `Escape`, or closing the screen, gives a completely blank story without a name.
+- **When the app opens and the browser has no story.** Otherwise the app goes [straight back](page-frame.md#coming-back) to the story that was open. `Escape`, or closing the screen, gives a completely blank story without a name.
 - **With "New story" at the top,** at any time. Then it also has "Cancel", which leaves the open story as it is. If that story has changes that aren't saved to a file, the screen says so and offers "Save story". Creating a story takes the place of the open one, and Undo brings that back until the page is closed.
 
 The screen works with the keyboard alone: the arrow keys move between the cards.
