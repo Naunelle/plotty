@@ -16,11 +16,21 @@ The app reads any story, in Markdown or any other form, and works out how it is 
 
 **Why:** to look at how a story works, and to play with it in every view, without entering it scene by scene.
 
+The import works out:
+
+1. **The scenes.** Each scene in the source becomes a scene, in the same order.
+2. **The tags.** It infers which [tags](story-model.md#tags) the story needs, such as its characters and objects, and links each to the scenes it belongs to.
+3. **The chapters.** It works out the acts of the source. Each act becomes a chapter, which holds the scenes of that act.
+
+It probably also gives each scene its place on the wheel, but the owner hasn't settled that.
+
+About the import as a whole:
+
 - **It is the reverse of compiling, but looser.** The [outline](data-and-markdown.md#the-markdown) is compiled from the data structure by fixed rules. Going back means working the structure out, because Markdown isn't as formal a language, and other texts are less formal still. The owner calls it decompiling, or reverse engineering.
 - **So it isn't an exact reverse.** Compiling a story and importing the result needn't give the same story back. To keep a story exactly, save it.
 - **The result is an ordinary story,** which the author can change like any other.
 - **It is one step of Undo,** like every other import.
 
-What does the reading, how much it works out, and what happens when a story is already open are [open](open-questions.md#still-open).
+What does the reading, whether it also infers the strength of each link, and what happens when a story is already open are [open](open-questions.md#still-open).
 
 [Importing a manuscript](import.md) is a different tool, and stays. It brings text into the scenes of a story by its headings, and doesn't work out any structure.
