@@ -39,6 +39,7 @@ Faults that this specification corrects:
 - Web drew scenes in an old order after chapters were moved.
 - Ideas could end up out of reach in a narrower window.
 - Neon changed fonts and some borders.
+- Overview showed unplaced scenes in a part of each chapter's column. The owner decided that they get a column of their own.
 - Moving or deleting scenes left a thread's Start and End where they were, so that a Start could come after its End. The owner decided that they always match the order of the story.
 - The wheel spread all scenes evenly after every change. The owner decided that a scene stays where the author puts it.
 
@@ -53,6 +54,7 @@ Added, because everything must work without a mouse:
 
 Nobody has confirmed these:
 
+- The details of the ["Unplaced" column](scenes.md#overview): one for all chapters, last, always in sight, and naming each scene's chapter. In Cards and List, when narrow, the unplaced scenes are together after the last chapter to match.
 - How a scene gets its [place on the wheel](story-model.md#places-on-the-wheel) when the author doesn't choose one, how it is saved, "Spread evenly", and the keys for moving it. The owner decided only that a story starts with the standard beats, that beats can be split and inserted, that they needn't line up after one is deleted, and that the author decides where each goes.
 - The limits for speed and size in [Rules for every view](common-rules.md#speed-and-safety).
 - That `Escape` closes one thing at a time.
