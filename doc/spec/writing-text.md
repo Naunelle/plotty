@@ -161,7 +161,7 @@ A scene's text beside any other view: Scenes, Wheel (not by chapter), Book, Thre
 - At the side it starts at half the width of the view, and in the drawer at half its height. Its edge can be dragged. It is at least 340 pixels wide, plus 272 while the Notes column is open, and at least 260 high in the drawer.
 - Dragging the edge further, or dragging the panel by its heading, slides it out of the way. Dragging back brings it in, and so does pressing "Scene text" again.
 - Side, size, sliding and locks are remembered on this device.
-- The view must stay usable. Give it the room that the panel leaves, or let the panel be slid away. In a window less than 800 pixels wide, put the panel below the view.
+- The panel lies over the view and covers part of it. The view keeps its size underneath, and sliding the panel out of the way shows all of it. Only Cards and List use the room that is left, to choose between [wide and narrow](scenes.md#wide-and-narrow).
 
 ### Only the text
 

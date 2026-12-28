@@ -15,7 +15,7 @@ It holds:
 - The title, "★" if the scene is a major turning point, and its colour dot, which opens Colours.
 - A menu "Placed" or "Unplaced".
 - "Words". For a scene with text this shows the count and can't be typed in.
-- "↑" and "↓", which move the scene one place earlier or later, as `Cmd`+arrow keys do. In views where the order isn't shown they may be left out.
+- "↑" and "↓", which move the scene one place earlier or later, as `Cmd`+arrow keys do.
 - Delete, which needs a second click within 3 seconds and closes the window.
 - The summary, a [note field](writing-text.md) on ruled paper. When empty it shows the scene's own prompt, or a general one.
 - Its threads, as "Thread: Debt (Start)", each with "×", and a field "thread name" with "+ Add". The field suggests the story's threads, and `Return` adds too. A new name makes a new thread. A thread the scene already has isn't added twice.
@@ -86,7 +86,6 @@ Right-clicking a scene, or pressing it for 0.55 seconds, opens a menu for it. If
 | Item                                       | When                                                                        |
 | ------------------------------------------ | --------------------------------------------------------------------------- |
 | "Open"                                     | One scene                                                                   |
-| "Split"                                    | On the [wheel](wheel.md#adding-a-scene) only, for one placed scene          |
 | "Unplace", or "Unplace 3 scenes"           | At least one of them is placed                                              |
 | "Stamp: ?" and so on, or "Remove stamp: ?" | In List only. It says "Remove" when all of them have that stamp             |
 | "Delete", or "Delete 3 scenes"             | Always. It becomes "Click again to confirm" and deletes on the second click |

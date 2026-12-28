@@ -88,12 +88,21 @@ async function dragTo(from: Locator, to: Locator, edge: "top" | "bottom") {
 test("scenes in the Overview: added, renamed and dragged", async ({ page }) => {
   await compare(page, async (p) => {
     await openScenes(p, "Overview");
+    // Unplaced scenes stand elsewhere in the prototype, so scenes are found by their titles.
     const grips = p.getByText("⋮⋮");
-    await dragTo(grips.nth(2), grips.nth(0), "top");
-    await dragTo(grips.nth(3), p.getByText("No cards").last(), "top");
+    const gripOf = async (title: string) =>
+      grips.nth(
+        await grips.evaluateAll(
+          (all, wanted) =>
+            all.findIndex((grip) => grip.parentElement?.querySelector("input")?.value === wanted),
+          title,
+        ),
+      );
+    await dragTo(await gripOf("Third"), await gripOf("Loose"), "top");
+    await dragTo(await gripOf("Loose"), await gripOf("Zoë arrives"), "top");
     await p.getByText("ch3", { exact: true }).last().click();
-    await dragTo(grips.nth(1), p.getByTitle(/^ch3/).last(), "top");
-    await grips.nth(0).dblclick();
+    await dragTo(await gripOf("Zoë arrives"), p.getByTitle(/^ch3/).last(), "top");
+    await (await gripOf("Loose")).dblclick();
   });
 });
 

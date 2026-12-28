@@ -135,6 +135,8 @@ The prototype is compiled output: `React.createElement("div", { style: {…} }, 
 - The arrows in the Edit scene window are always there, not only in some views.
 - Text and Highlight in Colours work in notes. In the prototype they worked only in the main text editor.
 - Dropping a scene on the "No chapter" header takes it out of its chapter at every width. In the prototype's narrow layout it kept its chapter.
+- Unplaced scenes have one column of their own in the Overview, always in sight when there is room. The prototype had an "Unplaced" part in every chapter's column. A scene that is dropped there keeps its chapter.
+- In a narrow Detail, unplaced scenes are together after the last chapter. The prototype had them at the end of each chapter.
 - In the Unplaced column, scenes are in the order of their chapters, also when the file lists them otherwise.
 - The words of an Aa stamp are asked in a dialog of the app, and Cancel adds no stamp.
 - Enter in the thread name field adds the thread, and a scene can't be added to the same thread twice.

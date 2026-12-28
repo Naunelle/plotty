@@ -11,6 +11,8 @@ import type { SceneSelection } from "./useSceneSelection.ts";
 
 interface OverviewCardProps {
   card: Card;
+  /** Named where the column doesn't say it. */
+  chapter?: string;
   drag: SceneDrag;
   selection: SceneSelection;
   onOpen: () => void;
@@ -22,7 +24,7 @@ const KEEP_CLICKS = {
   onDoubleClick: (e: { stopPropagation: () => void }) => e.stopPropagation(),
 };
 
-export function OverviewCard({ card, drag, selection, onOpen }: OverviewCardProps) {
+export function OverviewCard({ card, chapter, drag, selection, onOpen }: OverviewCardProps) {
   const { filters } = useWorkspace();
   const targetFor = useSceneTarget();
   const coloursOf = useShownColours();
@@ -36,6 +38,11 @@ export function OverviewCard({ card, drag, selection, onOpen }: OverviewCardProp
       {...drag.scene(card)}
       onDoubleClick={onOpen}
     >
+      {chapter && (
+        <p className={styles.chapter} title={chapter}>
+          {chapter}
+        </p>
+      )}
       <SelectButton title={card.title} isSelected={selection.has(card.id)} />
       <div className={styles.cardTitle}>
         <span className={styles.grip} title="Drag to move" {...drag.handle(card.id)}>

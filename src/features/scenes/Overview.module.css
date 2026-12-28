@@ -63,8 +63,36 @@
   background: var(--surface);
 }
 
-.columns[data-single="true"] .column {
-  width: min(100%, 640px);
+.columns[data-single="true"] .column[data-placed="true"] {
+  flex: 0 1 640px;
+  min-width: 280px;
+}
+
+.column[data-placed="false"] {
+  border-style: dashed;
+  border-color: var(--loose-edge);
+}
+
+.folded[data-placed="false"] {
+  border-style: dashed;
+  border-color: var(--loose-edge);
+  background: var(--loose-head);
+}
+
+.column[data-placed="false"] .heading {
+  border-bottom: 1px dashed var(--loose-edge);
+  background: var(--loose-head);
+}
+
+/* With enough room, unplaced scenes stay in sight while the chapters scroll under them. */
+.columns[data-pinned="true"] {
+  scroll-padding-right: 290px;
+}
+
+.columns[data-pinned="true"] > [data-placed="false"] {
+  position: sticky;
+  right: 0;
+  z-index: 3;
 }
 
 .column small,
@@ -114,10 +142,24 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
   min-height: 0;
   padding: 10px;
   overflow-y: auto;
+  border-radius: 0 0 9px 9px;
+  background: var(--placed-bg);
+}
+
+/* A long column scrolls and doesn't squeeze its scenes. */
+.scroller > * {
+  flex-shrink: 0;
+}
+
+.column[data-placed="false"] .scroller {
+  background: var(--unplaced-bg);
+}
+
+.scroller[data-drop="into"] {
+  box-shadow: inset 0 0 0 2px var(--select);
 }
 
 .folded {
@@ -144,29 +186,6 @@
 
 .folded[data-drop="into"] {
   outline: 2px solid var(--select);
-}
-
-.stack {
-  padding: 8px;
-  border: 1px solid var(--unplaced-edge);
-  border-radius: 10px;
-  background: var(--unplaced-bg);
-}
-
-.stack[data-placed="true"] {
-  border-color: var(--placed-edge);
-  background: var(--placed-bg);
-}
-
-.stack[data-drop="into"] {
-  box-shadow: 0 0 0 2px var(--select);
-}
-
-.stack h3 {
-  margin-bottom: 6px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .none {
@@ -202,6 +221,15 @@
 
 .card[data-drop="after"] {
   box-shadow: 0 3px 0 var(--select);
+}
+
+.chapter {
+  align-self: stretch;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cardTitle {

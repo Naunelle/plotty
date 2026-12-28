@@ -35,9 +35,7 @@ export function SceneCards({ scope, switches }: ViewProps & { switches: ReactNod
         label="Scene cards"
         scope={scope}
         drag={drag}
-        placed={CardRunWithGaps}
-        unplaced={CardRun}
-        unplacedInChapter={CardRunWithGaps}
+        run={CardRun}
         narrow={{
           shows: (card) => !onlyUnplaced || !card.act,
           tools: (
@@ -61,7 +59,7 @@ export function SceneCards({ scope, switches }: ViewProps & { switches: ReactNod
           columns scroll separately: drag a scene by its dotted grip from the Unplaced column to a
           spot between placed scenes to place it (drop it into a chapter with no placed scenes on
           the dashed strip), or drag a placed scene back to the Unplaced column to unplace it. In a
-          narrower window, unplaced scenes sit in a dashed block at the end of each chapter instead.
+          narrower window, unplaced scenes sit in a dashed block after the last chapter instead.
           Drop a scene onto a folded chapter’s header to add it at the end of that chapter (the
           chapter stays folded). Stamps sit on the Words row of each card; + Stamp adds one. Each
           card’s placeholder prompt (e.g. “What change turns the plot?”) is just a nudge: replace it
@@ -77,21 +75,10 @@ export function SceneCards({ scope, switches }: ViewProps & { switches: ReactNod
   );
 }
 
-function CardRun({ scenes, chapterOf }: SceneRunProps) {
-  return scenes.map((card, at) => (
-    <SceneCard
-      key={card.id}
-      card={card}
-      before={scenes[at - 1]}
-      after={scenes[at + 1]}
-      chapter={chapterOf?.(card)}
-    />
-  ));
-}
-
 /** Has a place for a new scene before, between and after the scenes. */
-function CardRunWithGaps({ scenes }: SceneRunProps) {
+function CardRun({ scenes, chapterOf }: SceneRunProps) {
   const [first] = scenes;
+  if (!first) return null;
   const gap = (card: Card) => ({ chapterId: card.chapterId, act: card.act ? 1 : null });
   return (
     <>
@@ -101,7 +88,12 @@ function CardRunWithGaps({ scenes }: SceneRunProps) {
       />
       {scenes.map((card, at) => (
         <Fragment key={card.id}>
-          <SceneCard card={card} before={scenes[at - 1]} after={scenes[at + 1]} />
+          <SceneCard
+            card={card}
+            before={scenes[at - 1]}
+            after={scenes[at + 1]}
+            chapter={chapterOf?.(card)}
+          />
           <InsertPoint
             {...gap(card)}
             insert={(s, added) => s.scenes.insert(added, { afterId: card.id })}
