@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import type { ChapterScope } from "../../model/types.ts";
 import { ColoursWindow } from "../colours/ColoursWindow.tsx";
 import { Jotter } from "../jotter/Jotter.tsx";
@@ -29,7 +29,8 @@ export function Windows({ scope }: { scope: ChapterScope }) {
 /** Puts a window in front of the others when it opens, is clicked or gets the focus. */
 function Layer({ id, children }: { id: string; children: ReactNode }) {
   const { raise, of } = useWorkspace().layers;
-  useEffect(() => raise(id), [id, raise]);
+  // Before the window is drawn, or it would show behind the others for a moment.
+  useLayoutEffect(() => raise(id), [id, raise]);
   const events = { onPointerDownCapture: () => raise(id), onFocusCapture: () => raise(id) };
   return (
     <div style={{ position: "relative", zIndex: LOWEST + of(id) }} {...events}>
