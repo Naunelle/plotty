@@ -29,7 +29,8 @@ export function ContextMenu({ x, y, label, items, onClose }: ContextMenuProps) {
     const before = document.activeElement;
     menu.current?.querySelector("button")?.focus({ preventScroll: true });
     return () => {
-      if (before instanceof HTMLElement) before.focus({ preventScroll: true });
+      if (before instanceof HTMLElement || before instanceof SVGElement)
+        before.focus({ preventScroll: true });
     };
   }, []);
 

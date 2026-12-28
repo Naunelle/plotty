@@ -339,6 +339,18 @@ test("the menu removes the chosen notes on a second click", async ({ page }) => 
   await expect(notes(page)).toHaveCount(3);
 });
 
+test("closing the menu gives the keyboard back to the note", async ({ page }) => {
+  const b = note(page, "Tide", "b");
+  await b.click({ button: "right" });
+  await expect(button(menu(page), "Open")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu(page)).toBeHidden();
+  await expect(b).toBeFocused();
+  await expect(chosen(page)).toHaveCount(1);
+  await page.keyboard.press("ArrowUp");
+  await expect(b).toHaveAccessibleName(/intensity 3.5/);
+});
+
 test("a finger that is held on a note opens its menu", async ({ page }) => {
   const at = note(page, "Tide", "b");
   const { x, y } = await middleOf(at);
